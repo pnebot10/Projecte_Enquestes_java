@@ -1,6 +1,11 @@
 package domini;
+
 public class Enquesta {
+    /*
+    Cada vegada que iniciem el projecte es posara a 0.
+     */
     private static int idMax = 0;
+
     private int id;
     private String desc;
     private String nom;
@@ -32,5 +37,6 @@ public class Enquesta {
     public String getNom() {
         return nom;
     }
+
 
 }

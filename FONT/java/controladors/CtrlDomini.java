@@ -11,7 +11,7 @@ public class CtrlDomini {
     private static CtrlDomini singletonObject;
     private Usuari UsuariActual; //indica quina persona ha fet login.
 
-    public CtrlDomini() {
+    private CtrlDomini() {
         inicialitzar();
     }
 
