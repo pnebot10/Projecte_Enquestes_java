@@ -22,5 +22,6 @@ public class CtrlUsuari {
 
     public void getUsuariActual(String username, String password){
         // Aquí aniria la lògica per obtenir l'usuari.
+
     }
 }

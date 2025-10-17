@@ -1,33 +1,31 @@
 package domini;
+import java.util.ArrayList;
 import java.util.Vector;
 
 
 public class Usuari {
     private String username;
     private String password;
-    private Vector<Object> enquestesCreades;
-    private Vector<Object> enquestesAmbAcces;
-    private Vector<Object> respostes;
-    private Vector<Object> plantillesusades;
+    private ArrayList<Rol> rols;
+    private ArrayList<Resposta<?>> respostes;
+    private ArrayList<Plantilla> plantilles;
 
     //constructora
 
     public Usuari () {
         this.username = "";
         this.password = "";
-        this.enquestesCreades = new Vector<>();
-        this.enquestesAmbAcces = new Vector<>();
-        this.respostes = new Vector<>();
-        this.plantillesusades = new Vector<>();
+        this.respostes = new ArrayList<>();
+        this.plantilles = new ArrayList<>();
+        this.rols = new ArrayList<>();
     }
 
     public Usuari (String username, String password) {
         this.username = username;
         this.password = password;
-        this.enquestesCreades = new Vector<>();
-        this.enquestesAmbAcces = new Vector<>();
-        this.respostes = new Vector<>();
-        this.plantillesusades = new Vector<>();
+        this.respostes = new ArrayList<>();
+        this.plantilles = new ArrayList<>();
+        this.rols = new ArrayList<>();
     }
 
     public String getUsername() {
@@ -45,71 +43,26 @@ public class Usuari {
         this.password = contrasenya;
     }
 
-    public Vector<Object> getenquestesCreades() {
-        return enquestesCreades;
-    }
-
-    public void  associarenquestesCreades(Object enquesta) {
-        this.enquestesCreades.add(enquesta);
-    }
-
-    public Vector<Object> getEnquestesAmbAcces() {
-        return enquestesAmbAcces;
-    }
-
-    public void  associarenquestesAmbAcces (Object enquesta) {
-        this.enquestesAmbAcces.add(enquesta);
-    }
-
-    public Vector<Object> getRespostes() {
+    public ArrayList<Resposta<?>> getRespostes() {
         return respostes;
     }
 
-    public void  associarRespostes(Object resposta) {
+    public void  associarRespostes(Resposta<?> resposta) {
         this.respostes.add(resposta);
     }
-    public Vector<Object> getplantillesusades () {
-        return plantillesusades;
+
+    public ArrayList<Plantilla> getplantillesusades () {
+        return plantilles;
     }
 
-    public void  associarplantillesusades(Object plantilla) {
-        this.plantillesusades.add(plantilla);
+    public void  associarplantillesusades(Plantilla plantilla) {
+        this.plantilles.add(plantilla);
     }
 
-    public void crearEnquesta (String nom, String desc) {
-        Enquesta novaenquesta = new Enquesta();
-        novaenquesta.setNom(nom);
-        novaenquesta.setDesc(desc);
-        novaenquesta.setCreador(this);
-        this.enquestesCreades.add(novaenquesta);
-        this.enquestesAmbAcces.add(novaenquesta);
+    public ArrayList<Rol> getRols() {
+        return rols;
     }
 
-    //només pot borrar una enquesta el seu creador
-    public void desassociarenquestaCreada (Enquesta enquesta) {
-        if (enquesta.getCreador == this) {
-            this.enquestesCreades.remove(enquesta);
-        }
-        else {
-            System.out.println("No pots fer aixo!");
-        }
-    }
-    public void desassociarenquestaAmbAcces (Enquesta enquesta) {
-        if (enquesta.getCreador == this) {
-            this.enquestesAmbAcces.remove(enquesta);
-        }
-        else {
-            System.out.println("No pots fer aixo!");
-        }
-    }
-    public void desassociarrespostes (Enquesta enquesta) {
-        if (enquesta.getCreador == this) {
-            this.respostes.remove(enquesta);
-        }
-        else {
-            System.out.println("No pots fer aixo!");
-        }
-    }
     //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
     //ella qui cridi al desassociar de l'usuari.
 }

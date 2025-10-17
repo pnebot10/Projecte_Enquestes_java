@@ -16,6 +16,8 @@
 
 package domini;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.Vector;
 
 
@@ -24,7 +26,7 @@ public class Plantilla {
     private int idPlantilla;
 
     //Navigability
-    private Vector<Pregunta> preguntes;
+    private ArrayList<Pregunta> preguntes;
 
     //Creadores
     Plantilla() {}
@@ -39,8 +41,8 @@ public class Plantilla {
         return idPlantilla;
     }
 
-    public type<Pregunta> getPreguntes() {
-        return Preguntes;
+    public ArrayList<Pregunta> getPreguntes() {
+        return preguntes;
     }
 
     //Setters
@@ -49,12 +51,12 @@ public class Plantilla {
     }
 
     //Associatives
-    public void associaPreguntes(type<Pregunta> preguntes) {
+    public void associaPreguntes(ArrayList<Pregunta> preguntes) {
         this.preguntes = preguntes;
     }
 
     public void associaPregunta(Pregunta pregunta) {
-        preguntes.push_back(pregunta);
+        preguntes.add(pregunta);
     }
 
 }

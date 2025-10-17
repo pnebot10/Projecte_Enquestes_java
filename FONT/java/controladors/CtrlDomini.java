@@ -39,4 +39,14 @@ public class CtrlDomini {
     public void createSurvey(String titol, List<Pregunta> preguntes) {
         enquestaController.crearEnquesta(titol, preguntes);
     }
+
+    public void logIn(String nomusuari, String password) {
+        if (usuariController.existeixUsuari(nomusuari)) {
+            String usuari = usuariController.getUsuariActual(nomusuari);
+            Pair<String, String> credencials = usuariController.getUsuari(usuari);
+            if (credencials.getSecond().equals(password)) {
+                UsuariActual = new Usuari(credencials.getFirst(), credencials.getSecond());
+            } else throw new IllegalArgumentException("Contrasenya incorrecta");
+        } else throw new IllegalArgumentException("L'usuari no existeix");
+    }
 }

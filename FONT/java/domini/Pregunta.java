@@ -1,20 +1,23 @@
 package domini;
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Map;
 
 public class Pregunta {
     private int idPregunta;
     private String question;
     private boolean obligatori;
+    //PROBLEMA AMB IDMAX
     private static int idMax = 0;
 
     private Enquesta  enquesta;
-    private Vector<Resposta> respostes;
+    private ArrayList<Resposta<?>> respostes;
+
 
     public Pregunta(String question,boolean obligatori, Enquesta enq) {
         this.question = question;
         this.obligatori = obligatori;
         this.idPregunta = idMax++;
-        this.respostes = new Vector<>();
+        this.respostes = new ArrayList<>();
         associarEnquesta(enq);
     }
 
@@ -23,7 +26,7 @@ public class Pregunta {
     public void setIdPregunta() { this.idPregunta = idMax++; }
 
     //Associar
-    public void associarResposta(Resposta r) {respostes.add(r); }
+    public void associarResposta(Resposta<?> r) {respostes.add(r); }
     public void associarEnquesta(Enquesta enquesta) { this.enquesta = enquesta; }
 
     //Getters

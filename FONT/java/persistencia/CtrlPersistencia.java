@@ -11,7 +11,7 @@ public class CtrlPersistencia {
 
 
     // PK (username), Atributs que guarda usuari ({username, password}, {Rol}, {Plantilla}, {Resposta})
-    //Map<String, Usuari> usuaris;
+    Map<String, Usuari> usuaris;
 
     // PK (id), Atributs que guarda enquesta ({Rol}, {Pregunta}, {id, desc, nom})
     //Map<Integer, Pair<>> enquestes;
