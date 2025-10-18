@@ -78,8 +78,12 @@ public class CtrlDomini {
     }
 
 
-    public void createSurvey(String titol, List<Pregunta> preguntes) {
-        enquestaController.crearEnquesta(titol, preguntes);
+    public void crearenquestabuida(String titol, String desc) {
+        enquestaController.crearEnquestanova(titol, desc, UsuariActual);
+    }
+
+    public void crearenquestaplantilla(String titol, String desc, Plantilla plantilla) {
+
     }
 }
 
