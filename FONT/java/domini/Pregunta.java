@@ -34,4 +34,9 @@ public class Pregunta {
     public String getQuestion() { return question;}
     public int getIdPregunta() { return idPregunta; }
 
+    //Esborrar
+    public void esborrarPregunta() {
+        //PREGUNTAR falta acabar
+    }
+
 }
