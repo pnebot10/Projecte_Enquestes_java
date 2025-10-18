@@ -16,11 +16,13 @@ public class Resposta {
 
     //Attributes
     private  ArrayList<String> answer;
+    //Resposta unica o multiple
     private boolean respostaUnica;
 
     //Primary key && Navigability
     private Pregunta pregunta;
     private Usuari usuari;
+
 
 
     //Creadores
