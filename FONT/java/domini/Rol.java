@@ -7,6 +7,11 @@ public class Rol {
 
     public Rol() {}
 
+    public Rol (tipusRol tRol, Usuari usuari, Enquesta enquesta) {
+        this.tRol = tRol;
+        this.usuari = usuari;
+        this.enquesta =enquesta;
+    }
     public Rol(tipusRol tRol) {
         this.tRol = tRol;
     }

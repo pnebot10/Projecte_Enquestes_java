@@ -68,6 +68,10 @@ public class Usuari {
         return rols;
     }
 
+    public void afegirRol(Rol rol) {
+        this.rols.add(rol);
+    }
+
     //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
     //ella qui cridi al desassociar de l'usuari.
 

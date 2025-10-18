@@ -16,7 +16,7 @@ public class CtrlPersistencia {
 
     Map<String, String> usuaris;
 
-    Map<Integer, Pair<String,Pair<String,Pair<vector<Pair<String,String>>,Vector<Integer>>>>> enquestes;
+    Map<Integer, Pair<String,Pair<String,Pair<Vector<Pair<String,String>>,Vector<Integer>>>>> enquestes;
     // idEnquesta, (nomEnquesta, (descEnquesta, (vectorRol <(nomUsuari , rol)>, vectorPreguntes <idPregunta>)))
 
     //Map<Integer, Plantilla> plantilles;
@@ -40,6 +40,17 @@ public class CtrlPersistencia {
     public void guardarUsuari(String username, String password) {
         usuaris.put(username, password);
         //JSON
+    }
+
+    public void guardarEnquesta(Integer idenquesta, String nomEnquesta, String descEnquesta, String nomUsuari, String rol, Vector<Integer> preguntes) {
+        Vector<Pair<String, String>> vectorRols = new Vector<>();
+        vectorRols.add(new Pair<>(nomUsuari, rol));
+        Pair<Vector<Pair<String, String>>, Vector<Integer>> part3 = new Pair<>(vectorRols, preguntes);
+        Pair<String, Pair<Vector<Pair<String, String>>, Vector<Integer>>> part2 = new Pair<>(descEnquesta, part3);
+        Pair<String, Pair<String, Pair<Vector<Pair<String, String>>, Vector<Integer>>>> valorFinal =
+                new Pair<>(nomEnquesta, part2);
+        enquestes.put(idenquesta, valorFinal);
+
     }
 
     public boolean existeixUsuari(String username) {

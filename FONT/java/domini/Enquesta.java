@@ -22,17 +22,26 @@ public class Enquesta {
         this.id = idMax++;
         this.desc = desc;
         this.nom = nom;
+        this.preguntes = new ArrayList<>();
+        this.rols = new ArrayList<>();
+
 
     }
     public Enquesta(){
         this.id = idMax++;
         this.desc = "";
         this.nom = "";
+        this.preguntes = new ArrayList<>();
+        this.rols = new ArrayList<>();
+
     }
     public Enquesta(String nom){
         this.id = idMax++;
         this.desc = "";
         this.nom = nom;
+        this.preguntes = new ArrayList<>();
+        this.rols = new ArrayList<>();
+
     }
     public int getId() {
         return id;
