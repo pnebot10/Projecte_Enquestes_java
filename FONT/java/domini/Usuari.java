@@ -70,4 +70,12 @@ public class Usuari {
 
     //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
     //ella qui cridi al desassociar de l'usuari.
+
+    public void desacociarRol(Rol rol){
+        rols.remove(rol);
+    }
+
+    public void desacociarResposta(Resposta<?> r){
+        respostes.remove(r);
+    }
 }

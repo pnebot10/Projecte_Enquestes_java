@@ -10,6 +10,7 @@ public class CtrlDomini {
     private CtrlEnquesta enquestaController;
     private static CtrlDomini singletonObject;
     private Usuari UsuariActual; //indica quina persona ha fet login.
+    private Enquesta EnquestaActual; //indica quina enquesta s'està gestionant.
 
     private CtrlDomini() {
         inicialitzar();
@@ -36,14 +37,11 @@ public class CtrlDomini {
         }
     }
 
-    public void createSurvey(String titol, List<Pregunta> preguntes) {
-        enquestaController.crearEnquesta(titol, preguntes);
-    }
-
     public void iniciarSessio(String nomusuari, String password) {
         if (usuariController.existeixUsuari(nomusuari)) {
             if (usuariController.getPassword(nomusuari).equals(password)) {
                 UsuariActual = new Usuari(nomusuari, password);
+                System.out.println("Sessió iniciada correctament amb: " + nomusuari);
                 //el que s'hagi de fer un cop iniciada la sessio
             } else {
                 //throw new IllegalArgumentException("Contrasenya incorrecta");
@@ -51,5 +49,36 @@ public class CtrlDomini {
         } else {
             //throw new IllegalArgumentException("L'usuari no existeix");
         }
+    }
+
+    public void gestionarEnquesta() {
+
+    }
+
+    /**
+     * Esborrar una enquesta.
+     *
+     * @param -
+     * @return esborra totes les relacions i dades de l'enquesta.
+     */
+    public void esborrarEnquesta() {
+        //comprovar si l'usuari actual es el creador de l'enquesta
+        String creador = EnquestaActual.getCreador();
+        if(creador.equals(UsuariActual.getUsername())) {
+            //esborrar capa persistencia
+            enquestaController.esborrarEnquesta(EnquestaActual.getId());
+            //esborrar totes les relacions i dades de l'enquesta
+            EnquestaActual.eliminarPeguntes();
+            EnquestaActual.eliminarRols();
+        } else if(creador == null){
+            //throw  enquesta no té creador
+        }else{
+            //throw new IllegalArgumentException("Només el creador de l'enquesta pot esborrar-la");
+        }
+    }
+
+
+    public void createSurvey(String titol, List<Pregunta> preguntes) {
+        enquestaController.crearEnquesta(titol, preguntes);
     }
 }

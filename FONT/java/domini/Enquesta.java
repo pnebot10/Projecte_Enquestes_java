@@ -13,10 +13,7 @@ public class Enquesta {
     private String desc;
     private String nom;
 
-    //String -> primary key de Usuari, Rol -> rol de l'usuari en aquesta enquesta.
-
-    private Map<String, Rol> rols;
-
+    private ArrayList<Rol> rols;
     private ArrayList<Pregunta> preguntes;
 
     //interface kmeans
@@ -47,30 +44,61 @@ public class Enquesta {
         return nom;
     }
 
+    /**
+     * Consulta el nom d'usuari del creador de l'enquesta.
+     *
+     * @param -
+     * @return retorna el nom d'usuari del creador de l'enquesta
+     */
+    public String getCreador(){
+       for(Rol r: rols){
+           if(r.gettRol().equals("Creador")){
+               return r.getUsuari().getUsername();
+           }
+       }
+       return null;
+    }
+
+    //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
+    public void eliminarPeguntes(){
+        for(Pregunta p: preguntes){
+            for(Resposta r : p.getRespostes()){ //ja impl oriol
+                r.getUsuari().desacociarResposta(r);
+            }
+            p.esborrarPregunta();
+        }
+    }
+
+    public void eliminarRols(){
+        for(Rol r: rols){
+            r.getUsuari().desacociarRol(r);
+        }
+    }
+
+    //SETTERS
     public void setDesc(String desc) {
         this.desc = desc;
     }
     public void setNom(String nom) {
         this.nom = nom;
     }
-
     public void setId(int id) {
         this.id = id;
     }
-
-    public ArrayList<Pregunta> getPreguntes() {
-        return preguntes;
-    }
-
     public void setPreguntes(ArrayList<Pregunta> preguntes) {
         this.preguntes = preguntes;
     }
+    public void setRols(ArrayList<Rol> rols) {
+        this.rols = rols;
+    }
 
-    public Map<String, Rol> getRols() {
+    //GETTERS
+    public ArrayList<Pregunta> getPreguntes() {
+        return preguntes;
+    }
+    public  ArrayList<Rol> getRols() {
         return rols;
     }
 
-    public void setRols(Map<String, Rol> rols) {
-        this.rols = rols;
-    }
+
 }

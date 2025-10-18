@@ -3,6 +3,8 @@ package persistencia;
 import java.util.HashMap;
 import java.util.Map;
 import domini.*;
+import java.util.Vector;
+
 
 public class CtrlPersistencia {
     private static CtrlPersistencia singletonObject;
@@ -14,8 +16,9 @@ public class CtrlPersistencia {
 
     Map<String, String> usuaris;
 
-    // PK (id), Atributs que guarda enquesta ({Rol}, {Pregunta}, {id, desc, nom})
-    //Map<Integer, Pair<>> enquestes;
+    Map<Integer, Pair<String,Pair<String,Pair<vector<Pair<String,String>>,Vector<Integer>>>>> enquestes;
+    // idEnquesta, (nomEnquesta, (descEnquesta, (vectorRol <(nomUsuari , rol)>, vectorPreguntes <idPregunta>)))
+
     //Map<Integer, Plantilla> plantilles;
 
 
@@ -47,21 +50,18 @@ public class CtrlPersistencia {
         return usuaris.get(username);
     }
 
-    public algo getAllEnquestes() {
-        return enquestes;
-    }
-
-    public algo getEnquesta(int idEnquesta) {
-        //JSON
-        return enquestes.get(idEnquesta);
-    }
-
-    public bool existeixEnquesta(int idEnquesta) {
-        return enquestes.containsKey(idEnquesta);
-    }
-
-    public void eliminaEnquesta(int idEnquesta) {
+    public void esborrarEnquesta(int idEnquesta) {
         enquestes.remove(idEnquesta);
     }
 
+    //AQUI ENCARA NO USAT
+/*
+    public algo getAllEnquestes() {return enquestes;}
+
+    public algo getEnquesta(int idEnquesta) {return enquestes.get(idEnquesta)}
+
+    public bool existeixEnquesta(int idEnquesta) {return enquestes.containsKey(idEnquesta);}
+
+    public void eliminaEnquesta(int idEnquesta) {enquestes.remove(idEnquesta);}
+*/
 }
