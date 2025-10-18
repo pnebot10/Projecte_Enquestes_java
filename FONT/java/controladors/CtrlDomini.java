@@ -82,3 +82,4 @@ public class CtrlDomini {
         enquestaController.crearEnquesta(titol, preguntes);
     }
 }
+

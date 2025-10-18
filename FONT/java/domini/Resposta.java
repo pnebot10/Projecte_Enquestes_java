@@ -10,28 +10,40 @@
  * */
 
 package domini;
+import java.util.ArrayList;
 
-
-public class Resposta<T> {
+public class Resposta {
 
     //Attributes
-    private T answer;
+    private  ArrayList<String> answer;
+    //Resposta unica o multiple
+    private boolean respostaUnica;
 
     //Primary key && Navigability
     private Pregunta pregunta;
     private Usuari usuari;
 
 
+
     //Creadores
     Resposta() {}
 
-    Resposta(T answer) {
+    Resposta(ArrayList<String> answer, boolean respostaUnica) {
         this.answer = answer;
+        this.respostaUnica = respostaUnica;
     }
 
     //Getters
-    public T getAnswer() {
+    public ArrayList<String> getAnswer() {
         return answer;
+    }
+    
+    public boolean getrespostaUnica() {
+        return respostaUnica;
+    }
+
+    public void setRespostaUnica(boolean respostaUnica) {
+        this.respostaUnica = respostaUnica;
     }
 
     public Pregunta getPregunta() {
@@ -43,7 +55,8 @@ public class Resposta<T> {
     }
 
     //Setters
-    public void setAnswer(T answer) {
+
+    public void setAnswer(ArrayList<String> answer) {
         this.answer = answer;
     }
 

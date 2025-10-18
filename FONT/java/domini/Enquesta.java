@@ -60,12 +60,12 @@ public class Enquesta {
      * @return retorna el nom d'usuari del creador de l'enquesta
      */
     public String getCreador(){
-       for(Rol r: rols){
-           if(r.gettRol().equals("Creador")){
-               return r.getUsuari().getUsername();
-           }
-       }
-       return null;
+        for(Rol r: rols){
+            if(r.gettRol().equals("Creador")){
+                return r.getUsuari().getUsername();
+            }
+        }
+        return null;
     }
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
