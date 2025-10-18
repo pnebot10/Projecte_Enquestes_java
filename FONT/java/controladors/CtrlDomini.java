@@ -83,7 +83,7 @@ public class CtrlDomini {
     }
 
     public void crearenquestaplantilla(String titol, String desc, Plantilla plantilla) {
-
+        
     }
 }
 
