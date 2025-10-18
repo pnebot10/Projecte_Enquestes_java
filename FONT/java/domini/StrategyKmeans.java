@@ -1,4 +1,4 @@
 package domini;
 
-public class StrategyKmeans {
+public class StrategyKmeans implements ClusteringStrategy {
 }

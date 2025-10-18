@@ -1,5 +1,5 @@
 package domini;
 
-public interface IntClustering {}{
+public interface ClusteringStrategy {}{
 
 }

@@ -29,24 +29,27 @@ public class CtrlDomini {
     //aquestes dues funcions no se si van aqui
 
     public void crearUsuari(String nomusuari, String password) {
-        usuariController.crearUsuari(nomusuari, password);
-    }
-
-    public Usuari getUsuariActual(String nomusuari, String password) {
-        return usuariController.getUsuariActual(nomusuari, password);
+        if(usuariController.existeixUsuari(nomusuari)) {
+            //throw new IllegalArgumentException("Aquest no d'usuari ja existeix");
+        }else{
+            usuariController.crearUsuari(nomusuari, password);
+        }
     }
 
     public void createSurvey(String titol, List<Pregunta> preguntes) {
         enquestaController.crearEnquesta(titol, preguntes);
     }
 
-    public void logIn(String nomusuari, String password) {
+    public void iniciarSessio(String nomusuari, String password) {
         if (usuariController.existeixUsuari(nomusuari)) {
-            String usuari = usuariController.getUsuariActual(nomusuari);
-            Pair<String, String> credencials = usuariController.getUsuari(usuari);
-            if (credencials.getSecond().equals(password)) {
-                UsuariActual = new Usuari(credencials.getFirst(), credencials.getSecond());
-            } else throw new IllegalArgumentException("Contrasenya incorrecta");
-        } else throw new IllegalArgumentException("L'usuari no existeix");
+            if (usuariController.getPassword(nomusuari).equals(password)) {
+                UsuariActual = new Usuari(nomusuari, password);
+                //el que s'hagi de fer un cop iniciada la sessio
+            } else {
+                //throw new IllegalArgumentException("Contrasenya incorrecta");
+            }
+        } else {
+            //throw new IllegalArgumentException("L'usuari no existeix");
+        }
     }
 }

@@ -11,7 +11,12 @@ public class Usuari {
     private ArrayList<Plantilla> plantilles;
 
     //constructora
-
+    /**
+     * Crea l'usuari.
+     *
+     * @param
+     * @return
+     */
     public Usuari () {
         this.username = "";
         this.password = "";
