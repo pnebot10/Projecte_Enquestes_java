@@ -17,7 +17,7 @@ public class CtrlPersistencia {
     // PK (id), Atributs que guarda enquesta ({Rol}, {Pregunta}, {id, desc, nom})
     //Map<Integer, Pair<>> enquestes;
     //Map<Integer, Plantilla> plantilles;
-
+    Map<Pair<String, Integer>,> respostes; //Pair(username, idPregunta)
 
     private CtrlPersistencia() {
         inicialitzar();
@@ -62,6 +62,10 @@ public class CtrlPersistencia {
 
     public void eliminaEnquesta(int idEnquesta) {
         enquestes.remove(idEnquesta);
+    }
+
+    public void eliminarResposta(String username, int idPregunta) {
+        respostes.remove(new Pair<>(username, idPregunta));
     }
 
 }
