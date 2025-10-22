@@ -12,7 +12,6 @@ public class Rol {
         this.usuari = usuari;
         this.enquesta =enquesta;
     }
-
     public Rol(tipusRol tRol) {
         this.tRol = tRol;
     }
