@@ -11,11 +11,7 @@
 
 package domini;
 
-
-public class Resposta<T> {
-
-    //Attributes
-    private T answer;
+public abstract class Resposta<T> {
 
     //Primary key && Navigability
     private Pregunta pregunta;
@@ -25,14 +21,15 @@ public class Resposta<T> {
     //Creadores
     Resposta() {}
 
-    Resposta(T answer) {
-        this.answer = answer;
+    Resposta(Pregunta pregunta, Usuari usuari) {
+        this.pregunta = pregunta;
+        this.usuari = usuari;
     }
 
     //Getters
-    public T getAnswer() {
-        return answer;
-    }
+    public abstract T getAnswer();
+
+    public abstract void setAnswer(T answer);
 
     public Pregunta getPregunta() {
         return pregunta;
@@ -42,10 +39,6 @@ public class Resposta<T> {
         return usuari;
     }
 
-    //Setters
-    public void setAnswer(T answer) {
-        this.answer = answer;
-    }
 
     public void setPregunta(Pregunta pregunta) {
         this.pregunta = pregunta;

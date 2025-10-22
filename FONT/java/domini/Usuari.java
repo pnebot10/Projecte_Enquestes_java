@@ -11,6 +11,12 @@ public class Usuari {
     private ArrayList<Plantilla> plantilles;
 
     //constructora
+    /**
+     * Crea l'usuari.
+     *
+     * @param
+     * @return
+     */
 
     public Usuari () {
         this.username = "";
@@ -61,6 +67,21 @@ public class Usuari {
 
     public ArrayList<Rol> getRols() {
         return rols;
+    }
+
+    public void afegirRol(Rol rol) {
+        this.rols.add(rol);
+    }
+
+    //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
+    //ella qui cridi al desassociar de l'usuari.
+
+    public void desassociarRol(Rol rol){
+        rols.remove(rol);
+    }
+
+    public void desassociarResposta(Resposta<?> r){
+        respostes.remove(r);
     }
 
     //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
