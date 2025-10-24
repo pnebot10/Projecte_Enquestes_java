@@ -3,6 +3,7 @@ package controladors;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
 
@@ -53,7 +54,14 @@ public class CtrlEnquesta {
         // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
     }
 
+    /**
+     * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.
+     *
+     * @param idEnquesta L'identificador únic de l'enquesta que es vol eliminar.
+     */
     public void esborrarEnquesta(int idEnquesta){
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
+
+
 }

@@ -8,10 +8,10 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
 
     public PreguntaNoOrdenada() {}
 
-    // Constructor base per a preguntes no ordenades
-    public PreguntaNoOrdenada(String pregunta, boolean obligatori, Enquesta enquesta) {
+
+    public PreguntaNoOrdenada(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta);
-        this.opcions = new ArrayList<>();
+        this.opcions = op;
     }
 
     public ArrayList<String> getOpcions() {

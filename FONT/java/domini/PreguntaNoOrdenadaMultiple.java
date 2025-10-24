@@ -6,8 +6,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
     public PreguntaNoOrdenadaMultiple () {}
 
-    public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, Enquesta enquesta) {
-        super(pregunta, obligatori, enquesta);
+    public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
+        super(pregunta, obligatori, enquesta, op);
     }
 
     @Override

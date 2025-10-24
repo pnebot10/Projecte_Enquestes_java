@@ -9,9 +9,9 @@ public class PreguntaOrdenada extends Pregunta {
 
     public PreguntaOrdenada() {}
 
-    public PreguntaOrdenada(String pregunta, boolean obligatori, Enquesta enquesta) {
+    public PreguntaOrdenada(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta);
-        this.opcions = new ArrayList<>();
+        this.opcions = op;
     }
 
     public PreguntaOrdenada(ArrayList<String> opcions, String pregunta, boolean obligatori, Enquesta enquesta) {

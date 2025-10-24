@@ -9,8 +9,8 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
     public PreguntaNoOrdenadaUnica () {}
 
-    public PreguntaNoOrdenadaUnica(String pregunta, boolean obligatori, Enquesta enquesta) {
-        super(pregunta, obligatori, enquesta);
+    public PreguntaNoOrdenadaUnica(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
+        super(pregunta, obligatori, enquesta, op);
     }
 
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {

@@ -4,13 +4,14 @@ import java.util.Vector;
 
 public class PreguntaNumeric extends Pregunta {
 
-    double vMax;
-    double vMin;
+    //pq puguem posar al principi aquestes variables a null ha de ser Double i no double
+    Double vMax;
+    Double vMin;
 
-    public PreguntaNumeric(String pregunta, boolean obligatori, Enquesta enquesta, double vMax, double vMin) {
+    public PreguntaNumeric(String pregunta, boolean obligatori, Enquesta enquesta) {
         super(pregunta, obligatori,enquesta);//constructor classe Pregunta
-        this.vMax = vMax;
-        this.vMin = vMin;
+        this.vMax = null;
+        this.vMin = null;
     }
 
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {
