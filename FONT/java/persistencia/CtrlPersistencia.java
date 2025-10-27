@@ -1,10 +1,8 @@
 package persistencia;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.ArrayList;
+import java.util.*;
+
 import domini.*;
-import java.util.Vector;
 
 
 public class CtrlPersistencia {
@@ -13,17 +11,17 @@ public class CtrlPersistencia {
      Aixo s'haura de canviar mes endavant per la persistencia en si. (JSON)
      */
 
-    // PK (username), Atributs que guarda usuari ({username, password}, {Rol}, {Plantilla}, {Resposta})
-
+    //clau: username
     Map<String, Usuari> usuaris;
+    //clau: idEnquesta
     Map<Integer, Enquesta> enquestes;
-    
     //clau: username, (idPregunta, idEnquesta)
     Map<Pair<String, Pair<Integer, Integer>>, Resposta<?>> respostes;
+    //clau: idPlantilla
     Map<Integer, Plantilla> plantilles;
-    
     //clau: idPregunta, idEnquesta
     Map<Pair<Integer,Integer>,Pregunta> preguntes;
+    //clau: (username, idEnquesta)
     Map<Pair<String, Integer>, Rol> rols;
 
     /**
@@ -48,7 +46,6 @@ public class CtrlPersistencia {
     /**
      * Inicialitza les estructures de dades necessàries per a la gestió d'usuaris, enquestes,
      * respostes, plantilles i preguntes.
-     *
      * - Usuaris: Emmagatzema una map d'usuaris (clau: String, valor: Usuari).
      * - Enquestes: Emmagatzema una map d'enquestes (clau: Integer, valor: Enquesta).
      * - Respostes: Emmagatzema les respostes de les enquestes (clau: Pair<String, Pair<Integer, Integer>>, valor: Resposta<?>).
@@ -64,9 +61,13 @@ public class CtrlPersistencia {
         preguntes = new HashMap<Pair<Integer,Integer>,Pregunta>();
     }
 
-    
+
     //USUARI
-    
+    /**
+     * Comprova si un usuari amb el nom d'usuari username existeix al sistema.
+     * @param username Nom d'usuari de la persona que es vol identificar.
+     * @return true si l'usuari existeix, false en cas contrari.
+     */
     public boolean existeixUsuari(String username) {
         return usuaris.containsKey(username);
     }
@@ -118,9 +119,16 @@ public class CtrlPersistencia {
             return null;
         }
     }
-    
+
+
+
     //ENQUESTA
-    
+    /**
+     * Guarda una nova enquesta al sistema de persistència.
+     *
+     * @param idenquesta L'identificador únic de l'enquesta que es vol guardar.
+     * @param e L'objecte Enquesta que es vol guardar al sistema de persistència.
+     */
     public void guardarEnquesta(Integer idenquesta, Enquesta e) {
         enquestes.put(idenquesta, e);
     }
@@ -153,32 +161,70 @@ public class CtrlPersistencia {
         }
     }
 
-        //RESPOSTA
-        public void guardarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>r){
-            Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-            Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-            respostes.put(aux, r);
-        }
+    //RESPOSTA
+    /**
+     * Guarda una nova resposta al sistema.
+     * @param username Nom d'usuari de la persona que ha respost.
+     * @param idPregunta L'identificador de la pregunta a la qual es respon.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @param r L'objecte Resposta que es vol guardar al sistema de persistència.
+     */
+    public void guardarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>r){
+        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
+        respostes.put(aux, r);
+    }
 
-        public void eliminarResposta (String username,int idPregunta, int idEnquesta){
-            Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-            Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-            respostes.remove(aux);
-        }
+    /**
+     * Elimina una resposta del sistema.
+     * @param username Nom d'usuari de la persona que ha respost.
+     * @param idPregunta L'identificador de la pregunta a la qual pertany la resposta.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     */
+    public void eliminarResposta (String username,int idPregunta, int idEnquesta){
+        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
+        respostes.remove(aux);
+    }
 
-        public boolean existeixResposta (String username,int idPregunta, int idEnquesta){
-            Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-            Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-            return respostes.containsKey(aux);
-        }
+    /**
+     * Comprova si existeix una resposta per a una pregunta específica d'una enquesta per un usuari donat.
+     * @param username Nom d'usuari de la persona que ha respost.
+     * @param idPregunta L'identificador de la pregunta a la qual es refereix la resposta.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @return true si existeix una resposta per a la pregunta i enquesta especificades per l'usuari donat, false en cas contrari.
+     */
+    public boolean existeixResposta (String username,int idPregunta, int idEnquesta){
+        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
+        return respostes.containsKey(aux);
+    }
 
-        public void modificarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>novaResposta){
-            Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-            Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-            respostes.replace(aux, novaResposta);
-        }
+    /**
+     * Modifica una resposta existent al sistema.
+     * @param username Nom d'usuari de la persona que ha respost.
+     * @param idPregunta L'identificador de la pregunta a la qual pertany la resposta.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @param novaResposta La nova resposta que substituirà l'antiga.
+     */
+    public void modificarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>novaResposta){
+        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
+        respostes.replace(aux, novaResposta);
+    }
 
-        //PREGUNTA
+    /**
+     * Llegeix el que l'usuari escriu per terminal i ho retorna com a objecte
+        aixo ho ha de fer presentacio no persistencia
+     !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+     */
+    public Object obtenirResposta () {
+        Scanner sc = new Scanner(System.in);
+        // Espera a que el usuario escriba algo y pulse Enter
+        return sc.nextLine();
+    }
+
+    //PREGUNTA
     /**
      * Guarda una nova pregunta al sistema de persistència.
      *
@@ -190,22 +236,33 @@ public class CtrlPersistencia {
         preguntes.put(new Pair<>(idPregunta, idEnquesta), pregunta);
     }
 
-        public boolean existeixPregunta ( int idPregunta){
-            return preguntes.containsKey(idPregunta);
-        }
-
-        public void esborrarPregunta ( int idPregunta, int idEnquesta){
-            //esborro la pregunta del map
-            preguntes.remove(new Pair<>(idPregunta, idEnquesta));
-            //també esborro les respostes associades a aquesta pregunta
-            for (Map.Entry<Pair<String, Pair<Integer, Integer>>, Resposta<?>> r : respostes.entrySet()) {
-                if (r.getKey().getSecond().getFirst() == idPregunta) {
-                    respostes.remove(r.getKey());
-                }
+    /**
+     * Comprova si una pregunta amb l'identificador donat existeix en una enquesta específica.
+     * @param idPregunta L'identificador de la pregunta que es vol comprovar.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @return true si la pregunta existeix en l'enquesta, false en cas contrari.
+     */
+    public boolean existeixPregunta ( int idPregunta, int idEnquesta){
+        Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
+        return preguntes.containsKey(p);
+    }
+    /**
+     * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
+     * @param idPregunta L'identificador de la pregunta que es vol eliminar.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     */
+    public void esborrarPregunta ( int idPregunta, int idEnquesta){
+        //esborro la pregunta del map
+        preguntes.remove(new Pair<>(idPregunta, idEnquesta));
+        //també esborro les respostes associades a aquesta pregunta
+        for (Map.Entry<Pair<String, Pair<Integer, Integer>>, Resposta<?>> r : respostes.entrySet()) {
+            if (r.getKey().getSecond().getFirst() == idPregunta) {
+                respostes.remove(r.getKey());
             }
         }
+    }
 
-        //AQUI ENCARA NO USAT
+    //AQUI ENCARA NO USAT
 /*
     public algo getAllEnquestes() {return enquestes;}
 
@@ -215,4 +272,4 @@ public class CtrlPersistencia {
 
     public void eliminaEnquesta(int idEnquesta) {enquestes.remove(idEnquesta);}
 */
-    }
+}

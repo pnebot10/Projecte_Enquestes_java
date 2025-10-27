@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public interface IntClustering {
-    //que ha de retornar un cluster?
-    public List<Cluster> analitzar(ArrayList<Pregunta> preguntes);
+
+    //Analitza les preguntes i retorna una llista de clusters. El numero de clusters es determina automaticament segons l'analisi.
+    List<Cluster> analitzar(ArrayList<Pregunta> preguntes);
+    //Analitza les preguntes i retorna una llista de k clusters. Pot ser que el resultat no sigui l'optim.
+    List<Cluster> analitzaEnKGrups(ArrayList<Pregunta> preguntes, int k);
 }

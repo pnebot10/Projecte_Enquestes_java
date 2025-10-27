@@ -23,8 +23,8 @@ public class CtrlResposta {
         return singletonObject;
     }
 
-    public void esborrarResposta(String username, int idPregunta) {
-        ctrlPersistencia.eliminarResposta(username, idPregunta);
+    public void esborrarResposta(String username, int idPregunta, int idEnquesta) {
+        ctrlPersistencia.eliminarResposta(username, idPregunta, idEnquesta);
         String key = username + "//" + idPregunta;
         respostes.remove(key);
     }
@@ -39,14 +39,12 @@ public class CtrlResposta {
         return respostes.containsKey(key);
     }
 
-    public void modificarResposta(String username, int idPregunta, ArrayList<String> novaRespostaData, ? novaResposta) {
+    public void modificarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> novaResposta) {
         // Actualitza la resposta a la persistència
-        ctrlPersistencia.modificarResposta(username, idPregunta, novaRespostaData);
+        ctrlPersistencia.modificarResposta(username, idPregunta, idEnquesta, novaResposta);
 
         // Actualitza la resposta al map local
         String key = username + "//" + idPregunta;
-        Resposta<?> resposta = respostes.get(key);
-        resposta.setAnswer(novaResposta);
-        respostes.replace(key, resposta);
+        respostes.replace(key, novaResposta);
     }
 }

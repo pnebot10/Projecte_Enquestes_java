@@ -24,8 +24,6 @@ public class Enquesta {
         this.nom = nom;
         this.preguntes = new ArrayList<>();
         this.rols = new ArrayList<>();
-
-
     }
     public Enquesta(){
         this.id = idMax++;
@@ -41,7 +39,6 @@ public class Enquesta {
         this.nom = nom;
         this.preguntes = new ArrayList<>();
         this.rols = new ArrayList<>();
-
     }
     public int getId() {
         return id;

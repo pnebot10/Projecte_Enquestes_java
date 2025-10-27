@@ -28,4 +28,6 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
 
     public abstract Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes);
 
+    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
+
 }

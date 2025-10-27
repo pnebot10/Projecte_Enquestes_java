@@ -3,79 +3,75 @@ package domini;
 import java.util.*;
 
 public class StrategyKmeans implements IntClustering {
-    // Cada columna de respostes contendrá las respuestas correspondientes a una pregunta
 
+    // Cada columna conte les respostes dels usuaris a una pregunta i cada fila les respostes d'un usuari a totes les preguntes
+    // Cap d'aquests atributs pot ser modificat fora de la classe. S'actualitzen automaticament dintre de la classe
     private Map<Usuari, ArrayList<Resposta<?>>> respostes;
     private ArrayList<Pregunta> preguntes;
-    //Potser es bo tenir un array de preguntes
+    private int k;
 
+    //Estrategia de distancia a utilitzar
     private Distancia distancia;
-    private int k; //nombre de clústers
     private int maxIteracions;
+
 
     //MOLT IMPORTANT: ORDRE PER A CREAR KMEANS:
     // 1. Crear una instancia de DistanciaLocal, per exemple ImplDistanciaLocal. new ImplDistanciaLocal()
     // 2. Crear una instancia de Distancia, per exemple DistanciaEuclidea passant-li la DistanciaLocal abans creada. new DistanciaEuclidea(distanciaLocal)
     // 3. Crear una instancia de StrategyKmeans passant-li la Distancia abans creada. new StrategyKmeans(distancia)
 
-
     /**
-     * NO FUNCIONA; ARA MATEIX L'ENTRADA A KMEANS ESTA BE, PERO AL SER UN VECTOR NO ORDENAT DE
-     * RESPOSTES LLAVORS NO ES CALCULARA BE. NECESSITEM UNA MATRIU, o el que sigui, QUE
-     * SIGUI CAPAÇ DE ORDENAR-HO. PER TANT, ARA MATEIX NO SERVEIX.
-     * IGUALMENT, LA IDEA DEL KMEANS SI QUE ESTA +- BEN FETA
-     *
-     * CANVIAR EL CLUSTER PER UN CONJUNT D'USUARIS ->
+     * Creadora per defecte amb maxIteracions=100
      */
-
-
-    /*
-    CREADORES
-     */
-    public StrategyKmeans(Distancia distancia) {
-        this.distancia = distancia;
-        this.k = 3; //valor per defecte
-        this.maxIteracions = 100; //valor per defecte
-    }
-
-    public StrategyKmeans(Distancia distancia, int k) {
-        this.distancia = distancia;
-        this.k = k;
+    public StrategyKmeans() {
         this.maxIteracions = 100;
     }
 
-    public StrategyKmeans(Distancia distancia, int k, int maxIteracions) {
+    /**
+     * Creadora amb Distancia especificada i maxIteracions=100
+     * @param distancia La instancia de Distancia a utilitzar.
+     */
+    public StrategyKmeans(Distancia distancia) {
         this.distancia = distancia;
-        this.k = k;
+        this.maxIteracions = 100; //valor per defecte
+    }
+
+
+    /**
+     * Creadora amb Distancia i maxIteracions especificats
+     * @param distancia La instancia de Distancia a utilitzar.
+     * @param maxIteracions El nombre màxim d'iteracions per l'algorisme Kmeans.
+     */
+    public StrategyKmeans(Distancia distancia, int maxIteracions) {
+        this.distancia = distancia;
         this.maxIteracions = maxIteracions;
     }
 
-    /*
-    SETTERS
+    /**
+     * Setter per modificar el paràmetre maxIteracions de l'algorisme Kmeans.
      */
-    public void setK(int k) {
-        this.k = k;
-    }
-
     public void setMaxIteracions(int maxIteracions) {
         this.maxIteracions = maxIteracions;
     }
 
+    /**
+     * Setter per modificar la distancia a utilitzar de l'algorisme Kmeans.
+     */
     public void setDistancia(Distancia distancia) {
         this.distancia = distancia;
     }
 
-    //Que pasa si una pregunta no te respostas?
-    //Que pasa si la llista de preguntes es null?
-    //Falta revisar, perque si no estan ordenades les respostes, no funciona be.
+    public Distancia getDistancia() {
+        return distancia;
+    }
 
+    public int getK() {
+        return k;
+    }
 
-    /*
-    1. Inicialitzem la matriu
-        El numero de files ve determinat pel numero d'usuaris
-        El numero de columnes ho determina el numero de preguntes a la
-     */
-
+    public Map<Usuari, ArrayList<Resposta<?>>> getRespostes() {
+        return respostes;
+    }
 
     public void initialize(ArrayList<Pregunta> preguntes) {
         //Conjunt de respostes dels usuaris de nU*nP
@@ -94,16 +90,6 @@ public class StrategyKmeans implements IntClustering {
         En el seguent bucle el que es fa es inicialitzar una matriu amb el tamany esmentat i havent-la inicialitzat a null.
          */
 
-        /**
-         *
-         * Cost de inicialitzar a null:
-         * nP*nR*nP
-         * -> Numero de preguntes * Numero de respostes * temps d'una iteracio (numero de preguntes)
-         *
-         * -> O(nP^2 * nR)
-         *
-         * Inicialitzem les respostes de tots els usuaris a null
-         */
         for (Pregunta p : this.preguntes) {
             for (Resposta<?> r : p.getRespostes()) {
                 Usuari u = r.getUsuari();
@@ -116,29 +102,7 @@ public class StrategyKmeans implements IntClustering {
 
         //OPCIONS QUE S'HAVIEN PENSAT, ARRAYLIST<ARRAYLIST>, MAPA<ARRAYLIST>, MAPA<MAPA>, SET<ARRAYLIST>...
         //Loop per totes les preguntes
-        /**
-         * Donat un conjunt d'usuaris {U1,U2,U3,U4,U5}, un conjunt de respostes amb la següent nomenclatura: R{usuari, pregunta} (PK)
-         * Donat un conjunt de preguntes "preguntes" -> {P1,P2,P3,P4,P5,P6,P7,P8,P9}
-         * on nCols = 9, nRows = 5 i sabem que no tots els usuaris han respost a totes les preguntes. Per exemple:
-         *          -P1: R{U1,P1}, R{U2,P1}
-         *          -P2-P7: Eren obligatories (han contestat tots)
-         *          -P8: R{U4,P8}, R{U5,P8}, R{U1,P8}
-         *          -P9: R{U3,P9}
-         *
-         *          Tindrem una matriu de 5*9 amb valors nulls.
-         *
-         *          En la primera iteracio del primer bucle agafem la P1
-         *              En la primer iteracio del segon bucle agafem R{U1,P1}
-         *              Agafem el vector de les seves respostes de l'usuari. {null*9}
-         *              respostes[usuari][i] = r
-         *          A l'ultima iteracio el mapa el tindrem tal que aixi:
-         *                      P1          P2      P3          P4      P5          P6      P7          P8          P9
-         *          User 1  {R{U1,P1}   ,R{U1,P2} ,R{U1,P3} ,R{U1,P4} ,R{U1,P5} ,R{U1,P6} ,R{U1,P7} ,R{U1,P8} ,        null}
-         *          User 2  {R{U2,P1}   ,R{U2,P2} ,R{U2,P3} ,R{U2,P4} ,R{U2,P5} ,R{U2,P6} ,R{U2,P7} ,     null,        null}
-         *          User 3  {null       ,R{U3,P2} ,R{U3,P3} ,R{U3,P4} ,R{U3,P5} ,R{U3,P6} ,R{U3,P7} ,     null,    R{U3,P9}}
-         *          User 4  {null       ,R{U4,P2} ,R{U4,P3} ,R{U4,P4} ,R{U4,P5} ,R{U4,P6} ,R{U4,P7} ,R{U4,P8} ,        null}
-         *          User 5  {null       ,R{U5,P2} ,R{U5,P3} ,R{U5,P4} ,R{U5,P5} ,R{U5,P6} ,R{U5,P7} ,R{U5,P8} ,        null}
-         */
+
         for (int i = 0; i < nCols; i++) {
             Pregunta p_i = this.preguntes.get(i);
             //Per cada pregunta rebem les respostes, NOMES aquelles que no son null
@@ -155,26 +119,48 @@ public class StrategyKmeans implements IntClustering {
     }
 
     /**
-     * Mètode que executa l'algorisme Kmeans per agrupar les respostes dels usuaris.
+     * Mètode que executa l'algorisme Kmeans per agrupar les respostes dels usuaris en k grups sent k el nombre òptim de grups.
      * @param preguntes Llista de preguntes de l'enquesta.
-     * @return Llista de clústers creats.
+     * @return Llista de k (sent k el numero optim de clusters) clústers creats segons l'algorisme Kmeans.
      */
     public List<Cluster> analitzar(ArrayList<Pregunta> preguntes) {
         //inicialitzem les respostes dels usuaris
         initialize(preguntes);
         //inicialitzem la k
-        elbowMethod();
+        trobaKOptima();
         //retornem els clusters
         return kmeansStrat();
     }
 
+    /**
+     * Mètode que executa l'algorisme Kmeans per agrupar les respostes dels usuaris en k grups.
+     * @param preguntes Llista de preguntes de l'enquesta.
+     * @param k Nombre de clústers a crear.
+     * @return Llista de k clústers creats segons l'algorisme Kmeans.
+     * @throws IllegalArgumentException Si k no està entre 1 i el nombre de respostes d'usuaris.
+     */
+    public List<Cluster> analitzaEnKGrups(ArrayList<Pregunta> preguntes, int k) {
+        //inicialitzem les respostes dels usuaris
+        initialize(preguntes);
+        if (k < 1 || k > respostes.size()) {
+            throw new IllegalArgumentException("K ha d'estar entre 1 i el nombre de respostes d'usuaris.");
+        }
+        this.k = k;
+        return kmeansStrat();
+    }
+
+    /**
+     * Mètode que implementa l'algorisme Kmeans.
+     * Primer s'inicialitzen els centroids segons l'estrategia escollida (kmeans o kmeans++).
+     * Despres s'assignen les respostes dels usuaris al centroid més proper.
+     * Seguidament es recalculen els centroids.
+     * En cas que els centroids no hagin canviat o s'hagin superat les iteracions màximes, es retorna la llista de clústers.
+     * @return Llista de clústers creats segons l'algorisme Kmeans.
+     */
     private List<Cluster> kmeansStrat() {
         List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids();
 
-        //Implementació de l'algorisme Kmeans
-
-        //Llista de centroids inicials
-        //Llista de clústers que es retornara
+        //Llista de clusters inicials que es retornaran
         List<Cluster> clusters = new ArrayList<>();
 
         boolean hasFinished = false;
@@ -189,28 +175,32 @@ public class StrategyKmeans implements IntClustering {
             //Actualitza els centroids
             centroids = nousCentroids;
         }
-
-        double x = avaluaQualitatCluster(clusters);
-
         return clusters;
     }
 
+    /**
+     * Mètode que avalua la qualitat dels clústers creats amb l'algorisme Kmeans.
+     * @param clusters Llista de clústers a avaluar.
+     * @return Valor numèric que indica la qualitat dels clústers creats. Segons la fórmula de silhouette.
+     * Aquesta formula compara la distància mitjana entre els individus dins del mateix clúster (a) amb la distància mitjana
+     * entre els individus i els individus del clúster més proper (b). El valor resultant és (b - a) / max(a, b).
+     * Un valor proper a 1 indica que els individus estan ben agrupats dins del seu clúster i lluny dels altres clústers.
+     * Un valor proper a 0 indica que els individus estan a la mateixa distància dels seus propis clústers i dels altres clústers.
+     * Un valor negatiu indica que els individus podrien estar millor agrupats en un altre clúster.
+     */
     private double  avaluaQualitatCluster(List<Cluster> clusters) {
-        /*
-        Per tots els clusters hem d'analitzar la distancia entre cadascun dels individus
-        del cluster amb tots els membres. I per tots els membres s'ha de calcular tambe
-        la distancia amb qualsevol altre membre d'un cluster de fora.
-         */
         double s = 0;
         int nIndividus = 0;
         for (Cluster c : clusters) {
+            //No podem calcular la silhouette per un cluster amb 0 o 1 membres
+            if (c.getMembres().size() <= 1) continue;
 
             for (Usuari membre : c.getMembres()) {
                 double a = 0;
                 double b = Double.MAX_VALUE;
-
-
                 for (Cluster cb : clusters) {
+                    //Evitem clusters sense membres
+                    if (cb.getMembres().isEmpty()) continue;
                     double bAux = 0;
                     for (Usuari membreB : cb.getMembres()) {
                         if (c.equals(cb)) {
@@ -222,25 +212,30 @@ public class StrategyKmeans implements IntClustering {
                         }
                     }
                     if (!c.equals(cb)) {
-                        //podem estar dividint entre 0
+                        //No tenim problemes ja que el cluster no es buit
                         bAux = bAux/cb.getMembres().size();
                         b = Math.min(bAux, b);
                     }
-
                 }
 
-
-                //podem estar dividint entre 0
-                //crec que no hauriem tractar els clusters que no tinguin membres
+                //Al no tractar clusters de tamany 0 o 1, no tindrem divisió per 0
                 a = a/(c.getMembres().size()-1);
                 s += (b-a)/(Math.max(a,b));
                 ++nIndividus;
             }
         }
+        //Potser excepcio ¿?
+        if (nIndividus == 0) return 0.0;
         return s/(double) nIndividus;
     }
 
-    public void elbowMethod() {
+    /**
+     * Mètode que troba el valor òptim de k (nombre de clústers) per l'algorisme Kmeans.
+     * S'executa l'algorisme Kmeans per valors de k entre 2 i min(n/2, 10) on n és el nombre d'usuaris.
+     * Es calcula la qualitat dels clústers creats per cada valor de k utilitzant la fórmula de silhouette.
+     * El valor de k que produeix la millor qualitat de clústers és seleccionat com el valor òptim.
+     */
+    private void trobaKOptima() {
         double maxS = Double.MIN_VALUE;
         int k = 2;
         for (int i = 2; i < Math.min(respostes.size()/2, 10); i++) {
@@ -255,7 +250,11 @@ public class StrategyKmeans implements IntClustering {
         this.k = k;
     }
 
-    //Inicialització basica. Cada centroide es una de les k primeres respostes
+    /**
+     * Mètode que inicialitza els centroids per l'algorisme Kmeans.
+     * En aquesta implementació es seleccionen les primeres k respostes d'usuaris com a centroids inicials.
+     * @return Llista de centroids inicials.
+     */
     public List<ArrayList<Resposta<?>>> inicialitzaCentroids() {
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
         //Selecciona k respostes aleatories com a centroids inicials
@@ -270,38 +269,48 @@ public class StrategyKmeans implements IntClustering {
         return centroids;
     }
 
-    //Calcula el nou centroid de cada cluster
-    //El centroid es la mitjana de totes les respostes del cluster
-    //CAL REFER, FA FALTA CALCULAR EL CENTROID
+    /**
+     * Mètode que calcula els nous centroids per l'algorisme Kmeans.
+     * Per cada clúster, es recopilen les respostes dels usuaris que pertanyen al clúster.
+     * Per cada pregunta, es calcula el nou centroid utilitzant les respostes recopilades.
+     * @param clusters Llista de clústers actuals.
+     * @return Llista de nous centroids calculats segons la formula per a cada tipus de pregunta.
+     */
     public List<ArrayList<Resposta<?>>> calculaNousCentroids(List<Cluster> clusters) {
 
         //Resultat dels nous centroids
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
-
         int nCols = preguntes.size();
 
         for (Cluster c : clusters) {
-            //Son els membres que pertanyen al cluster c (aquells que s'apropen mes al seu centroide.
+            //Son els membres que pertanyen al cluster c (aquells que s'apropen mes al seu centroide)
             ArrayList<Usuari> membresCluster = c.getMembres();
+
+
+            /*
+            Per tal de calcular el nou centroid, cal agrupar les respostes dels usuaris per pregunta
+            Es a dir, per cada pregunta, tenir una llista amb les respostes de tots els usuaris que pertanyen al cluster
+             */
 
             ArrayList<ArrayList<Resposta<?>>> respostesCluster = new ArrayList<>();
             for (int i = 0; i < nCols; ++i) {
-                respostesCluster.add(new ArrayList<Resposta<?>>());
+                respostesCluster.add(new ArrayList<>());
             }
 
+            //Per cada usuari membre del cluster, afegim les seves respostes a les llistes corresponents
             for (Usuari membre : membresCluster) {
                 //Les respostes del usuari membre
                 ArrayList<Resposta<?>> respostaMembre = respostes.get(membre);
 
                 int i_Pregunta = 0;
                 for (Resposta<?> r : respostaMembre) {
-
                     respostesCluster.get(i_Pregunta++).add(r);
                 }
             }
 
             ArrayList<Resposta<?>>  nouCentroid = new ArrayList<>();
 
+            //Calculem el nou centroid per cada pregunta
             for (int i = 0; i < nCols; ++i) {
                 Resposta<?> r = preguntes.get(i).calculaCentroid(respostesCluster.get(i));
                 nouCentroid.add(r);
@@ -312,7 +321,13 @@ public class StrategyKmeans implements IntClustering {
         return centroids;
     }
 
-    //Assigna cada resposta d'usuari al centroid més proper
+    /**
+     * Mètode que assigna les respostes dels usuaris als centroids més propers.
+     * Per cada resposta d'usuari, es calcula la distància a cada centroid utilitzant l'estratègia de distància especificada.
+     * La resposta és assignada al clúster corresponent al centroid més proper.
+     * @param centroids Llista de centroids actuals.
+     * @return Llista de clústers amb els membres assignats als centroids més propers.
+     */
     public List<Cluster> assignarCentroids(List<ArrayList<Resposta<?>>> centroids) {
         List<Cluster> clusters = new ArrayList<>();
 

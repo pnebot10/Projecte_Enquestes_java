@@ -8,49 +8,32 @@ public class DistanciaManhattan implements Distancia {
 
     public DistanciaManhattan() {}
 
-
     /**
-     * Calcula la distancia de Manhattan entre dues persones
-     * @param Persona1 Llistat de respostes de la primera persona
-     * @param Persona2 Llistat de respostes de la segona persona
-     * @return Distancia de Manhattan entre les dues persones
-     * Assumim que si cap de les dues persones ha respost una pregunta, aquesta no es tindra en compte
+     * Calcula la distancia de Manhattan entre dues persones.
+     * @param Persona1 Llistat de respostes de la primera persona.
+     * @param Persona2 Llistat de respostes de la segona persona.
+     * @return Distancia de Manhattan entre les dues persones si tenen el mateix nombre de respostes, 1 en cas contrari. Seguint les següents excepcions:
+     * Assumim que si cap de les dues persones ha respost una pregunta, la distancia local per aquella pregunta serà 0.
      * També assumim que si una de les dues persones no ha respost una pregunta, la distancia local es 1
      */
     public double calcularDistancia(ArrayList<Resposta<?>> Persona1, ArrayList<Resposta<?>> Persona2) {
-
-        double distancia = 0;
+        //Alguna cosa ha surtit malament. Les dues persones han de tenir el mateix nombre de respostes.
+        if (Persona1.size() != Persona2.size()) return 1;
 
         //El tamany de les dues llistes sempre sera igual
         int size = Persona1.size();
-        int N = size;
-
-        //En cas que hi hagi preguntes on tots dos usuaris no hagin respost, aquestes no es tindran en compte
-        for (int i = 0; i < size; i++)
-            if (Persona1.get(i) == null && Persona2.get(i) == null)
-                --N;
-
-        //En el cas de no tenir cap pregunta en comú diem que les respostes son totalment diferents
-        if (N == 0) return 1;
+        double distancia = 0;
 
         //Recorrem totes les respostes a les preguntes
         for (int i = 0; i < size; i++) {
-
-            //Si alguna de les dues persones ha respost la pregunta
-            if (Persona1.get(i) != null || Persona2.get(i) != null) {
-                if (Persona1.get(i) == null || Persona2.get(i) == null) {
-                    // Distancia maxima per a quan un respon i l'altre no
-                    distancia += 1;
-                } else {
-                    distancia += Persona1.get(i).getPregunta().distance(Persona1.get(i), Persona2.get(i))/N;
-                }
+            if (Persona1.get(i) == null && Persona2.get(i) == null)  distancia += 0;
+            else if (Persona1.get(i) == null || Persona2.get(i) == null) distancia += 1;
+            else {
+                distancia += Persona1.get(i).getPregunta().distance(Persona1.get(i), Persona2.get(i))/size;
             }
-
-
         }
 
         //Suma de les distancies locals dividit pel nombre de preguntes
         return distancia;
     }
-
 }

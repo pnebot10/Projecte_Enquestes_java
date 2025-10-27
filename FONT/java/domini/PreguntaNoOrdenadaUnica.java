@@ -6,14 +6,31 @@ import java.util.Map;
 
 public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
-
+    /**
+     * Constructor per defecte.
+     */
     public PreguntaNoOrdenadaUnica () {}
 
+    /**
+     * Constructor amb paràmetres.
+     * @param pregunta El text de la pregunta.
+     * @param obligatori Indica si la pregunta és obligatòria.
+     * @param enquesta L'enquesta a la qual pertany la pregunta.
+     * @param op Les opcions disponibles per a la pregunta.
+     */
     public PreguntaNoOrdenadaUnica(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta, op);
     }
 
+    /**
+     * Calcula la distància entre dues respostes de tipus RespostaNoOrdenadaUnica.
+     * @param rUser1 La primera resposta de l'usuari de tipus RespostaNoOrdenadaUnica.
+     * @param rUser2 La segona resposta de l'usuari de tipus RespostaNoOrdenadaUnica.
+     * @return 0 si les respostes són iguals, 1 en cas contrari.
+     */
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {
+        if (rUser1 == null && rUser2 == null) return 0.0;
+        else if (rUser1 == null || rUser2 == null) return 1.0;
         RespostaNoOrdenadaUnica r1 = (RespostaNoOrdenadaUnica) rUser1;
         RespostaNoOrdenadaUnica r2 = (RespostaNoOrdenadaUnica) rUser2;
 
@@ -21,6 +38,12 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         return 1;
     }
 
+    /**
+     * Calcula el centroid de les respostes proporcionades.
+     * @param respostes Llista de respostes de tipus RespostaNoOrdenadaUnica.
+     * @return El centroid com una resposta de tipus RespostaNoOrdenadaUnica.
+     * Retorna la resposta que més es repeteix (moda).
+     */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         //Guardem comptadors per saber la moda
         Map<String, Integer> res = new HashMap<>();
@@ -46,4 +69,10 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         res1.setAnswer(valMax);
         return res1;
     }
+
+    public Resposta<?> crearResposta(Object resp,Usuari u) {
+        String respostaText = String.valueOf(resp);
+        return new RespostaNoOrdenadaUnica(respostaText, this, u);
+    }
+
 }

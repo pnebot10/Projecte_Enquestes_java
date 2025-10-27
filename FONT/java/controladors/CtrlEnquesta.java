@@ -10,10 +10,15 @@ import java.util.Vector;
 public class CtrlEnquesta {
 
     private static CtrlEnquesta singletonObject;
+    private IntClustering clusteringStrategy;
+    private CtrlPersistencia ctrlPersistencia;
 
-    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
 
-    private CtrlEnquesta() {}
+
+    private CtrlEnquesta() {
+        ctrlPersistencia = CtrlPersistencia.getInstance();
+        this.clusteringStrategy = new StrategyKmeans(new DistanciaEuclidea()); // Assigna l'estratègia de clustering per defecte
+    }
 
     public static CtrlEnquesta getInstance() {
         if (singletonObject == null) {
@@ -31,13 +36,14 @@ public class CtrlEnquesta {
         novaenq.addRol(rolcreador);
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
-        ctrlPersistencia.guardarEnquesta(novaenq.getId(),titol,desc, UsuariActual.getUsername(), rolcreador.gettRol().toString(), new Vector<Integer>());
+        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
 
         // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
     }
 
     public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, Vector<Pregunta> preguntes) {
         Enquesta novaenq = new Enquesta(titol, desc);
+        novaenq.setPreguntes(new ArrayList<>(preguntes));
 
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
         Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );
@@ -45,11 +51,7 @@ public class CtrlEnquesta {
         novaenq.addRol(rolcreador);
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
-        Vector<Integer> idpreg = new Vector<Integer>();
-        for (Pregunta pregunta : preguntes) {
-            idpreg.add(pregunta.getIdPregunta());
-        }
-        ctrlPersistencia.guardarEnquesta(novaenq.getId(),titol,desc, UsuariActual.getUsername(), rolcreador.gettRol().toString(), idpreg);
+        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
 
         // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
     }
@@ -61,6 +63,11 @@ public class CtrlEnquesta {
      */
     public void esborrarEnquesta(int idEnquesta){
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
+    }
+
+    public void analitzaEnquesta(Enquesta enquestaActual) {
+        List<Cluster> resultats = clusteringStrategy.analitzar(enquestaActual.getPreguntes());
+        /// FALTA ACABAR
     }
 
 

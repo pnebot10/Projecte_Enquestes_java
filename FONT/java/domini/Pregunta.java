@@ -76,4 +76,7 @@ public abstract class Pregunta {
     public void desassociarResposta(Resposta<?> r){
         respostes.remove(r);
     }
+
+    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
+
 }

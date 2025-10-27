@@ -4,40 +4,60 @@ import java.util.*;
 
 public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
+    /**
+     * Constructor per defecte.
+     */
     public PreguntaNoOrdenadaMultiple () {}
 
+    /**
+     * Constructor amb paràmetres.
+     * @param pregunta El text de la pregunta.
+     * @param obligatori Indica si la pregunta és obligatòria.
+     * @param enquesta L'enquesta a la qual pertany la pregunta.
+     * @param op Les opcions disponibles per a la pregunta.
+     */
     public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta, op);
     }
 
-    @Override
+    /**
+     * Calcula la distància entre dues respostes utilitzant la distància de Jaccard.
+     * @param rUser1 La primera resposta de l'usuari de tipus RespostaNoOrdenadaMultiple.
+     * @param rUser2 La segona resposta de l'usuari de tipus RespostaNoOrdenadaMultiple.
+     * @return La distància entre les dues respostes seguint la distància de Jaccard.
+     * Si les dues respostes són nulls, retorna 0.0. Si una de les respostes és null, retorna 1.0.
+     * Si ambdós conjunts estan buits, retorna 0.0, en cas contrari calcula la distància de Jaccard.
+     */
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {
-
-        RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) rUser1.getAnswer();
-        RespostaNoOrdenadaMultiple r2 = (RespostaNoOrdenadaMultiple) rUser2.getAnswer();
+        //Si els dos son nulls la distancia es 0, si un es null la distancia es 1
+        if (rUser1 == null && rUser2 == null) return 0.0;
+        else if (rUser1 == null || rUser2 == null) return 1.0;
+        RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) rUser1;
+        RespostaNoOrdenadaMultiple r2 = (RespostaNoOrdenadaMultiple) rUser2;
 
 
         // Convertir a sets de strings
         Set<String> s1 = new HashSet<> (r1.getAnswer());
         Set<String> s2 = new HashSet<> (r2.getAnswer());
 
+        //Si ambdós conjunts estan buits, la distància és 0 i aixi evitem també divisió per zero
         if (s1.isEmpty() && s2.isEmpty()) return 0.0;
 
         Set<String> interseccio = new HashSet<>(s1);
-
         interseccio.retainAll(s2);
-
         Set<String> unio = new HashSet<>(s1);
-
         unio.addAll(s2);
-
         double jaccard = (double) interseccio.size() / (double) unio.size();
         return 1.0 - jaccard;
     }
 
+    /**
+     * Calcula el centroid de les respostes utilitzant la moda.
+     * @param respostes Llista de respostes de tipus RespostaNoOrdenadaMultiple.
+     * @return El centroid calculat com una resposta que conté les opcions més freqüents.
+     * Si hi ha múltiples opcions amb la mateixa freqüència màxima, totes es retornen.
+     */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
-        //NO SE SI S'HA DE RETORNAR LES N MES COMUNES POSANT QUE TOTES ELLES DONEN LA FREQ. MAX, O NOMES UNA
-
         Map<String, Integer> res = new HashMap<>();
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
@@ -48,21 +68,27 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
             }
         }
 
-        //Recorrem les respostes per a saber quin es el que mes es repeteix
+        Integer max = Integer.MIN_VALUE;
+        ArrayList<String> cjtRespostesComunes = new ArrayList<>();
 
-        //Treiem el
-        int max = -1;
-        ArrayList<String> valMax = ((RespostaNoOrdenadaMultiple) respostes.getFirst()).getAnswer();
-        for (Map.Entry<String, Integer> r : res.entrySet()) {
-            if (max < r.getValue()) {
-                max = r.getValue();
-                valMax = new ArrayList<>();
-                valMax.add(r.getKey());
-            } else valMax.add(r.getKey());
+        for (Integer value : res.values()) if (value > max) max = value;
+
+        for (Map.Entry<String, Integer> entry : res.entrySet()) {
+            if (entry.getValue().equals(max)) {
+                cjtRespostesComunes.add(entry.getKey());
+            }
         }
+
         RespostaNoOrdenadaMultiple res1 = new RespostaNoOrdenadaMultiple();
-        res1.setAnswer(valMax);
+        res1.setAnswer(cjtRespostesComunes);
         return res1;
+    }
+
+    @Override
+    public Resposta<?> crearResposta(Object resp, Usuari u) {
+        ArrayList<String> respostes = (ArrayList<String>) resp;
+
+        return new RespostaNoOrdenadaMultiple(respostes, this, u);
     }
 
 }

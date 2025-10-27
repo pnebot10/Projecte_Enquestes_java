@@ -19,8 +19,8 @@ public class CtrlPregunta {
         return singletonObject;
     }
 
-    public void existPregunta(int idPregunta) {
-        ctrlPersistencia.existeixPregunta(idPregunta);
+    public void existPregunta(int idPregunta, int idEnquesta) {
+        ctrlPersistencia.existeixPregunta(idPregunta, idEnquesta);
     }
 
     public void esborrarPregunta(Pregunta p, Enquesta e) {

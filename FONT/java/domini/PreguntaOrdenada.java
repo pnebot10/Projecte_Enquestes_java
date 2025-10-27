@@ -5,39 +5,82 @@ import java.util.ArrayList;
 public class PreguntaOrdenada extends Pregunta {
     //Es de resposta unica
 
+    //Opcions disponibles per a la pregunta ordenada
     private ArrayList<String> opcions;
 
+    /**
+     * Constructor per defecte
+     */
     public PreguntaOrdenada() {}
 
+    /**
+     * Constructor amb parametres
+     * @param pregunta Enunciat de la pregunta
+     * @param obligatori Indica si la pregunta es obligatoria
+     * @param enquesta Enquesta a la que pertany la pregunta
+     * @param op Opcions disponibles per a la pregunta ordenada
+     */
     public PreguntaOrdenada(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta);
         this.opcions = op;
     }
 
+    /**
+     * Constructor amb parametres
+     * @param opcions Opcions disponibles per a la pregunta ordenada
+     * @param pregunta Enunciat de la pregunta
+     * @param obligatori Indica si la pregunta es obligatoria
+     * @param enquesta Enquesta a la que pertany la pregunta
+     */
     public PreguntaOrdenada(ArrayList<String> opcions, String pregunta, boolean obligatori, Enquesta enquesta) {
         super(pregunta, obligatori, enquesta);
         this.opcions = opcions;
     }
 
 
-
+    /**
+     * Getter
+     * @return Opcions disponibles per a respondre a la pregunta ordenada
+     */
     public ArrayList<String> getOpcions() {
         return opcions;
     }
 
+    /**
+     * Setter
+     * @param opcions Opcions disponibles per a respondre a la pregunta ordenada
+     */
     public void setOpcions(ArrayList<String> opcions) {
         this.opcions = opcions;
     }
 
+    /**
+     * Afegeix una opcio a les opcions disponibles per a respondre a la pregunta ordenada
+     * @param opcio Opcio a afegir
+     */
     public void setOpcio(String opcio) {
         opcions.add(opcio);
     }
 
-
+    /**
+     * Calcula la distancia entre dues respostes ordenades
+     * @param rUser1 Resposta de l'usuari 1 de tipus ordenada
+     * @param rUser2 Resposta de l'usuari 2 de tipus ordenada
+     * @return Distancia entre les dues respostes ordenades
+     * Retorna 0 si no hi ha opcions per evitar divisió per zero.
+     * Retorna 0 si les dues respostes son nulles.
+     * Retorna 1 si una de les dues respostes es nulla.
+     * Retorna un valor entre 0 i 1 seguint la formula |r1 - r2| / (max - 1)
+     * on max es el nombre d'opcions disponibles per a la pregunta ordenada,
+     * en cas contrari.
+     */
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {
-
         // Evitem divisió per zero tot i que no hauria de passar mai
-        if (opcions.isEmpty()) return 0.0;
+        if (opcions.isEmpty() ||opcions.size() == 1) return 0.0;
+        else if (rUser1 == null && rUser2 == null) return 0.0;
+        else if (rUser1 == null || rUser2 == null) return 1.0;
+        else if (rUser1.getAnswer() == null && rUser2.getAnswer() == null) return 0.0;
+        else if (rUser1.getAnswer() == null || rUser2.getAnswer() == null) return 1.0;
 
         RespostaOrdenada r1 = (RespostaOrdenada) rUser1;
         RespostaOrdenada r2 = (RespostaOrdenada) rUser2;
@@ -47,6 +90,12 @@ public class PreguntaOrdenada extends Pregunta {
         return Math.abs(r1.getAnswer() - r2.getAnswer()) / (max);
     }
 
+    /**
+     * Calcula el centroid de les respostes ordenades
+     * @param respostes Llista de respostes ordenades
+     * @return Resposta ordenada que representa el centroid de les respostes donades
+     * El centroid es calcula trobant la resposta que es repeteix mes vegades (moda).
+     */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         //Guardem comptadors per saber la moda
         ArrayList<Integer> res = new ArrayList<>();
@@ -77,7 +126,13 @@ public class PreguntaOrdenada extends Pregunta {
 
         RespostaOrdenada r1 = new RespostaOrdenada();
         r1.setAnswer(idx);
+        if (idx == -1) r1.setAnswer(null);
         return r1;
+    }
+
+    public Resposta<?> crearResposta(Object resp,Usuari u) {
+        Integer respostaint = Integer.valueOf(String.valueOf(resp));
+        return new RespostaOrdenada(respostaint, this, u);
     }
 
 }

@@ -9,7 +9,9 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
     //ANSWER GUARDA LES RESPOSTES, NO EL INDEX DE LES RESPOSTES
     private ArrayList<String> answer;
 
-    public RespostaNoOrdenadaMultiple() {}
+    public RespostaNoOrdenadaMultiple() {
+        answer = null;
+    }
 
     public RespostaNoOrdenadaMultiple(ArrayList<String> answers, Pregunta pregunta, Usuari usuari) {
         super(pregunta, usuari);

@@ -6,15 +6,29 @@ import java.util.Vector;
 
 public class PreguntaText extends Pregunta {
 
+    /** Constructor de la classe PreguntaText.
+     * @param pregunta El text de la pregunta.
+     * @param obligatori Indica si la pregunta és obligatòria.
+     * @param enquesta L'enquesta a la qual pertany la pregunta.
+     */
     public PreguntaText(String pregunta, boolean obligatori, Enquesta enquesta) {
         super(pregunta, obligatori, enquesta); //constructor classe Pregunta
     }
 
-
+    /**
+     * Calcula la distància entre dues respostes de text utilitzant l'algorisme de Levenshtein.
+     * @param rUser1 La primera resposta de text.
+     * @param rUser2 La segona resposta de text.
+     * @return La distància normalitzada entre les dues respostes.
+     */
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {
+        if (rUser1 == null && rUser2 == null) return 0;
+        else if (rUser1 == null || rUser2 == null) return 1;
 
         RespostaText r1 = (RespostaText) rUser1;
         RespostaText r2 = (RespostaText) rUser2;
+        if (r1.getAnswer() == null && r2.getAnswer() == null) return 0;
+        else if (r1.getAnswer() == null || r2.getAnswer() == null) return 1;
 
         int length1 = r1.getAnswer().length();
         int length2 = r2.getAnswer().length();
@@ -33,7 +47,6 @@ public class PreguntaText extends Pregunta {
      * @param l2 La longitud de la segona cadena.
      * @return La distancia de Levenshtein entre les dues cadenes.
      */
-
     private int lev(String S1, String S2, int l1, int l2) {
 
         if (Math.min(l1, l2) == 0) {
@@ -48,9 +61,50 @@ public class PreguntaText extends Pregunta {
         return Math.min(lev1, Math.min(lev2, lev3));
     }
 
+    /**
+     * Calcula el centroid de les respostes de text.
+     * El centroid és la paraula o paraules més freqüents entre totes les respostes.
+     * @param respostes Llista de respostes de text
+     * @return RespostaText amb les paraules més freqüents separades per espais com si fos un text normal.
+     */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
-        Map<Resposta<?>, Integer> comptadors = new HashMap<>();
-        //wow s'ha de saber si una paraula es un nom o no, llavors treure la paraula que mes es repeteix
+        Map<String, Integer> freq = new HashMap<>();
+
+        for (Resposta<?> r : respostes) {
+            String answer = ((RespostaText) r).getAnswer();
+            if (answer != null) {
+                //Aixo permet separar una entrada en un vector de paraules segons els espais
+                String[] paraules = answer.split("\\s+");
+                for (String p : paraules) {
+                    if (!p.isEmpty()) {
+                        freq.put(p, freq.getOrDefault(p, 0) + 1);
+                    }
+                }
+            }
+        }
+
+        // Buscar la frecuencia máxima
+        int maxFreq = 0;
+        for (int f : freq.values()) {
+            if (f > maxFreq) maxFreq = f;
+        }
+        // Recoger todas las palabras con frecuencia máxima
+        ArrayList<String> centroidWords = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() == maxFreq) {
+                centroidWords.add(entry.getKey());
+            }
+        }
+        // Unir les paraules en un sol string
+        String centroidText = String.join(" ", centroidWords);
+        RespostaText r = new RespostaText();
+        r.setAnswer(centroidText);
+        return r;
+    }
+
+    public Resposta<?> crearResposta(Object resp,Usuari u) {
+        String respostaText = String.valueOf(resp);
+        return new RespostaText(respostaText, this, u);
     }
 
 }

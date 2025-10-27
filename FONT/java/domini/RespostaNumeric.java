@@ -4,7 +4,9 @@ public class RespostaNumeric extends Resposta<Double> {
 
     private Double answer;
 
-    public RespostaNumeric() {}
+    public RespostaNumeric() {
+        answer = null;
+    }
 
     public RespostaNumeric(Double answer, Pregunta pregunta, Usuari usuari) {
         super(pregunta, usuari);

@@ -1,6 +1,7 @@
 package controladors;
 
 import domini.*;
+import persistencia.CtrlPersistencia;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -15,6 +16,8 @@ public class CtrlDomini {
     private Enquesta enquestaActual; //indica quina enquesta s'està gestionant.
     private Pregunta preguntaActual; //indica quina pregunta s'està gestionant.
     private Resposta<?> respostaActual;
+    private static CtrlPersistencia ctrlPersistencia;
+
 
     private CtrlDomini() {
         inicialitzar();
@@ -73,14 +76,14 @@ public class CtrlDomini {
             // el que s'hagi de fer un cop iniciada la sessio
         } else {
             //aqui en principi no cal perque es tracten a ctrl persitencia
-            //throw new IllegalArgumentException("Nom d'usuari o contrasenya incorrectes");
+            throw new IllegalArgumentException("Nom d'usuari o contrasenya incorrectes");
         }
     }
 
     //ENQUESTA
 
-    public void crearEnquesta(String titol, List<Pregunta> preguntes) {
-        enquestaController.crearEnquesta(titol, preguntes);
+    public void crearEnquesta(String titol,String desc) {
+        enquestaController.crearEnquestanova(titol,desc, usuariActual);
     }
 
     public void crearEnquestaBuida(String titol, String desc) {
@@ -96,10 +99,9 @@ public class CtrlDomini {
     }
 
     /**
-     * Esborra una enquesta.
-     *
-     * @param -
-     * @return esborra totes les relacions i dades de l'enquesta.
+     * Esborra l'enquesta actual si l'usuari actual és el creador de l'enquesta.
+     * Aquest mètode comprova la propietat de l'enquesta abans de procedir a l'esborrat.
+     * Si l'usuari no és el creador, es llença una excepció.
      */
     public void esborrarEnquesta() {
         //comprovar si l'usuari actual es el creador de l'enquesta
@@ -116,6 +118,37 @@ public class CtrlDomini {
             //throw new IllegalArgumentException("Només el creador de l'enquesta pot esborrar-la");
         }
     }
+    public void respondreEnquesta() {
+        //comprovar que l'usuari actual tingui permis per respondre l'enquesta
+        boolean tepermis = false;
+
+        //recorregut dels rols de l'usuari buscant si te sobre l'enquesta actual el rol responent
+        for (Rol r : usuariActual.getRols()) {
+            if (r.getEnquesta().equals(enquestaActual) && r.gettRol().equals(tipusRol.RESPONENT)) {
+                tepermis = true;
+                break;
+            }
+        }
+        if (!tepermis) {
+            //avisem a l'usuari que no pot fer aquesta accio i s'aborta
+        }
+
+        //ara que sabem que l'usuari pot fer l'accio, deleguem al usuari
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            //obtenim l'entraada de l'usuari
+            Object resp = ctrlPersistencia.obtenirResposta();
+            //creem la instància de resposta (polimorfisme)
+            Resposta<?> respostaCreada = p.crearResposta(resp,usuariActual);
+            //asociem resposta a l'usuari i a la pregunta
+            p.associarResposta(respostaCreada);
+            usuariActual.associarRespostes(respostaCreada);
+            //guardem la resposta
+            ctrlPersistencia.guardarResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId(), respostaCreada);
+        }
+
+    }
+
+
 
 
     //PREGUNTA
@@ -185,15 +218,16 @@ public class CtrlDomini {
 
 
     //RESPOSTA
-
+    //!!!!!!!!!!!!!! LA PREGUNTA ACTUAL HA DE PERTANYER A L'ENQUESTA ACTUAL !!!!!!!!!!!!!!!
     public void eliminarResposta() {
         // Part de persistència esborrar en el document
 
         String username = usuariActual.getUsername();
         int idPregunta = preguntaActual.getIdPregunta();
+        int idEnquesta = enquestaActual.getId();
 
         if(respostaController.existeixResposta(username, idPregunta)) {
-            respostaController.esborrarResposta(username, idPregunta);
+            respostaController.esborrarResposta(username, idEnquesta, idPregunta);
             // Dessasociar instancies
             usuariActual.desassociarResposta(respostaActual);
             preguntaActual.desassociarResposta(respostaActual);
@@ -203,18 +237,33 @@ public class CtrlDomini {
 
     }
 
-    public void modificarResposta(? novaResposta, ArrayList<String> novaRespostaData) {
+    public void modificarResposta(Resposta<?> novaResposta/*, ArrayList<String> novaRespostaData*/) {
         // Part de persistència modificar en el document
 
         String username = usuariActual.getUsername();
         int idPregunta = preguntaActual.getIdPregunta();
+        int idEnquesta = enquestaActual.getId();
 
         if(respostaController.existeixResposta(username, idPregunta)) {
-            respostaController.modificarResposta(username, idPregunta, novaRespostaData, novaResposta);
+            respostaController.modificarResposta(username, idPregunta/*, novaRespostaData*/, idEnquesta, novaResposta);
         } else {
             //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
         }
 
     }
+
+
+    //ANALISI D'ENQUESTA
+    public void analitzaEnquesta() {
+         enquestaController.analitzaEnquesta(enquestaActual);
+    }
+
+
+    /*
+    Falta assignar l'enquestaActual, preguntaActual i respostaActual.
+    La cosa es que si s'utilitza una terminal (capa de presentacio) i nomes comuniquem estructures
+    de dades basiques aleshores, les funcions declarades aqui que es cridaran per la capa de presentacio
+    han de rebre parametres d'estructures de dades basiques (int, String, ArrayList, etc) i no objectes de domini.
+     */
 
 }
