@@ -3,8 +3,8 @@ package controladors;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CtrlDomini {
     private CtrlUsuari usuariController;
@@ -254,8 +254,14 @@ public class CtrlDomini {
 
 
     //ANALISI D'ENQUESTA
+
+    //les dues funcions han de canviar el listcluster a un string molt llarg.
     public void analitzaEnquesta() {
-         enquestaController.analitzaEnquesta(enquestaActual);
+         List<Cluster> r = enquestaController.analitzaEnquesta(enquestaActual);
+    }
+
+    public void analitzaEnquestaAmbKClusters(int k) {
+        List<Cluster> r = enquestaController.analitzaEnquestaEnKGrups(enquestaActual, k);
     }
 
 

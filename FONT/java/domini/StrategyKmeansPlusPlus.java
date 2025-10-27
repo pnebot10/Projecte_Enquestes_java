@@ -2,7 +2,6 @@ package domini;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class StrategyKmeansPlusPlus  extends StrategyKmeans {
     /**
@@ -38,7 +37,42 @@ public class StrategyKmeansPlusPlus  extends StrategyKmeans {
      */
     @Override
     public List<ArrayList<Resposta<?>>> inicialitzaCentroids() {
-        //CODI KMEANS++
+        List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
+        List<ArrayList<Resposta<?>>> respostesUsuari = new ArrayList<>(getRespostes().values());
+        if (respostesUsuari.isEmpty()) return centroids;
+        int rand = (int) (Math.random() * respostesUsuari.size());
+
+        // 1. Selecciona el primer centroid aleatòriament
+        centroids.add(new ArrayList<>(respostesUsuari.get(rand)));
+
+        // 2. Selecciona els següents centroides
+        while (centroids.size() < getK()) {
+            ArrayList<Double> distancies = new ArrayList<>();
+            double suma = 0;
+
+            for (int i = 0; i < respostesUsuari.size(); i++) {
+                double minDist = Double.MAX_VALUE;
+                for (ArrayList<Resposta<?>> centroid : centroids) {
+                    double dist = getDistancia().calcularDistancia(respostesUsuari.get(i), centroid);
+                    if (dist < minDist) minDist = dist;
+                }
+                distancies.add(minDist * minDist); // KMeans++ utilitza distància al quadrat
+                suma += minDist * minDist;
+            }
+
+            double r = Math.random() * suma;
+            double acumulat = 0;
+
+            for (int i = 0; i < respostesUsuari.size(); i++) {
+                acumulat += distancies.get(i);
+                if (acumulat >= r) {
+                    centroids.add(new ArrayList<>(respostesUsuari.get(i)));
+                    break;
+                }
+            }
+        }
+
+        return centroids;
     }
 
 }

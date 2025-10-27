@@ -65,10 +65,13 @@ public class CtrlEnquesta {
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
 
-    public void analitzaEnquesta(Enquesta enquestaActual) {
-        List<Cluster> resultats = clusteringStrategy.analitzar(enquestaActual.getPreguntes());
+    public List<Cluster> analitzaEnquesta(Enquesta enquestaActual) {
+        return clusteringStrategy.analitzar(enquestaActual.getPreguntes());
         /// FALTA ACABAR
     }
 
+    public List<Cluster> analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
+        return clusteringStrategy.analitzaEnKGrups(enquestaActual.getPreguntes(), k);
+    }
 
 }
