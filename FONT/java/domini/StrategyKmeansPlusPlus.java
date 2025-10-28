@@ -38,9 +38,14 @@ public class StrategyKmeansPlusPlus  extends StrategyKmeans {
     @Override
     public List<ArrayList<Resposta<?>>> inicialitzaCentroids() {
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
+        if (getRespostes() == null || getRespostes().isEmpty()) return centroids;
+        else if (getRespostes().size() <= getK()) {
+            centroids.addAll(getRespostes().values());
+            return centroids;
+        }
+
         List<ArrayList<Resposta<?>>> respostesUsuari = new ArrayList<>(getRespostes().values());
-        if (respostesUsuari.isEmpty()) return centroids;
-        int rand = (int) (Math.random() * respostesUsuari.size());
+        int rand = (int) (getDoubleRandom() * respostesUsuari.size());
 
         // 1. Selecciona el primer centroid aleatòriament
         centroids.add(new ArrayList<>(respostesUsuari.get(rand)));
@@ -60,7 +65,7 @@ public class StrategyKmeansPlusPlus  extends StrategyKmeans {
                 suma += minDist * minDist;
             }
 
-            double r = Math.random() * suma;
+            double r = getDoubleRandom() * suma;
             double acumulat = 0;
 
             for (int i = 0; i < respostesUsuari.size(); i++) {
@@ -73,6 +78,11 @@ public class StrategyKmeansPlusPlus  extends StrategyKmeans {
         }
 
         return centroids;
+    }
+
+    //CUIDADO; preguntar perque aixo queda lleig
+    public double getDoubleRandom() {
+        return Math.random();
     }
 
 }

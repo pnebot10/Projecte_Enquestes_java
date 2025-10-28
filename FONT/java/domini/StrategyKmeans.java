@@ -25,6 +25,7 @@ public class StrategyKmeans implements IntClustering {
      */
     public StrategyKmeans() {
         this.maxIteracions = 100;
+        this.k = 3; //valor per defecte
     }
 
     /**
@@ -34,6 +35,7 @@ public class StrategyKmeans implements IntClustering {
     public StrategyKmeans(Distancia distancia) {
         this.distancia = distancia;
         this.maxIteracions = 100; //valor per defecte
+        this.k = 3; //valor per defecte
     }
 
 
@@ -45,6 +47,7 @@ public class StrategyKmeans implements IntClustering {
     public StrategyKmeans(Distancia distancia, int maxIteracions) {
         this.distancia = distancia;
         this.maxIteracions = maxIteracions;
+        this.k = 3; //valor per defecte
     }
 
     /**
@@ -67,6 +70,10 @@ public class StrategyKmeans implements IntClustering {
 
     public int getK() {
         return k;
+    }
+
+    public int getMaxIteracions() {
+        return maxIteracions;
     }
 
     public Map<Usuari, ArrayList<Resposta<?>>> getRespostes() {

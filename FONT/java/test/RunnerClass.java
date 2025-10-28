@@ -12,6 +12,7 @@ public class RunnerClass {
         results.add(JUnitCore.runClasses(TestUsuari.class));
         results.add(JUnitCore.runClasses(DistanciaManhattanTest.class));
         results.add(JUnitCore.runClasses(DistanciaEuclideaTest.class));
+        results.add(JUnitCore.runClasses(StrategyKmeansPlusPlusTest.class));
 
         for (Result result : results) {
             for (Failure failure : result.getFailures()) {
