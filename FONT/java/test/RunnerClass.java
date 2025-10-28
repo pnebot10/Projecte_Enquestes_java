@@ -3,17 +3,28 @@ import org.junit.Test;
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
+
+import java.util.ArrayList;
+
 public class RunnerClass {
     public static void main(String[] args) {
-        Result result1 = JUnitCore.runClasses(TestUsuari.class);
-        Result result = JUnitCore.runClasses(StrategyKmeansTest.class);
-        for (Failure failure : result.getFailures()) {
-            System.out.println(failure.toString());
+        ArrayList<Result> results = new ArrayList<>();
+        results.add(JUnitCore.runClasses(TestUsuari.class));
+        results.add(JUnitCore.runClasses(DistanciaManhattanTest.class));
+        results.add(JUnitCore.runClasses(DistanciaEuclideaTest.class));
+
+        for (Result result : results) {
+            for (Failure failure : result.getFailures()) {
+                System.out.println(failure.toString());
+            }
+            if (result.wasSuccessful()) {
+                System.out.println("Tot be!");
+            } else {
+                System.out.println("Alguna cosa ha anat malament!!!");
+            }
         }
-        if (result.wasSuccessful()) {
-            System.out.println("El test ha ido bien");
-        } else {
-            System.out.println("El test ha ido mal");
-        }
+
+
+
     }
 }
