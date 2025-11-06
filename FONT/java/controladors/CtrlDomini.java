@@ -218,7 +218,37 @@ public class CtrlDomini {
 
 
     //RESPOSTA
-    //!!!!!!!!!!!!!! LA PREGUNTA ACTUAL HA DE PERTANYER A L'ENQUESTA ACTUAL !!!!!!!!!!!!!!!
+
+    public void respondreEnquesta() {
+        //comprovar que l'usuari actual tingui permis per respondre l'enquesta
+        boolean tepermis = false;
+
+        //recorregut dels rols de l'usuari buscant si te sobre l'enquesta actual el rol responent
+        for (Rol r : usuariActual.getRols()) {
+            if (r.getEnquesta().equals(enquestaActual) && r.gettRol().equals("RESPONENT")) {
+                tepermis = true;
+                break;
+            }
+        }
+        if (!tepermis) {
+            //avisem a l'usuari que no pot fer aquesta accio i s'aborta
+        }
+
+        //ara que sabem que l'usuari pot fer l'accio, deleguem al usuari
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            //obtenim l'entraada de l'usuari
+            Object resp = ctrlPersistencia.obtenirResposta();
+            //creem la instància de resposta (polimorfisme)
+            Resposta<?> respostaCreada = p.crearResposta(resp,usuariActual);
+            //asociem resposta a l'usuari i a la pregunta
+            p.associarResposta(respostaCreada);
+            usuariActual.associarRespostes(respostaCreada);
+            //guardem la resposta
+            ctrlPersistencia.guardarResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId(), respostaCreada);
+        }
+
+    }
+
     public void eliminarResposta() {
         // Part de persistència esborrar en el document
 
