@@ -3,6 +3,7 @@ package test;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.*;
 
 import domini.*;
@@ -25,11 +26,11 @@ public class TestRol {
         rol = new Rol();
         assertNotNull(rol);
 
-        rol = new Rol(tipusRol.ADMIN);
-        assertEquals(tipusRol.ADMIN, rol.gettRol());
+        rol = new Rol(tipusRol.RESPONENT);
+        assertEquals(tipusRol.RESPONENT, rol.gettRol());
 
-        rol = new Rol(tipusRol.EDITOR, u, e);
-        assertEquals(tipusRol.EDITOR, rol.gettRol());
+        rol = new Rol(tipusRol.CREADOR, u, e);
+        assertEquals(tipusRol.CREADOR, rol.gettRol());
         assertEquals(u, rol.getUsuari());
         assertEquals(e, rol.getEnquesta());
     }

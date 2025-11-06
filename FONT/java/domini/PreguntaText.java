@@ -19,6 +19,13 @@ public class PreguntaText extends Pregunta {
         this.respostesText = new ArrayList<>();
     }
 
+    public void esborrarPregunta() {
+        for (RespostaText r : respostesText) {
+            r.esborrarResposta();
+            respostesText.remove(r);
+        }
+    }
+
     /**
      * Calcula la distància entre dues respostes de text utilitzant l'algorisme de Levenshtein.
      * @param rUser1 La primera resposta de text.

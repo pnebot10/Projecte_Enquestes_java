@@ -36,9 +36,16 @@ public abstract class Resposta<T> {
         return usuari;
     }
 
-
     public void setUsuari(Usuari usuari) {
         this.usuari = usuari;
+    }
+
+    public abstract void esborrarRespostaEspecific();
+
+    public void esborrarResposta(){
+        usuari.desassociarResposta(this);
+        esborrarRespostaEspecific();
+        this.usuari = null;
     }
 
 }

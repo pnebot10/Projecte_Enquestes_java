@@ -28,6 +28,13 @@ public class PreguntaNumeric extends Pregunta {
         this.respostesNumeric = new ArrayList<>();
     }
 
+    public void esborrarPregunta() {
+        for (RespostaNumeric r : respostesNumeric) {
+            r.esborrarResposta();
+            respostesNumeric.remove(r);
+        }
+    }
+
     public Double getvMax() {
         return vMax;
     }

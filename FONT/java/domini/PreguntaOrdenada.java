@@ -41,6 +41,12 @@ public class PreguntaOrdenada extends Pregunta {
         this.respostesOrdenades = new ArrayList<>();
     }
 
+    public void esborrarPregunta() {
+        for (RespostaOrdenada r : respostesOrdenades) {
+            r.esborrarResposta();
+            respostesOrdenades.remove(r);
+        }
+    }
 
     /**
      * Getter

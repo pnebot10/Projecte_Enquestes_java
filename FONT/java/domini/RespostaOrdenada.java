@@ -14,6 +14,10 @@ public class RespostaOrdenada extends Resposta<Integer> {
         this.pregunta = pregunta;
     }
 
+    public void esborrarRespostaEspecific() {
+        pregunta = null;
+    }
+
     public void setAnswer(Integer answer) { this.answer = answer; }
 
     public Integer getAnswer() { return answer; }

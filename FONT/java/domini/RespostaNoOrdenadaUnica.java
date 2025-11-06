@@ -12,6 +12,11 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
         this.answer = answer;
         this.pregunta = pregunta;
     }
+
+    public void esborrarRespostaEspecific() {
+        pregunta = null;
+    }
+
     public String getAnswer() {
         return answer;
     }

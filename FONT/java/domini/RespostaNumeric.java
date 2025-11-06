@@ -13,6 +13,10 @@ public class RespostaNumeric extends Resposta<Double> {
         this.pregunta = pregunta;
     }
 
+    public void esborrarRespostaEspecific() {
+        pregunta = null;
+    }
+
     public Double getAnswer() {
         return answer;
     }

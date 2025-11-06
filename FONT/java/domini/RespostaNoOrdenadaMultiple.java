@@ -20,6 +20,10 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
         this.pregunta = pregunta;
     }
 
+    public void esborrarRespostaEspecific() {
+        pregunta = null;
+    }
+
     public ArrayList<String> getAnswer() {
         return answer;
     }

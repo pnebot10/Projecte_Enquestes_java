@@ -14,6 +14,10 @@ public class RespostaText extends Resposta<String> {
         this.pregunta = pregunta;
     }
 
+    public void esborrarRespostaEspecific() {
+        pregunta = null;
+    }
+
     public void setAnswer(String answer) {
         this.answer = answer;
     }

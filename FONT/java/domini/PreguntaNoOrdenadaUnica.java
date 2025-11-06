@@ -27,6 +27,13 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         this.respostesUnica = new ArrayList<>();
     }
 
+    public void esborrarPregunta() {
+        for (RespostaNoOrdenadaUnica r : respostesUnica) {
+            r.esborrarResposta();
+            respostesUnica.remove(r);
+        }
+    }
+
     /**
      * Calcula la distància entre dues respostes de tipus RespostaNoOrdenadaUnica.
      * @param rUser1 La primera resposta de l'usuari de tipus RespostaNoOrdenadaUnica.
