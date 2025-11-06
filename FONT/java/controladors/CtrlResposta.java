@@ -9,12 +9,10 @@ public class CtrlResposta {
     private static CtrlResposta singletonObject;
     CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance(); //PREGUNTAR
 
-    HashMap<String, Resposta<?>> respostes;
+    //HashMap<String, Resposta<?>> respostes;
 
 
-    private CtrlResposta() {
-        respostes = new HashMap<String, Resposta<?>>();
-    };
+    private CtrlResposta() {};
 
     public static CtrlResposta getInstance() {
         if (singletonObject == null) {
@@ -25,26 +23,23 @@ public class CtrlResposta {
 
     public void esborrarResposta(String username, int idPregunta, int idEnquesta) {
         ctrlPersistencia.eliminarResposta(username, idPregunta, idEnquesta);
-        String key = username + "//" + idPregunta;
-        respostes.remove(key);
+
     }
 
-    public Resposta<?> getResposta(String username, int idPregunta) {
-        String key = username + "//" + idPregunta;
-        return respostes.get(key);
-    }
 
-    public boolean existeixResposta(String username, int idPregunta) {
-        String key = username + "//" + idPregunta;
-        return respostes.containsKey(key);
+
+    public boolean existeixResposta(String username, int idPregunta, int idEnquesta) {
+        return ctrlPersistencia.existeixResposta(username, idPregunta, idEnquesta);
     }
 
     public void modificarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> novaResposta) {
         // Actualitza la resposta a la persistència
         ctrlPersistencia.modificarResposta(username, idPregunta, idEnquesta, novaResposta);
 
-        // Actualitza la resposta al map local
-        String key = username + "//" + idPregunta;
-        respostes.replace(key, novaResposta);
     }
+
+    public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) {
+        return ctrlPersistencia.getResposta(username, idPregunta, idEnquesta);
+    }
+    */
 }

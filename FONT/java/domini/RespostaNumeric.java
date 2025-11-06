@@ -32,10 +32,16 @@ public class RespostaNumeric extends Resposta<Double> {
         pregunta = null;
     }
 
+    /** Getter de la resposta
+     * @return Double amb la resposta
+     */
     public Double getAnswer() {
         return answer;
     }
 
+    /** Setter de la resposta
+     * @param answer Double amb la resposta
+     */
     public void setAnswer(Double answer) {
         this.answer = answer;
     }
@@ -45,6 +51,9 @@ public class RespostaNumeric extends Resposta<Double> {
         return pregunta;
     }
 
+    /** Getter específic que retorna la pregunta com a PreguntaNumeric
+     * @return la pregunta associada a aquesta resposta
+     */
     public PreguntaNumeric getPreguntaNumeric() {
         return pregunta;
     }

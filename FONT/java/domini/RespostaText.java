@@ -33,20 +33,29 @@ public class RespostaText extends Resposta<String> {
         pregunta = null;
     }
 
+    /** Setter de la resposta
+     * @param answer String amb la resposta
+     */
     public void setAnswer(String answer) {
         this.answer = answer;
     }
 
+    /** Getter de la resposta
+     * @return String amb la resposta
+     */
     public String getAnswer() {
         return answer;
     }
 
-    // Getter específic que retorna la pregunta com a PreguntaText
+
     @Override
     public Pregunta getPregunta() {
         return pregunta;
     }
 
+    /** Getter específic que retorna la pregunta com a PreguntaText
+     * @return la pregunta associada a aquesta resposta
+     */
     public PreguntaText getPreguntaText() {
         return pregunta;
     }

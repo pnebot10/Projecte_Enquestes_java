@@ -32,10 +32,18 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
         pregunta = null;
     }
 
+    /**
+     * Getter de la resposta
+     * @return String amb la resposta
+     */
     public String getAnswer() {
         return answer;
     }
 
+    /**
+     * Setter de la resposta
+     * @param answer String amb la resposta
+     */
     public void setAnswer(String answer) {
         this.answer = answer;
     }
@@ -43,6 +51,9 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
     @Override
     public Pregunta getPregunta() { return pregunta; }
 
+    /** Getter específic que retorna la pregunta com a PreguntaNoOrdenadaUnica
+     * @return la pregunta associada a aquesta resposta
+     */
     public PreguntaNoOrdenadaUnica getPreguntaNoOrdenadaUnica() { return pregunta; }
 
 }

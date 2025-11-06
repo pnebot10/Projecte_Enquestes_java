@@ -33,13 +33,22 @@ public class RespostaOrdenada extends Resposta<Integer> {
         pregunta = null;
     }
 
+    /** Setter de la resposta
+     * @param answer Integer amb la resposta
+     */
     public void setAnswer(Integer answer) { this.answer = answer; }
 
+    /** Getter de la resposta
+     * @return Integer amb la resposta
+     */
     public Integer getAnswer() { return answer; }
 
     @Override
     public Pregunta getPregunta() { return pregunta; }
 
+    /** Getter específic que retorna la pregunta com a PreguntaOrdenada
+     * @return la pregunta associada a aquesta resposta
+     */
     public PreguntaOrdenada getPreguntaOrdenada() { return pregunta; }
 
 }

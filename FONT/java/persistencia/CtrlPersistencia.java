@@ -211,6 +211,12 @@ public class CtrlPersistencia {
         respostes.replace(aux, novaResposta);
     }
 
+    public Resposta<?> getResposta (String username,int idPregunta, int idEnquesta){
+        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
+        return respostes.get(aux);
+    }
+
     /**
      * Llegeix el que l'usuari escriu per terminal i ho retorna com a objecte
         aixo ho ha de fer presentacio no persistencia

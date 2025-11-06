@@ -39,10 +39,18 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
         pregunta = null;
     }
 
+    /**
+     * Getter de la resposta
+     * @return ArrayList<String> amb les respostes
+     */
     public ArrayList<String> getAnswer() {
         return answer;
     }
 
+    /**
+     * Setter de la resposta
+     * @param answer ArrayList<String> amb les respostes
+     */
     public void setAnswer(ArrayList<String> answer) {
         this.answer = answer;
     }
@@ -50,6 +58,9 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
     @Override
     public Pregunta getPregunta() { return pregunta; }
 
+    /** Getter específic que retorna la pregunta com a PreguntaNoOrdenadaMultiple
+     * @return la pregunta associada a aquesta resposta
+     */
     public PreguntaNoOrdenadaMultiple getPreguntaNoOrdenadaMultiple() { return pregunta; }
 
 }
