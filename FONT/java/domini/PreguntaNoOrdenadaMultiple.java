@@ -106,4 +106,19 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         return new RespostaNoOrdenadaMultiple(respostes, this, u);
     }
 
+    @Override
+    public void desassociarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNoOrdenadaMultiple) respostes.remove((RespostaNoOrdenadaMultiple) r);
+    }
+
+    @Override
+    public ArrayList<Resposta<?>> getRespostes() {
+        return new ArrayList<>(respostes);
+    }
+
+    @Override
+    public void associarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNoOrdenadaMultiple) respostes.add((RespostaNoOrdenadaMultiple) r);
+    }
+
 }

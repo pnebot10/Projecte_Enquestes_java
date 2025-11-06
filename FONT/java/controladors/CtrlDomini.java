@@ -217,39 +217,6 @@ public class CtrlDomini {
     }
 
 
-
-    //RESPOSTA
-/*
-    public void respondreEnquesta() {
-        //comprovar que l'usuari actual tingui permis per respondre l'enquesta
-        boolean tepermis = false;
-
-        //recorregut dels rols de l'usuari buscant si te sobre l'enquesta actual el rol responent
-        for (Rol r : usuariActual.getRols()) {
-            if (r.getEnquesta().equals(enquestaActual) && r.gettRol().equals("RESPONENT")) {
-                tepermis = true;
-                break;
-            }
-        }
-        if (!tepermis) {
-            //avisem a l'usuari que no pot fer aquesta accio i s'aborta
-        }
-
-        //ara que sabem que l'usuari pot fer l'accio, deleguem al usuari
-        for (Pregunta p : enquestaActual.getPreguntes()) {
-            //obtenim l'entraada de l'usuari
-            Object resp = ctrlPersistencia.obtenirResposta();
-            //creem la instància de resposta (polimorfisme)
-            Resposta<?> respostaCreada = p.crearResposta(resp,usuariActual);
-            //asociem resposta a l'usuari i a la pregunta
-            p.associarResposta(respostaCreada);
-            usuariActual.associarRespostes(respostaCreada);
-            //guardem la resposta
-            ctrlPersistencia.guardarResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId(), respostaCreada);
-        }
-
-    }
-
     public void eliminarResposta() {
         // Part de persistència esborrar en el document
 
@@ -257,7 +224,7 @@ public class CtrlDomini {
         int idPregunta = preguntaActual.getIdPregunta();
         int idEnquesta = enquestaActual.getId();
 
-        if(respostaController.existeixResposta(username, idPregunta)) {
+        if(respostaController.existeixResposta(username, idPregunta, idEnquesta)) {
             respostaController.esborrarResposta(username, idEnquesta, idPregunta);
             // Dessasociar instancies
             usuariActual.desassociarResposta(respostaActual);
@@ -267,7 +234,7 @@ public class CtrlDomini {
         }
 
     }
-    */
+
     public void modificarResposta(Resposta<?> novaResposta/*, ArrayList<String> novaRespostaData*/) {
         // Part de persistència modificar en el document
 
@@ -275,7 +242,7 @@ public class CtrlDomini {
         int idPregunta = preguntaActual.getIdPregunta();
         int idEnquesta = enquestaActual.getId();
 
-        if(respostaController.existeixResposta(username, idPregunta)) {
+        if(respostaController.existeixResposta(username, idPregunta,idEnquesta)) {
             respostaController.modificarResposta(username, idPregunta/*, novaRespostaData*/, idEnquesta, novaResposta);
         } else {
             //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
