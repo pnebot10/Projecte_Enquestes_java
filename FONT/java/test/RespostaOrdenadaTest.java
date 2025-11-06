@@ -40,7 +40,7 @@ public class RespostaOrdenadaTest {
     public void testConstructorComplet() {
 
         RespostaOrdenada p = new RespostaOrdenada(1, pregunta, usuari);
-        assertEquals(1, p.getAnswer());
+        assertEquals((Integer) 1, p.getAnswer());
         assertEquals(pregunta, p.getPreguntaOrdenada());
 
     }
@@ -54,6 +54,6 @@ public class RespostaOrdenadaTest {
         RespostaOrdenada p = new RespostaOrdenada(1, pregunta, usuari);
 
         p.setAnswer(3);
-        assertEquals(3, p.getAnswer());
+        assertEquals((Integer) 3, p.getAnswer());
     }
 }

@@ -48,7 +48,7 @@ public class RespostaNoOrdenadaUnicaTest {
     /**
      * Test del setter de la resposta
      */
-    @test
+    @Test
     public void testSetAnswer() {
         RespostaNoOrdenadaUnica p = new RespostaNoOrdenadaUnica("Blau", pregunta, usuari);
         p.setAnswer("Vermell");

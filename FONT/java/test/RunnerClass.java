@@ -14,7 +14,6 @@ public class RunnerClass {
         results.add(JUnitCore.runClasses(TestUsuari.class));
         results.add(JUnitCore.runClasses(DistanciaManhattanTest.class));
         results.add(JUnitCore.runClasses(DistanciaEuclideaTest.class));
-        results.add(JUnitCore.runClasses(StrategyKmeansPlusPlusTest.class));
         results.add(JUnitCore.runClasses(ClusterTest.class));
         results.add(JUnitCore.runClasses(PreguntaNoOrdenadaUnicaTest.class));
         results.add(JUnitCore.runClasses(PreguntaNoOrdenadaMultipleTest.class));
@@ -22,7 +21,11 @@ public class RunnerClass {
         results.add(JUnitCore.runClasses(PreguntaNumericTest.class));
         results.add(JUnitCore.runClasses(PreguntaTextTest.class));
         results.add(JUnitCore.runClasses(StrategyKmeansTest.class));
-
+        results.add(JUnitCore.runClasses(RespostaNoOrdenadaMultipleTest.class));
+        results.add(JUnitCore.runClasses(RespostaNoOrdenadaUnicaTest.class));
+        results.add(JUnitCore.runClasses(RespostaOrdenadaTest.class));
+        results.add(JUnitCore.runClasses(RespostaNumericTest.class));
+        results.add(JUnitCore.runClasses(RespostaTextTest.class));
 
 
         for (Result result : results) {

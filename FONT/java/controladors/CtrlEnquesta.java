@@ -64,7 +64,7 @@ public class CtrlEnquesta {
     }
 
     public List<Cluster> analitzaEnquesta(Enquesta enquestaActual) {
-        return clusteringStrategy.analitzar(enquestaActual.getPreguntes());
+        return clusteringStrategy.analitzaOptim(enquestaActual.getPreguntes());
         /// FALTA ACABAR
     }
 

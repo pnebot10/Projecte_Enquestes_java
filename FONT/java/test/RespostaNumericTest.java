@@ -38,8 +38,8 @@ public class RespostaNumericTest {
     @Test
     public void testConstructorComplet() {
 
-        RespostaNumeric p = new RespostaNumeric(42, pregunta, usuari);
-        assertEquals(42, p.getAnswer(), 0.001);
+        RespostaNumeric p = new RespostaNumeric(42.0 , pregunta, usuari);
+        assertEquals(42.0 , p.getAnswer(), 0.001);
         assertEquals(pregunta, p.getPreguntaNumeric());
 
     }
@@ -49,7 +49,7 @@ public class RespostaNumericTest {
      */
     @Test
     public void testSetAnswer() {
-        RespostaNumeric p = new RespostaNumeric(42, pregunta, usuari);
+        RespostaNumeric p = new RespostaNumeric(42.0 , pregunta, usuari);
         p.setAnswer(3.14);
         assertEquals(3.14, p.getAnswer(), 0.001);
     }
