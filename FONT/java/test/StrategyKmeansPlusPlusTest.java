@@ -29,7 +29,6 @@ public class StrategyKmeansPlusPlusTest {
     public void setUp() {
         // Inicialitzem
 
-
         // Creem mocks per les respostes i preguntes
         distanciaManhattan = mock(DistanciaManhattan.class);
         //strategyKmeans = mock(StrategyKmeans.class);

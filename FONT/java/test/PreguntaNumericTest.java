@@ -1,0 +1,159 @@
+package test;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.*;
+
+import java.util.ArrayList;
+
+import domini.*;
+
+public class PreguntaNumericTest {
+
+    private PreguntaNumeric pregunta;
+
+    // Stubs de Resposta i Pregunta
+    private RespostaNumeric r1;
+    private RespostaNumeric r2;
+    private RespostaNumeric r3;
+    private RespostaNumeric r4;
+    private  RespostaNumeric r5;
+
+    private Enquesta enquesta;
+
+    @Before
+    public void setUp() {
+        // Inicialitzem
+        pregunta = new PreguntaNumeric();
+
+        // Creem mocks per les respostes i preguntes
+        r1 = mock(RespostaNumeric.class);
+        r2 = mock(RespostaNumeric.class);
+        r3 = mock(RespostaNumeric.class);
+        r4 = mock(RespostaNumeric.class);
+        r5 = mock(RespostaNumeric.class);
+
+        enquesta = mock(Enquesta.class);
+    }
+
+    @Test
+    public void testConstructorSimple() {
+        PreguntaNumeric p = new PreguntaNumeric();
+        assertEquals(PreguntaNumeric.class, p.getClass());
+        assertNull(p.getvMax());
+        assertNull(p.getvMin());
+    }
+
+    @Test
+    public void testConstructorComplet() {
+        PreguntaNumeric p = new PreguntaNumeric("Pregunta Test", true, enquesta);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertNull(p.getvMax());
+        assertNull(p.getvMin());
+    }
+
+    @Test
+    public void testSettersGetters() {
+        PreguntaNumeric p = new PreguntaNumeric();
+        p.setvMin(10.0);
+        p.setvMax(100.0);
+        assertEquals(Double.valueOf(10.0), p.getvMin());
+        assertEquals(Double.valueOf(100.0), p.getvMax());
+
+        p.setvMin(5.0);
+        p.setvMax(150.0);
+        assertEquals(Double.valueOf(5.0), p.getvMin());
+        assertEquals(Double.valueOf(150.0), p.getvMax());
+
+        p.setvMin(10.0);
+        p.setvMax(100.0);
+        assertEquals(Double.valueOf(5.0), p.getvMin());
+        assertEquals(Double.valueOf(150.0), p.getvMax());
+    }
+
+    @Test
+    public void testDistanceComplet() {
+        when(r1.getAnswer()).thenReturn(null);
+        when(r2.getAnswer()).thenReturn(null);
+        pregunta.setvMin(null);
+        pregunta.setvMax(null);
+        assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
+        when(r1.getAnswer()).thenReturn(null);
+        when(r2.getAnswer()).thenReturn(50.0);
+        pregunta.setvMin(50.0);
+        pregunta.setvMax(50.0);
+        assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
+        when(r1.getAnswer()).thenReturn(50.0);
+        when(r2.getAnswer()).thenReturn(null);
+        assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
+        when(r1.getAnswer()).thenReturn(30.0);
+        when(r2.getAnswer()).thenReturn(30.0);
+        pregunta.setvMin(30.0);
+        pregunta.setvMax(30.0);
+        assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
+        when(r1.getAnswer()).thenReturn(20.0);
+        when(r2.getAnswer()).thenReturn(80.0);
+        pregunta.setvMin(20.0);
+        pregunta.setvMax(80.0);
+        assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
+        when(r1.getAnswer()).thenReturn(20.0);
+        when(r2.getAnswer()).thenReturn(80.0);
+        //posem que el vMax i vMin son mes amplis que les respostes, en algun moment
+        //algu ha respost amb aquests valors
+        pregunta.setvMin(5.0);
+        pregunta.setvMax(195.0);
+        assertEquals(6.0/19.0, pregunta.distance(r1, r2), 0.0001);
+
+    }
+
+    @Test
+    public void testCalculaCentroidBuit() {
+        ArrayList<Resposta<?>> respostesBuides = new ArrayList<>();
+        Resposta<?> centroidBuit = pregunta.calculaCentroid(respostesBuides);
+        assertEquals(RespostaNumeric.class, centroidBuit.getClass());
+        assertNull(centroidBuit.getAnswer());
+        respostesBuides.add(r1);
+        when(r1.getAnswer()).thenReturn(null);
+        centroidBuit = pregunta.calculaCentroid(respostesBuides);
+        assertEquals(RespostaNumeric.class, centroidBuit.getClass());
+        assertNull(centroidBuit.getAnswer());
+    }
+
+    @Test
+    public void testCalculaCentroid() {
+        ArrayList<Resposta<?>> respostes = new ArrayList<>();
+        when(r1.getAnswer()).thenReturn(10.0);
+        when(r2.getAnswer()).thenReturn(20.0);
+        when(r3.getAnswer()).thenReturn(null);
+        when(r4.getAnswer()).thenReturn(30.0);
+        when(r5.getAnswer()).thenReturn(40.0);
+
+        respostes.add(r1);
+        respostes.add(r2);
+        respostes.add(r3);
+        respostes.add(r4);
+        respostes.add(r5);
+
+        Resposta<?> centroid = pregunta.calculaCentroid(respostes);
+        assertNotNull(centroid);
+        assertTrue(centroid instanceof RespostaNumeric);
+        assertEquals(Double.valueOf(25.0), ((RespostaNumeric) centroid).getAnswer());
+    }
+
+    @Test
+    public void testCrearResposta() {
+        Usuari u = mock(Usuari.class);
+        Resposta<?> ra = pregunta.crearResposta(55.0, u);
+        Resposta<?> rb = pregunta.crearResposta(35.0, u);
+        Resposta<?> rc = pregunta.crearResposta(28.0, u);
+        Resposta<?> rd = pregunta.crearResposta(21.0, u);
+        assertNotNull(ra);
+        assertTrue(ra instanceof RespostaNumeric);
+        assertEquals(Double.valueOf(55.0), ((RespostaNumeric) ra).getAnswer());
+        assertEquals(21.0, pregunta.getvMin(), 0.0001);
+        assertEquals(55.0, pregunta.getvMax(), 0.0001);
+    }
+}

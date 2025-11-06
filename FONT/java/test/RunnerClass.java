@@ -1,4 +1,6 @@
 package test;
+import domini.PreguntaNumeric;
+import domini.StrategyKmeans;
 import org.junit.Test;
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
@@ -13,6 +15,15 @@ public class RunnerClass {
         results.add(JUnitCore.runClasses(DistanciaManhattanTest.class));
         results.add(JUnitCore.runClasses(DistanciaEuclideaTest.class));
         results.add(JUnitCore.runClasses(StrategyKmeansPlusPlusTest.class));
+        results.add(JUnitCore.runClasses(ClusterTest.class));
+        results.add(JUnitCore.runClasses(PreguntaNoOrdenadaUnicaTest.class));
+        results.add(JUnitCore.runClasses(PreguntaNoOrdenadaMultipleTest.class));
+        results.add(JUnitCore.runClasses(PreguntaOrdenadaTest.class));
+        results.add(JUnitCore.runClasses(PreguntaNumericTest.class));
+        results.add(JUnitCore.runClasses(PreguntaTextTest.class));
+        results.add(JUnitCore.runClasses(StrategyKmeansTest.class));
+
+
 
         for (Result result : results) {
             for (Failure failure : result.getFailures()) {
