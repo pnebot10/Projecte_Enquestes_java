@@ -19,11 +19,15 @@ public class PreguntaText extends Pregunta {
         this.respostesText = new ArrayList<>();
     }
 
+    /**
+     * Esborra totes les respostes associades a aquesta pregunta.
+     * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
+     */
     public void esborrarPregunta() {
         for (RespostaText r : respostesText) {
             r.esborrarResposta();
-            respostesText.remove(r);
         }
+        respostesText.clear();
     }
 
     /**

@@ -13,8 +13,6 @@ public class CtrlEnquesta {
     private IntClustering clusteringStrategy;
     private CtrlPersistencia ctrlPersistencia;
 
-
-
     private CtrlEnquesta() {
         ctrlPersistencia = CtrlPersistencia.getInstance();
         this.clusteringStrategy = new StrategyKmeans(new DistanciaEuclidea()); // Assigna l'estratègia de clustering per defecte

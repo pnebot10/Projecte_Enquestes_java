@@ -6,14 +6,29 @@ public class RespostaOrdenada extends Resposta<Integer> {
     private int answer;
     private PreguntaOrdenada pregunta;
 
+    /**
+     * Creadora per defecte que crea una resposta ordenada sense cap valor associat.
+     */
     public RespostaOrdenada() {}
 
+    /**
+     * La constructora crea i inicialitza una respostaOrdenada amb l'integer indicat per paràmetre
+     * i estableix les referències a la pregunta i a l’usuari que l’han generada.
+     *
+     * @param answer  el contingut textual de la resposta introduïda per l’usuari.
+     * @param pregunta la pregunta de tipus text a la qual pertany aquesta resposta.
+     * @param usuari  l’usuari que ha respost la pregunta.
+     */
     public RespostaOrdenada(Integer answer, PreguntaOrdenada pregunta, Usuari usuari) {
         super(usuari);
         this.answer = answer;
         this.pregunta = pregunta;
     }
 
+    /**
+     * Desassocia aquesta resposta de la seva pregunta.
+     * Aquest mètode fa que la resposta deixi d’apuntar a la pregunta
+     */
     public void esborrarRespostaEspecific() {
         pregunta = null;
     }

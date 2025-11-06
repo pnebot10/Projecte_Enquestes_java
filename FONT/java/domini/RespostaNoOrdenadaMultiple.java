@@ -10,16 +10,31 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
     private ArrayList<String> answer;
     private PreguntaNoOrdenadaMultiple pregunta;
 
+    /**
+     * Creadora per defecte que crea una resposta no ordenada múltiple sense cap valor associat.
+     */
     public RespostaNoOrdenadaMultiple() {
         answer = null;
     }
 
+    /**
+     * La constructora crea i inicialitza una resposta no ordenada múltiple amb la resposta indicada per paràmetre
+     * i estableix les referències a la pregunta i a l’usuari que l’han generada.
+     *
+     * @param answers  el contingut textual de les respostes introduïdes per l’usuari.
+     * @param pregunta la pregunta de tipus text a la qual pertany aquesta resposta.
+     * @param usuari  l’usuari que ha respost la pregunta.
+     */
     public RespostaNoOrdenadaMultiple(ArrayList<String> answers, PreguntaNoOrdenadaMultiple pregunta, Usuari usuari) {
         super(usuari);
         this.answer = answers;
         this.pregunta = pregunta;
     }
 
+    /**
+     * Desassocia aquesta resposta de la seva pregunta.
+     * Aquest mètode fa que la resposta deixi d’apuntar a la pregunta
+     */
     public void esborrarRespostaEspecific() {
         pregunta = null;
     }

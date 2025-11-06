@@ -108,10 +108,12 @@ public class CtrlDomini {
         String creador = enquestaActual.getCreador();
         if(creador.equals(usuariActual.getUsername())) {
             //esborrar capa persistencia
+            enquestaActual.eliminarEnquesta();
+
             enquestaController.esborrarEnquesta(enquestaActual.getId());
-            //esborrar totes les relacions i dades de l'enquesta REVISAR
-            enquestaActual.eliminarPeguntes();
-            enquestaActual.eliminarRols();
+            enquestaActual = null; //hem esborrat l'enquesta actual
+
+
         } else if(creador == null){
             //throw  enquesta no té creador
         }else{
@@ -145,7 +147,6 @@ public class CtrlDomini {
             //guardem la resposta
             ctrlPersistencia.guardarResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId(), respostaCreada);
         }
-
     }
 
 

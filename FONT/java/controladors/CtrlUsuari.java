@@ -32,7 +32,7 @@ public class CtrlUsuari {
      * @param password Contrasenya de l'usuari.
      * @return
      */
-    public void crearUsuari(String username, String password){
+    public void crearUsuari(String username, String password) {
         ctrlPersistencia.crearUsuari(username, password);
     }
 

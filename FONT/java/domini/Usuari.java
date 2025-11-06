@@ -76,6 +76,10 @@ public class Usuari {
     //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
     //ella qui cridi al desassociar de l'usuari.
 
+    /**
+     * Desassocia el rol passat per paràmetre de l'usuari actual.
+     * @param rol El rol que es vol desassociar de l'usuari.
+     */
     public void desassociarRol(Rol rol){
         rols.remove(rol);
     }

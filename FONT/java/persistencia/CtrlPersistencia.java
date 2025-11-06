@@ -2,6 +2,7 @@ package persistencia;
 
 import java.util.*;
 
+import Excepcions.UsuariJaExisteix;
 import domini.*;
 
 
@@ -79,7 +80,7 @@ public class CtrlPersistencia {
      * @param pwd Contrasenya de l'usuari.
      * @return
      */
-    public void crearUsuari(String username, String pwd) {
+    public void crearUsuari(String username, String pwd) throws UsuariJaExisteix {
         if(username == null || pwd == null){
             //llençar excepcio que algun valor passat es null
             return;
@@ -88,8 +89,7 @@ public class CtrlPersistencia {
             Usuari nouUsuari = new Usuari(username, pwd);
             usuaris.put(username, nouUsuari);
         }else{
-            //llençar excepcio usuari ja existeix
-            return;
+            throw new UsuariJaExisteix(username);
         }
     }
 
@@ -119,8 +119,6 @@ public class CtrlPersistencia {
             return null;
         }
     }
-
-
 
     //ENQUESTA
     /**

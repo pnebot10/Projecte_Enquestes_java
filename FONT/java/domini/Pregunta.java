@@ -17,10 +17,19 @@ public abstract class Pregunta {
 
     //UNA PREGUNTA NO HAURIA DE TENIR L'ATRIBUT D'ENQUESTA, NOMES LA SEVA CLAU PRIMARIA ¿?
     //private Enquesta  enquesta;
-
+    /**
+     * Creadora per defecte que crea una pregunta sense cap valor associat.
+     */
     public Pregunta(){}
 
     //Constructor
+    /**
+     * La constructora crea i inicialitza una pregunta amb els paràmetres indicats.
+     *
+     * @param question el contingut textual de la pregunta.
+     * @param obligatori indica si la pregunta és obligatòria o no.
+     * @param enq l'enquesta a la qual pertany aquesta pregunta.
+     */
     public Pregunta(String question,boolean obligatori, Enquesta enq) {
         this.question = question;
         this.obligatori = obligatori;
@@ -60,6 +69,11 @@ public abstract class Pregunta {
     public abstract ArrayList<Resposta<?>> getRespostes();
 
     //Esborrar
+
+    /**
+     * Esborra totes les respostes associades a aquesta pregunta.
+     * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
+     */
     public abstract void esborrarPregunta();
 
     //PRE: Les respostes no son nulles

@@ -5,14 +5,29 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
     private String answer;
     private PreguntaNoOrdenadaUnica pregunta;
 
+    /**
+     * Creadora per defecte que crea una resposta no ordenada única sense cap valor associat.
+     */
     public RespostaNoOrdenadaUnica() {}
 
+    /**
+     * La constructora crea i inicialitza una resposta no ordenada única amb la resposta indicada per paràmetre
+     * i estableix les referències a la pregunta i a l’usuari que l’han generada.
+     *
+     * @param answer  el contingut textual de la resposta introduïda per l’usuari.
+     * @param pregunta la pregunta de tipus text a la qual pertany aquesta resposta.
+     * @param usuari  l’usuari que ha respost la pregunta.
+     */
     public RespostaNoOrdenadaUnica(String answer, PreguntaNoOrdenadaUnica pregunta, Usuari usuari) {
         super(usuari);
         this.answer = answer;
         this.pregunta = pregunta;
     }
 
+    /**
+     * Desassocia aquesta resposta de la seva pregunta.
+     * Aquest mètode fa que la resposta deixi d’apuntar a la pregunta
+     */
     public void esborrarRespostaEspecific() {
         pregunta = null;
     }

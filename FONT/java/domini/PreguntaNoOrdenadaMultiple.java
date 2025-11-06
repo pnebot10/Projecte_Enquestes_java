@@ -24,11 +24,15 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         this.respostes = new ArrayList<>();
     }
 
+    /**
+     * Esborra totes les respostes associades a aquesta pregunta.
+     * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
+     */
     public void esborrarPregunta() {
         for (RespostaNoOrdenadaMultiple r : respostes) {
             r.esborrarResposta();
-            respostes.remove(r);
         }
+        respostes.clear();
     }
 
     /**

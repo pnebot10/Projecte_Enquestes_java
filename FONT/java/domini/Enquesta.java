@@ -17,7 +17,14 @@ public class Enquesta {
     private ArrayList<Pregunta> preguntes;
 
     //interface kmeans
-
+    /**
+     * Crea i inicialitza l'enquesta amb els paràmetres indicats.
+     * Estableix un identificador únic per a l'enquesta.
+     * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
+     *
+     * @param desc la descripció de l'enquesta.
+     * @param nom  el nom de l'enquesta.
+     */
     public Enquesta(String desc, String nom) {
         this.id = idMax++;
         this.desc = desc;
@@ -25,6 +32,12 @@ public class Enquesta {
         this.preguntes = new ArrayList<>();
         this.rols = new ArrayList<>();
     }
+
+    /**
+     * Creadora per defecte que crea una enquesta sense cap valor associat.
+     * Estableix un identificador únic per a l'enquesta.
+     * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
+     */
     public Enquesta(){
         this.id = idMax++;
         this.desc = "";
@@ -33,6 +46,14 @@ public class Enquesta {
         this.rols = new ArrayList<>();
 
     }
+
+    /**
+     * Crea i inicialitza l'enquesta amb el nom indicat.
+     * Estableix un identificador únic per a l'enquesta.
+     * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
+     *
+     * @param nom  el nom de l'enquesta.
+     */
     public Enquesta(String nom){
         this.id = idMax++;
         this.desc = "";
@@ -40,12 +61,33 @@ public class Enquesta {
         this.preguntes = new ArrayList<>();
         this.rols = new ArrayList<>();
     }
+
+    /**
+     * Retorna l'identificador únic de l'enquesta.
+     *
+     * @param -
+     * @return retorna l'identificador únic de l'enquesta
+     */
     public int getId() {
         return id;
     }
+
+    /**
+     * Retorna la descripció de l'enquesta.
+     *
+     * @param -
+     * @return retorna la descripció de l'enquesta
+     */
     public String getDesc() {
         return desc;
     }
+
+    /**
+     * Retorna el nom de l'enquesta.
+     *
+     * @param -
+     * @return retorna el nom de l'enquesta
+     */
     public String getNom() {
         return nom;
     }
@@ -66,45 +108,108 @@ public class Enquesta {
     }
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
+    /**
+     * Esborra totes les preguntes i rols associats a l'enquesta.
+     * Neteja les llistes de preguntes i rols després d'esborrar-los.
+     */
+    public void eliminarEnquesta(){
+        eliminarPeguntes();
+        eliminarRols();
+    }
+
+    /**
+     * Esborra totes les preguntes associades a l'enquesta i neteja la llista de preguntes.
+     */
     public void eliminarPeguntes(){
         for(Pregunta p: preguntes){
             p.esborrarPregunta();
-            preguntes.remove(p);
         }
+        preguntes.clear();
     }
 
+    /**
+     * Esborra tots els rols associats a l'enquesta i neteja la llista de rols.
+     */
     public void eliminarRols(){
         for(Rol r: rols){
-            r.getUsuari().desassociarRol(r);
-            rols.remove(r);
+            r.esborrarRol();
         }
+        rols.clear();
     }
 
     //SETTERS
+    /**
+     * Estableix la descripció de l'enquesta amb el valor passat per paràmetre.
+     *
+     * @param desc la nova descripció de l'enquesta.
+     */
     public void setDesc(String desc) {
         this.desc = desc;
     }
+
+    /**
+     * Estableix el nom de l'enquesta amb el valor passat per paràmetre.
+     *
+     * @param nom el nou nom de l'enquesta.
+     */
     public void setNom(String nom) {
         this.nom = nom;
     }
+
+    /**
+     * Estableix l'identificador únic de l'enquesta amb el valor passat per paràmetre.
+     *
+     * @param id el nou identificador únic de l'enquesta.
+     */
     public void setId(int id) {
         this.id = id;
     }
+
+    /**
+     * Estableix la llista de preguntes associades a l'enquesta amb la llista passada per paràmetre.
+     *
+     * @param preguntes la nova llista de preguntes associades a l'enquesta.
+     */
     public void setPreguntes(ArrayList<Pregunta> preguntes) {
         this.preguntes = preguntes;
     }
+
+    /**
+     * Estableix la llista de rols associats a l'enquesta amb la llista passada per paràmetre.
+     *
+     * @param rols la nova llista de rols associats a l'enquesta.
+     */
     public void setRols(ArrayList<Rol> rols) {
         this.rols = rols;
     }
 
-    public void addRol(Rol rol) {
-        this.rols.add(rol);
-    }
+    /**
+     * Afegeix el rol passat per paràmetre a l'enquesta actual.
+     * @param rol El rol que es vol afegir a l'enquesta.
+     */
+    public void addRol(Rol rol) { this.rols.add(rol);}
+
+    /**
+     * Desassocia el rol passat per paràmetre de l'enquesta actual.
+     * @param rol El rol que es vol desassociar de l'enquesta.
+     */
+    public void desassociarRol(Rol rol) { this.rols.remove(rol); }
 
     //GETTERS
+    /**
+     * Retorna la llista de preguntes associades a l'enquesta.
+     *
+     * @return la llista de preguntes associades a l'enquesta.
+     */
     public ArrayList<Pregunta> getPreguntes() {
         return preguntes;
     }
+
+    /**
+     * Retorna la llista de rols associats a l'enquesta.
+     *
+     * @return la llista de rols associats a l'enquesta.
+     */
     public  ArrayList<Rol> getRols() {
         return rols;
     }

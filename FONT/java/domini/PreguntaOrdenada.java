@@ -41,11 +41,15 @@ public class PreguntaOrdenada extends Pregunta {
         this.respostesOrdenades = new ArrayList<>();
     }
 
+    /**
+     * Esborra totes les respostes associades a aquesta pregunta.
+     * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
+     */
     public void esborrarPregunta() {
         for (RespostaOrdenada r : respostesOrdenades) {
             r.esborrarResposta();
-            respostesOrdenades.remove(r);
         }
+        respostesOrdenades.clear();
     }
 
     /**

@@ -26,12 +26,15 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         super(pregunta, obligatori, enquesta, op);
         this.respostesUnica = new ArrayList<>();
     }
-
+    /**
+     * Esborra totes les respostes associades a aquesta pregunta.
+     * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
+     */
     public void esborrarPregunta() {
         for (RespostaNoOrdenadaUnica r : respostesUnica) {
             r.esborrarResposta();
-            respostesUnica.remove(r);
         }
+        respostesUnica.clear();
     }
 
     /**

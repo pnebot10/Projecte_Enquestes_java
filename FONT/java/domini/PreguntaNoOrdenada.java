@@ -13,6 +13,11 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
         super(pregunta, obligatori, enquesta);
         this.opcions = op;
     }
+
+    /**
+     * Esborra totes les respostes associades a aquesta pregunta.
+     * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
+     */
     public abstract void esborrarPregunta();
 
     public ArrayList<String> getOpcions() {

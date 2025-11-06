@@ -36,4 +36,15 @@ public class Rol {
     public void setEnquesta(Enquesta enquesta) {
         this.enquesta = enquesta;
     }
+
+    /**
+     * Esborra el rol actual, desassociant-lo tant de l'usuari com de l'enquesta
+     * als quals estava vinculat.
+     */
+    public void esborrarRol(){
+        usuari.desassociarRol(this);
+        enquesta.desassociarRol(this);
+        this.usuari = null;
+        this.enquesta = null;
+    }
 }
