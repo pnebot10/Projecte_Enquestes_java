@@ -1,13 +1,18 @@
 package domini;
 import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Vector;
 
 public class PreguntaNumeric extends Pregunta {
 
     //pq puguem posar al principi aquestes variables a null ha de ser Double i no double
     Double vMax;
     Double vMin;
+    private ArrayList<RespostaNumeric> respostesNumeric;
+
+    public PreguntaNumeric() {
+        this.vMax = null;
+        this.vMin = null;
+        this.respostesNumeric = new ArrayList<>();
+    }
 
     /**
      * Constructor de la classe PreguntaNumeric amb els atributs pregunta, obligatori i enquesta
@@ -20,6 +25,23 @@ public class PreguntaNumeric extends Pregunta {
         super(pregunta, obligatori,enquesta);//constructor classe Pregunta
         this.vMax = null;
         this.vMin = null;
+        this.respostesNumeric = new ArrayList<>();
+    }
+
+    public Double getvMax() {
+        return vMax;
+    }
+
+    public Double getvMin() {
+        return vMin;
+    }
+
+    public void setvMax(Double vMax) {
+        if (this.vMax == null || vMax > this.vMax) this.vMax = vMax;
+    }
+
+    public void setvMin(Double vMin) {
+        if (this.vMin == null || vMin < this.vMin) this.vMin = vMin;
     }
 
     /**
@@ -36,9 +58,11 @@ public class PreguntaNumeric extends Pregunta {
     public double distance(Resposta<?> rUser1, Resposta<?> rUser2) {
         //Mirem condicions inicials, tot i que no haurien de passar
         //Primer, evitem dividir per zero. Despres mirem si alguna de les respostes es null, llavors si les dues son null tornem 0, si nomes una es null tornem 1.
-        if (vMax.equals(vMin)) return 0.0;
+        if (vMax == null || vMin == null) return 0.0;   //alguna cosa ha sortit malament o no hi ha respostes
         else if (rUser1 == null && rUser2 == null) return 0;
         else if (rUser1==null || rUser2==null) return 1;
+
+        //SI VMAX < VMIN ES QUE ALGUNA COSA HA ANAT MALAMENT exc
 
         RespostaNumeric r1 = (RespostaNumeric) rUser1;
         RespostaNumeric r2 = (RespostaNumeric) rUser2;
@@ -48,7 +72,8 @@ public class PreguntaNumeric extends Pregunta {
         if (x1 == null && x2 == null) return 0;
         else if (x1==null || x2==null) return 1;
 
-        return Math.abs(x1-x2) / (vMax - vMin);
+        if (vMax.equals(vMin)) return 0.0;
+        return Math.abs(x1-x2) /  (vMax - vMin);
     }
 
     /**
@@ -64,6 +89,7 @@ public class PreguntaNumeric extends Pregunta {
         RespostaNumeric result = new RespostaNumeric();
         double N = respostes.size();
 
+        //SI VMAX < VMIN ES QUE ALGUNA COSA HA ANAT MALAMENT exc
 
         double suma = 0;
         for (Resposta<?> r : respostes) {
@@ -82,6 +108,23 @@ public class PreguntaNumeric extends Pregunta {
 
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         Double respostadouble = Double.valueOf(String.valueOf(resp));
+        setvMax(respostadouble);
+        setvMin(respostadouble);
         return new RespostaNumeric(respostadouble, this, u);
+    }
+
+    @Override
+    public void associarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNumeric) respostesNumeric.add((RespostaNumeric) r);
+    }
+
+    @Override
+    public ArrayList<Resposta<?>> getRespostes() {
+        return new ArrayList<Resposta<?>>(respostesNumeric);
+    }
+
+    @Override
+    public void desassociarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNumeric) respostesNumeric.remove((RespostaNumeric) r);
     }
 }

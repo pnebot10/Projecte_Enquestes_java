@@ -14,15 +14,13 @@ package domini;
 public abstract class Resposta<T> {
 
     //Primary key && Navigability
-    private Pregunta pregunta;
     private Usuari usuari;
 
 
     //Creadores
     Resposta() {}
 
-    Resposta(Pregunta pregunta, Usuari usuari) {
-        this.pregunta = pregunta;
+    Resposta(Usuari usuari) {
         this.usuari = usuari;
     }
 
@@ -31,18 +29,13 @@ public abstract class Resposta<T> {
 
     public abstract void setAnswer(T answer);
 
-    public Pregunta getPregunta() {
-        return pregunta;
-    }
+    // Cada subclasse implementa com emmagatzema i retorna la seva Pregunta específica
+    public abstract Pregunta getPregunta();
 
     public Usuari getUsuari() {
         return usuari;
     }
 
-
-    public void setPregunta(Pregunta pregunta) {
-        this.pregunta = pregunta;
-    }
 
     public void setUsuari(Usuari usuari) {
         this.usuari = usuari;

@@ -7,11 +7,13 @@ public class PreguntaOrdenada extends Pregunta {
 
     //Opcions disponibles per a la pregunta ordenada
     private ArrayList<String> opcions;
+    // Llista tipada de respostes ordenades
+    private ArrayList<RespostaOrdenada> respostesOrdenades;
 
     /**
      * Constructor per defecte
      */
-    public PreguntaOrdenada() {}
+    public PreguntaOrdenada() { this.respostesOrdenades = new ArrayList<>(); }
 
     /**
      * Constructor amb parametres
@@ -23,6 +25,7 @@ public class PreguntaOrdenada extends Pregunta {
     public PreguntaOrdenada(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta);
         this.opcions = op;
+        this.respostesOrdenades = new ArrayList<>();
     }
 
     /**
@@ -35,6 +38,7 @@ public class PreguntaOrdenada extends Pregunta {
     public PreguntaOrdenada(ArrayList<String> opcions, String pregunta, boolean obligatori, Enquesta enquesta) {
         super(pregunta, obligatori, enquesta);
         this.opcions = opcions;
+        this.respostesOrdenades = new ArrayList<>();
     }
 
 
@@ -96,6 +100,7 @@ public class PreguntaOrdenada extends Pregunta {
      * @return Resposta ordenada que representa el centroid de les respostes donades
      * El centroid es calcula trobant la resposta que es repeteix mes vegades (moda).
      */
+    @Override
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         //Guardem comptadors per saber la moda
         ArrayList<Integer> res = new ArrayList<>();
@@ -109,6 +114,7 @@ public class PreguntaOrdenada extends Pregunta {
         //Com sabem que son enters ho podem fer aixi.
         for (Resposta<?> resposta : respostes) {
             RespostaOrdenada r1 = (RespostaOrdenada) resposta;
+            if (r1.getAnswer() == null) continue;
             res.set(r1.getAnswer(), res.get(r1.getAnswer()) + 1);
         }
 
@@ -126,13 +132,33 @@ public class PreguntaOrdenada extends Pregunta {
 
         RespostaOrdenada r1 = new RespostaOrdenada();
         r1.setAnswer(idx);
-        if (idx == -1) r1.setAnswer(null);
+        //AQUI HI HA UN PROBLEMA SI NO HI HA RESPOSTES, CREC
+        if (idx == -1) r1.setAnswer(0);
         return r1;
     }
 
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
         return new RespostaOrdenada(respostaint, this, u);
+    }
+
+    // Implementació dels mètodes abstractes per gestionar la llista tipada de respostes
+    @Override
+    public void associarResposta(Resposta<?> r) {
+        if (r instanceof RespostaOrdenada) {
+            RespostaOrdenada ro = (RespostaOrdenada) r;
+            respostesOrdenades.add(ro);
+        }
+    }
+
+    @Override
+    public ArrayList<Resposta<?>> getRespostes() {
+        return new ArrayList<Resposta<?>>(respostesOrdenades);
+    }
+
+    @Override
+    public void desassociarResposta(Resposta<?> r) {
+        if (r instanceof RespostaOrdenada) respostesOrdenades.remove((RespostaOrdenada) r);
     }
 
 }

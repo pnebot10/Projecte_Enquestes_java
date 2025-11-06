@@ -13,7 +13,7 @@ public abstract class Pregunta {
     private int idPregunta;
     private String question;
     private boolean obligatori;
-    private ArrayList<Resposta<?>> respostes;
+    // Ara la llista de respostes serà mantenida per les subclasses específiques
 
     //UNA PREGUNTA NO HAURIA DE TENIR L'ATRIBUT D'ENQUESTA, NOMES LA SEVA CLAU PRIMARIA ¿?
     private Enquesta  enquesta;
@@ -25,7 +25,6 @@ public abstract class Pregunta {
         this.question = question;
         this.obligatori = obligatori;
         this.idPregunta = idMax++;
-        this.respostes = new ArrayList<>();
         associarEnquesta(enq);
     }
 
@@ -39,9 +38,8 @@ public abstract class Pregunta {
     }
 
     //Associar
-    public void associarResposta(Resposta<?> r) {
-        respostes.add(r);
-    }
+    // Les subclasses han d'implementar com s'associen les respostes (llistes tipades)
+    public abstract void associarResposta(Resposta<?> r);
 
     public void associarEnquesta(Enquesta enquesta) { this.enquesta = enquesta; }
 
@@ -58,10 +56,8 @@ public abstract class Pregunta {
         return idPregunta;
     }
 
-    // Nuevo getter para las respuestas
-    public ArrayList<Resposta<?>> getRespostes() {
-        return respostes;
-    }
+    // Les subclasses han d'implementar aquest getter
+    public abstract ArrayList<Resposta<?>> getRespostes();
 
     //Esborrar
     public void esborrarPregunta() {
@@ -73,9 +69,7 @@ public abstract class Pregunta {
 
     public abstract Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes);
 
-    public void desassociarResposta(Resposta<?> r){
-        respostes.remove(r);
-    }
+    public abstract void desassociarResposta(Resposta<?> r);
 
     public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
 

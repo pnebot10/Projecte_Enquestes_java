@@ -218,7 +218,7 @@ public class CtrlDomini {
 
 
     //RESPOSTA
-
+/*
     public void respondreEnquesta() {
         //comprovar que l'usuari actual tingui permis per respondre l'enquesta
         boolean tepermis = false;
@@ -266,7 +266,7 @@ public class CtrlDomini {
         }
 
     }
-
+    */
     public void modificarResposta(Resposta<?> novaResposta/*, ArrayList<String> novaRespostaData*/) {
         // Part de persistència modificar en el document
 

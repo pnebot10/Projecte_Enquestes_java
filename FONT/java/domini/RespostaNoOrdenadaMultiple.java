@@ -8,14 +8,16 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
 
     //ANSWER GUARDA LES RESPOSTES, NO EL INDEX DE LES RESPOSTES
     private ArrayList<String> answer;
+    private PreguntaNoOrdenadaMultiple pregunta;
 
     public RespostaNoOrdenadaMultiple() {
         answer = null;
     }
 
-    public RespostaNoOrdenadaMultiple(ArrayList<String> answers, Pregunta pregunta, Usuari usuari) {
-        super(pregunta, usuari);
+    public RespostaNoOrdenadaMultiple(ArrayList<String> answers, PreguntaNoOrdenadaMultiple pregunta, Usuari usuari) {
+        super(usuari);
         this.answer = answers;
+        this.pregunta = pregunta;
     }
 
     public ArrayList<String> getAnswer() {
@@ -26,5 +28,9 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
         this.answer = answer;
     }
 
+    @Override
+    public Pregunta getPregunta() { return pregunta; }
+
+    public PreguntaNoOrdenadaMultiple getPreguntaNoOrdenadaMultiple() { return pregunta; }
 
 }

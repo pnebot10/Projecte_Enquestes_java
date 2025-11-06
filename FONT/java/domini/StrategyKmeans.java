@@ -104,12 +104,7 @@ public class StrategyKmeans implements IntClustering {
             }
         }
 
-        int nRows = respostes.size();
-
-
-        //OPCIONS QUE S'HAVIEN PENSAT, ARRAYLIST<ARRAYLIST>, MAPA<ARRAYLIST>, MAPA<MAPA>, SET<ARRAYLIST>...
         //Loop per totes les preguntes
-
         for (int i = 0; i < nCols; i++) {
             Pregunta p_i = this.preguntes.get(i);
             //Per cada pregunta rebem les respostes, NOMES aquelles que no son null
@@ -117,7 +112,6 @@ public class StrategyKmeans implements IntClustering {
                 //Agafem l'array de les respostes i en canviem
                 ArrayList<Resposta<?>> rAux = respostes.get(r.getUsuari());
                 rAux.set(i, r);
-
                 //no es necessari al utilitzar punters.
                 //respostes.put(r.getUsuari(), rAux);
             }

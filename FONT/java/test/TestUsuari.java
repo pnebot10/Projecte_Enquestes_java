@@ -5,6 +5,11 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 import domini.Usuari;
 
+/**
+ * No esta implementat el test
+ * Falta fer-ho be
+ */
+
 
 public class TestUsuari {
 

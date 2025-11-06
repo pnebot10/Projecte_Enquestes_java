@@ -2,9 +2,12 @@ package domini;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Vector;
 
 public class PreguntaText extends Pregunta {
+
+    private ArrayList<RespostaText> respostesText;
+
+    public PreguntaText() {}
 
     /** Constructor de la classe PreguntaText.
      * @param pregunta El text de la pregunta.
@@ -13,6 +16,7 @@ public class PreguntaText extends Pregunta {
      */
     public PreguntaText(String pregunta, boolean obligatori, Enquesta enquesta) {
         super(pregunta, obligatori, enquesta); //constructor classe Pregunta
+        this.respostesText = new ArrayList<>();
     }
 
     /**
@@ -99,12 +103,28 @@ public class PreguntaText extends Pregunta {
         String centroidText = String.join(" ", centroidWords);
         RespostaText r = new RespostaText();
         r.setAnswer(centroidText);
+
         return r;
     }
 
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         String respostaText = String.valueOf(resp);
         return new RespostaText(respostaText, this, u);
+    }
+
+    @Override
+    public void associarResposta(Resposta<?> r) {
+        if (r instanceof RespostaText) respostesText.add((RespostaText) r);
+    }
+
+    @Override
+    public ArrayList<Resposta<?>> getRespostes() {
+        return new ArrayList<Resposta<?>>(respostesText);
+    }
+
+    @Override
+    public void desassociarResposta(Resposta<?> r) {
+        if (r instanceof RespostaText) respostesText.remove((RespostaText) r);
     }
 
 }

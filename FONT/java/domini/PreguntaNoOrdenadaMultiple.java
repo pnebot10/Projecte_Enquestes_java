@@ -4,10 +4,14 @@ import java.util.*;
 
 public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
+    private ArrayList<RespostaNoOrdenadaMultiple> respostesMultiple;
+
     /**
      * Constructor per defecte.
      */
-    public PreguntaNoOrdenadaMultiple () {}
+    public PreguntaNoOrdenadaMultiple () {
+        this.respostesMultiple = new ArrayList<>();
+    }
 
     /**
      * Constructor amb paràmetres.
@@ -18,6 +22,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      */
     public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta, op);
+        this.respostesMultiple = new ArrayList<>();
     }
 
     /**
@@ -35,6 +40,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) rUser1;
         RespostaNoOrdenadaMultiple r2 = (RespostaNoOrdenadaMultiple) rUser2;
 
+        if (r1.getAnswer() == null && r2.getAnswer() == null) return 0.0;
+        else if (r1.getAnswer() == null || r2.getAnswer() == null) return 1.0;
 
         // Convertir a sets de strings
         Set<String> s1 = new HashSet<> (r1.getAnswer());
@@ -62,7 +69,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
         for (Resposta<?> resposta : respostes) {
-            RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) resposta.getAnswer();
+            RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) resposta;
+            if (r1.getAnswer() == null) continue;
             for (String s : r1.getAnswer()) {
                 res.put(s, res.getOrDefault(s, 0) + 1);
             }
@@ -91,5 +99,19 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         return new RespostaNoOrdenadaMultiple(respostes, this, u);
     }
 
-}
+    @Override
+    public void associarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNoOrdenadaMultiple) respostesMultiple.add((RespostaNoOrdenadaMultiple) r);
+    }
 
+    @Override
+    public ArrayList<Resposta<?>> getRespostes() {
+        return new ArrayList<Resposta<?>>(respostesMultiple);
+    }
+
+    @Override
+    public void desassociarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNoOrdenadaMultiple) respostesMultiple.remove((RespostaNoOrdenadaMultiple) r);
+    }
+
+}

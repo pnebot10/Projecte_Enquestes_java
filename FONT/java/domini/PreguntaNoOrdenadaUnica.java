@@ -6,10 +6,14 @@ import java.util.Map;
 
 public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
+    private ArrayList<RespostaNoOrdenadaUnica> respostesUnica;
+
     /**
      * Constructor per defecte.
      */
-    public PreguntaNoOrdenadaUnica () {}
+    public PreguntaNoOrdenadaUnica () {
+        this.respostesUnica = new ArrayList<>();
+    }
 
     /**
      * Constructor amb paràmetres.
@@ -20,6 +24,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
      */
     public PreguntaNoOrdenadaUnica(String pregunta, boolean obligatori, Enquesta enquesta, ArrayList<String> op) {
         super(pregunta, obligatori, enquesta, op);
+        this.respostesUnica = new ArrayList<>();
     }
 
     /**
@@ -33,6 +38,8 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         else if (rUser1 == null || rUser2 == null) return 1.0;
         RespostaNoOrdenadaUnica r1 = (RespostaNoOrdenadaUnica) rUser1;
         RespostaNoOrdenadaUnica r2 = (RespostaNoOrdenadaUnica) rUser2;
+        if (r1.getAnswer() == null && r2.getAnswer() == null) return 0.0;
+        else if (r1.getAnswer() == null || r2.getAnswer() == null) return 1.0;
 
         if (r1.getAnswer().equals(r2.getAnswer())) return 0;
         return 1;
@@ -47,6 +54,8 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         //Guardem comptadors per saber la moda
         Map<String, Integer> res = new HashMap<>();
+        RespostaNoOrdenadaUnica res1 = new RespostaNoOrdenadaUnica();
+        res1.setAnswer("");
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
         for (Resposta<?> resposta : respostes) {
@@ -55,7 +64,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         }
 
         //Recorrem les respostes per a saber quin es el que mes es repeteix
-
+        if (respostes.isEmpty()) return res1;
         //Treiem el
         int max = -1;
         String valMax = ((RespostaNoOrdenadaUnica) respostes.getFirst()).getAnswer();
@@ -65,7 +74,6 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
                 valMax = r.getKey();
             }
         }
-        RespostaNoOrdenadaUnica res1 = new RespostaNoOrdenadaUnica();
         res1.setAnswer(valMax);
         return res1;
     }
@@ -73,6 +81,21 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         String respostaText = String.valueOf(resp);
         return new RespostaNoOrdenadaUnica(respostaText, this, u);
+    }
+
+    @Override
+    public void associarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNoOrdenadaUnica) respostesUnica.add((RespostaNoOrdenadaUnica) r);
+    }
+
+    @Override
+    public ArrayList<Resposta<?>> getRespostes() {
+        return new ArrayList<>(respostesUnica);
+    }
+
+    @Override
+    public void desassociarResposta(Resposta<?> r) {
+        if (r instanceof RespostaNoOrdenadaUnica) respostesUnica.remove((RespostaNoOrdenadaUnica) r);
     }
 
 }
