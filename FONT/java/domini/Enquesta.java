@@ -68,16 +68,15 @@ public class Enquesta {
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
     public void eliminarPeguntes(){
         for(Pregunta p: preguntes){
-            for(Resposta<?> r : p.getRespostes()){ //ja impl oriol
-                r.getUsuari().desassociarResposta(r);
-            }
             p.esborrarPregunta();
+            preguntes.remove(p);
         }
     }
 
     public void eliminarRols(){
         for(Rol r: rols){
             r.getUsuari().desassociarRol(r);
+            rols.remove(r);
         }
     }
 

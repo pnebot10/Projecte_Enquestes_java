@@ -13,6 +13,7 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
         super(pregunta, obligatori, enquesta);
         this.opcions = op;
     }
+    public abstract void esborrarPregunta();
 
     public ArrayList<String> getOpcions() {
         return opcions;

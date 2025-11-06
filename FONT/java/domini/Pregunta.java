@@ -16,7 +16,7 @@ public abstract class Pregunta {
     // Ara la llista de respostes serà mantenida per les subclasses específiques
 
     //UNA PREGUNTA NO HAURIA DE TENIR L'ATRIBUT D'ENQUESTA, NOMES LA SEVA CLAU PRIMARIA ¿?
-    private Enquesta  enquesta;
+    //private Enquesta  enquesta;
 
     public Pregunta(){}
 
@@ -25,7 +25,7 @@ public abstract class Pregunta {
         this.question = question;
         this.obligatori = obligatori;
         this.idPregunta = idMax++;
-        associarEnquesta(enq);
+        //associarEnquesta(enq);
     }
 
     //Setter
@@ -41,7 +41,7 @@ public abstract class Pregunta {
     // Les subclasses han d'implementar com s'associen les respostes (llistes tipades)
     public abstract void associarResposta(Resposta<?> r);
 
-    public void associarEnquesta(Enquesta enquesta) { this.enquesta = enquesta; }
+    //public void associarEnquesta(Enquesta enquesta) { this.enquesta = enquesta; }
 
     //Getters
     public boolean getObligatori() {
@@ -60,9 +60,7 @@ public abstract class Pregunta {
     public abstract ArrayList<Resposta<?>> getRespostes();
 
     //Esborrar
-    public void esborrarPregunta() {
-        //PREGUNTAR falta acabar
-    }
+    public abstract void esborrarPregunta();
 
     //PRE: Les respostes no son nulles
     public abstract double distance(Resposta<?> r1, Resposta<?> r2);
