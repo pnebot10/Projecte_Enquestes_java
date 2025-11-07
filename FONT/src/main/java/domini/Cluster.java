@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 public class Cluster {
 
+    private Usuari representant;
+
     //Un centroide es la llista de respostes que representa el centre del cluster
     private ArrayList<Resposta<?>> centroid;
 
@@ -35,6 +37,10 @@ public class Cluster {
 
     public ArrayList<Resposta<?>> getCentroid() {
         return centroid;
+    }
+
+    public void setRepresentant(Usuari representant) {
+        this.representant = representant;
     }
 
 }

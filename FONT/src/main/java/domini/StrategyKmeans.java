@@ -136,7 +136,14 @@ public class StrategyKmeans implements IntClustering {
             //Actualitza els centroids
             centroids = nousCentroids;
         }
+        calculaRepresentantsClusters(clusters, respostes);
         return clusters;
+    }
+
+    public double avaluaQualitatCluster(List<Cluster> clusters, ArrayList<Pregunta> preguntes) {
+        //inicialitzem les respostes dels usuaris
+        Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
+        return silhouette(clusters, respostes);
     }
 
     /**
@@ -150,7 +157,7 @@ public class StrategyKmeans implements IntClustering {
      * Un valor proper a 0 indica que els individus estan a la mateixa distància dels seus propis clústers i dels altres clústers.
      * Un valor negatiu indica que els individus podrien estar millor agrupats en un altre clúster.
      */
-    private double  avaluaQualitatCluster(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+    private double  silhouette(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         double s = 0;
         int nIndividus = 0;
         for (Cluster c : clusters) {
@@ -204,7 +211,7 @@ public class StrategyKmeans implements IntClustering {
         double maxS = Double.MIN_VALUE;
         int k = 2;
         for (int i = 2; i < Math.min(respostes.size(), 10); i++) {
-            double aux = avaluaQualitatCluster(kmeansStrat(preguntes, respostes, i), respostes);
+            double aux = silhouette(kmeansStrat(preguntes, respostes, i), respostes);
             if (aux > maxS) {
                 maxS = aux;
                 k = i;
@@ -355,5 +362,21 @@ public class StrategyKmeans implements IntClustering {
         return clusters;
     }
 
+    public void calculaRepresentantsClusters(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+        for (Cluster c : clusters) {
+            double minDistancia = Double.MAX_VALUE;
+            Usuari representant = null;
 
+            for (int i = 0; i < c.getMembres().size(); ++i) {
+                Usuari u = c.getMembres().get(i);
+                double dist = distancia.calcularDistancia(respostes.get(u), c.getCentroid());
+                if (dist < minDistancia) {
+                    minDistancia = dist;
+                    representant = u;
+                }
+            }
+
+            c.setRepresentant(representant);
+        }
+    }
 }

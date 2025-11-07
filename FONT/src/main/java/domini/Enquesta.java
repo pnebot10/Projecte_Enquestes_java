@@ -14,6 +14,7 @@ public class Enquesta {
 
     private ArrayList<Rol> rols;
     private ArrayList<Pregunta> preguntes;
+    private AnalisiEnquesta analisiEnquesta;
 
     //interface kmeans
     /**
