@@ -148,9 +148,6 @@ public class Enquesta {
         if(!preguntes.contains(p)){
             // EXC La pregunta no està associada a l'enquesta}
         }
-        if(preguntes.size() == 1){
-            // EXC L'enquesta només té una pregunta
-        }
         p.esborrarPregunta();
         preguntes.remove(p);
     }

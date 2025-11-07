@@ -21,7 +21,6 @@ public class TestEnquesta {
     private PreguntaText prT;
 
 
-
     @Before
     public void setup() {
         //resetIdMax(); no se si es necessari
@@ -88,6 +87,13 @@ public class TestEnquesta {
         assertFalse(enquesta.getPreguntes().contains(prNOm));
         assertFalse(enquesta.getPreguntes().contains(prNOu));
         assertFalse(enquesta.getPreguntes().contains(prN));
+        //ACABAR DE FER AIXO QUAN FEM EXCEPCIONS
+        /*
+        try {
+            enquesta.eliminarPregunta(prNOm);
+            enquesta.eliminarPregunta(null); // Prova d'eliminar una pregunta null
+        }catch(Exception e) { }
+        */
 
     }
 

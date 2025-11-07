@@ -34,11 +34,15 @@ public class DriverDomini {
                         break;
                     case 1:
                         //crear usuari
+                        System.out.println("Creant nou usuari...");
+                        System.out.println("---------------------------");
                         Pair<String, String> c = d.introduirCredencials();
                         ctrlDomini.crearUsuari(c.getFirst(), c.getSecond());
                         //TRACTAR EXCEPCIONS AQUI
                     case 2:
                         //iniciar sessio
+                        System.out.println("Iniciant sessió...");
+                        System.out.println("---------------------------");
                         Pair<String, String> credencials = d.introduirCredencials();
                         ctrlDomini.iniciarSessio(credencials.getFirst(), credencials.getSecond());
                         //TRACTAR EXCEPCIONS AQUI
@@ -68,6 +72,18 @@ public class DriverDomini {
                         break;
                     case 3:
                         //crear enquesta plantilla
+                        break;
+                    case 4:
+                        //gestionar enquestes
+                        break;
+                    case 5:
+                        //gestionar respostes
+                        break;
+                    case 6:
+                        //respondre enquesta
+                        break;
+                    case 7:
+                        //analitzar enquestes
                         break;
                 }
             }
@@ -100,7 +116,20 @@ public class DriverDomini {
     }
 
     private int funcionalitatsSistema() {
-        return 0;
+        System.out.println("Tria una opció:");
+        System.out.println("1. Tancar sessió");
+        System.out.println("2. Crear enquesta nova");
+        System.out.println("3. Crear enquesta plantilla");
+        System.out.println("4. Gestionar enquestes");
+        System.out.println("5. Gestionar respostes");
+        System.out.println("6. Respondre enquesta");
+        System.out.println("7. Analitzar enquestes");
+        String line = s.nextLine();
+        try {
+            return Integer.parseInt(line.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
 
