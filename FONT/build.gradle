@@ -3,7 +3,7 @@ plugins {
     id 'application'
 }
 
-group = 'domini.Main'
+group = 'edu.upc.prop.clusterxx'
 version = '1.0-SNAPSHOT'
 
 ext {
