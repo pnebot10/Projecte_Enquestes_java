@@ -72,6 +72,29 @@ public class Usuari {
         this.rols.add(rol);
     }
 
+    public ArrayList<String> getEnquestesCreador(){
+        ArrayList<String> enquestesCreador = new ArrayList<>();
+        for(Rol r : rols){
+            if(r.gettRol() == tipusRol.CREADOR){
+                enquestesCreador.add(r.getEnquesta().idToString());
+            }
+        }
+        if(enquestesCreador.isEmpty()){
+            //no pot eliminar cap enquesta
+        }
+        return enquestesCreador;
+    }
+
+    public Rol getRolEnquesta(String idNom){
+        for(Rol r : rols){
+            if((r.getEnquesta().idToString()).equals(idNom)){
+                return r;
+            }
+        }
+        return new Rol(); //CANVIAR
+        //Excepcio no exixteix el rol de creador
+    }
+
     //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
     //ella qui cridi al desassociar de l'usuari.
 

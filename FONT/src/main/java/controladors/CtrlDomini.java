@@ -118,22 +118,12 @@ public class CtrlDomini {
      * Aquest mètode comprova la propietat de l'enquesta abans de procedir a l'esborrat.
      * Si l'usuari no és el creador, es llença una excepció.
      */
-    public void esborrarEnquesta() {
+    public void esborrarEnquesta(String idNom) {
         //comprovar si l'usuari actual es el creador de l'enquesta
-        String creador = enquestaActual.getCreador();
-        if(creador.equals(usuariActual.getUsername())) {
-            //esborrar capa persistencia
-            enquestaActual.eliminarEnquesta();
-
-            enquestaController.esborrarEnquesta(enquestaActual.getId());
-            enquestaActual = null; //hem esborrat l'enquesta actual
-
-
-        } else if(creador == null){
-            //throw  enquesta no té creador
-        }else{
-            //throw new IllegalArgumentException("Només el creador de l'enquesta pot esborrar-la");
-        }
+        enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
+        enquestaActual.eliminarEnquesta();
+        enquestaController.esborrarEnquesta(enquestaActual.getId());
+        enquestaActual = null; //hem esborrat l'enquesta actual
     }
     /**
      *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
@@ -171,7 +161,16 @@ public class CtrlDomini {
         }
     }
 
+    public ArrayList<String> getEnquestesCreador(){
+        return usuariActual.getEnquestesCreador();
+    }
 
+    public void importarEnquesta(String infoEnquesta){
+        String[] parts = infoEnquesta.split("/_/");
+        crearEnquestaBuida(parts[0],parts[1]);//part0 = titol part1 = descripcio
+        //en teoria aqui ja tinc la enquesta acual creada i ara em falta afegir i crear preguntes.
+        //EM FALTA ACABAR JANA
+    }
 
 
     //PREGUNTA
@@ -256,7 +255,7 @@ public class CtrlDomini {
         }
 
     }
-
+/*
     public void modificarResposta(Resposta<?> novaResposta/, ArrayList<String> novaRespostaData/) {
         // Part de persistència modificar en el document
 
@@ -270,7 +269,7 @@ public class CtrlDomini {
             //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
         }
 
-    }
+    }*/
 
 
     //ANALISI D'ENQUESTA

@@ -239,5 +239,9 @@ public class Enquesta {
         return rols;
     }
 
+    public String idToString(){
+        return id+"."+nom;
+    }
+
 
 }

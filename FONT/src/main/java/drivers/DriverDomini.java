@@ -1,7 +1,14 @@
 package drivers;
 import controladors.*;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.*;
 import domini.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 /**
  * Aquest Driver serveix per poder provar el sistema general utilitzant la terminal,
@@ -74,24 +81,71 @@ public class DriverDomini {
                         //crear enquesta plantilla
                         break;
                     case 4:
-                        //gestionar enquestes
+                        //esborrar enquesta
+                        System.out.println("Selecciona el número de l'enquesta que vols borrar:");
+                        //id.nom
+                        ArrayList<String> e = ctrlDomini.getEnquestesCreador();
+                        if(e.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
+                            }
+                        for(String e1 : e) {
+                            System.out.println(e1);
+                        }
+                        Scanner sc1 = new Scanner(System.in);
+                        String num_enquesta = sc1.nextLine();
+                        for(String e1 : e) {
+                            if(e1.startsWith(num_enquesta)){
+                                ctrlDomini.esborrarEnquesta(e1);
+                                break;
+                            }
+                        }
                         break;
                     case 5:
-                        //gestionar respostes
+                        //importar enquesta
+                        StringBuilder contingut = new StringBuilder();
+                        String rutaFitxer = "src/dades.txt"; //CANVIAR LA RUTA AL FITXER QUE VULGUEM
+                        try (BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
+                            String linia;
+                            while ((linia = br.readLine()) != null) {
+                                contingut.append(linia).append("\n");
+                            }
+                        } catch (IOException ex) {
+                            System.out.println("Error en llegir el fitxer: " + ex.getMessage());
+                        }
+                        String infoEnquesta = contingut.toString();
+
+                        //stringToEnquesta a enquesta
+                        ctrlDomini.importarEnquesta(infoEnquesta);
+
+
                         break;
                     case 6:
-                        //respondre enquesta
+                        //exportar enquesta
                         break;
                     case 7:
+                        //modificar enquesta
+                        break;
+                    case 8:
+                        //esborrar resposta
+                        break;
+                    case 9:
+                        //importar resposta
+                        break;
+                    case 10:
+                        //exportar resposta
+                        break;
+                    case 11:
+                        //modificar resposta
+                        break;
+                    case 12:
+                        //respondre enquesta
+                        ctrlDomini.respondreEnquesta();
+                        break;
+                    case 13:
                         //analitzar enquestes
                         break;
                 }
             }
-
         }
-
-
-
     }
 
     private int paginaInicial() {
@@ -120,10 +174,16 @@ public class DriverDomini {
         System.out.println("1. Tancar sessió");
         System.out.println("2. Crear enquesta nova");
         System.out.println("3. Crear enquesta plantilla");
-        System.out.println("4. Gestionar enquestes");
-        System.out.println("5. Gestionar respostes");
-        System.out.println("6. Respondre enquesta");
-        System.out.println("7. Analitzar enquestes");
+        System.out.println("4. Esborrar enquesta");
+        System.out.println("5. Importar enquesta");
+        System.out.println("6. Exportar enquesta");
+        System.out.println("7. Modificar enquesta");
+        System.out.println("8. Esborrar resposta");
+        System.out.println("9. Importar resposta");
+        System.out.println("10. Exportar resposta");
+        System.out.println("11. Modificar resposta");
+        System.out.println("12. Respondre enquesta");
+        System.out.println("13. Analitzar enquesta");
         String line = s.nextLine();
         try {
             return Integer.parseInt(line.trim());
