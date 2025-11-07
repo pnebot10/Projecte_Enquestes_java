@@ -80,6 +80,10 @@ public class CtrlDomini {
         }
     }
 
+    public void tancarSessio() {
+        usuariActual = null;
+    }
+
     //ENQUESTA
 
     public void crearEnquesta(String titol,String desc) {
