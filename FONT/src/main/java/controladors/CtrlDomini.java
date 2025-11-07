@@ -154,7 +154,8 @@ public class CtrlDomini {
         }
 
         //ara que sabem que l'usuari pot fer l'accio, deleguem al usuari
-        for (Pregunta p : enquestaActual.getPreguntes()) {
+        ArrayList<Pregunta> preguntas = enquestaActual.getPreguntes();
+        for (Pregunta p : preguntas) {
             //obtenim l'entraada de l'usuari
             Object resp = ctrlPersistencia.obtenirResposta();
             //si la resposta es obligatoria i buida, error
