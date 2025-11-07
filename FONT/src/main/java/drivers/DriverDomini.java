@@ -17,6 +17,7 @@ public class DriverDomini {
 
 
     public static void main(String[] args) {
+        DriverDomini d = new DriverDomini();
         boolean sortir = false;
         boolean sessioIniciada = false;
         int estat = 0;
@@ -25,7 +26,7 @@ public class DriverDomini {
 
         while (!sortir) {
             while(!sessioIniciada && !sortir) {
-                switch (paginaInicial()) {
+                switch (d.paginaInicial()) {
                     case 0:
                         //sortir
                         sortir = true;
@@ -33,12 +34,12 @@ public class DriverDomini {
                         break;
                     case 1:
                         //crear usuari
-                        Pair<String, String> c = introduirCredencials();
+                        Pair<String, String> c = d.introduirCredencials();
                         ctrlDomini.crearUsuari(c.getFirst(), c.getSecond());
                         //TRACTAR EXCEPCIONS AQUI
                     case 2:
                         //iniciar sessio
-                        Pair<String, String> credencials = introduirCredencials();
+                        Pair<String, String> credencials = d.introduirCredencials();
                         ctrlDomini.iniciarSessio(credencials.getFirst(), credencials.getSecond());
                         //TRACTAR EXCEPCIONS AQUI
                         sessioIniciada = true; //s'haurà de canviar pq hi poden haver excepcions
@@ -48,7 +49,7 @@ public class DriverDomini {
 
             //Un cop iniciada la sessió, es podrà accedir a les funcionalitats del sistema
             if(sessioIniciada && !sortir) {
-                switch (funcionalitatsSistema()) {
+                switch (d.funcionalitatsSistema()) {
                     case 1:
                         //tancar sessió
                         ctrlDomini.tancarSessio();
@@ -80,9 +81,14 @@ public class DriverDomini {
     private int paginaInicial() {
         System.out.println("Tria una opció:");
         System.out.println("0. Sortir");
-        System.out.println("1. Iniciar sessió");
-        System.out.println("2. Crear usuari");
-       return (s.nextInt());
+        System.out.println("1. Crear usuari");
+        System.out.println("2. Iniciar sessió");
+        String line = s.nextLine();
+        try {
+            return Integer.parseInt(line.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     private Pair<String, String> introduirCredencials() {
@@ -94,7 +100,7 @@ public class DriverDomini {
     }
 
     private int funcionalitatsSistema() {
-
+        return 0;
     }
 
 
