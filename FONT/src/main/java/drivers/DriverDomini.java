@@ -63,7 +63,7 @@ public class DriverDomini {
                         String titol = sc.nextLine();
                         System.out.println("Introdueix la descripció de l'enquesta:");
                         String desc = sc.nextLine();
-                        ctrlDomini.crearEnquesta(titol, desc);
+                        ctrlDomini.crearEnquestaBuida(titol, desc);
                         //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
                         break;
                     case 3:

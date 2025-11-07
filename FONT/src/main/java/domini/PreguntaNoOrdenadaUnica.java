@@ -89,9 +89,11 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         String respostaText = String.valueOf(resp);
-        return new RespostaNoOrdenadaUnica(respostaText, this, u);
-    }
 
+        RespostaNoOrdenadaUnica resNOU = new RespostaNoOrdenadaUnica(respostaText, this, u);
+        respostesUnica.add(resNOU);
+        return resNOU;
+    }
     @Override
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaNoOrdenadaUnica) respostesUnica.add((RespostaNoOrdenadaUnica) r);

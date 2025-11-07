@@ -120,7 +120,9 @@ public class PreguntaNumeric extends Pregunta {
         Double respostadouble = Double.valueOf(String.valueOf(resp));
         setvMax(respostadouble);
         setvMin(respostadouble);
-        return new RespostaNumeric(respostadouble, this, u);
+        RespostaNumeric resposta = new RespostaNumeric(respostadouble, this, u);
+        respostesNumeric.add(resposta);
+        return resposta;
     }
 
     @Override

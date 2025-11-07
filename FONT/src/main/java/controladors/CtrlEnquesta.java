@@ -25,7 +25,39 @@ public class CtrlEnquesta {
         return singletonObject;
     }
 
-    public void crearEnquestanova(String titol, String desc, Usuari UsuariActual) {
+    /**
+     *Crear una nova enquesta amb les preguntes d'una plantilla
+     *
+     *
+     * @param titol El titol que volem que tingui la nova instància d'enquesta
+     * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
+     * @param preguntes Les preguntes provinents de la plantilla que volem que tingui l'enquesta
+     */
+    public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) {
+        Enquesta novaenq = new Enquesta(titol, desc);
+        ArrayList<Pregunta> pr = preguntes;
+        novaenq.setPreguntes(pr);
+
+        //ara hem de crear un rol que tingui la nova enquesta i l'usuari
+        Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );
+        //afegim el rol a la enquesta creada
+        novaenq.addRol(rolcreador);
+        // afegim el rol a l'usuari
+        UsuariActual.afegirRol(rolcreador);
+        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+
+        // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
+    }
+    /**
+     *Crear una nova enquesta buida
+     *
+     *
+     * @param titol El titol que volem que tingui la nova instància d'enquesta
+     * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
+     */
+    public void crearEnquesta(String titol, String desc, Usuari UsuariActual) {
         Enquesta novaenq = new Enquesta(titol, desc);
 
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
@@ -39,18 +71,6 @@ public class CtrlEnquesta {
         // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
     }
 
-    public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, Vector<Pregunta> preguntes) {
-        Enquesta novaenq = new Enquesta(titol, desc);
-        novaenq.setPreguntes(new ArrayList<>(preguntes));
-
-        //ara hem de crear un rol que tingui la nova enquesta i l'usuari
-        Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq);
-        //afegim el rol a la enquesta creada
-        novaenq.addRol(rolcreador);
-        // afegim el rol a l'usuari
-        UsuariActual.afegirRol(rolcreador);
-        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
-    }
 
     /**
      * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.

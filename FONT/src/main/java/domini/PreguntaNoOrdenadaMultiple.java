@@ -105,9 +105,22 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
     @Override
     public Resposta<?> crearResposta(Object resp, Usuari u) {
-        ArrayList<String> respostes = (ArrayList<String>) resp;
+        ArrayList<String> respostesUsuari;
 
-        return new RespostaNoOrdenadaMultiple(respostes, this, u);
+        if (resp instanceof String) {
+            respostesUsuari = new ArrayList<>();
+            respostesUsuari.add((String) resp);
+        } else if (resp instanceof ArrayList<?>) {
+            @SuppressWarnings("unchecked")
+            ArrayList<String> temp = (ArrayList<String>) resp;
+            respostesUsuari = temp;
+        } else {
+            throw new IllegalArgumentException("Tipus de resposta no vàlid.");
+        }
+
+        RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);
+        respostes.add(respostaNOM);
+        return respostaNOM;
     }
 
     @Override

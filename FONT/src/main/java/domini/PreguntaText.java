@@ -119,7 +119,9 @@ public class PreguntaText extends Pregunta {
 
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         String respostaText = String.valueOf(resp);
-        return new RespostaText(respostaText, this, u);
+        RespostaText rt = new RespostaText(respostaText, this, u);
+        respostesText.add(rt);
+        return rt;
     }
 
     @Override

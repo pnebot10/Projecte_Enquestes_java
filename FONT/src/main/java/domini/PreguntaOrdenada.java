@@ -147,7 +147,9 @@ public class PreguntaOrdenada extends Pregunta {
 
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
-        return new RespostaOrdenada(respostaint, this, u);
+        RespostaOrdenada ro = new RespostaOrdenada(respostaint, this, u);
+        respostesOrdenades.add(ro);
+        return ro;
     }
 
     // Implementació dels mètodes abstractes per gestionar la llista tipada de respostes

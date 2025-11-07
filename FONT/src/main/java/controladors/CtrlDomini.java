@@ -15,6 +15,7 @@ public class CtrlDomini {
     private Usuari usuariActual; //indica quina persona ha fet login.
     private Enquesta enquestaActual; //indica quina enquesta s'està gestionant.
     private Pregunta preguntaActual; //indica quina pregunta s'està gestionant.
+    private Plantilla plantillaActual; //indica quina plantilla s'està gestionant
     private Resposta<?> respostaActual;
     private static CtrlPersistencia ctrlPersistencia;
 
@@ -79,23 +80,33 @@ public class CtrlDomini {
             throw new IllegalArgumentException("Nom d'usuari o contrasenya incorrectes");
         }
     }
-
     public void tancarSessio() {
         usuariActual = null;
     }
 
     //ENQUESTA
-
-    public void crearEnquesta(String titol,String desc) {
-        enquestaController.crearEnquestanova(titol,desc, usuariActual);
+    /**
+     *Crear una nova enquesta amb les preguntes d'una plantilla
+     * Deleguem al controlador d'enquesta
+     *
+     *
+     * @param titol El titol que volem que tingui la nova instància d'enquesta
+     * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     */
+    public void crearEnquestaplantilla(String titol,String desc) {
+        enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
     }
 
+    /**
+     *Crear una nova enquesta amb les preguntes d'una plantilla
+     * Deleguem al controlador d'enquesta
+     *
+     *
+     * @param titol El titol que volem que tingui la nova instància d'enquesta
+     * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     */
     public void crearEnquestaBuida(String titol, String desc) {
-        enquestaController.crearEnquestanova(titol, desc, usuariActual);
-    }
-
-    public void crearEnquestaPlantilla(String titol, String desc, Plantilla plantilla) {
-
+        enquestaController.crearEnquesta(titol, desc, usuariActual);
     }
 
     public void gestionarEnquesta() {
@@ -124,6 +135,9 @@ public class CtrlDomini {
             //throw new IllegalArgumentException("Només el creador de l'enquesta pot esborrar-la");
         }
     }
+    /**
+     *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
+     */
     public void respondreEnquesta() {
         //comprovar que l'usuari actual tingui permis per respondre l'enquesta
         boolean tepermis = false;
@@ -143,15 +157,20 @@ public class CtrlDomini {
         for (Pregunta p : enquestaActual.getPreguntes()) {
             //obtenim l'entraada de l'usuari
             Object resp = ctrlPersistencia.obtenirResposta();
+            //si la resposta es obligatoria i buida, error
+            if (resp == null && p.getObligatori()) {
+                //excepcio
+            }
             //creem la instància de resposta (polimorfisme)
-            Resposta<?> respostaCreada = p.crearResposta(resp,usuariActual);
+            Resposta respostaCreada = p.crearResposta(resp,usuariActual);
             //asociem resposta a l'usuari i a la pregunta
-            p.associarResposta(respostaCreada);
             usuariActual.associarRespostes(respostaCreada);
             //guardem la resposta
             ctrlPersistencia.guardarResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId(), respostaCreada);
         }
     }
+
+
 
 
     //PREGUNTA
@@ -186,7 +205,6 @@ public class CtrlDomini {
      */
     public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op){
         preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
-
     }
 
     /**
@@ -238,7 +256,7 @@ public class CtrlDomini {
 
     }
 
-    public void modificarResposta(Resposta<?> novaResposta/*, ArrayList<String> novaRespostaData*/) {
+    public void modificarResposta(Resposta<?> novaResposta/, ArrayList<String> novaRespostaData/) {
         // Part de persistència modificar en el document
 
         String username = usuariActual.getUsername();
@@ -246,7 +264,7 @@ public class CtrlDomini {
         int idEnquesta = enquestaActual.getId();
 
         if(respostaController.existeixResposta(username, idPregunta,idEnquesta)) {
-            respostaController.modificarResposta(username, idPregunta/*, novaRespostaData*/, idEnquesta, novaResposta);
+            respostaController.modificarResposta(username, idPregunta/, novaRespostaData/, idEnquesta, novaResposta);
         } else {
             //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
         }
@@ -258,7 +276,7 @@ public class CtrlDomini {
 
     //les dues funcions han de canviar el listcluster a un string molt llarg.
     public void analitzaEnquesta() {
-         List<Cluster> r = enquestaController.analitzaEnquesta(enquestaActual);
+        List<Cluster> r = enquestaController.analitzaEnquesta(enquestaActual);
     }
 
     public void analitzaEnquestaAmbKClusters(int k) {
