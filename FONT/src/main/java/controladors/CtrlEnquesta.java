@@ -1,0 +1,73 @@
+package controladors;
+
+import domini.*;
+import persistencia.CtrlPersistencia;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Vector;
+
+public class CtrlEnquesta {
+
+    private static CtrlEnquesta singletonObject;
+    private IntClustering clusteringStrategy;
+    private CtrlPersistencia ctrlPersistencia;
+
+    private CtrlEnquesta() {
+        ctrlPersistencia = CtrlPersistencia.getInstance();
+        this.clusteringStrategy = new StrategyKmeans(new DistanciaEuclidea()); // Assigna l'estratègia de clustering per defecte
+    }
+
+    public static CtrlEnquesta getInstance() {
+        if (singletonObject == null) {
+            singletonObject = new CtrlEnquesta();
+        }
+        return singletonObject;
+    }
+
+    public void crearEnquestanova(String titol, String desc, Usuari UsuariActual) {
+        Enquesta novaenq = new Enquesta(titol, desc);
+
+        //ara hem de crear un rol que tingui la nova enquesta i l'usuari
+        Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );
+        //afegim el rol a la enquesta creada
+        novaenq.addRol(rolcreador);
+        // afegim el rol a l'usuari
+        UsuariActual.afegirRol(rolcreador);
+        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+
+        // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
+    }
+
+    public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, Vector<Pregunta> preguntes) {
+        Enquesta novaenq = new Enquesta(titol, desc);
+        novaenq.setPreguntes(new ArrayList<>(preguntes));
+
+        //ara hem de crear un rol que tingui la nova enquesta i l'usuari
+        Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq);
+        //afegim el rol a la enquesta creada
+        novaenq.addRol(rolcreador);
+        // afegim el rol a l'usuari
+        UsuariActual.afegirRol(rolcreador);
+        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+    }
+
+    /**
+     * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.
+     *
+     * @param idEnquesta L'identificador únic de l'enquesta que es vol eliminar.
+     */
+    public void esborrarEnquesta(int idEnquesta){
+        ctrlPersistencia.esborrarEnquesta(idEnquesta);
+    }
+
+    public List<Cluster> analitzaEnquesta(Enquesta enquestaActual) {
+        return clusteringStrategy.analitzaOptim(enquestaActual.getPreguntes());
+        /// FALTA ACABAR
+    }
+
+    public List<Cluster> analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
+        return clusteringStrategy.analitzaEnKGrups(enquestaActual.getPreguntes(), k);
+    }
+
+}
