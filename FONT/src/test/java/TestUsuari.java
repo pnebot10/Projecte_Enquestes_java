@@ -3,15 +3,11 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertFalse;
+import java.util.ArrayList;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.*;
 import domini.*;
 
-
-/**
- * No esta implementat el test
- * Falta fer-ho be
- */
 
 
 public class TestUsuari {
@@ -28,7 +24,7 @@ public class TestUsuari {
 
     @Before
     public void setUp() {
-        //usuari = new Usuari();
+        usuari = new Usuari();
         respostaNoOrdenadaUnica = mock(RespostaNoOrdenadaUnica.class);
         respostaText = mock(RespostaText.class);
         respostaOrdenada = mock(RespostaOrdenada.class);
@@ -49,6 +45,7 @@ public class TestUsuari {
         assertEquals("La llista de plantilles hauria d'estar buida", 0, usuari.getplantillesusades().size());
     }
 
+    @Test
     public void testCreacioUsuariAmbParametres() {
         usuari = new Usuari("Pepa", "contra123");
         assertEquals("Pepa", usuari.getUsername());
@@ -56,6 +53,7 @@ public class TestUsuari {
         assertTrue("Les llistes haurien d'estar buides inicialment",usuari.getRespostes().isEmpty() && usuari.getRols().isEmpty() && usuari.getplantillesusades().isEmpty());
     }
 
+    @Test
     public void testSetters() {
         usuari = new Usuari();
         usuari.setUsername("Paco");
@@ -122,7 +120,7 @@ public class TestUsuari {
         ArrayList<Resposta<?>> respostes = usuari.getRespostes();
 
         assertNotNull("El getter no hauria de retornar null", respostes);
-        assertEquals("Hauria d'haver-hi tres respostes", 5, respostes.size());
+        assertEquals("Hauria d'haver-hi 5 respostes", 5, respostes.size());
         assertTrue("La llista ha de contenir les respostes", respostes.contains(respostaOrdenada));
         assertTrue("La llista ha de contenir les respostes", respostes.contains(respostaText));
         assertTrue("La llista ha de contenir les respostes", respostes.contains(respostaNumeric));
@@ -189,63 +187,4 @@ public class TestUsuari {
 
         assertTrue("Després de desassociar, no hi ha d'haver rols", usuari.getRols().isEmpty());
     }
-}
-
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /*
-
-    @Test
-    public void constructorIGetters() {
-        Usuari u = new Usuari("u1", "Oriol");
-        assertEquals("u1", u.getUsername());
-        assertEquals("Oriol", u.getPassword());
-    }
-
-    @Test
-    public void setterIToString() {
-        Usuari u = new Usuari("u2", "Anna");
-        u.setUsername("Anna Maria");
-        assertEquals("Anna Maria", u.getUsername());
-        assertNotNull(u.toString());
-    }
-
-    @Test
-    public void manipulacioRespostesSimple() {
-        Usuari u = new Usuari("u5", "Test");
-        // Si la classe Usuari exposa llista de respostes i mètodes add/remove:
-        int inicial = u.getRespostes().size();
-        // crear una resposta d'exemple segons la teva implementació
-        // RespostaNumerica r = new RespostaNumerica(5);
-        // u.addResposta(r);
-        // assertTrue(u.getRespostes().contains(r));
-        // u.removeResposta(r);
-        // assertEquals(inicial, u.getRespostes().size());
-
-        // Si no tens classe Resposta disponible, comprovar només la lògica de la col·lecció:
-        assertTrue(inicial >= 0);
-    }
-    */
-     */
 }
