@@ -1,7 +1,10 @@
 package controladors;
 
 import domini.*;
+import dto.PreguntaDTO;
+import dto.RespostaDTO;
 import persistencia.CtrlPersistencia;
+import dto.EnquestaDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +45,7 @@ public class CtrlDomini {
         preguntaController = CtrlPregunta.getInstance();
         // Inicialitza altres atributs si cal
     }
+    public void associarUsuariActual()
 
     //USUARI
 
@@ -128,37 +132,35 @@ public class CtrlDomini {
     /**
      *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
      */
-    public void respondreEnquesta() {
-        //comprovar que l'usuari actual tingui permis per respondre l'enquesta
-        boolean tepermis = false;
+    public void respondrePregunta(RespostaDTO respostaDTO) {
+        if (usuariActual == null || enquestaActual == null) {
+            throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
+        }
 
-        //recorregut dels rols de l'usuari buscant si te sobre l'enquesta actual el rol responent
-        for (Rol r : usuariActual.getRols()) {
-            if (r.getEnquesta().equals(enquestaActual) && r.gettRol().equals(tipusRol.RESPONENT)) {
-                tepermis = true;
+        Pregunta p = null;
+        for (Pregunta q : enquestaActual.getPreguntes()) {
+            if (q.getIdPregunta() == respostaDTO.getIdPregunta()) {
+                p = q;
                 break;
             }
         }
-        if (!tepermis) {
-            //avisem a l'usuari que no pot fer aquesta accio i s'aborta
+
+        if (p == null) {
+            throw new IllegalArgumentException("Pregunta no trobada a l'enquesta actual.");
         }
 
-        //ara que sabem que l'usuari pot fer l'accio, deleguem al usuari
-        ArrayList<Pregunta> preguntas = enquestaActual.getPreguntes();
-        for (Pregunta p : preguntas) {
-            //obtenim l'entraada de l'usuari
-            Object resp = ctrlPersistencia.obtenirResposta();
-            //si la resposta es obligatoria i buida, error
-            if (resp == null && p.getObligatori()) {
-                //excepcio
-            }
-            //creem la instància de resposta (polimorfisme)
-            Resposta respostaCreada = p.crearResposta(resp,usuariActual);
-            //asociem resposta a l'usuari i a la pregunta
-            usuariActual.associarRespostes(respostaCreada);
-            //guardem la resposta
-            ctrlPersistencia.guardarResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId(), respostaCreada);
-        }
+        Resposta<?> respostaCreada = p.crearResposta(respostaDTO.getResposta(), usuariActual);
+
+        p.associarResposta(respostaCreada);
+        usuariActual.associarRespostes(respostaCreada);
+
+        ctrlPersistencia.guardarResposta(
+                usuariActual.getUsername(),
+                p.getIdPregunta(),
+                enquestaActual.getId(),
+                respostaCreada
+        );
+
     }
 
     public ArrayList<String> getEnquestesCreador(){
@@ -170,6 +172,23 @@ public class CtrlDomini {
         crearEnquestaBuida(parts[0],parts[1]);//part0 = titol part1 = descripcio
         //en teoria aqui ja tinc la enquesta acual creada i ara em falta afegir i crear preguntes.
         //EM FALTA ACABAR JANA
+    }
+    public void seleccionarEnquesta(int idEnquesta) {
+        if (usuariActual == null) {
+            throw new IllegalStateException("Cap sessió iniciada.");
+        }
+
+        // Busquem entre els rols de l’usuari alguna enquesta amb aquest ID
+        for (Rol r : usuariActual.getRols()) {
+            if (r.gettRol().equals(tipusRol.RESPONENT)
+                    && r.getEnquesta().getId() == idEnquesta) {
+
+                enquestaActual = r.getEnquesta();
+                return;
+            }
+        }
+
+        throw new IllegalArgumentException("No tens permís per respondre aquesta enquesta.");
     }
 
 
@@ -236,6 +255,23 @@ public class CtrlDomini {
     public void esborrarPregunta(){
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }
+
+    public void seleccionarPregunta(int idPregunta) {
+        if (enquestaActual == null) {
+            throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
+        }
+
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            if (p.getIdPregunta() == idPregunta) {
+                preguntaActual = p;
+                System.out.println("Pregunta seleccionada: " + p.getQuestion());
+                return;
+            }
+        }
+
+        throw new IllegalArgumentException("No s'ha trobat cap pregunta amb ID " + idPregunta);
+    }
+
 
 
     public void eliminarResposta() {
@@ -324,10 +360,63 @@ public class CtrlDomini {
         return (enquestaActual.getAnalisiEnquesta()).getRepresentantsCluster();
     }
 
+    //DTO
+    public List<EnquestaDTO> getEnquestesQuePotRespondre() {
+        if (usuariActual == null) {
+            throw new IllegalStateException("Cal iniciar sessió per consultar enquestes.");
+        }
+
+        List<EnquestaDTO> result = new ArrayList<>();
+
+        for (Rol r : usuariActual.getRols()) {
+            if (r.gettRol().equals(tipusRol.RESPONENT)) {
+                Enquesta e = r.getEnquesta();
+                // Construimos el DTO con lo básico (id, nombre, desc, creador)
+                EnquestaDTO dto = new EnquestaDTO(
+                        e.getId(),
+                        e.getNom(),
+                        e.getDesc(),
+                        e.getCreador() // puede ser null si aún no está asignado
+                );
+                result.add(dto);
+            }
+        }
+        return result;
+    }
 
 
+    public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
+        if (enquestaActual == null) {
+            throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
+        }
 
+        List<PreguntaDTO> preguntesDTO = new ArrayList<>();
 
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
+
+            List<String> opcions = null;
+
+            // ✅ Si és una pregunta amb opcions (NoOrdenada o Ordenada)
+            if (p instanceof PreguntaNoOrdenada) {
+                opcions = ((PreguntaNoOrdenada) p).getOpcions();
+            } else if (p instanceof PreguntaOrdenada) {
+                opcions = ((PreguntaOrdenada) p).getOpcions();
+            }
+
+            PreguntaDTO dto = new PreguntaDTO(
+                    p.getIdPregunta(),
+                    p.getQuestion(),
+                    p.getObligatori(),
+                    tipus,
+                    opcions
+            );
+
+            preguntesDTO.add(dto);
+        }
+
+        return preguntesDTO;
+    }
     /*
     Falta assignar l'enquestaActual, preguntaActual i respostaActual.
     La cosa es que si s'utilitza una terminal (capa de presentacio) i nomes comuniquem estructures

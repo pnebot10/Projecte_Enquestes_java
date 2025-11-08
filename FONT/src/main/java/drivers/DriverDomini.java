@@ -6,6 +6,10 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
 import domini.*;
+import dto.EnquestaDTO;
+import dto.PreguntaDTO;
+import dto.RespostaDTO;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -137,9 +141,74 @@ public class DriverDomini {
                         //modificar resposta
                         break;
                     case 12:
-                        //respondre enquesta
-                        ctrlDomini.respondreEnquesta();
+                        // respondre enquesta
+                        System.out.println("Mostrant enquestes a les quals pots respondre...");
+                        List<EnquestaDTO> enquestes = ctrlDomini.getEnquestesQuePotRespondre();
+
+                        if (enquestes.isEmpty()) {
+                            System.out.println("No tens cap enquesta per respondre.");
+                            break;
+                        }
+
+                        // Mostrar llista d'enquestes
+                        for (int i = 0; i < enquestes.size(); i++) {
+                            System.out.println((i + 1) + ". " + enquestes.get(i).getNom());
+                        }
+
+                        try {
+                            // Llegim la selecció de l'usuari
+                            System.out.print("Selecciona el número de l'enquesta: ");
+                            int seleccio = Integer.parseInt(s.nextLine().trim());
+                            EnquestaDTO escollida = enquestes.get(seleccio - 1);
+
+                            // Assignem l'enquesta com a actual
+                            ctrlDomini.seleccionarEnquesta(escollida.getId());
+                            System.out.println("Has seleccionat: " + escollida.getNom());
+
+                            // --- 🔹 Ara demanem les preguntes ---
+                            List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
+
+                            if (preguntes.isEmpty()) {
+                                System.out.println("Aquesta enquesta no té preguntes.");
+                                break;
+                            }
+
+                            // --- 🔹 Bucle per respondre les preguntes ---
+                            for (PreguntaDTO p : preguntes) {
+                                // Marquem la pregunta actual al domini
+                                ctrlDomini.seleccionarPregunta(p.getIdPregunta());
+
+                                System.out.println("\n-----------------------------------");
+                                System.out.println("Pregunta: " + p.getQuestion());
+                                if (p.getOpcions() != null && !p.getOpcions().isEmpty()) {
+                                    System.out.println("Opcions: " + String.join(", ", p.getOpcions()));
+                                }
+                                System.out.print("Resposta: ");
+
+                                // Esperem la resposta de l'usuari
+                                String respostaUsuari = s.nextLine();
+
+                                // Creem un DTO per enviar la resposta
+                                RespostaDTO respostaDTO = new RespostaDTO(
+                                        p.getIdPregunta(),
+                                        p.getTipus(),
+                                        respostaUsuari,
+                                        ctrlDomini.getUsuariActual().getUsername()
+                                        //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
+                                );
+
+                                // Enviem la resposta al domini
+                                ctrlDomini.respondrePregunta(respostaDTO);
+                            }
+
+                            System.out.println("\n✅ Has respost totes les preguntes de l'enquesta.");
+
+                        } catch (Exception e) {
+                            System.out.println("Selecció no vàlida.");
+                        }
+
                         break;
+
                     case 13:
                         //analitzar enquestes
                         break;
