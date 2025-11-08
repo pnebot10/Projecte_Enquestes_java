@@ -27,10 +27,14 @@ public class Plantilla {
     private ArrayList<Pregunta> preguntes;
 
     //Creadores
-    Plantilla() {}
+    public Plantilla() {
+        this.preguntes = new ArrayList<>();
+    }
 
-    Plantilla(int idPlantilla) {
+    public Plantilla(int idPlantilla) {
+
         this.idPlantilla = idPlantilla;
+        this.preguntes = new ArrayList<>();
     }
 
 
