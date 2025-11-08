@@ -61,4 +61,13 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
      */
     public PreguntaNoOrdenadaMultiple getPreguntaNoOrdenadaMultiple() { return pregunta; }
 
+    /**
+     * Converteix l'atribut resposta a una cadena de text.
+     * @return La representació en String de la resposta de la seguent forma:
+     * [res1, res2, res3]. Sent res1, res2, res3 les respostes donades per l'usuari en string.
+     */
+    public String AnswerToString() {
+        return answer.toString();
+    }
+
 }

@@ -48,4 +48,13 @@ public class RespostaNumericTest {
         p.setAnswer(3.14);
         assertEquals(3.14, p.getAnswer(), 0.001);
     }
+
+    /**
+     * Test de AnswerToString
+     */
+    @Test
+    public void testAnswerToString() {
+        RespostaNumeric p = new RespostaNumeric(420.21 , pregunta, usuari);
+        assertEquals("420.21", p.AnswerToString());
+    }
 }

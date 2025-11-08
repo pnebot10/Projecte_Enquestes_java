@@ -1,31 +1,109 @@
 package domini;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AnalisiEnquesta {
 
     private List<Cluster> clusters;
-    private int k;
-    private double silhouette;
+    private double qualitatCluster;
 
     private Enquesta enquesta;
     private IntClustering intClustering;
 
+    /**
+     * Constructor de la classe AnalisiEnquesta
+     * @param enquesta Enquesta que volem analitzar
+     * @param intClustering Metode d'avaluacio de clustering que volem utilitzar
+     */
     public AnalisiEnquesta(Enquesta enquesta, IntClustering intClustering) {
         this.enquesta = enquesta;
         this.intClustering = intClustering;
     }
 
+    /**
+     * Mètode que executa l'anàlisi de l'enquesta amb un nombre òptim de clusters segons la interfície de clustering
+     */
     public void executaAnalisiEnquestaOptim() {
         clusters = intClustering.analitzaOptim(enquesta.getPreguntes());
-        k = clusters.size();
-        silhouette  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
+        qualitatCluster  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
     }
 
+    /**
+     * Mètode que executa l'anàlisi de l'enquesta amb un nombre k de clusters segons la interfície de clustering
+     * @param k Numero de clusters que volem
+     */
     public void executaAnalisiEnquestaAmbKClusters(int k) {
-        this.k = k;
         clusters = intClustering.analitzaEnKGrups(enquesta.getPreguntes(), k);
-        silhouette  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
+        qualitatCluster  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
+    }
+
+    /**
+     * Mètode que desassocia els atributs de l'anàlisi d'enquesta
+     */
+    public void desassociaEnquesta() {
+        this.enquesta = null;
+        intClustering = null;
+    }
+
+    /**
+     * Mètode que retorna la llista de clusters de la classe AnalisiEnquesta
+     * @return Retorna una llista de clusters de la classe AnalisiEnquesta
+     */
+    public List<Cluster> getClusters() {
+        return clusters;
+    }
+
+    /**
+     * Mètode que retorna la qualitat dels clusters de l'anàlisi d'enquesta
+     * @return Retorna un double que representa la qualitat dels clusters
+     */
+    public double getQualitatCluster() {
+        return qualitatCluster;
+    }
+
+    /** Mètode que retorna una llista on cada element representa els membres d'un cluster. Cada element de la llista
+     * es una llista de strings amb els noms d'usuari dels membres del cluster corresponent.
+     * @return Retorna una llista de llistes de strings amb els noms d'usuari dels membres de cada cluster.
+     */
+    public List<List<String>> getMembresPerCluster() {
+        List<List<String>> rpc = new ArrayList<>();
+        for (Cluster c : clusters) {
+            List<String> repC = new ArrayList<>();
+            for (Usuari u : c.getMembres()) {
+                repC.add(u.getUsername());
+            }
+            rpc.add(repC);
+        }
+        return rpc;
+    }
+
+    /** Mètode que retorna una llista on cada element representa el perfil del centroid d'un cluster.
+     * Cada element de la llista es una llista de strings amb les respostes del centroid del cluster corresponent.
+     * @return Retorna una llista de llistes de strings amb les respostes del centroid de cada cluster.
+     */
+    public List<List<String>> getPerfilsPerCluster() {
+        List<List<String>> ppc = new ArrayList<>();
+        for (Cluster c : clusters) {
+            List<String> perfC = new ArrayList<>();
+            for (Resposta<?> r : c.getCentroid()) {
+                perfC.add(r.AnswerToString());
+            }
+            ppc.add(perfC);
+        }
+        return ppc;
+    }
+
+    /** Mètode que retorna una llista amb els noms d'usuari dels representants de cada cluster.
+     * @return Retorna una llista de strings amb els noms d'usuari dels representants de cada cluster.
+     */
+    public List<String> getRepresentantsCluster() {
+        List<String> repC = new ArrayList<>();
+        for (Cluster c : clusters) {
+            if (c.getRepresentant() == null) repC.add("emptyCentroid");
+            else repC.add(c.getRepresentant().getUsername());
+        }
+        return repC;
     }
 
 }

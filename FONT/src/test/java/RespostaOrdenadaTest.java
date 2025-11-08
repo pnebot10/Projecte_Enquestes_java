@@ -51,4 +51,13 @@ public class RespostaOrdenadaTest {
         p.setAnswer(3);
         assertEquals((Integer) 3, p.getAnswer());
     }
+
+    /**
+     * Test de AnswerToString
+     */
+    @Test
+    public void testAnswerToString() {
+        RespostaOrdenada p = new RespostaOrdenada(5, pregunta, usuari);
+        assertEquals("5", p.AnswerToString());
+    }
 }

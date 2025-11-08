@@ -60,4 +60,10 @@ public class RespostaText extends Resposta<String> {
         return pregunta;
     }
 
+    /** Mètode que retorna la resposta en format String
+     * @return Retorna un String amb la resposta
+     */
+    public String AnswerToString() {
+        return answer;
+    }
 }

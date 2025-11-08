@@ -4,31 +4,22 @@ import java.util.*;
 
 public class StrategyKmeans implements IntClustering {
 
-
-    private int maxIteracions;
     private Distancia distancia;
 
+    /**
+     * Creadora per defecte amb Distancia Euclidea, maxIteracions=100
+     */
+    public StrategyKmeans() {
+        this.distancia = new DistanciaEuclidea(); //Distancia per defecte
+    }
 
     /**
-     * Creadora amb Distancia especificada, k=3 i maxIteracions=100
+     * Creadora amb Distancia especificada i maxIteracions=100
      * @param distancia La instancia de Distancia a utilitzar.
      */
     public StrategyKmeans(Distancia distancia) {
         this.distancia = distancia;
-        this.maxIteracions = 100; //valor per defecte
     }
-
-
-    /**
-     * Creadora amb Distancia i maxIteracions especificats i k=3
-     * @param distancia La instancia de Distancia a utilitzar.
-     * @param maxIteracions El nombre màxim d'iteracions per l'algorisme Kmeans.
-     */
-    public StrategyKmeans(Distancia distancia, int maxIteracions) {
-        this.distancia = distancia;
-        this.maxIteracions = maxIteracions;
-    }
-
 
     /**
      * Mètode que inicialitza els atributs Preguntes i Respostes de la classe per tal de preparar-los per l'algorisme Kmeans.
@@ -119,12 +110,12 @@ public class StrategyKmeans implements IntClustering {
      * @return Llista de clústers creats segons l'algorisme Kmeans.
      */
     private List<Cluster> kmeansStrat(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes, int k) {
+        final int maxIteracions = 300;
+        boolean hasFinished = false;
         List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids(respostes, k);
 
         //Llista de clusters inicials que es retornaran
         List<Cluster> clusters = new ArrayList<>();
-
-        boolean hasFinished = false;
 
         for (int i = 0; i < maxIteracions && !hasFinished; i++) {
             //Assigna cada persona al centroid més proper
@@ -362,6 +353,13 @@ public class StrategyKmeans implements IntClustering {
         return clusters;
     }
 
+    /**
+     * Mètode que calcula els representants de cada clúster.
+     * El representant és l'usuari dins del clúster que està més proper al centroid del clúster.
+     * Ho actualitza directament al atribut del cluster.
+     * @param clusters Llista de clústers actuals.
+     * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
+     */
     public void calculaRepresentantsClusters(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         for (Cluster c : clusters) {
             double minDistancia = Double.MAX_VALUE;

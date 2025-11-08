@@ -10,12 +10,12 @@ import java.util.Vector;
 public class CtrlEnquesta {
 
     private static CtrlEnquesta singletonObject;
-    private IntClustering clusteringStrategy;
     private CtrlPersistencia ctrlPersistencia;
+    private IntClustering clusteringStrategy;
 
     private CtrlEnquesta() {
         ctrlPersistencia = CtrlPersistencia.getInstance();
-        this.clusteringStrategy = new StrategyKmeans(new DistanciaEuclidea()); // Assigna l'estratègia de clustering per defecte
+        this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
     }
 
     public static CtrlEnquesta getInstance() {
@@ -81,13 +81,44 @@ public class CtrlEnquesta {
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
 
-    public List<Cluster> analitzaEnquesta(Enquesta enquestaActual) {
-        return clusteringStrategy.analitzaOptim(enquestaActual.getPreguntes());
-        /// FALTA ACABAR
+
+    /*ANALISI ENQUESTA
+    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    Te tota la pinta d'una factoria abstracta
+    Si voleu, podem fer aqui la factoria abstracta. Tenim StratKmeans+DEuclidea, StratKmeans+DManhattan, i si es posessin més doncs més combinacions (literalment el que hem fet a AS)
+    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+    He suposat que cridar a analitzaEnquesta fa l'analisi de l'enquesta, pero que no et retorna res, nomes l'assigna a l'enquesta.
+    En cas de voler els resultats, s'han de demanar un per un (com la qualitat del cluster)
+    */
+
+    public void setKMeansDistanciaEuclidea() {
+        this.clusteringStrategy = new StrategyKmeans(new DistanciaEuclidea());
     }
 
-    public List<Cluster> analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
-        return clusteringStrategy.analitzaEnKGrups(enquestaActual.getPreguntes(), k);
+    public void setKMeansDistanciaManhattan() {
+        this.clusteringStrategy = new StrategyKmeans(new DistanciaManhattan());
+    }
+
+    public void analitzaEnquesta(Enquesta enquestaActual) {
+        AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
+        analisi.executaAnalisiEnquestaOptim();
+        enquestaActual.setAnalisiEnquesta(analisi);
+    }
+
+    public void analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
+        AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
+        analisi.executaAnalisiEnquestaAmbKClusters(k);
+        enquestaActual.setAnalisiEnquesta(analisi);
+    }
+
+    public double qualitatCluster(Enquesta enquestaActual) {
+        AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
+        if (analisi != null) {
+            return analisi.getQualitatCluster();
+        }
+        //AQUI HAURIA DE SALTAR UNA EXCEPCIO
+        return -1; // O alguna altra indicació que no hi ha anàlisi disponible
     }
 
 }

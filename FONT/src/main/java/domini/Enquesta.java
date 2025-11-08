@@ -115,6 +115,7 @@ public class Enquesta {
     public void eliminarEnquesta(){
         eliminarPreguntes();
         eliminarRols();
+        eliminarAnalisiEnquesta();
     }
 
     /**
@@ -160,6 +161,14 @@ public class Enquesta {
             r.esborrarRol();
         }
         rols.clear();
+    }
+
+    /**
+     * Esborra l'anàlisi d'enquesta associada a l'enquesta actual.
+     */
+    public void eliminarAnalisiEnquesta(){
+        if(analisiEnquesta != null) analisiEnquesta.desassociaEnquesta();
+        analisiEnquesta = null;
     }
 
     //SETTERS
@@ -241,6 +250,14 @@ public class Enquesta {
 
     public String idToString(){
         return id+"."+nom;
+    }
+
+    public AnalisiEnquesta getAnalisiEnquesta() {
+        return analisiEnquesta;
+    }
+
+    public void setAnalisiEnquesta(AnalisiEnquesta analisiEnquesta) {
+        this.analisiEnquesta = analisiEnquesta;
     }
 
 

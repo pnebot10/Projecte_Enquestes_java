@@ -55,5 +55,12 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
      * @return la pregunta associada a aquesta resposta
      */
     public PreguntaNoOrdenadaUnica getPreguntaNoOrdenadaUnica() { return pregunta; }
+    /**
+     * Mètode que retorna la resposta en format String
+     * @return Retorna la resposta en format String
+     */
+    public String AnswerToString() {
+        return answer;
+    }
 
 }

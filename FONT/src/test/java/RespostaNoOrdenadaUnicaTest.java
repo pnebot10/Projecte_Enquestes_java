@@ -50,5 +50,13 @@ public class RespostaNoOrdenadaUnicaTest {
         assertEquals("Vermell", p.getAnswer());
     }
 
+    /**
+     * Test de AnswerToString
+     */
+    @Test
+    public void testAnswerToString() {
+        RespostaNoOrdenadaUnica p = new RespostaNoOrdenadaUnica("hola" , pregunta, usuari);
+        assertEquals("hola", p.AnswerToString());
+    }
 
 }

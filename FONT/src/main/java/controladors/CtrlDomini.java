@@ -276,12 +276,56 @@ public class CtrlDomini {
 
     //les dues funcions han de canviar el listcluster a un string molt llarg.
     public void analitzaEnquesta() {
-        List<Cluster> r = enquestaController.analitzaEnquesta(enquestaActual);
+        enquestaController.analitzaEnquesta(enquestaActual);
     }
 
     public void analitzaEnquestaAmbKClusters(int k) {
-        List<Cluster> r = enquestaController.analitzaEnquestaEnKGrups(enquestaActual, k);
+        enquestaController.analitzaEnquestaEnKGrups(enquestaActual, k);
     }
+
+    public double qualitatClustering() {
+        //S?HA DE POSAR EXCEPCIO SI NO EXISTEIX ANALISI ENQUESTA
+        return enquestaController.qualitatCluster(enquestaActual);
+    }
+
+    public List<List<String>> obtenirRepresentantsXCluster() {
+        if (enquestaActual == null) {
+            // EXCEPCIO JA QUE NO TENIM ENQUESTA
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            // EXCEPCIO JA QUE NO TENIM ANALISI ENQUESTA
+            throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
+        }
+
+        return (enquestaActual.getAnalisiEnquesta()).getMembresPerCluster();
+    }
+
+    public List<List<String>> obtenirPerfilsXCluster() {
+        if (enquestaActual == null) {
+            // EXCEPCIO JA QUE NO TENIM ENQUESTA
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            // EXCEPCIO JA QUE NO TENIM ANALISI ENQUESTA
+            throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
+        }
+
+
+        return (enquestaActual.getAnalisiEnquesta()).getPerfilsPerCluster();
+    }
+
+    public List<String> representantsXCluster() {
+        if (enquestaActual == null) {
+            // EXCEPCIO JA QUE NO TENIM ENQUESTA
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            // EXCEPCIO JA QUE NO TENIM ANALISI ENQUESTA
+            throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
+        }
+        return (enquestaActual.getAnalisiEnquesta()).getRepresentantsCluster();
+    }
+
+
+
 
 
     /*

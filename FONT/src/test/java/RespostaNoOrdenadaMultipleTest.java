@@ -64,4 +64,18 @@ public class RespostaNoOrdenadaMultipleTest {
         p.setAnswer(newAnswers);
         assertEquals(newAnswers, p.getAnswer());
     }
+    /**
+     * Test de AnswerToString
+     */
+    @Test
+    public void testAnswerToString() {
+        ArrayList<String> answers = new ArrayList<>();
+        answers.add("Basquet");
+        answers.add("Padel");
+
+        RespostaNoOrdenadaMultiple p = new RespostaNoOrdenadaMultiple(answers, pregunta, usuari);
+
+        String expectedString = "[Basquet, Padel]";
+        assertEquals(expectedString, p.AnswerToString());
+    }
 }

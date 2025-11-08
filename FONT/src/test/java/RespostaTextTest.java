@@ -48,4 +48,13 @@ public class RespostaTextTest {
         p.setAnswer("Resposta actualitzada.");
         assertEquals("Resposta actualitzada.", p.getAnswer());
     }
+
+    /**
+     * Test de AnswerToString
+     */
+    @Test
+    public void testAnswerToString() {
+        RespostaText p = new RespostaText("Aquesta és una resposta de text.", pregunta, usuari);
+        assertEquals("Aquesta és una resposta de text.", p.AnswerToString());
+    }
 }

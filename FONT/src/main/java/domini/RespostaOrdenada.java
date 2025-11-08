@@ -3,7 +3,7 @@ package domini;
 public class RespostaOrdenada extends Resposta<Integer> {
 
     //ANSWER GUARDA LA POSICIO DE L'OPCIO ESCOLLIDA COMENÇANT PER 0 FINS A N-1
-    private int answer;
+    private Integer answer;
     private PreguntaOrdenada pregunta;
 
     /**
@@ -51,4 +51,11 @@ public class RespostaOrdenada extends Resposta<Integer> {
      */
     public PreguntaOrdenada getPreguntaOrdenada() { return pregunta; }
 
+    /** Mètode que retorna la resposta en format String
+     * @return Retorna un String amb la resposta de la forma:
+     * 4314 Sent aixo un String.
+     */
+    public String AnswerToString() {
+        return answer.toString();
+    }
 }

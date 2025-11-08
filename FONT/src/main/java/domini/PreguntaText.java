@@ -7,7 +7,9 @@ public class PreguntaText extends Pregunta {
 
     private ArrayList<RespostaText> respostesText;
 
-    public PreguntaText() {}
+    public PreguntaText() {
+        this.respostesText = new ArrayList<>();
+    }
 
     /** Constructor de la classe PreguntaText.
      * @param pregunta El text de la pregunta.

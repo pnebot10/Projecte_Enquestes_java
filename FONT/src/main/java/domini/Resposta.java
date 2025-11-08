@@ -72,5 +72,7 @@ public abstract class Resposta<T> {
         esborrarRespostaEspecific();
         this.usuari = null;
     }
-
+    /**  Converteix l'atribut de resposta a String
+     */
+    public abstract String AnswerToString();
 }

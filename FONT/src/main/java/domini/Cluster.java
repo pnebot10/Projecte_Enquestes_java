@@ -43,4 +43,8 @@ public class Cluster {
         this.representant = representant;
     }
 
+    public Usuari getRepresentant() {
+        return representant;
+    }
+
 }
