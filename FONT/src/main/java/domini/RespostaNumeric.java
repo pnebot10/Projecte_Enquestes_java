@@ -62,7 +62,7 @@ public class RespostaNumeric extends Resposta<Double> {
      * @return Retorna un string amb la resposta de la seguent forma:
      * 4021.32189 Sent aixo un String.
      */
-    public String AnswerToString() {
+    public String answerToString() {
         return answer.toString();
     }
 

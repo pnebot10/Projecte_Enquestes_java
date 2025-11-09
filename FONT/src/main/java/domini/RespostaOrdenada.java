@@ -55,7 +55,7 @@ public class RespostaOrdenada extends Resposta<Integer> {
      * @return Retorna un String amb la resposta de la forma:
      * 4314 Sent aixo un String.
      */
-    public String AnswerToString() {
+    public String answerToString() {
         return answer.toString();
     }
 }

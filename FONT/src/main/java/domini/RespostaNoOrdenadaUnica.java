@@ -59,7 +59,7 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
      * Mètode que retorna la resposta en format String
      * @return Retorna la resposta en format String
      */
-    public String AnswerToString() {
+    public String answerToString() {
         return answer;
     }
 

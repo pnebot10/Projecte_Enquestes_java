@@ -417,7 +417,9 @@ public class CtrlDomini {
 
 
 
-    public void eliminarResposta() {
+
+    //RESPOSTA
+    public void eliminarRespostaActual() {
         // Part de persistència esborrar en el document
 
         String username = usuariActual.getUsername();
@@ -425,10 +427,20 @@ public class CtrlDomini {
         int idEnquesta = enquestaActual.getId();
 
         if(respostaController.existeixResposta(username, idPregunta, idEnquesta)) {
-            respostaController.esborrarResposta(username, idEnquesta, idPregunta);
-            // Dessasociar instancies
-            usuariActual.desassociarResposta(respostaActual);
-            preguntaActual.desassociarResposta(respostaActual);
+
+            if(preguntaActual.getObligatori()) {
+                //throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatòria");
+            }
+            else{
+                respostaActual = respostaController.getResposta(username, idPregunta, idEnquesta);
+
+
+                respostaController.esborrarResposta(username, idEnquesta, idPregunta);
+                // Dessasociar instancies
+
+                usuariActual.desassociarResposta(respostaActual);
+                preguntaActual.desassociarResposta(respostaActual);
+            }
         } else {
             //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
         }
@@ -570,6 +582,11 @@ public class CtrlDomini {
                     tipus,
                     opcions
             );
+
+            if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
+                Resposta<?> resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
+                dto.setRespostaUsuari(resposta.answerToString());
+            }
 
             preguntesDTO.add(dto);
         }

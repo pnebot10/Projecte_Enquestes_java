@@ -74,5 +74,5 @@ public abstract class Resposta<T> {
     }
     /**  Converteix l'atribut de resposta a String
      */
-    public abstract String AnswerToString();
+    public abstract String answerToString();
 }

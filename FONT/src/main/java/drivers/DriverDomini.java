@@ -175,12 +175,64 @@ public class DriverDomini {
                         break;
                     case 8:
                         //esborrar resposta
+
+                        System.out.println("Selecciona el numero de l'enquesta que vols esborrar alguna resposta:");
+                        EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+
+
+                        // Assignem l'enquesta com a actual
+                        ctrlDomini.seleccionarEnquestaPerRespondre(escollida1.getId());
+                        System.out.println("Has seleccionat: " + escollida1.getNom());
+
+                        System.out.println("Selecciona la pregunta de la qual vols esborrar la resposta:");
+
+                        PreguntaDTO preguntaEscollida = usuariSelecionaPregunta();
+
+                        ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
+                        System.out.println("Has seleccionat la pregunta: " + preguntaEscollida.getQuestion());
+
+                        ctrlDomini.eliminarRespostaActual();
+
+
                         break;
                     case 9:
                         //importar resposta
+
+                        //NO ESTA FET
+                        StringBuilder contingut =  new StringBuilder();
+                        String rutaFitxer = "src/dades.txt";
+                        try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
+                            String linia;
+                            while ((linia = br.readLine()) != null) {
+                                contingut.append(linia).append("\n");
+                            }
+                        } catch (IOException ex) {
+                            System.out.println("Error en llegir el fitxer: " + ex.getMessage());
+                        }
+                        String infoResposta = contingut.toString();
+
+
+                        ctrlDomini.importarResposta(infoResposta);
                         break;
                     case 10:
                         //exportar resposta
+
+                        //NO ESTA FET
+                        ArrayList<String> enquestesRespostes = ctrlDomini.getEnquestesResponent();
+                        if(enquestesRespostes.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
+                            System.out.println("No tens enquestes respostes per exportar.");
+                            //sortir del cas
+                            break;
+                        }
+
+                        System.out.println("Selecciona el número de l'enquesta de les respostes que vols exportar:");
+
+                        for(String er : enquestesRespostes) {
+                            System.out.println(er);
+                        }
+
+                        //PASSAR LES RESPOSTES A UN FITXER
+
                         break;
                     case 11:
                         //modificar resposta
@@ -383,6 +435,21 @@ public class DriverDomini {
         //Excepcio no exixteix el rol de creador
         return new EnquestaDTO(-1, null, null, null); //CANVIAR
         // tractar excepcio si no hi ha return
+    }
+
+    public static PreguntaDTO usuariSelecionaPregunta(){
+        List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
+
+
+
+        for(int i = 0; i < preguntes.size(); i++) {
+            System.out.println((i + 1) + ". " + preguntes.get(i).getQuestion());
+            System.out.println(preguntes.get(i).getRespostaUsuari());
+        }
+
+        int preguntaSelect = Integer.parseInt(d.s.nextLine().trim());
+
+        return preguntes.get(preguntaSelect - 1);
     }
 
     public void crearPreguntes(){
