@@ -164,8 +164,6 @@ public class DriverDomini {
                         EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                         //enq = id.nom
                         ctrlDomini.exportarEnquesta(e1.getId()+"."+e1.getNom()); //CANVIAR A ID NOM
-
-
                         break;
 
                     case 7:
@@ -392,11 +390,11 @@ public class DriverDomini {
             String pregunta = s.nextLine();
             System.out.println("Vols que la pregunta sigui obligatòria a l'enquesta?(yes/no)");
             String obligatori = s.nextLine();
-            boolean ob = true;
+            boolean op = true;
             if(obligatori.equals("yes")){
-                ob = true;
+                op = true;
             }else if(obligatori.equals("no")){
-                ob = false;
+                op = false;
             }else{
                 //cas que no ha posat ni yes ni no
                 //fer saltar excepció dient que ha de introduir un correcte
@@ -404,20 +402,26 @@ public class DriverDomini {
             switch(cp){
                 case 1:
                     //pregunta numerica
-                    ctrlDomini.crearPreguntaNumeric(pregunta, ob);
+                    ctrlDomini.crearPreguntaNumeric(pregunta, op);
                     break;
                 case 2:
                     //pregunta text
-                    ctrlDomini.crearPreguntaText(pregunta, ob);
+                    ctrlDomini.crearPreguntaText(pregunta, op);
                     break;
                 case 3:
                     //pregunta ordenada
+                    ArrayList<String> oO = introduirOpcionsPregunta();
+                    ctrlDomini.crearPreguntaOrdenada(pregunta, op, oO);
                     break;
                 case 4:
                     //pregunta no ordenada unica
+                    ArrayList<String> oNU = introduirOpcionsPregunta();
+                    ctrlDomini.crearPreguntaNoOrdenadaUnica(pregunta, op, oNU);
                     break;
                 case 5:
                     //pregunta no ordenada multiple
+                    ArrayList<String> oNM = introduirOpcionsPregunta();
+                    ctrlDomini.crearPreguntaNoOrdenadaMultiple(pregunta, op, oNM);
                     break;
                 default:
                     //excepcio, ha inserit una cosa que no toca
@@ -440,6 +444,28 @@ public class DriverDomini {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    public ArrayList<String> introduirOpcionsPregunta(){
+        ArrayList<String> op = new ArrayList<>();
+        System.out.println("Afegint opcions:");
+        boolean afegir_opcio = true;
+        while(afegir_opcio){
+            int num = op.size() + 1;
+            System.out.println( num + "opcio");
+            String opcio = s.nextLine();
+            op.add(opcio);
+
+            //demanar di vol afegir més opcions
+            System.out.println("Vols afegir una altre opcio?(yes/no)");
+            String line = s.nextLine();
+            if(line.equals("no")){
+                afegir_opcio = false;
+            }else if(!line.equals("yes")){
+                //no ha escrit ni yes ni no, llençar excepcio
+            }
+        }
+        return op;
     }
 
 
