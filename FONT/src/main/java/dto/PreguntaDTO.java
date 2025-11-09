@@ -29,7 +29,7 @@ public class PreguntaDTO {
     public String getTipus() { return tipus; }
     public List<String> getOpcions() { return opcions; }
     public String getRespostaUsuari() { return respostaUsuari; }
-
+    public boolean estaResposta() { return respostaUsuari != null && !respostaUsuari.isEmpty(); }
     // Setter per la resposta (quan l'usuari contesta)
     public void setRespostaUsuari(String respostaUsuari) {
         this.respostaUsuari = respostaUsuari;

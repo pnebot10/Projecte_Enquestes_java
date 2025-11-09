@@ -446,21 +446,39 @@ public class CtrlDomini {
         }
 
     }
-/*
-    public void modificarResposta(Resposta<?> novaResposta/, ArrayList<String> novaRespostaData/) {
-        // Part de persistència modificar en el document
 
-        String username = usuariActual.getUsername();
-        int idPregunta = preguntaActual.getIdPregunta();
-        int idEnquesta = enquestaActual.getId();
-
-        if(respostaController.existeixResposta(username, idPregunta,idEnquesta)) {
-            respostaController.modificarResposta(username, idPregunta/, novaRespostaData/, idEnquesta, novaResposta);
-        } else {
-            //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
+    public void modificarResposta(RespostaDTO respostaDTO) {
+        if (usuariActual == null || enquestaActual == null) {
+            throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
         }
 
-    }*/
+        if(preguntaActual.getIdPregunta() != respostaDTO.getIdPregunta()) {
+            throw new IllegalArgumentException("La pregunta actual no coincideix amb la de la resposta a modificar.");
+        }
+
+        if(respostaController.existeixResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId())) {
+
+            Resposta<?> respostaExistent = respostaController.getResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId());
+            usuariActual.desassociarResposta(respostaExistent);
+            preguntaActual.desassociarResposta(respostaExistent);
+        }
+
+        Resposta<?> respostaModificada = preguntaActual.crearResposta(respostaDTO.getResposta(), usuariActual);
+        preguntaActual.associarResposta(respostaModificada);
+        usuariActual.associarRespostes(respostaModificada);
+
+        ctrlPersistencia.guardarResposta(
+                usuariActual.getUsername(),
+                preguntaActual.getIdPregunta(),
+                enquestaActual.getId(),
+                respostaModificada
+        );
+
+    }
+
+    public void importarRespostes(String infoRespostes){
+        respostaController.importarRespostes(infoRespostes);
+    }
 
 
     //ANALISI D'ENQUESTA

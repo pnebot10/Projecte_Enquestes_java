@@ -190,15 +190,18 @@ public class DriverDomini {
 
                         ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
                         System.out.println("Has seleccionat la pregunta: " + preguntaEscollida.getQuestion());
+                        if(p.estaResposta()){
+                            System.out.println("Resposta actual: " + preguntaEscollida.getRespostaUsuari());
+                        }
 
                         ctrlDomini.eliminarRespostaActual();
 
-
+                        System.out.println("---Resposta esborrada amb exit---");
                         break;
                     case 9:
                         //importar resposta
 
-                        //NO ESTA FET
+
                         StringBuilder contingut =  new StringBuilder();
                         String rutaFitxer = "src/dades.txt";
                         try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
@@ -209,33 +212,66 @@ public class DriverDomini {
                         } catch (IOException ex) {
                             System.out.println("Error en llegir el fitxer: " + ex.getMessage());
                         }
-                        String infoResposta = contingut.toString();
+                        String infoRespostes = contingut.toString();
 
 
-                        ctrlDomini.importarResposta(infoResposta);
+                        ctrlDomini.importarRespostes(infoRespostes);
                         break;
                     case 10:
                         //exportar resposta
 
                         //NO ESTA FET
-                        ArrayList<String> enquestesRespostes = ctrlDomini.getEnquestesResponent();
-                        if(enquestesRespostes.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
-                            System.out.println("No tens enquestes respostes per exportar.");
-                            //sortir del cas
-                            break;
-                        }
-
-                        System.out.println("Selecciona el número de l'enquesta de les respostes que vols exportar:");
-
-                        for(String er : enquestesRespostes) {
-                            System.out.println(er);
-                        }
-
+                        System.out.println("Selecciona el número de l'enquesta que vols exportar les respostes:");
+                        //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
+                        EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                        //enq = id.nom
+                        ctrlDomini.exportarEnquesta(e1.getId()+"."+e1.getNom()); //CANVIAR A ID NOM
                         //PASSAR LES RESPOSTES A UN FITXER
 
                         break;
                     case 11:
                         //modificar resposta
+                        System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
+                        EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+
+
+                        // Assignem l'enquesta com a actual
+                        ctrlDomini.seleccionarEnquestaPerRespondre(escollida1.getId());
+                        System.out.println("Has seleccionat: " + escollida1.getNom());
+
+                        System.out.println("Selecciona la pregunta de la qual vols modificar la resposta:");
+
+                        PreguntaDTO p = usuariSelecionaPregunta();
+
+                        ctrlDomini.seleccionarPregunta(p.getIdPregunta());
+
+
+                        System.out.println("Pregunta: " + p.getQuestion());
+                        if (p.getOpcions() != null && !p.getOpcions().isEmpty()) {
+                            System.out.println("Opcions: " + String.join(", ", p.getOpcions()));
+                        }
+                        if(p.estaResposta()){
+                            System.out.println("Resposta actual: " + p.getRespostaUsuari());
+                        }
+
+                        System.out.print("Nova Resposta: ");
+
+                        // Esperem la resposta de l'usuari
+                        String respostaUsuari = d.s.nextLine();
+
+                        // Creem un DTO per enviar la resposta
+                        RespostaDTO respostaDTO = new RespostaDTO(
+                                p.getIdPregunta(),
+                                p.getTipus(),
+                                respostaUsuari,
+                                ctrlDomini.getUsuariActual().getUsername()
+
+                        );
+
+                        // Enviem la nova resposta al domini
+                        ctrlDomini.modificarResposta(respostaDTO);
+
+                        System.out.println("---Resposta modificada amb exit---");
                         break;
                     case 12:
                         // respondre enquesta
@@ -443,8 +479,13 @@ public class DriverDomini {
 
 
         for(int i = 0; i < preguntes.size(); i++) {
-            System.out.println((i + 1) + ". " + preguntes.get(i).getQuestion());
-            System.out.println(preguntes.get(i).getRespostaUsuari());
+            Pregunta p = preguntes.get(i);
+            System.out.println((i + 1) + ". " + p.getQuestion());
+            if(p.estaResposta())
+            {
+                System.out.println(p.getRespostaUsuari());
+            }
+
         }
 
         int preguntaSelect = Integer.parseInt(d.s.nextLine().trim());
