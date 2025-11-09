@@ -4,6 +4,9 @@ import java.util.*;
 
 import Excepcions.UsuariJaExisteix;
 import domini.*;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
 
 
 public class CtrlPersistencia {
@@ -156,6 +159,18 @@ public class CtrlPersistencia {
             if (r.getKey().getSecond() == idEnquesta) {
                 rols.remove(r.getKey());
             }
+        }
+    }
+
+    public void exportarEnquesta(String info){
+        try {
+            String nomFitxer = "enquesta_exportada.txt";
+            Path carpeta = Paths.get("exportacions");
+            Files.createDirectories(carpeta); // crea la carpeta si no existeix
+            Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
+            Files.writeString(ruta, info, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            //error al crear fitxer
         }
     }
 

@@ -141,7 +141,13 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         String aux = "/_/";
         info.append(aux).append("PreguntaNoOrdenadaMultiple").append(aux).append(getQuestion()).append(aux);
         String ob = String.valueOf(getQuestion());
-        info.append(ob).
+        info.append(ob).append(aux);
+
+        ArrayList<String> opcions = getOpcions();
+        info.append(String.valueOf(opcions.size()));
+        for(String s : opcions) info.append(aux).append(s);
+
+        return info.toString();
     }
 
     @Override

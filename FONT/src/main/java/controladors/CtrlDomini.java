@@ -252,6 +252,8 @@ public class CtrlDomini {
     public void exportarEnquesta(String idNom){
         enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
         String info = enquestaActual.getInfoExportar();
+        ctrlPersistencia.exportarEnquesta(info);
+
     }
 
 

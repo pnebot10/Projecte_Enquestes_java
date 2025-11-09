@@ -36,6 +36,21 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         respostesUnica.clear();
     }
 
+    public String getInfoExportar(){
+        //pregunta/_/obligatoria/_/numop/_/op1/_/...
+        StringBuilder info = new StringBuilder();
+        String aux = "/_/";
+        info.append(aux).append("PreguntaNoOrdenadaUnica").append(aux).append(getQuestion()).append(aux);
+        String ob = String.valueOf(getQuestion());
+        info.append(ob).append(aux);
+
+        ArrayList<String> opcions = getOpcions();
+        info.append(String.valueOf(opcions.size()));
+        for(String s : opcions) info.append(aux).append(s);
+
+        return info.toString();
+    }
+
     /**
      * Calcula la distància entre dues respostes de tipus RespostaNoOrdenadaUnica.
      * @param rUser1 La primera resposta de l'usuari de tipus RespostaNoOrdenadaUnica.
