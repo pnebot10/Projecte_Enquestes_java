@@ -118,6 +118,7 @@ public class Enquesta {
             info.append(infoP);
         }
 
+        return info.toString();
     }
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
