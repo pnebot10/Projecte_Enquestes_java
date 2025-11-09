@@ -168,6 +168,23 @@ public class CtrlDomini {
 
     public ArrayList<String> getEnquestesCreador(){
         return usuariActual.getEnquestesCreador();
+    }*/
+
+    public ArrayList<EnquestaDTO> getEnquestesPerRol(tipusRol trol){
+        ArrayList<Rol> rols = usuariActual.getRols();
+        ArrayList<EnquestaDTO> result = new ArrayList<>();
+        for (Rol r : rols){
+            if(r.gettRol() == trol || r.gettRol() == tipusRol.CREADOR){
+                EnquestaDTO e = new EnquestaDTO(
+                        r.getEnquesta().getId(),
+                        r.getEnquesta().getNom(),
+                        r.getEnquesta().getDesc(),
+                        r.getEnquesta().getCreador()
+                );
+                result.add(e);
+            }
+        }
+        return result;
     }
 
     public void importarEnquesta(String infoEnquesta){
