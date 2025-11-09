@@ -27,7 +27,7 @@ public class CtrlPersistencia {
     Map<Integer, Plantilla> plantilles;
     //clau: idPregunta, idEnquesta
     Map<Pair<Integer,Integer>,Pregunta> preguntes;
-    //clau: (username, idEnquesta)
+    //clau: (username, (idEnquesta, tipusRol))
     Map<Pair<String, Pair<Integer, tipusRol>>, Rol> rols;
 
 
@@ -66,6 +66,7 @@ public class CtrlPersistencia {
         respostes = new HashMap<Pair<String, Pair<Integer, Integer>>, Resposta<?>>();
         plantilles = new HashMap<Integer, Plantilla>();
         preguntes = new HashMap<Pair<Integer,Integer>,Pregunta>();
+        rols = new HashMap<Pair<String, Pair<Integer, tipusRol>>, Rol>();
     }
 
 
@@ -195,8 +196,9 @@ public class CtrlPersistencia {
         }
 
         //esborro els rols que tenen aquesta enquesta associada
-        for (Map.Entry<Pair<String, Integer>, Rol> r : rols.entrySet()) {
-            if (r.getKey().getSecond() == idEnquesta) {
+
+        for (Map.Entry<Pair<String, Pair<Integer, tipusRol>>, Rol> r : rols.entrySet()) {
+            if (r.getKey().getSecond().getFirst() == idEnquesta) {
                 rols.remove(r.getKey());
             }
         }

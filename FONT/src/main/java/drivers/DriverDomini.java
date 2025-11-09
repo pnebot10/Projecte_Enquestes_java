@@ -84,7 +84,6 @@ public class DriverDomini {
                             System.out.println(e.getMessage());
                         }
                         //TRACTAR EXCEPCIONS AQUI
-                        sessioIniciada = true; //s'haurà de canviar pq hi poden haver excepcions
                         break;
                 }
             }
@@ -110,7 +109,10 @@ public class DriverDomini {
                             ctrlDomini.crearEnquestaBuida(titol, desc);
                             //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
                             d.crearPreguntes();
-                        }catch (Exception e) {
+                        }catch(IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }
+                        catch (Exception e) {
                             System.out.println(e.getMessage());
                         }
                         break;
@@ -128,7 +130,6 @@ public class DriverDomini {
                             System.out.println((i) + ". " + pl.get(i).getId());
                         }
                         System.out.print("Selecciona el número de la plantilla: ");
-                        //la s no deixa, com s'ha de fer
                         int seleccio = Integer.parseInt(d.s.nextLine().trim());
                         EnquestaDTO escollida = pl.get(seleccio);
                         if (escollida == null) {
@@ -154,8 +155,6 @@ public class DriverDomini {
                         }catch(NoTeCapEnquesta e){
                             System.out.println(e.getMessage());
                         }catch(IllegalArgumentException e){
-                            System.out.println(e.getMessage());
-                        }catch(Exception e){
                             System.out.println(e.getMessage());
                         }
                         break;
@@ -421,7 +420,7 @@ public class DriverDomini {
                                     ctrlDomini.analitzaEnquesta();
                                     break;
                                 default:
-                                    System.out.println("Selecció d'analisi no vàlid.");
+                                    System.out.println("Seleccio d'analisi no valid.");
                                     return;
                             }
                         } catch (Exception en) {
@@ -430,6 +429,7 @@ public class DriverDomini {
                         break;
 
                     case 14:
+                        /*
                         System.out.println("Escull a quina enquesta vols modificar permisos:");
                         EnquestaDTO modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                         System.out.println("Selecciona una opcio: ");
@@ -472,17 +472,17 @@ public class DriverDomini {
 
 
 
-
+                    */
                 }
             }
         }
     }
 
     private int paginaInicial() {
-        System.out.println("Tria una opció:");
+        System.out.println("Tria una opcio:");
         System.out.println("0. Sortir");
         System.out.println("1. Crear usuari");
-        System.out.println("2. Iniciar sessió");
+        System.out.println("2. Iniciar sessio");
         String line = s.nextLine();
         try {
             return Integer.parseInt(line.trim());
@@ -500,8 +500,8 @@ public class DriverDomini {
     }
 
     private int funcionalitatsSistema() {
-        System.out.println("Tria una opció:");
-        System.out.println("1. Tancar sessió");
+        System.out.println("Tria una opcio:");
+        System.out.println("1. Tancar sessio");
         System.out.println("2. Crear enquesta nova");
         System.out.println("3. Crear enquesta plantilla");
         System.out.println("4. Esborrar enquesta");
@@ -528,7 +528,7 @@ public class DriverDomini {
         if(e.isEmpty()) {
             throw new NoTeCapEnquesta();
         }
-        System.out.println("Selecciona el número de l'enquesta:");
+        System.out.println("Selecciona el numero de l'enquesta:");
         for(EnquestaDTO enDTO : e) {
             System.out.println(enDTO.getId() + ". " + enDTO.getNom());
         }
@@ -559,23 +559,27 @@ public class DriverDomini {
         return preguntes.get(preguntaSelect - 1);
     }
 
-    public void crearPreguntes(){
+    public void crearPreguntes() throws IllegalArgumentException{
         int cp;
         while((cp = codiPregunta()) != 0){
             System.out.println("Creant nova pregunta");
             System.out.println("--------------------");
             System.out.println("Introdueix la pregunta:");
             String pregunta = s.nextLine();
-            System.out.println("Vols que la pregunta sigui obligatòria a l'enquesta?(yes/no)");
-            String obligatori = s.nextLine();
+            boolean noCorrecte = false;
             boolean op = true;
-            if(obligatori.equals("yes")){
-                op = true;
-            }else if(obligatori.equals("no")){
-                op = false;
-            }else{
-                //cas que no ha posat ni yes ni no
-                //fer saltar excepció dient que ha de introduir un correcte
+            while(!noCorrecte) {
+                System.out.println("Vols que la pregunta sigui obligatoria a l'enquesta?(yes/no)");
+                String obligatori = s.nextLine();
+                if (obligatori.equals("yes")) {
+                    op = true;
+                    noCorrecte = true;
+                } else if (obligatori.equals("no")) {
+                    op = false;
+                    noCorrecte = true;
+                } else {
+                   System.out.println("Has d'introduir yes o no");
+                }
             }
             switch(cp){
                 case 1:
@@ -602,14 +606,14 @@ public class DriverDomini {
                     ctrlDomini.crearPreguntaNoOrdenadaMultiple(pregunta, op, oNM);
                     break;
                 default:
-                    //excepcio, ha inserit una cosa que no toca
+                    throw new IllegalArgumentException("Has d'introduir un nombre que correspongui a una opcio possible");
             }
         }
 
     }
 
     public int codiPregunta(){
-        System.out.println("Quin tipus vols afegir a l'enquesta?");
+        System.out.println("Quin tipus de pregunta vols afegir a l'enquesta?");
         System.out.println("0. No vull afegir més preguntes");
         System.out.println("1. Pregunta Numerica");
         System.out.println("2. Pregunta Text");
@@ -633,15 +637,21 @@ public class DriverDomini {
             System.out.println( num + "opcio");
             String opcio = s.nextLine();
             op.add(opcio);
-
-            //demanar di vol afegir més opcions
-            System.out.println("Vols afegir una altre opcio?(yes/no)");
-            String line = s.nextLine();
-            if(line.equals("no")){
-                afegir_opcio = false;
-            }else if(!line.equals("yes")){
-                //no ha escrit ni yes ni no, llençar excepcio
+            boolean noCorrecte = false;
+            //demanar si vol afegir més opcions
+            while(!noCorrecte){
+                System.out.println("Vols afegir una altre opcio?(yes/no)");
+                String line = s.nextLine();
+                if(line.equals("no")){
+                    afegir_opcio = false;
+                    noCorrecte = true;
+                }else if(line.equals("yes")){
+                    noCorrecte = true;
+                }else{
+                    System.out.println("Has d'introduir yes o no");
+                }
             }
+
         }
         return op;
     }
