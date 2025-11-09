@@ -88,6 +88,7 @@ public class DriverDomini {
                         //esborrar enquesta
                         System.out.println("Selecciona el número de l'enquesta que vols borrar:");
                         //id.nom
+                        /*
                         ArrayList<String> e = ctrlDomini.getEnquestesCreador();
                         if(e.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
                             }
@@ -101,7 +102,10 @@ public class DriverDomini {
                                 ctrlDomini.esborrarEnquesta(e1);
                                 break;
                             }
-                        }
+                        }*/
+                        //abans hi havia lo de dalt però ara esta en una funcio pq també ho haig de fer servir per exportar enquesta.
+                        String e = usuariSeleccionaEnquesta();
+                        ctrlDomini.esborrarEnquesta(e);
                         break;
                     case 5:
                         //importar enquesta
@@ -119,11 +123,15 @@ public class DriverDomini {
 
                         //stringToEnquesta a enquesta
                         ctrlDomini.importarEnquesta(infoEnquesta);
-
-
                         break;
                     case 6:
                         //exportar enquesta
+                        System.out.println("Selecciona el número de l'enquesta que vols exportar:");
+
+                        String enq = usuariSeleccionaEnquesta();
+                        //enq = id.nom
+                        ctrlDomini.exportarEnquesta(enq);
+
                         break;
                     case 7:
                         //modificar enquesta
@@ -142,6 +150,7 @@ public class DriverDomini {
                         break;
                     case 12:
                         // respondre enquesta
+                        Scanner s = new Scanner(System.in);
                         System.out.println("Mostrant enquestes a les quals pots respondre...");
                         List<EnquestaDTO> enquestes = ctrlDomini.getEnquestesQuePotRespondre();
 
@@ -157,6 +166,7 @@ public class DriverDomini {
 
                         try {
                             // Llegim la selecció de l'usuari
+
                             System.out.print("Selecciona el número de l'enquesta: ");
                             int seleccio = Integer.parseInt(s.nextLine().trim());
                             EnquestaDTO escollida = enquestes.get(seleccio - 1);
@@ -165,7 +175,7 @@ public class DriverDomini {
                             ctrlDomini.seleccionarEnquesta(escollida.getId());
                             System.out.println("Has seleccionat: " + escollida.getNom());
 
-                            // --- 🔹 Ara demanem les preguntes ---
+                            // --- Ara demanem les preguntes ---
                             List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
 
                             if (preguntes.isEmpty()) {
@@ -173,7 +183,7 @@ public class DriverDomini {
                                 break;
                             }
 
-                            // --- 🔹 Bucle per respondre les preguntes ---
+                            // --- Bucle per respondre les preguntes ---
                             for (PreguntaDTO p : preguntes) {
                                 // Marquem la pregunta actual al domini
                                 ctrlDomini.seleccionarPregunta(p.getIdPregunta());
@@ -258,6 +268,22 @@ public class DriverDomini {
             return Integer.parseInt(line.trim());
         } catch (NumberFormatException e) {
             return -1;
+        }
+    }
+
+    public static String usuariSeleccionaEnquesta(){
+        ArrayList<String> e = ctrlDomini.getEnquestesCreador();
+        if(e.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
+        }
+        for(String e1 : e) {
+            System.out.println(e1);
+        }
+        Scanner s = new Scanner(System.in);
+        String num_enquesta = s.nextLine();
+        for(String e1 : e) {
+            if(e1.startsWith(num_enquesta)){
+                return e1;
+            }
         }
     }
 

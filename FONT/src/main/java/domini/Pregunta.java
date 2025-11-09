@@ -64,6 +64,9 @@ public abstract class Pregunta {
     }
 
     // Les subclasses han d'implementar aquest getter
+    public abstract String getInfoExportar();
+
+    // Les subclasses han d'implementar aquest getter
     public abstract ArrayList<Resposta<?>> getRespostes();
 
     //Esborrar

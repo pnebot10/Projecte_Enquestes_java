@@ -45,7 +45,9 @@ public class CtrlDomini {
         preguntaController = CtrlPregunta.getInstance();
         // Inicialitza altres atributs si cal
     }
-    public void associarUsuariActual()
+    public void associarUsuariActual(){
+
+    }
 
     //USUARI
 
@@ -110,7 +112,8 @@ public class CtrlDomini {
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      */
     public void crearEnquestaBuida(String titol, String desc) {
-        enquestaController.crearEnquesta(titol, desc, usuariActual);
+        enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
+        //ha de retornar l'enquesta per posar-la com a enquesta actual?
     }
 
     public void gestionarEnquesta() {
@@ -169,10 +172,89 @@ public class CtrlDomini {
 
     public void importarEnquesta(String infoEnquesta){
         String[] parts = infoEnquesta.split("/_/");
-        crearEnquestaBuida(parts[0],parts[1]);//part0 = titol part1 = descripcio
-        //en teoria aqui ja tinc la enquesta acual creada i ara em falta afegir i crear preguntes.
+        if(parts.length >= 2) {
+            crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
+            //en teoria aqui ja tinc la ENQUESTA ACTUAL creada i ara em falta afegir i crear preguntes.
+            int i = 2;
+            while(i < parts.length) {
+                String tipuspregunta = parts[i];
+                if(!tipuspregunta.isEmpty()) { //comprovar que la resposta no sigui buida
+                    switch (tipuspregunta) {
+                        case "PreguntaText":
+                            //Espera: pregunta/_/obligatori/_/
+                            if(i+2 >= parts.length) {} //excepcio pregunta text incompleta
+                            String preg = parts[i + 1];
+                            boolean oblig = parts[i + 2].equals("true");
+                            crearPreguntaText(preg,oblig);
+                            i += 3;
+                            break;
+                        case "PreguntaNumeric":
+                            //Espera: pregunta/_/obligatori/_/
+                            if(i+2 >= parts.length) {} //excepcio pregunta numeric incompleta
+                            String pregN = parts[i + 1];
+                            boolean obligN = parts[i + 2].equals("true");
+                            crearPreguntaNumeric(pregN,obligN);
+                            i += 3;
+                            break;
+                        case "PreguntaOrdenada":
+                            //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
+                            if(i+3 >= parts.length) {} //excepcio pregunta ordenada incompleta
+                            String pO = parts[i + 1];
+                            boolean obligO = (parts[i+2]).equals("true");
+                            Integer numOp = Integer.parseInt(parts[i+3]);
+                            ArrayList<String> opcions = new ArrayList<>();
+                            for(int j = 0; j < numOp; j++) {
+                                if(i+4+j >= parts.length) {} //excepcio pregunta ordenada incompleta
+                                opcions.add(parts[i+4+j]);
+                            }
+                            crearPreguntaOrdenada(pO,obligO,opcions);
+                            i = i + 4 + numOp;
+                            break;
+
+                        case "PreguntaNoOrdenadaMultiple":
+                            //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
+                            if(i+3 >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                            String pNoM = parts[i + 1];
+                            boolean obligNoM = (parts[i+2]).equals("true");
+                            Integer numOpNoM = Integer.parseInt(parts[i+3]);
+                            ArrayList<String> opcionsNoM = new ArrayList<>();
+                            for(int j = 0; j < numOpNoM; j++) {
+                                if(i+4+j >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                                opcionsNoM.add(parts[i+4+j]);
+                            }
+                            crearPreguntaNoOrdenadaMultiple(pNoM,obligNoM,opcionsNoM);
+                            i = i + 4 + numOpNoM;
+                            break;
+                        case "PreguntaNoOrdenadaUnica":
+                            //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
+                            if(i+3 >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                            String pNoU = parts[i + 1];
+                            boolean obligNoU = (parts[i+2]).equals("true");
+                            Integer numOpNoU = Integer.parseInt(parts[i+3]);
+                            ArrayList<String> opcionsNoU = new ArrayList<>();
+                            for(int j = 0; j < numOpNoU; j++) {
+                                if(i+4+j >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                                opcionsNoU.add(parts[i+4+j]);
+                            }
+                            crearPreguntaNoOrdenadaUnica(pNoU,obligNoU,opcionsNoU);
+                            i = i + 4 + numOpNoU;
+                            break;
+                        default:
+                            //excepcio de no existeix el tipus de pregunta
+                    }
+                }
+            }
+
+        }
         //EM FALTA ACABAR JANA
     }
+
+    public void exportarEnquesta(String idNom){
+        enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
+        String info = enquestaActual.getInfoExportar();
+    }
+
+
     public void seleccionarEnquesta(int idEnquesta) {
         if (usuariActual == null) {
             throw new IllegalStateException("Cap sessió iniciada.");

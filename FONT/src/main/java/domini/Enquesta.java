@@ -107,6 +107,19 @@ public class Enquesta {
         return null;
     }
 
+    public String getInfoExportar(){
+        StringBuilder info = new StringBuilder();
+        String aux = "/_/";
+        //conté: nomEnquetsa/_/descripcio
+        info.append(nom).append(aux).append(desc);
+        //per totes les preguntes cal:
+        for(Pregunta p: preguntes){
+            String infoP = p.getInfoExportar();
+            info.append(infoP);
+        }
+
+    }
+
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
     /**
      * Esborra totes les preguntes i rols associats a l'enquesta.

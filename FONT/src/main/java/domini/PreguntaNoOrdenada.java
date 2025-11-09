@@ -14,6 +14,10 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
         this.opcions = op;
     }
 
+
+    // Les subclasses han d'implementar aquest getter
+    public abstract String getInfoExportar();
+
     /**
      * Esborra totes les respostes associades a aquesta pregunta.
      * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.

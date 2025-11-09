@@ -133,6 +133,17 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         return new ArrayList<>(respostes);
     }
 
+
+    // Les subclasses han d'implementar aquest getter
+    public String getInfoExportar(){
+        //pregunta/_/obligatoria/_/numop/_/op1/_/...
+        StringBuilder info = new StringBuilder();
+        String aux = "/_/";
+        info.append(aux).append("PreguntaNoOrdenadaMultiple").append(aux).append(getQuestion()).append(aux);
+        String ob = String.valueOf(getQuestion());
+        info.append(ob).
+    }
+
     @Override
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaNoOrdenadaMultiple) respostes.add((RespostaNoOrdenadaMultiple) r);

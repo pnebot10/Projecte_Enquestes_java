@@ -57,7 +57,7 @@ public class CtrlEnquesta {
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
      */
-    public void crearEnquesta(String titol, String desc, Usuari UsuariActual) {
+    public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) {
         Enquesta novaenq = new Enquesta(titol, desc);
 
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
@@ -67,8 +67,7 @@ public class CtrlEnquesta {
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
-
-        // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
+        return novaenq;
     }
 
 
