@@ -220,6 +220,44 @@ public class StrategyKmeansTest {
         when(distanciaEuclidea.calcularDistancia(rU4, rU5)).thenReturn(0.3);
         when(distanciaEuclidea.calcularDistancia(rU5, rU4)).thenReturn(0.3);
 
+
+
+        when(distanciaManhattan.calcularDistancia(rU1, rU1)).thenReturn(0.0);
+        when(distanciaManhattan.calcularDistancia(rU2, rU2)).thenReturn(0.0);
+        when(distanciaManhattan.calcularDistancia(rU3, rU3)).thenReturn(0.0);
+        when(distanciaManhattan.calcularDistancia(rU4, rU4)).thenReturn(0.0);
+        when(distanciaManhattan.calcularDistancia(rU5, rU5)).thenReturn(0.0);
+
+        when(distanciaManhattan.calcularDistancia(rU1, rU2)).thenReturn(0.3);
+        when(distanciaManhattan.calcularDistancia(rU2, rU1)).thenReturn(0.3);
+
+        when(distanciaManhattan.calcularDistancia(rU1, rU3)).thenReturn(0.4);
+        when(distanciaManhattan.calcularDistancia(rU3, rU1)).thenReturn(0.4);
+
+        when(distanciaManhattan.calcularDistancia(rU1, rU4)).thenReturn(0.7);
+        when(distanciaManhattan.calcularDistancia(rU4, rU1)).thenReturn(0.7);
+
+        when(distanciaManhattan.calcularDistancia(rU1, rU5)).thenReturn(0.6);
+        when(distanciaManhattan.calcularDistancia(rU5, rU1)).thenReturn(0.6);
+
+        when(distanciaManhattan.calcularDistancia(rU2, rU3)).thenReturn(0.5);
+        when(distanciaManhattan.calcularDistancia(rU3, rU2)).thenReturn(0.5);
+
+        when(distanciaManhattan.calcularDistancia(rU2, rU4)).thenReturn(0.8);
+        when(distanciaManhattan.calcularDistancia(rU4, rU2)).thenReturn(0.8);
+
+        when(distanciaManhattan.calcularDistancia(rU2, rU5)).thenReturn(0.4);
+        when(distanciaManhattan.calcularDistancia(rU5, rU2)).thenReturn(0.4);
+
+        when(distanciaManhattan.calcularDistancia(rU3, rU4)).thenReturn(0.2);
+        when(distanciaManhattan.calcularDistancia(rU4, rU3)).thenReturn(0.2);
+
+        when(distanciaManhattan.calcularDistancia(rU3, rU5)).thenReturn(0.9);
+        when(distanciaManhattan.calcularDistancia(rU5, rU3)).thenReturn(0.9);
+
+        when(distanciaManhattan.calcularDistancia(rU4, rU5)).thenReturn(0.3);
+        when(distanciaManhattan.calcularDistancia(rU5, rU4)).thenReturn(0.3);
+
         //when(distanciaManhattan.calcularDistancia(respostesU1, respostesU2)).thenReturn(0.2);
     }
 
@@ -240,27 +278,77 @@ public class StrategyKmeansTest {
     public void testAvaluaQualitatCluster() {
         strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
         List<Cluster> clusters = new ArrayList<>();
+        //que fer si hi ha k clusters i k-1 estan buits o k-2 ...
         assertEquals(0.0, strategyKmeansTest.avaluaQualitatCluster(clusters, preguntes), 0.001);
         clusters.add(c1);
         clusters.add(c2);
         clusters.add(c3);
         assertEquals(0.252, strategyKmeansTest.avaluaQualitatCluster(clusters, preguntes), 0.001);
-        //strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
-        //assertEquals(0.252, strategyKmeansTest.avaluaQualitatCluster(clusters, preguntes), 0.001);
-
-
+        strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
+        assertEquals(0.252, strategyKmeansTest.avaluaQualitatCluster(clusters, preguntes), 0.001);
     }
 
     @Test
     public void testAnalitzaOptim() {
-        strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
-        assertTrue(true);
+        //COMPROVAR JA QUE NO HAURIEM DE CREAR OBJECTES DE DOMINI!!!!!!
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
+        List<Cluster> result = strategyKmeansTest.analitzaOptim(preguntes);
+        assertEquals(2, result.size());
     }
 
     @Test
     public void testAnalitzaEnKGrups() {
+        strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
+        List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 1);
+        assertEquals(1, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 2);
+        assertEquals(2, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 3);
+        assertEquals(3, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 4);
+        assertEquals(4, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 5);
+        assertEquals(5, result.size());
         strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
-        assertTrue(true);
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 1);
+        assertEquals(1, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 2);
+        assertEquals(2, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 3);
+        assertEquals(3, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 4);
+        assertEquals(4, result.size());
+        result = strategyKmeansTest.analitzaEnKGrups(preguntes, 5);
+        assertEquals(5, result.size());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testAnalitzaEnKGrupsMassaClustersEucl() {
+        strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
+        List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 6);
+        assertEquals(5, result.size());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testAnalitzaEnKGrupsMassaClustersManh() {
+        strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
+        List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 6);
+        assertEquals(5, result.size());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testAnalitzaEnKGrupsPocsClustersEucl() {
+        strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
+        List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 0);
+        assertEquals(0, result.size());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testAnalitzaEnKGrupsPocsClustersManh() {
+        strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
+        List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 0);
+        assertEquals(0, result.size());
     }
 
 }
