@@ -81,6 +81,7 @@ public class Usuari {
         this.rols.add(rol);
     }
 
+    /*
     public ArrayList<String> getEnquestesCreador(){
         ArrayList<String> enquestesCreador = new ArrayList<>();
         for(Rol r : rols){
@@ -92,7 +93,7 @@ public class Usuari {
             //no pot eliminar cap enquesta
         }
         return enquestesCreador;
-    }
+    }*/
 
     public Rol getRolEnquesta(String idNom){
         for(Rol r : rols){

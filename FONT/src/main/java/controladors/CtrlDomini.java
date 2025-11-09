@@ -190,15 +190,20 @@ public class CtrlDomini {
 
     }
 
-    public ArrayList<String> getEnquestesCreador(){
+    /**
+     * !!!!!!!!!!!!!!!!!!!!!!!!!!!!
+     * Canviar a un trol p ex
+     * @return
+     */
+    /*public ArrayList<String> getEnquestesCreador(){
         return usuariActual.getEnquestesCreador();
-    }
+    }*/
 
     public ArrayList<EnquestaDTO> getEnquestesPerRol(tipusRol trol){
         ArrayList<Rol> rols = usuariActual.getRols();
         ArrayList<EnquestaDTO> result = new ArrayList<>();
         for (Rol r : rols){
-            if(r.gettRol() == trol || r.gettRol() == tipusRol.CREADOR){
+            if(r.gettRol() == tipusRol.CREADOR || r.gettRol() == trol){
                 EnquestaDTO e = new EnquestaDTO(
                         r.getEnquesta().getId(),
                         r.getEnquesta().getNom(),
@@ -297,7 +302,7 @@ public class CtrlDomini {
 
     }
 
-
+/*
     public void seleccionarEnquestaPerRespondre(int idEnquesta) {
         if (usuariActual == null) {
             throw new IllegalStateException("Cap sessió iniciada.");
@@ -314,7 +319,7 @@ public class CtrlDomini {
         }
 
         throw new IllegalArgumentException("No tens permís per respondre aquesta enquesta.");
-    }
+    }*/
 
 
     //PREGUNTA
@@ -507,6 +512,22 @@ public class CtrlDomini {
             }
         }
         return result;
+    }
+
+    public void seleccionarEnquesta(int idEnquesta) {
+        if (usuariActual == null) {
+            throw new IllegalStateException("Cap sessió iniciada.");
+        }
+
+        // Busquem entre els rols de l’usuari alguna enquesta amb aquest ID
+        for (Rol r : usuariActual.getRols()) {
+            if (r.getEnquesta().getId() == idEnquesta) {
+                enquestaActual = r.getEnquesta();
+                return;
+            }
+        }
+        //no hauria de saltar mai l'excepcio
+        throw new IllegalArgumentException("No existeix l'enquesta.");
     }
 
 

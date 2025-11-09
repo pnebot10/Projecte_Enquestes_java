@@ -173,16 +173,23 @@ public class StrategyKmeans implements IntClustering {
                     }
                     if (!c.equals(cb)) {
                         //No tenim problemes ja que el cluster no es buit
-                        bAux = bAux/cb.getMembres().size();
+                        bAux = bAux/(cb.getMembres()).size();
                         b = Math.min(bAux, b);
                     }
                 }
-
                 //Al no tractar clusters de tamany 0 o 1, no tindrem divisió per 0
                 a = a/(c.getMembres().size()-1);
-                s += (b-a)/(Math.max(a,b));
+                double denominador = Math.max(a,b);
+                if (denominador == 0) {
+                    s += 0.0;
+                } else {
+                    s += (b-a)/denominador;
+                }
+
+
                 ++nIndividus;
             }
+
         }
         //Potser excepcio ¿?
         if (nIndividus == 0) return 0.0;
