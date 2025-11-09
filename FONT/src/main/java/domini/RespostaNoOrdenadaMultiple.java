@@ -1,6 +1,7 @@
 package domini;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
 
@@ -68,6 +69,23 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
      */
     public String answerToString() {
         return answer.toString();
+    }
+
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        // 2. Converteix l'objecte i compara els 3 camps
+        RespostaNoOrdenadaMultiple rN = (RespostaNoOrdenadaMultiple) o; // Canvia 'RespostaNumeric' pel nom de la teva classe
+
+        // Objects.equals gestiona els nulls de manera segura
+        return Objects.equals(this.answer, rN.getAnswer()) &&
+                Objects.equals(getUsuari(), rN.getUsuari()) &&
+                Objects.equals(this.pregunta, rN.getPreguntaNoOrdenadaMultiple());
+    }
+
+    public int hashCode() {
+        return Objects.hash(answer, getUsuari(), pregunta);
     }
 
 }

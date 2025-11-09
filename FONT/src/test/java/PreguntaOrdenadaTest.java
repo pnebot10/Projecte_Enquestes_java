@@ -116,11 +116,14 @@ public class PreguntaOrdenadaTest {
         when(r4.getAnswer()).thenReturn(2);
         when(r5.getAnswer()).thenReturn(0);
 
+
         respostes.add(r1);
         respostes.add(r2);
         respostes.add(r3);
         respostes.add(r4);
         respostes.add(r5);
+
+
 
         Resposta<?> centroid = pregunta.calculaCentroid(respostes);
         assertNotNull(centroid);

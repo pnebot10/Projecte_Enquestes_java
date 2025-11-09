@@ -114,17 +114,24 @@ public class PreguntaOrdenada extends Pregunta {
         ArrayList<Integer> res = new ArrayList<>();
 
         //Inicialitzem el vector a 0
-        for (int i = 0; i < respostes.size(); i++) {
+        for (int i = 0; i < opcions.size(); i++) {
             res.add(0);
         }
 
         //Per cada resposta agafem el numero anterior i li sumem 1
         //Com sabem que son enters ho podem fer aixi.
-        for (Resposta<?> resposta : respostes) {
-            RespostaOrdenada r1 = (RespostaOrdenada) resposta;
+        for (int i = 0; i < respostes.size(); ++i) {
+            RespostaOrdenada r1 = (RespostaOrdenada) respostes.get(i);
             if (r1.getAnswer() == null) continue;
             res.set(r1.getAnswer(), res.get(r1.getAnswer()) + 1);
         }
+        /*
+        for (Resposta<?> resposta : respostes) {
+            RespostaOrdenada r1 = (RespostaOrdenada) resposta;
+            if (r1.getAnswer() == null) continue;
+            int id = res.get(r1.getAnswer());
+            res.set(r1.getAnswer(), res.get(r1.getAnswer()) + 1);
+        }*/
 
         //Recorrem les respostes per a saber quin es el que mes es repeteix
 

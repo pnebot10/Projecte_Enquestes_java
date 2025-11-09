@@ -19,7 +19,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
      * @param op Les opcions disponibles per a la pregunta.
      */
-    public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, ArrayList<String> op) {
+    public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, Set<String> op) {
         super(pregunta, obligatori, op);
         this.respostes = new ArrayList<>();
     }
@@ -54,18 +54,18 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         if (r1.getAnswer() == null && r2.getAnswer() == null) return 0.0;
         else if (r1.getAnswer() == null || r2.getAnswer() == null) return 1.0;
 
-        // Convertir a sets de strings
-        Set<String> s1 = new HashSet<> (r1.getAnswer());
-        Set<String> s2 = new HashSet<> (r2.getAnswer());
+        int sizeS1 = r1.getAnswer().size();
+        int sizeS2 = r2.getAnswer().size();
 
         //Si ambdós conjunts estan buits, la distància és 0 i aixi evitem també divisió per zero
-        if (s1.isEmpty() && s2.isEmpty()) return 0.0;
+        if (sizeS1 == 0 || sizeS2 == 0) return 0.0;
 
-        Set<String> interseccio = new HashSet<>(s1);
-        interseccio.retainAll(s2);
-        Set<String> unio = new HashSet<>(s1);
-        unio.addAll(s2);
-        double jaccard = (double) interseccio.size() / (double) unio.size();
+        // Convertir a sets de strings
+        Set<String> interseccio = new HashSet<>(r1.getAnswer());
+        interseccio.retainAll(r2.getAnswer());
+
+        // El tamany de la unio es calcula sumant els tamanys dels dos conjunts i restant la intersecció
+        double jaccard = (double) interseccio.size() / (double) (sizeS1 + sizeS2 - interseccio.size());
         return 1.0 - jaccard;
     }
 
@@ -143,7 +143,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         String ob = String.valueOf(getQuestion());
         info.append(ob).append(aux);
 
-        ArrayList<String> opcions = getOpcions();
+        Set<String> opcions = getOpcions();
         info.append(String.valueOf(opcions.size()));
         for(String s : opcions) info.append(aux).append(s);
 

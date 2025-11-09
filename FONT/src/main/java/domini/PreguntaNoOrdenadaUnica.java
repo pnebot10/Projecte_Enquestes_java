@@ -3,6 +3,7 @@ package domini;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
@@ -21,7 +22,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
      * @param obligatori Indica si la pregunta és obligatòria.
      * @param op Les opcions disponibles per a la pregunta.
      */
-    public PreguntaNoOrdenadaUnica(String pregunta, boolean obligatori, ArrayList<String> op) {
+    public PreguntaNoOrdenadaUnica(String pregunta, boolean obligatori, Set<String> op) {
         super(pregunta, obligatori, op);
         this.respostesUnica = new ArrayList<>();
     }
@@ -44,7 +45,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         String ob = String.valueOf(getQuestion());
         info.append(ob).append(aux);
 
-        ArrayList<String> opcions = getOpcions();
+        Set<String> opcions = getOpcions();
         info.append(String.valueOf(opcions.size()));
         for(String s : opcions) info.append(aux).append(s);
 

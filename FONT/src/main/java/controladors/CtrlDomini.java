@@ -10,7 +10,9 @@ import persistencia.CtrlPersistencia;
 import dto.EnquestaDTO;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class CtrlDomini {
     private CtrlUsuari usuariController;
@@ -325,7 +327,7 @@ public class CtrlDomini {
                             String pNoM = parts[i + 1];
                             boolean obligNoM = (parts[i+2]).equals("true");
                             Integer numOpNoM = Integer.parseInt(parts[i+3]);
-                            ArrayList<String> opcionsNoM = new ArrayList<>();
+                            Set<String> opcionsNoM = new HashSet<>();
                             for(int j = 0; j < numOpNoM; j++) {
                                 if(i+4+j >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
                                 opcionsNoM.add(parts[i+4+j]);
@@ -339,7 +341,7 @@ public class CtrlDomini {
                             String pNoU = parts[i + 1];
                             boolean obligNoU = (parts[i+2]).equals("true");
                             Integer numOpNoU = Integer.parseInt(parts[i+3]);
-                            ArrayList<String> opcionsNoU = new ArrayList<>();
+                            Set<String> opcionsNoU = new HashSet<>();
                             for(int j = 0; j < numOpNoU; j++) {
                                 if(i+4+j >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
                                 opcionsNoU.add(parts[i+4+j]);
@@ -382,7 +384,7 @@ public class CtrlDomini {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, ArrayList<String> op){
+    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Set<String> op){
         preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
     }
 
@@ -393,7 +395,7 @@ public class CtrlDomini {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op){
+    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Set<String> op){
         preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
     }
 
@@ -526,7 +528,7 @@ public class CtrlDomini {
         return enquestaController.qualitatCluster(enquestaActual);
     }
 
-    public List<List<String>> obtenirRepresentantsXCluster() {
+    public List<List<String>> obtenirMembresXCluster() {
         if (enquestaActual == null) {
             // EXCEPCIO JA QUE NO TENIM ENQUESTA
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
@@ -617,7 +619,7 @@ public class CtrlDomini {
 
             //Si és una pregunta amb opcions (NoOrdenada o Ordenada)
             if (p instanceof PreguntaNoOrdenada) {
-                opcions = ((PreguntaNoOrdenada) p).getOpcions();
+                opcions = ((PreguntaNoOrdenada) p).getOpcions().stream().toList();
             } else if (p instanceof PreguntaOrdenada) {
                 opcions = ((PreguntaOrdenada) p).getOpcions();
             }

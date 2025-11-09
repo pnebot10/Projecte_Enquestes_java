@@ -77,9 +77,17 @@ public class StrategyKmeans implements IntClustering {
         //inicialitzem les respostes dels usuaris
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         //inicialitzem la k
-        int k = trobaKOptima(preguntes, respostes);
+        Pair<Integer, Double> kSilhouette = trobaKOptima(preguntes, respostes);
         //retornem els clusters
-        return kmeansStrat(preguntes, respostes, k);
+        double s = Double.MIN_VALUE;
+
+        List<Cluster> clusters = new ArrayList<>();
+
+        //while (s != kSilhouette.getSecond()) {
+            clusters = kmeansStrat(preguntes, respostes, kSilhouette.getFirst());
+            s = avaluaQualitatCluster(clusters, preguntes);
+        //}
+        return clusters;
     }
 
     /**
@@ -205,18 +213,23 @@ public class StrategyKmeans implements IntClustering {
      * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
      * @return Valor òptim de k per l'algorisme Kmeans.
      */
-    private int trobaKOptima(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+    private Pair<Integer, Double> trobaKOptima(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         double maxS = Double.MIN_VALUE;
-        int k = 2;
+        //int k = 2;
+        /*
         for (int i = 2; i < Math.min(respostes.size(), 10); i++) {
-            double aux = silhouette(kmeansStrat(preguntes, respostes, i), respostes);
-            if (aux > maxS) {
-                maxS = aux;
-                k = i;
+            //Volem repetir varies vegades per evitar valors atípics (inicialització dolenta)
+            for (int j = 0; j < 10; ++j) {
+                double aux = silhouette(kmeansStrat(preguntes, respostes, i), respostes);
+                if (aux > maxS) {
+                    maxS = aux;
+                    k = i;
+                }
             }
-
-        }
-        return k;
+        }*/
+        int k = elbowMethod(preguntes, respostes);
+        maxS = -2;
+        return new Pair<>(k, maxS);
     }
 
     /**
@@ -383,5 +396,77 @@ public class StrategyKmeans implements IntClustering {
 
             c.setRepresentant(representant);
         }
+    }
+
+    private double calcularWCSS(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+        double wcss = 0.0;
+
+        for (Cluster c : clusters) {
+            // Obtenim el centroide d'aquest clúster
+            ArrayList<Resposta<?>> centroid = c.getCentroid();
+
+            // Sumem les distàncies al quadrat de cada membre al seu centroide
+            for (Usuari membre : c.getMembres()) {
+                double dist = distancia.calcularDistancia(respostes.get(membre), centroid);
+
+                // Important: És la suma dels QUADRATS
+                wcss += dist*dist;
+            }
+        }
+        return wcss;
+    }
+
+    private int elbowMethod(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+
+        int maxK = Math.min(respostes.size() - 1, 10);
+
+        // Si tenim poques dades, no podem fer-ho
+        if (maxK < 2) return 1;
+
+        // Guardarem el WCSS per a cada K
+        Map<Integer, Double> wcssPerK = new HashMap<>();
+
+        // Calcul wcss x K
+        for (int k = 1; k <= maxK; k++) {
+            List<Cluster> clusters = kmeansStrat(preguntes, respostes, k);
+            double wcss = calcularWCSS(clusters, respostes);
+            wcssPerK.put(k, wcss);
+        }
+
+        //si maxK < 3 retornarem sempre k = 2
+        if (maxK < 3) return 2; // Per defecte, 2
+
+        double canviMaxim = -1.0;
+        int kOptima = 2; // Comencem assumint K=2
+
+        // Estem fent elbow method en base a la "segona derivada"
+        for (int k = 2; k < maxK; k++) {
+            double wcssLastK = wcssPerK.get(k - 1);
+            double wcssK = wcssPerK.get(k);
+            double wcssNextK = wcssPerK.get(k + 1);
+
+            double pendent1 = wcssLastK - wcssK;
+            double pendent2 = wcssK - wcssNextK;
+
+            // El "revolt" és la diferència entre les dues caigudes.
+            // Busquem el punt on la caiguda es frena més.
+            double canvi = pendent1 - pendent2;
+
+            if (canvi > canviMaxim) {
+                canviMaxim = canvi;
+                kOptima = k; // Aquest 'k' és el nostre colze
+            }
+        }
+
+        // Comprovació especial per a l'últim punt (maxK)
+        // Compara l'últim revolt (a maxK-1) amb el revolt a maxK
+        double lastDrop = wcssPerK.get(maxK - 1) - wcssPerK.get(maxK);
+        double secondLastDrop = wcssPerK.get(maxK - 2) - wcssPerK.get(maxK - 1);
+
+        if ((secondLastDrop - lastDrop) > canviMaxim) {
+            kOptima = maxK;
+        }
+
+        return kOptima;
     }
 }

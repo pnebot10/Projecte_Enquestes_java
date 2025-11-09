@@ -4,6 +4,7 @@ import domini.*;
 import persistencia.CtrlPersistencia;
 
 import java.util.ArrayList;
+import java.util.Set;
 
 public class CtrlPregunta {
 
@@ -40,7 +41,7 @@ public class CtrlPregunta {
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op){
+    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op){
         Pregunta novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
@@ -54,7 +55,7 @@ public class CtrlPregunta {
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op){
+    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op){
         Pregunta novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);

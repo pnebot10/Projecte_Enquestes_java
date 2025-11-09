@@ -6,6 +6,8 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 public class PreguntaNoOrdenadaUnicaTest {
 
@@ -42,7 +44,7 @@ public class PreguntaNoOrdenadaUnicaTest {
 
     @Test
     public void testConstructorComplet() {
-        ArrayList<String> opcions = new ArrayList<>();
+        Set<String> opcions = new HashSet<>();
         opcions.add("Opció 1");
         opcions.add("Opció 2");
 

@@ -49,20 +49,20 @@ public class PreguntaText extends Pregunta {
         int length1 = r1.getAnswer().length();
         int length2 = r2.getAnswer().length();
 
-        double dLocal = lev(r1.getAnswer(), r2.getAnswer(), length1, length2) - Math.abs(length1 - length2);
+        double dLocal = lev(r1.getAnswer(), r2.getAnswer()/*, length1, length2*/) - Math.abs(length1 - length2);
         dLocal = dLocal/(Math.max(length1,length2)-Math.abs(length1-length2));
 
         return dLocal;
     }
 
-    /**
-     * Calcula la distancia de Levenshtein entre dues cadenes de text.
+
+     /* Calcula la distancia de Levenshtein entre dues cadenes de text.
      * @param S1 La primera cadena de text.
      * @param S2 La segona cadena de text.
      * @param l1 La longitud de la primera cadena.
      * @param l2 La longitud de la segona cadena.
      * @return La distancia de Levenshtein entre les dues cadenes.
-     */
+
     private int lev(String S1, String S2, int l1, int l2) {
 
         if (Math.min(l1, l2) == 0) {
@@ -75,6 +75,44 @@ public class PreguntaText extends Pregunta {
         if (S1.charAt(l1 - 1) != S2.charAt(l2 - 1)) lev3++;
 
         return Math.min(lev1, Math.min(lev2, lev3));
+    }*/
+
+    private int lev(String s1, String s2) {
+        int l1 = s1.length();
+        int l2 = s2.length();
+
+        // La matriu 'dp' guarda els resultats intermedis
+        int[][] dp = new int[l1 + 1][l2 + 1];
+
+        // 1. Inicialitzem la primera fila i columna
+        // Cost de convertir un string buit a s2[0..j] (j insercions)
+        for (int j = 0; j <= l2; j++) {
+            dp[0][j] = j;
+        }
+        // Cost de convertir s1[0..i] a un string buit (i eliminacions)
+        for (int i = 0; i <= l1; i++) {
+            dp[i][0] = i;
+        }
+
+        // 2. Omplim la resta de la matriu
+        for (int i = 1; i <= l1; i++) {
+            for (int j = 1; j <= l2; j++) {
+
+                // Si els caràcters són iguals, el cost de substitució és 0
+                // Si no, és 1
+                int cost = (s1.charAt(i - 1) == s2.charAt(j - 1)) ? 0 : 1;
+
+                // El cost d'aquesta cel·la és el mínim de les 3 operacions:
+                int eliminacio = dp[i - 1][j] + 1;       // Venir de dalt
+                int insercio = dp[i][j - 1] + 1;         // Venir de l'esquerra
+                int substitucio = dp[i - 1][j - 1] + cost; // Venir de la diagonal
+
+                dp[i][j] = Math.min(eliminacio, Math.min(insercio, substitucio));
+            }
+        }
+
+        // El resultat final és a la cantonada inferior dreta
+        return dp[l1][l2];
     }
 
     /**

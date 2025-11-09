@@ -1,5 +1,7 @@
 package domini;
 
+import java.util.Objects;
+
 public class RespostaNumeric extends Resposta<Double> {
 
     private Double answer;
@@ -64,6 +66,23 @@ public class RespostaNumeric extends Resposta<Double> {
      */
     public String answerToString() {
         return answer.toString();
+    }
+
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        // 2. Converteix l'objecte i compara els 3 camps
+        RespostaNumeric rN = (RespostaNumeric) o; // Canvia 'RespostaNumeric' pel nom de la teva classe
+
+        // Objects.equals gestiona els nulls de manera segura
+        return Objects.equals(this.answer, rN.getAnswer()) &&
+                Objects.equals(getUsuari(), rN.getUsuari()) &&
+                Objects.equals(this.pregunta, rN.getPreguntaNumeric());
+    }
+
+    public int hashCode() {
+        return Objects.hash(answer, getUsuari(), pregunta);
     }
 
 }

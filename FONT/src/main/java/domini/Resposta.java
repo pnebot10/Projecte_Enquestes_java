@@ -75,4 +75,8 @@ public abstract class Resposta<T> {
     /**  Converteix l'atribut de resposta a String
      */
     public abstract String answerToString();
+
+    public abstract boolean equals(Object o);
+
+    public abstract int hashCode();
 }

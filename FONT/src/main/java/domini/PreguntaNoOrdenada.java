@@ -1,15 +1,19 @@
 package domini;
 
 import java.util.ArrayList;
+import java.util.Set;
 
 public abstract class PreguntaNoOrdenada extends Pregunta {
 
-    private ArrayList<String> opcions;
+    //private ArrayList<String> opcions;
+
+    private Set<String> opcions;
+
 
     public PreguntaNoOrdenada() {}
 
 
-    public PreguntaNoOrdenada(String pregunta, boolean obligatori, ArrayList<String> op) {
+    public PreguntaNoOrdenada(String pregunta, boolean obligatori, Set<String> op) {
         super(pregunta, obligatori);
         this.opcions = op;
     }
@@ -24,7 +28,13 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      */
     public abstract void esborrarPregunta();
 
+    /*
     public ArrayList<String> getOpcions() {
+        //return opcions;
+        return new ArrayList<>(opcions);
+    }*/
+
+    public Set<String> getOpcions() {
         return opcions;
     }
 
