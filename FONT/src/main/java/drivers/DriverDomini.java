@@ -177,20 +177,20 @@ public class DriverDomini {
                         //esborrar resposta
 
                         System.out.println("Selecciona el numero de l'enquesta que vols esborrar alguna resposta:");
-                        EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                       EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
 
                         // Assignem l'enquesta com a actual
-                        ctrlDomini.seleccionarEnquestaPerRespondre(escollida1.getId());
+                        ctrlDomini.seleccionarEnquesta(escollida1.getId());
                         System.out.println("Has seleccionat: " + escollida1.getNom());
 
                         System.out.println("Selecciona la pregunta de la qual vols esborrar la resposta:");
 
-                        PreguntaDTO preguntaEscollida = usuariSelecionaPregunta();
+                        PreguntaDTO preguntaEscollida = d.usuariSelecionaPregunta();
 
                         ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
                         System.out.println("Has seleccionat la pregunta: " + preguntaEscollida.getQuestion());
-                        if(p.estaResposta()){
+                        if(preguntaEscollida.estaResposta()){
                             System.out.println("Resposta actual: " + preguntaEscollida.getRespostaUsuari());
                         }
 
@@ -201,7 +201,7 @@ public class DriverDomini {
                     case 9:
                         //importar resposta
 
-
+                        /*
                         StringBuilder contingut =  new StringBuilder();
                         String rutaFitxer = "src/dades.txt";
                         try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
@@ -216,10 +216,11 @@ public class DriverDomini {
 
 
                         ctrlDomini.importarRespostes(infoRespostes);
+                         */
                         break;
                     case 10:
                         //exportar resposta
-
+                        /*
                         //NO ESTA FET
                         System.out.println("Selecciona el número de l'enquesta que vols exportar les respostes:");
                         //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
@@ -227,21 +228,21 @@ public class DriverDomini {
                         //enq = id.nom
                         ctrlDomini.exportarEnquesta(e1.getId()+"."+e1.getNom()); //CANVIAR A ID NOM
                         //PASSAR LES RESPOSTES A UN FITXER
-
+                        */
                         break;
                     case 11:
                         //modificar resposta
                         System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
-                        EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                        EnquestaDTO escollida2 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
 
                         // Assignem l'enquesta com a actual
-                        ctrlDomini.seleccionarEnquestaPerRespondre(escollida1.getId());
-                        System.out.println("Has seleccionat: " + escollida1.getNom());
+                        ctrlDomini.seleccionarEnquesta(escollida2.getId());
+                        System.out.println("Has seleccionat: " + escollida2.getNom());
 
                         System.out.println("Selecciona la pregunta de la qual vols modificar la resposta:");
 
-                        PreguntaDTO p = usuariSelecionaPregunta();
+                        PreguntaDTO p = d.usuariSelecionaPregunta();
 
                         ctrlDomini.seleccionarPregunta(p.getIdPregunta());
 
@@ -313,31 +314,31 @@ public class DriverDomini {
                         }
 
                             // --- Bucle per respondre les preguntes ---
-                        for (PreguntaDTO p : preguntes) {
+                        for (PreguntaDTO p1 : preguntes) {
                             // Marquem la pregunta actual al domini
-                            ctrlDomini.seleccionarPregunta(p.getIdPregunta());
+                            ctrlDomini.seleccionarPregunta(p1.getIdPregunta());
 
                             System.out.println("\n-----------------------------------");
-                            System.out.println("Pregunta: " + p.getQuestion());
-                            if (p.getOpcions() != null && !p.getOpcions().isEmpty()) {
-                                System.out.println("Opcions: " + String.join(", ", p.getOpcions()));
+                            System.out.println("Pregunta: " + p1.getQuestion());
+                            if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
+                                System.out.println("Opcions: " + String.join(", ", p1.getOpcions()));
                             }
                             System.out.print("Resposta: ");
 
                                 // Esperem la resposta de l'usuari
-                            String respostaUsuari = d.s.nextLine();
+                            String respostaUsuari1 = d.s.nextLine();
 
                                 // Creem un DTO per enviar la resposta
-                            RespostaDTO respostaDTO = new RespostaDTO(
-                                    p.getIdPregunta(),
-                                    p.getTipus(),
-                                    respostaUsuari,
+                            RespostaDTO respostaDTO1 = new RespostaDTO(
+                                    p1.getIdPregunta(),
+                                    p1.getTipus(),
+                                    respostaUsuari1,
                                     ctrlDomini.getUsuariActual().getUsername()
                                         //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
                             );
 
                                 // Enviem la resposta al domini
-                            ctrlDomini.respondrePregunta(respostaDTO);
+                            ctrlDomini.respondrePregunta(respostaDTO1);
                         }
 
                         System.out.println("\n Has respost totes les preguntes de l'enquesta.");
@@ -366,19 +367,19 @@ public class DriverDomini {
                             System.out.print("Selecciona el número de l'enquesta a analitzar: ");
                             int seleccio1 = Integer.parseInt(d.s.nextLine().trim()) - 1;
 
-                            EnquestaDTO escollida1 = enquestesAnalitzar.get(seleccio1);
+                            EnquestaDTO escollida3 = enquestesAnalitzar.get(seleccio1);
 
 
                             // Assignem l'enquesta com a actual
 
-                            System.out.println("L'enquesta a analitzar es: " + escollida1.getId() + " " + escollida1.getNom());
+                            System.out.println("L'enquesta a analitzar es: " + escollida3.getId() + " " + escollida3.getNom());
                             System.out.println("Per tal de començar l'analisi has d'escollir com vols que s'analitzi.");
                             System.out.println("Selecciona una opcio: ");
                             System.out.println("1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.");
                             System.out.println("2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
 
                             //canviar el assignada
-                            ctrlDomini.seleccionarEnquesta(escollida1.getId());
+                            ctrlDomini.seleccionarEnquesta(escollida3.getId());
 
                             int tipusAnalisi = Integer.parseInt(d.s.nextLine().trim());
 
@@ -473,13 +474,10 @@ public class DriverDomini {
         // tractar excepcio si no hi ha return
     }
 
-    public static PreguntaDTO usuariSelecionaPregunta(){
+    public PreguntaDTO usuariSelecionaPregunta(){
         List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
-
-
-
         for(int i = 0; i < preguntes.size(); i++) {
-            Pregunta p = preguntes.get(i);
+            PreguntaDTO p = preguntes.get(i);
             System.out.println((i + 1) + ". " + p.getQuestion());
             if(p.estaResposta())
             {
@@ -488,7 +486,7 @@ public class DriverDomini {
 
         }
 
-        int preguntaSelect = Integer.parseInt(d.s.nextLine().trim());
+        int preguntaSelect = Integer.parseInt(s.nextLine().trim());
 
         return preguntes.get(preguntaSelect - 1);
     }
@@ -601,7 +599,6 @@ public class DriverDomini {
                         }
                     }
                     //mirar excepcions
-
                     break;
                 case 2:
                     crearPreguntes();

@@ -130,7 +130,7 @@ public class Enquesta {
         }
         //excepcio de no existeix la pregunta amb question i id
         //CANVIAR AIXO
-        return;
+        return null;
     }
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA

@@ -58,6 +58,6 @@ public class RespostaOrdenadaTest {
     @Test
     public void testAnswerToString() {
         RespostaOrdenada p = new RespostaOrdenada(5, pregunta, usuari);
-        assertEquals("5", p.AnswerToString());
+        assertEquals("5", p.answerToString());
     }
 }

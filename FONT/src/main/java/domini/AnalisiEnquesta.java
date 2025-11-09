@@ -87,7 +87,7 @@ public class AnalisiEnquesta {
         for (Cluster c : clusters) {
             List<String> perfC = new ArrayList<>();
             for (Resposta<?> r : c.getCentroid()) {
-                perfC.add(r.AnswerToString());
+                perfC.add(r.answerToString());
             }
             ppc.add(perfC);
         }

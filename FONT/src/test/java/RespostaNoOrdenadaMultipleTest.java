@@ -76,6 +76,6 @@ public class RespostaNoOrdenadaMultipleTest {
         RespostaNoOrdenadaMultiple p = new RespostaNoOrdenadaMultiple(answers, pregunta, usuari);
 
         String expectedString = "[Basquet, Padel]";
-        assertEquals(expectedString, p.AnswerToString());
+        assertEquals(expectedString, p.answerToString());
     }
 }

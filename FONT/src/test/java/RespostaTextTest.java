@@ -55,6 +55,6 @@ public class RespostaTextTest {
     @Test
     public void testAnswerToString() {
         RespostaText p = new RespostaText("Aquesta és una resposta de text.", pregunta, usuari);
-        assertEquals("Aquesta és una resposta de text.", p.AnswerToString());
+        assertEquals("Aquesta és una resposta de text.", p.answerToString());
     }
 }

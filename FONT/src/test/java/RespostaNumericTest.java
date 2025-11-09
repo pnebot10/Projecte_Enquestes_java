@@ -55,6 +55,6 @@ public class RespostaNumericTest {
     @Test
     public void testAnswerToString() {
         RespostaNumeric p = new RespostaNumeric(420.21 , pregunta, usuari);
-        assertEquals("420.21", p.AnswerToString());
+        assertEquals("420.21", p.answerToString());
     }
 }

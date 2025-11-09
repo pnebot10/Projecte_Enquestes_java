@@ -115,16 +115,16 @@ public class AnalisiEnquestaTest {
         when(u5.getUsername()).thenReturn("u5");
         when(u6.getUsername()).thenReturn("u6");
 
-        when(rnom1.AnswerToString()).thenReturn("rnom1");
-        when(rnom2.AnswerToString()).thenReturn("rnom2");
-        when(rnou1.AnswerToString()).thenReturn("rnou1");
-        when(rnou2.AnswerToString()).thenReturn("rnou2");
-        when(rt1.AnswerToString()).thenReturn("rt1");
-        when(rt2.AnswerToString()).thenReturn("rt2");
-        when(ro1.AnswerToString()).thenReturn("ro1");
-        when(ro2.AnswerToString()).thenReturn("ro2");
-        when(rnum1.AnswerToString()).thenReturn("rnum1");
-        when(rnum2.AnswerToString()).thenReturn("rnum2");
+        when(rnom1.answerToString()).thenReturn("rnom1");
+        when(rnom2.answerToString()).thenReturn("rnom2");
+        when(rnou1.answerToString()).thenReturn("rnou1");
+        when(rnou2.answerToString()).thenReturn("rnou2");
+        when(rt1.answerToString()).thenReturn("rt1");
+        when(rt2.answerToString()).thenReturn("rt2");
+        when(ro1.answerToString()).thenReturn("ro1");
+        when(ro2.answerToString()).thenReturn("ro2");
+        when(rnum1.answerToString()).thenReturn("rnum1");
+        when(rnum2.answerToString()).thenReturn("rnum2");
     }
 
     @Test

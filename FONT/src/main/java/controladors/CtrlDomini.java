@@ -314,26 +314,6 @@ public class CtrlDomini {
 
     }
 
-/*
-    public void seleccionarEnquestaPerRespondre(int idEnquesta) {
-        if (usuariActual == null) {
-            throw new IllegalStateException("Cap sessió iniciada.");
-        }
-
-        // Busquem entre els rols de l’usuari alguna enquesta amb aquest ID
-        for (Rol r : usuariActual.getRols()) {
-            if (r.gettRol().equals(tipusRol.RESPONENT)
-                    && r.getEnquesta().getId() == idEnquesta) {
-
-                enquestaActual = r.getEnquesta();
-                return;
-            }
-        }
-
-        throw new IllegalArgumentException("No tens permís per respondre aquesta enquesta.");
-    }*/
-
-
     //PREGUNTA
     /**
      * Crea una nova pregunta de tipus "Ordenada" i la guarda en el sistema.
@@ -477,7 +457,7 @@ public class CtrlDomini {
     }
 
     public void importarRespostes(String infoRespostes){
-        respostaController.importarRespostes(infoRespostes);
+        //respostaController.importarRespostes(infoRespostes);
     }
 
 
