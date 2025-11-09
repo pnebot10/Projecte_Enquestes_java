@@ -507,8 +507,62 @@ public class CtrlDomini {
 
     }
 
-    public void importarRespostes(String infoRespostes){
-        //respostaController.importarRespostes(infoRespostes);
+    public void importarRespostes(String infoRespostes) {
+
+        //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
+        String[] parts = infoRespostes.split("/_/");
+        if (parts.length >= 3) {
+            String nomUsuari = parts[0];
+            int idEnquesta = -1;
+            try {
+                idEnquesta = Integer.parseInt(parts[1]);
+            }
+        catch(NumberFormatException e){
+            //excepcio id enquesta no valid
+            System.out.println("Format de l'ID d'enquesta no vàlid.");
+            return;
+        }
+
+        //EXCEPCIO SI NO EXISTEIX L'ENQUESTA O L'USUARI
+        Enquesta enquestaImportar = enquestaController.getEnquesta(idEnquesta);
+        Usuari usuariResponent = usuariController.getUsuari(nomUsuari);
+
+        //COMPROVEM QUE L'USUARI TE ROL RESPONENT SOBRE L'ENQUESTA
+
+            int i = 2;
+            Pregunta preguntaImportar;
+            int idPregunta = -1;
+
+        while (i < parts.length) {
+            try{
+                idPregunta = Integer.parseInt(parts[i]);
+            }
+            catch(NumberFormatException e){
+                //excepcio id pregunta no valid
+                System.out.println("Format de l'ID de pregunta no vàlid.");
+                return;
+            }
+
+            //EXCEPCIÓ SI NO EXISTEIX
+            preguntaImportar = preguntaController.getPregunta(idPregunta, idEnquesta);
+
+
+            String respostaStr = parts[i + 1];
+
+            //Creem la instancia de la nova resposta i l'associem
+            Resposta<?> respostaImportada = preguntaImportar.crearResposta(respostaStr, usuariResponent);
+            usuariResponent.associarRespostes(respostaImportada);
+
+            //Guardem a persistencia la resposta
+            ctrlPersistencia.guardarResposta(nomUsuari, idPregunta, idEnquesta, respostaImportada);
+
+            i += 2;
+        }
+    }
+        else{
+            //excepcio format respostes incorrecte
+            //throw new IllegalArgumentException("Format de respostes incorrecte.");
+        }
     }
 
 

@@ -228,22 +228,22 @@ public class DriverDomini {
                     case 9:
                         //importar resposta
 
-                        /*
-                        StringBuilder contingut =  new StringBuilder();
-                        String rutaFitxer = "src/dades.txt";
-                        try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
+
+                        StringBuilder respostesImportades =  new StringBuilder();
+                        String rutaFitxerRes = "src/dades.txt";
+                        try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxerRes))) {
                             String linia;
                             while ((linia = br.readLine()) != null) {
-                                contingut.append(linia).append("\n");
+                                respostesImportades.append(linia).append("\n");
                             }
                         } catch (IOException ex) {
                             System.out.println("Error en llegir el fitxer: " + ex.getMessage());
                         }
-                        String infoRespostes = contingut.toString();
+                        String infoRespostes = respostesImportades.toString();
 
 
                         ctrlDomini.importarRespostes(infoRespostes);
-                         */
+
                         break;
                     case 10:
                         //exportar resposta

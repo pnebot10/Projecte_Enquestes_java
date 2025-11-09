@@ -70,6 +70,12 @@ public class CtrlEnquesta {
         return novaenq;
     }
 
+    public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
+    {
+
+        ctrlPersistencia.getEnquesta(idEnquesta);
+    }
+
 
     /**
      * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.

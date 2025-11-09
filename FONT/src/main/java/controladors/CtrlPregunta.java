@@ -20,8 +20,12 @@ public class CtrlPregunta {
         return singletonObject;
     }
 
-    public void existPregunta(int idPregunta, int idEnquesta) {
-        ctrlPersistencia.existeixPregunta(idPregunta, idEnquesta);
+
+
+    public Pregunta getPregunta(int idPregunta, int idEnquesta) //throws PreguntaNoExisteix
+    {
+
+        return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
 
     public void esborrarPregunta(Pregunta p, Enquesta e) {

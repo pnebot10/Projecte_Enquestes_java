@@ -44,6 +44,10 @@ public class CtrlUsuari {
         return ctrlPersistencia.existeixUsuari(username);
     }
 
+    public Usuari getUsuari(String username) throws UsuariNoExisteix {
+        return ctrlPersistencia.getUsuari(username);
+    }
+
     /**
      * Delega a la persitència comprovar els requists per iniciar la sessió.
      * @param username Nom d'usuari de la persona que es vol identificar.

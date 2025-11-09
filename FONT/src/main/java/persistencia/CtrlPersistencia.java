@@ -122,6 +122,15 @@ public class CtrlPersistencia {
             throw new UsuariNoExisteix(username);
         }
     }
+
+    public Usuari getUsuari(String username) throws UsuariNoExisteix {
+        if (usuaris.containsKey(username)) {
+            Usuari u = usuaris.get(username);
+            return u;
+        }else{
+            throw new UsuariNoExisteix(username);
+        }
+    }
     public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) {
         Usuari u = usuaris.get(usnm);
         Pair<Integer,tipusRol> p1 = new Pair<>(encid,trol);
@@ -216,6 +225,10 @@ public class CtrlPersistencia {
         }
     }
 
+    public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
+    {return enquestes.get(idEnquesta);}
+
+
     //RESPOSTA
     /**
      * Guarda una nova resposta al sistema.
@@ -253,19 +266,6 @@ public class CtrlPersistencia {
         Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
         return respostes.containsKey(aux);
-    }
-
-    /**
-     * Modifica una resposta existent al sistema.
-     * @param username Nom d'usuari de la persona que ha respost.
-     * @param idPregunta L'identificador de la pregunta a la qual pertany la resposta.
-     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
-     * @param novaResposta La nova resposta que substituirà l'antiga.
-     */
-    public void modificarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>novaResposta){
-        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-        respostes.replace(aux, novaResposta);
     }
 
     public Resposta<?> getResposta (String username,int idPregunta, int idEnquesta){
@@ -307,6 +307,19 @@ public class CtrlPersistencia {
         Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
         return preguntes.containsKey(p);
     }
+
+
+    /**
+     * Retorna una pregunta d'una enquesta específica.
+     * @param idPregunta L'identificador de la pregunta que es vol retornar.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @return la instancia de pregunta.
+     */
+    public Pregunta getPregunta (int idPregunta, int idEnquesta) //throws PreguntaNoExisteix
+    {
+        Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
+        return preguntes.get(p);
+    }
     /**
      * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
      * @param idPregunta L'identificador de la pregunta que es vol eliminar.
@@ -326,8 +339,6 @@ public class CtrlPersistencia {
     //AQUI ENCARA NO USAT
 /*
     public algo getAllEnquestes() {return enquestes;}
-
-    public algo getEnquesta(int idEnquesta) {return enquestes.get(idEnquesta)}
 
     public bool existeixEnquesta(int idEnquesta) {return enquestes.containsKey(idEnquesta);}
 

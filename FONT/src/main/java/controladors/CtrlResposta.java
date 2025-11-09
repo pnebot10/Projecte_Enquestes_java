@@ -31,12 +31,6 @@ public class CtrlResposta {
         return ctrlPersistencia.existeixResposta(username, idPregunta, idEnquesta);
     }
 
-    public void modificarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> novaResposta) {
-        // Actualitza la resposta a la persistència
-        ctrlPersistencia.modificarResposta(username, idPregunta, idEnquesta, novaResposta);
-
-    }
-
     public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) {
         return ctrlPersistencia.getResposta(username, idPregunta, idEnquesta);
     }
