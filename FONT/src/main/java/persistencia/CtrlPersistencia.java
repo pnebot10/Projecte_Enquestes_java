@@ -26,7 +26,8 @@ public class CtrlPersistencia {
     //clau: idPregunta, idEnquesta
     Map<Pair<Integer,Integer>,Pregunta> preguntes;
     //clau: (username, idEnquesta)
-    Map<Pair<String, Integer>, Rol> rols;
+    Map<Pair<String, Pair<Integer, tipusRol>>, Rol> rols;
+
 
     /**
      * Constructor privat de CtrlPersistencia.
@@ -122,6 +123,29 @@ public class CtrlPersistencia {
             return null;
         }
     }
+    public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) {
+        Usuari u = usuaris.get(usnm);
+        Pair<Integer,tipusRol> p1 = new Pair<>(encid,trol);
+        Pair <String, Pair<Integer,tipusRol>> p2 = new Pair<>(usnm,p1);
+        Rol r = rols.get(p2);
+        if (r == null) {
+            r = new Rol(trol, u, enquestes.get(encid));
+            rols.put(p2,r);
+            return u;
+        }
+        else {
+            //error, usuari ja te enquesta
+            return null;
+        }
+    }
+    public void desassignarRol(String usnm, int encid, Usuari u, Enquesta e) {
+        Pair<Integer,tipusRol> p1 = new Pair<>(encid,tipusRol.RESPONENT);
+        Pair<String,Pair<Integer,tipusRol>> p2 = new Pair<> (usnm,p1);
+        rols.remove(p2);
+        usuaris.put(usnm, u);
+        enquestes.put(encid,e);
+    }
+
 
     //ENQUESTA
 

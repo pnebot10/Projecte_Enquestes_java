@@ -402,7 +402,49 @@ public class DriverDomini {
                         break;
 
                     case 14:
-                        System.out.println("\n✅ Has respost totes les preguntes de l'enquesta.");
+                        System.out.println("Escull a quina enquesta vols modificar permisos:");
+                        EnquestaDTO modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                        System.out.println("Selecciona una opcio: ");
+                        System.out.println("1. Donar un rol a un usuari");
+                        System.out.println("2. Treure un rol a un usuari");
+
+                        int eleccioRol = Integer.parseInt(d.s.nextLine().trim());
+                        switch (eleccioRol) {
+                            case 1:
+                                System.out.print("Introdueix l'usuari que vols assignar-li un rol");
+                                String usuariObjectiu = d.s.nextLine().trim();
+                                System.out.println("Escull quin rol vols assignar:");
+                                System.out.println("1. RESPONENT");
+                                System.out.println("2. CREADOR");
+
+                                int tipus = Integer.parseInt(d.s.nextLine().trim());
+                                tipusRol rolSeleccionat;
+
+                                switch (tipus) {
+                                    case 1 -> rolSeleccionat = tipusRol.RESPONENT;
+                                    case 2 -> rolSeleccionat = tipusRol.CREADOR;
+                                    default -> {
+                                        System.out.println("Rol no vàlid.");
+                                        return;
+                                    }
+                                }
+                                ctrlDomini.assignarRol( usuariObjectiu, rolSeleccionat, modrol);
+                                break;
+                            case 2:
+                                System.out.print("Introdueix l'usuari que vols desassignar-li el rol de responent" );
+                                String usuaridesassig = d.s.nextLine().trim();
+
+
+                                ctrlDomini.desassignarRol( usuariObjectiu , modrol);
+                                break;
+                            default:
+                                System.out.println("Selecció d'analisi no vàlid.");
+                                return;
+                        }
+
+
+
+
                 }
             }
         }

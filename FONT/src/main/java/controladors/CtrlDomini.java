@@ -86,6 +86,56 @@ public class CtrlDomini {
             throw new IllegalArgumentException("Nom d'usuari o contrasenya incorrectes");
         }
     }
+
+    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) {
+        //agafar l'enquesta
+        ArrayList<Rol> rolsusuari = usuariActual.getRols();
+        Enquesta enquestaact = null;
+        for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
+            if (r.getEnquesta().getId() == enq.getId()) {
+                enquestaact = r.getEnquesta();
+                break;
+            }
+        }
+        if (enquestaact == null) {
+            throw new IllegalArgumentException("enq no existent");
+        }
+        Rol rolasignat = new Rol (rolSeleccionat, null, enquestaact);
+        Usuari u = ctrlPersistencia.getUsuariPerRol (usrol,rolSeleccionat,enquestaact.getId());
+        rolasignat.setUsuari(u);
+        u.afegirRol(rolasignat);
+        enquestaact.addRol(rolasignat);
+
+    }
+
+    public void desassignarRol (String usrol, EnquestaDTO enq){
+        ArrayList<Rol> rolsusuari = usuariActual.getRols();
+        Enquesta enquestaact = null;
+        for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
+            if (r.getEnquesta().getId() == enq.getId()) {
+                enquestaact = r.getEnquesta();
+                break;
+            }
+        }
+        if (enquestaact == null) {
+            throw new IllegalArgumentException("enq no existent");
+        }
+        ArrayList<Rol> rolasignat = enquestaact.getRols();
+        Usuari u = null;
+        for (Rol r : rolasignat) {
+            if (r.getUsuari().getUsername().equals(usrol) && r.gettRol() == tipusRol.RESPONENT) {
+                u = r.getUsuari();
+                u.desassociarRol(r);
+                enquestaact.desassociarRol(r);
+                break;
+            }
+        }
+        if (u == null) {
+            throw new IllegalArgumentException("u no te rol de responent");
+        }
+        ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), u, enquestaact);
+
+    }
     public void tancarSessio() {
         usuariActual = null;
     }
