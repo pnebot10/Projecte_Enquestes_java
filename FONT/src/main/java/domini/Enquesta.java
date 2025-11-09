@@ -183,8 +183,8 @@ public class Enquesta {
      * Esborra tots els rols associats a l'enquesta i neteja la llista de rols.
      */
     public void eliminarRols(){
-        for(Rol r: rols){
-            r.esborrarRol();
+        for (int i = 0; i < rols.size(); ++i) {
+            rols.get(i).esborrarRol();
         }
         rols.clear();
     }
