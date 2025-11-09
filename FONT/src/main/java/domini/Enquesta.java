@@ -121,6 +121,18 @@ public class Enquesta {
         return info.toString();
     }
 
+    public Pregunta getPregunta(String question, int id){
+        //no se si cal afegir aquesta funció a enquestaDTO
+        for(Pregunta p: preguntes){
+            if(p.getQuestion().equals(question) && p.getIdPregunta() == id){
+                return p;
+            }
+        }
+        //excepcio de no existeix la pregunta amb question i id
+        //CANVIAR AIXO
+        return;
+    }
+
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
     /**
      * Esborra totes les preguntes i rols associats a l'enquesta.

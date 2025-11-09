@@ -168,6 +168,10 @@ public class DriverDomini {
 
                     case 7:
                         //modificar enquesta
+                        System.out.println("Selecciona el número de l'enquesta que vols modificar:");
+                        EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                        d.modificarEnquesta(e2);
+
                         break;
                     case 8:
                         //esborrar resposta
@@ -467,6 +471,67 @@ public class DriverDomini {
         }
         return op;
     }
+
+    public void modificarEnquesta(EnquestaDTO e){
+        int op;
+        while((op = opcio_modificar()) != 0){
+            switch(op){
+                case 1:
+                    //Esborrar pregunta
+                    System.out.println("Selecciona el nombre de la pregunta que vulguis esborrar:");
+                    List<PreguntaDTO> p = e.getPreguntes();
+                    for(PreguntaDTO pp : p){
+                        System.out.println(pp.getIdPregunta() + "." + pp.getQuestion());
+                    }
+                    String preg_a_esborrar = s.nextLine();
+
+                    for(PreguntaDTO pp : p){
+                        String aux = String.valueOf(pp.getIdPregunta());
+                        if(aux.startsWith(preg_a_esborrar)){
+                            ctrlDomini.esborrarPregunta(pp.getQuestion(), pp.getIdPregunta());
+                            break;
+                        }
+                    }
+                    //mirar excepcions
+
+                    break;
+                case 2:
+                    crearPreguntes();
+                    break;
+                case 3:
+                    //canviar el títol
+                    System.out.println("Escriu el nou titol de l'enquesta:");
+                    String titol = s.nextLine();
+                    ctrlDomini.setTitol(titol);
+
+                case 4:
+                    //canviar la descripció
+                    System.out.println("Escriu la nova descripcio de l'enquesta:");
+                    String desc = s.nextLine();
+                    ctrlDomini.setDescripcio(desc);
+
+                default:
+                    //excepcio ha triat una opció que no existeix
+            }
+        }
+    }
+
+    public int opcio_modificar(){
+        System.out.println("Quina modificació vols fer a l'enquesta?");
+        System.out.println("0. No vull modificar res mes");
+        System.out.println("1. Vull esborrar una pregunta");
+        System.out.println("2. Vull afegir una o varies preguntes");
+        System.out.println("3. Vull canviar el titol");
+        System.out.println("4. Vull canviar la descripcio");
+        String line = s.nextLine();
+        try {
+            return Integer.parseInt(line.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+
 
 
 }

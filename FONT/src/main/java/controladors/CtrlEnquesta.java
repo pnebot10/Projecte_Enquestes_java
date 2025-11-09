@@ -80,6 +80,13 @@ public class CtrlEnquesta {
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
 
+    public void setNom(int id, String titol){
+        ctrlPersistencia.setNom(id,titol);
+    }
+
+    public void setDescripcio(int id, String desc){
+        ctrlPersistencia.setDescripcio(id, desc);
+    }
 
     /*ANALISI ENQUESTA
     !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

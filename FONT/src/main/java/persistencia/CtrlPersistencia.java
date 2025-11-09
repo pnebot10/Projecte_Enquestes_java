@@ -124,6 +124,24 @@ public class CtrlPersistencia {
     }
 
     //ENQUESTA
+
+    public void setNom(int id, String nom){
+        Enquesta e = enquestes.get(id);
+        if(e == null){
+
+        }else{
+            e.setNom(nom);
+        }
+    }
+
+    public void setDescripcio(int id, String desc){
+        Enquesta e = enquestes.get(id);
+        if(e == null){
+
+        }else{
+            e.setNom(desc);
+        }
+    }
     /**
      * Guarda una nova enquesta al sistema de persistència.
      *

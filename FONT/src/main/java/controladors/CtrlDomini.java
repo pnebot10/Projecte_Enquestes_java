@@ -113,6 +113,19 @@ public class CtrlDomini {
     }
 
     //ENQUESTA
+
+
+    public void setTitol(String titol){
+        enquestaActual.setNom(titol);
+        //persistència
+        enquestaController.setNom(enquestaActual.getId(), titol);
+    }
+
+    public void setDescripcio(String descripcio){
+        enquestaActual.setDesc(descripcio);
+        //persistencia
+        enquestaController.setDescripcio(enquestaActual.getId(), descripcio);
+    }
     /**
      *Crear una nova enquesta amb les preguntes d'una plantilla
      * Deleguem al controlador d'enquesta
@@ -292,7 +305,6 @@ public class CtrlDomini {
             }
 
         }
-        //EM FALTA ACABAR JANA
     }
 
     public void exportarEnquesta(String idNom){
@@ -382,7 +394,8 @@ public class CtrlDomini {
             preguntaActual = enquestaController.getPreguntaPerId(idPregunta);
     }*/
 
-    public void esborrarPregunta(){
+    public void esborrarPregunta(String question, int id_question){
+        preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }
 
@@ -543,7 +556,7 @@ public class CtrlDomini {
 
             List<String> opcions = null;
 
-            // ✅ Si és una pregunta amb opcions (NoOrdenada o Ordenada)
+            //Si és una pregunta amb opcions (NoOrdenada o Ordenada)
             if (p instanceof PreguntaNoOrdenada) {
                 opcions = ((PreguntaNoOrdenada) p).getOpcions();
             } else if (p instanceof PreguntaOrdenada) {
