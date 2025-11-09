@@ -75,14 +75,14 @@ public class DriverDomini {
                         break;
                     case 2:
                         //crear enquesta nova
-                        Scanner sc = new Scanner(System.in);
                         System.out.println("Creant enquesta nova...");
                         System.out.println("Introdueix el títol de l'enquesta:");
-                        String titol = sc.nextLine();
+                        String titol = d.s.nextLine();
                         System.out.println("Introdueix la descripció de l'enquesta:");
-                        String desc = sc.nextLine();
+                        String desc = d.s.nextLine();
                         ctrlDomini.crearEnquestaBuida(titol, desc);
                         //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
+                        d.crearPreguntes();
                         break;
                     case 3:
                         //crear enquesta plantilla
@@ -154,15 +154,15 @@ public class DriverDomini {
                         //stringToEnquesta a enquesta
                         ctrlDomini.importarEnquesta(infoEnquesta);
                         break;
+
                     case 6:
                         //exportar enquesta
                         System.out.println("Selecciona el número de l'enquesta que vols exportar:");
-
-                        String enq = usuariSeleccionaEnquesta();
                         //enq = id.nom
+                        String enq = usuariSeleccionaEnquesta();
                         ctrlDomini.exportarEnquesta(enq);
-
                         break;
+
                     case 7:
                         //modificar enquesta
                         break;
@@ -199,12 +199,12 @@ public class DriverDomini {
 
                             System.out.print("Selecciona el número de l'enquesta: ");
                             //la s no deixa, com s'ha de fer
-                            int seleccio = Integer.parseInt(d.s.nextLine().trim());
-                            EnquestaDTO escollida = enquestes.get(seleccio - 1);
+                            int seleccio1 = Integer.parseInt(d.s.nextLine().trim());
+                            EnquestaDTO escollida1 = enquestes.get(seleccio1 - 1);
 
                             // Assignem l'enquesta com a actual
-                            ctrlDomini.seleccionarEnquestaPerRespondre(escollida.getId());
-                            System.out.println("Has seleccionat: " + escollida.getNom());
+                            ctrlDomini.seleccionarEnquestaPerRespondre(escollida1.getId());
+                            System.out.println("Has seleccionat: " + escollida1.getNom());
 
                             // --- Ara demanem les preguntes ---
                             List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
@@ -242,9 +242,9 @@ public class DriverDomini {
                                 ctrlDomini.respondrePregunta(respostaDTO);
                             }
 
-                            System.out.println("\n✅ Has respost totes les preguntes de l'enquesta.");
+                            System.out.println("\n Has respost totes les preguntes de l'enquesta.");
 
-                        } catch (Exception e) {
+                        } catch (Exception exc) {
                             System.out.println("Selecció no vàlida.");
                         }
 
@@ -319,6 +319,67 @@ public class DriverDomini {
             if(e1.startsWith(num_enquesta)){
                 return e1;
             }
+        }
+        // tractar excepcio si no hi ha return
+        return "";
+    }
+
+    public void crearPreguntes(){
+        int cp;
+        while((cp = codiPregunta()) != 0){
+            System.out.println("Creant nova pregunta");
+            System.out.println("--------------------");
+            System.out.println("Introdueix la pregunta:");
+            String pregunta = s.nextLine();
+            System.out.println("Vols que la pregunta sigui obligatòria a l'enquesta?(yes/no)");
+            String obligatori = s.nextLine();
+            boolean ob = true;
+            if(obligatori.equals("yes")){
+                ob = true;
+            }else if(obligatori.equals("no")){
+                ob = false;
+            }else{
+                //cas que no ha posat ni yes ni no
+                //fer saltar excepció dient que ha de introduir un correcte
+            }
+            switch(cp){
+                case 1:
+                    //pregunta numerica
+                    ctrlDomini.crearPreguntaNumeric(pregunta, ob);
+                    break;
+                case 2:
+                    //pregunta text
+                    ctrlDomini.crearPreguntaText(pregunta, ob);
+                    break;
+                case 3:
+                    //pregunta ordenada
+                    break;
+                case 4:
+                    //pregunta no ordenada unica
+                    break;
+                case 5:
+                    //pregunta no ordenada multiple
+                    break;
+                default:
+                    //excepcio, ha inserit una cosa que no toca
+            }
+        }
+
+    }
+
+    public int codiPregunta(){
+        System.out.println("Quin tipus vols afegir a l'enquesta?");
+        System.out.println("0. No vull afegir més preguntes");
+        System.out.println("1. Pregunta Numerica");
+        System.out.println("2. Pregunta Text");
+        System.out.println("3. Pregunta Ordenada");
+        System.out.println("4. Pregunta No Ordenada Unica");
+        System.out.println("5. Pregunta No Ordenada Multiple");
+        String line = s.nextLine();
+        try {
+            return Integer.parseInt(line.trim());
+        } catch (NumberFormatException e) {
+            return -1;
         }
     }
 

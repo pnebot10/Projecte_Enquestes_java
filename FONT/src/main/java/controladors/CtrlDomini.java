@@ -109,7 +109,7 @@ public class CtrlDomini {
         for (Plantilla p : plantilles) {
             plant.add(new EnquestaDTO(p.getIdPlantilla(),null, null, null));
         }
-        return
+        return plant;
     }
 
     //ENQUESTA
@@ -192,7 +192,7 @@ public class CtrlDomini {
 
     public ArrayList<String> getEnquestesCreador(){
         return usuariActual.getEnquestesCreador();
-    }*/
+    }
 
     public ArrayList<EnquestaDTO> getEnquestesPerRol(tipusRol trol){
         ArrayList<Rol> rols = usuariActual.getRols();
