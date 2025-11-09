@@ -58,7 +58,7 @@ public class CtrlEnquesta {
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
      */
     public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) {
-        Enquesta novaenq = new Enquesta(titol, desc);
+        Enquesta novaenq = new Enquesta(desc, titol);
 
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
         Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );

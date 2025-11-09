@@ -1,5 +1,8 @@
 package controladors;
 
+import Excepcions.ContrasenyaIncorrecte;
+import Excepcions.UsuariJaExisteix;
+import Excepcions.UsuariNoExisteix;
 import domini.*;
 import persistencia.*;
 
@@ -32,7 +35,7 @@ public class CtrlUsuari {
      * @param password Contrasenya de l'usuari.
      * @return
      */
-    public void crearUsuari(String username, String password) {
+    public void crearUsuari(String username, String password) throws UsuariJaExisteix,IllegalArgumentException {
         ctrlPersistencia.crearUsuari(username, password);
     }
 
@@ -47,7 +50,7 @@ public class CtrlUsuari {
      * @param password Contrasenya de l'usuari.
      * @return Retorna l'usuari que vol iniciar sessió.
      */
-    public Usuari iniciarSessio(String username, String password) {
+    public Usuari iniciarSessio(String username, String password) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
         return ctrlPersistencia.getUsuari(username, password);
     }
 }

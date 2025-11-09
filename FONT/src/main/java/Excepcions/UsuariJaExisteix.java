@@ -5,6 +5,6 @@ public class UsuariJaExisteix extends UsuariExceptions {
         super();
     }
     public UsuariJaExisteix(String s) {
-        super("L'usuari amb el nom usuari:" + s +"ja existeix.");
+        super("L'usuari amb el nom usuari:" + s +" ja existeix.");
     }
 }

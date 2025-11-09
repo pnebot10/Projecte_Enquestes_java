@@ -144,8 +144,8 @@ public class PreguntaText extends Pregunta {
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();
         String aux = "/_/";
-        String ob = String.valueOf(getQuestion());
-        info.append(aux).append("PreguntaText").append(aux).append(getQuestion()).append(aux).append(ob).append(aux);
+        String ob = String.valueOf(getObligatori());
+        info.append(aux).append("PreguntaText").append(aux).append(getQuestion()).append(aux).append(ob);
         return info.toString();
     }
 

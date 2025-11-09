@@ -2,7 +2,9 @@ package persistencia;
 
 import java.util.*;
 
+import Excepcions.ContrasenyaIncorrecte;
 import Excepcions.UsuariJaExisteix;
+import Excepcions.UsuariNoExisteix;
 import domini.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -84,10 +86,9 @@ public class CtrlPersistencia {
      * @param pwd Contrasenya de l'usuari.
      * @return
      */
-    public void crearUsuari(String username, String pwd) throws UsuariJaExisteix {
+    public void crearUsuari(String username, String pwd) throws UsuariJaExisteix,IllegalArgumentException{
         if(username == null || pwd == null){
-            //llençar excepcio que algun valor passat es null
-            return;
+            throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
         if (!usuaris.containsKey(username)) {
             Usuari nouUsuari = new Usuari(username, pwd);
@@ -104,10 +105,9 @@ public class CtrlPersistencia {
      * @return L'Usuari que coincideix amb les credencials,
      * o null si no existeix o la contrasenya no és correcta.
      */
-    public Usuari getUsuari(String username, String pwd) {
+    public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
         if (username == null || pwd == null){
-            return null;
-            //llençar excepcio que algun valor passat es null
+            throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
         if (usuaris.containsKey(username)) {
             Usuari u = usuaris.get(username);
@@ -115,12 +115,10 @@ public class CtrlPersistencia {
             if (pwd_aux != null && pwd_aux.equals(pwd)) {
                 return u;
             }else {
-                return null;
-                //llençar excepcio pwd incorrecta
+                throw new ContrasenyaIncorrecte();
             }
         }else{
-            //llençar excepcio no existeix usuari
-            return null;
+            throw new UsuariNoExisteix(username);
         }
     }
     public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) {
@@ -212,7 +210,7 @@ public class CtrlPersistencia {
             Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
             Files.writeString(ruta, info, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            //error al crear fitxer
+            System.out.println(e.getMessage());
         }
     }
 

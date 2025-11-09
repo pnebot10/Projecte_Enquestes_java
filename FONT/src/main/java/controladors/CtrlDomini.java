@@ -1,5 +1,8 @@
 package controladors;
 
+import Excepcions.ContrasenyaIncorrecte;
+import Excepcions.UsuariJaExisteix;
+import Excepcions.UsuariNoExisteix;
 import domini.*;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
@@ -43,6 +46,7 @@ public class CtrlDomini {
         enquestaController = CtrlEnquesta.getInstance();
         respostaController = CtrlResposta.getInstance();
         preguntaController = CtrlPregunta.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance();
         // Inicialitza altres atributs si cal
     }
     public void associarUsuariActual(){
@@ -58,7 +62,7 @@ public class CtrlDomini {
      * @param nomusuari El nom d'usuari que l'usuari introdueix per crear-lo.
      * @param password La contrasenya associada al nom d'usuari.
      */
-    public void crearUsuari(String nomusuari, String password) {
+    public void crearUsuari(String nomusuari, String password) throws UsuariJaExisteix,IllegalArgumentException {
         usuariController.crearUsuari(nomusuari, password);
     }
 
@@ -74,16 +78,11 @@ public class CtrlDomini {
      * @param nomusuari El nom d'usuari que l'usuari introdueix per iniciar la sessió.
      * @param password La contrasenya associada al nom d'usuari per validar la sessió.
      */
-    public void iniciarSessio(String nomusuari, String password) {
+    public void iniciarSessio(String nomusuari, String password) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
         // Deleguem la lògica d'autenticació al CtrlUsuari (que usa CtrlPersistencia)
         Usuari u = usuariController.iniciarSessio(nomusuari, password);
         if (u != null) {
             usuariActual = u;
-            System.out.println("Sessió iniciada correctament amb: " + nomusuari);
-            // el que s'hagi de fer un cop iniciada la sessio
-        } else {
-            //aqui en principi no cal perque es tracten a ctrl persitencia
-            throw new IllegalArgumentException("Nom d'usuari o contrasenya incorrectes");
         }
     }
 

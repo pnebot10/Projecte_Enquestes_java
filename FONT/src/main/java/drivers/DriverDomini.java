@@ -1,4 +1,5 @@
 package drivers;
+import Excepcions.*;
 import controladors.*;
 
 import java.io.BufferedReader;
@@ -48,16 +49,40 @@ public class DriverDomini {
                         //crear usuari
                         System.out.println("Creant nou usuari...");
                         System.out.println("---------------------------");
-                        Pair<String, String> c = d.introduirCredencials();
-                        ctrlDomini.crearUsuari(c.getFirst(), c.getSecond());
-                        ctrlDomini.iniciarPlantilles();
-                        //TRACTAR EXCEPCIONS AQUI
+                        try {
+                            Pair<String, String> c = d.introduirCredencials();
+                            ctrlDomini.crearUsuari(c.getFirst(), c.getSecond());
+                        }catch (UsuariJaExisteix e) {
+                            System.out.println(e.getMessage());
+                        }catch(IllegalArgumentException e) {
+                            System.out.println(e.getMessage());
+                        }catch(Exception e) {
+                            System.out.println(e.getMessage());
+                        }
+                        break;
                     case 2:
                         //iniciar sessio
-                        System.out.println("Iniciant sessió...");
+                        System.out.println("Iniciant sessio...");
                         System.out.println("---------------------------");
-                        Pair<String, String> credencials = d.introduirCredencials();
-                        ctrlDomini.iniciarSessio(credencials.getFirst(), credencials.getSecond());
+                        try {
+                            Pair<String, String> credencials = d.introduirCredencials();
+                            ctrlDomini.iniciarSessio(credencials.getFirst(), credencials.getSecond());
+                            ctrlDomini.iniciarPlantilles();
+                            System.out.println("Sessio iniciada correctament amb: " + credencials.getFirst() + "\n");
+                            sessioIniciada = true;
+                        }
+                        catch (ContrasenyaIncorrecte e) {
+                            System.out.println(e.getMessage());
+                        }
+                        catch (IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }
+                        catch(UsuariJaExisteix e) {
+                            System.out.println(e.getMessage());
+                        }
+                        catch(Exception e) {
+                            System.out.println(e.getMessage());
+                        }
                         //TRACTAR EXCEPCIONS AQUI
                         sessioIniciada = true; //s'haurà de canviar pq hi poden haver excepcions
                         break;
@@ -75,15 +100,19 @@ public class DriverDomini {
                         break;
                     case 2:
                         //crear enquesta nova
-                        Scanner sc = new Scanner(System.in);
-                        System.out.println("Creant enquesta nova...");
-                        System.out.println("Introdueix el títol de l'enquesta:");
-                        String titol = d.s.nextLine();
-                        System.out.println("Introdueix la descripció de l'enquesta:");
-                        String desc = d.s.nextLine();
-                        ctrlDomini.crearEnquestaBuida(titol, desc);
-                        //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
-                        d.crearPreguntes();
+                        try {
+                            Scanner sc = new Scanner(System.in);
+                            System.out.println("Creant enquesta nova...");
+                            System.out.println("Introdueix el títol de l'enquesta:");
+                            String titol = d.s.nextLine();
+                            System.out.println("Introdueix la descripció de l'enquesta:");
+                            String desc = d.s.nextLine();
+                            ctrlDomini.crearEnquestaBuida(titol, desc);
+                            //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
+                            d.crearPreguntes();
+                        }catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
                         break;
                     case 3:
                         //crear enquesta plantilla
@@ -117,27 +146,18 @@ public class DriverDomini {
                         break;
                     case 4:
                         //esborrar enquesta
-                        System.out.println("Selecciona el número de l'enquesta que vols borrar:");
                         //id.nom
-                        /*
-                        ArrayList<String> e = ctrlDomini.getEnquestesCreador();
-                        if(e.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
-                            }
-                        for(String e1 : e) {
-                            System.out.println(e1);
-                        }
-                        Scanner sc1 = new Scanner(System.in);
-                        String num_enquesta = sc1.nextLine();
-                        for(String e1 : e) {
-                            if(e1.startsWith(num_enquesta)){
-                                ctrlDomini.esborrarEnquesta(e1);
-                                break;
-                            }
-                        }*/
-                        //abans hi havia lo de dalt però ara esta en una funcio pq també ho haig de fer servir per exportar enquesta.
                         //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot esborrar cap enquesta
+                        try{
                         EnquestaDTO e = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                         ctrlDomini.esborrarEnquesta(e.getId()+"."+e.getNom()); //CANVIAR A ID NOM
+                        }catch(NoTeCapEnquesta e){
+                            System.out.println(e.getMessage());
+                        }catch(IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }catch(Exception e){
+                            System.out.println(e.getMessage());
+                        }
                         break;
                     case 5:
                         //importar enquesta
@@ -159,11 +179,19 @@ public class DriverDomini {
 
                     case 6:
                         //exportar enquesta
-                        System.out.println("Selecciona el número de l'enquesta que vols exportar:");
-                        //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
-                        EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-                        //enq = id.nom
-                        ctrlDomini.exportarEnquesta(e1.getId()+"."+e1.getNom()); //CANVIAR A ID NOM
+                        try {
+                            //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
+                            EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            //enq = id.nom
+                            ctrlDomini.exportarEnquesta(e1.getId() + "." + e1.getNom()); //CANVIAR A ID NOM
+                        }catch(NoTeCapEnquesta e1){
+                            System.out.println(e1.getMessage());
+                        }catch (IllegalArgumentException e2){
+                            System.out.println(e2.getMessage());
+                        }
+                        catch(Exception ex){
+                            System.out.println(ex.getMessage());
+                        }
                         break;
 
                     case 7:
@@ -495,11 +523,12 @@ public class DriverDomini {
         }
     }
 
-    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol){
+    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol)throws NoTeCapEnquesta, IllegalArgumentException{
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);
-        if(e.isEmpty()) { // escriure per pantalla que no pot esborrar cap enquesta
-            //aqui potser una excepcio, i escriure des del main
+        if(e.isEmpty()) {
+            throw new NoTeCapEnquesta();
         }
+        System.out.println("Selecciona el número de l'enquesta:");
         for(EnquestaDTO enDTO : e) {
             System.out.println(enDTO.getId() + ". " + enDTO.getNom());
         }
@@ -507,13 +536,10 @@ public class DriverDomini {
         String num_enquesta = s1.nextLine();
         for(EnquestaDTO enDTO : e) {
             if(enDTO.getId() == Integer.parseInt(num_enquesta)){
-                //return enDTO.getId() + "." + enDTO.getNom();
                 return enDTO;
             }
         }
-        //Excepcio no exixteix el rol de creador
-        return new EnquestaDTO(-1, null, null, null); //CANVIAR
-        // tractar excepcio si no hi ha return
+        throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
 
     public PreguntaDTO usuariSelecionaPregunta(){
