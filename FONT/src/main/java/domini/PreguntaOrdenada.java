@@ -171,4 +171,17 @@ public class PreguntaOrdenada extends Pregunta {
         if (r instanceof RespostaOrdenada) respostesOrdenades.remove((RespostaOrdenada) r);
     }
 
+    public String getInfoExportar(){
+        //pregunta/_/obligatoria/_/numop/_/op1/_/...
+        StringBuilder info = new StringBuilder();
+        String aux = "/_/";
+        String ob = String.valueOf(getQuestion());
+        info.append(aux).append("PreguntaOrdenada").append(aux).append(getQuestion()).append(aux).append(ob).append(aux);
+        info.append(String.valueOf(opcions.size())).append(aux);
+        for (String opcio : opcions) {
+            info.append(opcio).append(aux);
+        }
+        return info.toString();
+    }
+
 }

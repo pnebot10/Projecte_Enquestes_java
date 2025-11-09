@@ -36,6 +36,10 @@ public class Plantilla {
         this.idPlantilla = idPlantilla;
         this.preguntes = new ArrayList<>();
     }
+    public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes) {
+        this.idPlantilla = idPlantilla;
+        this.preguntes = preguntes;
+    }
 
 
     //Getters

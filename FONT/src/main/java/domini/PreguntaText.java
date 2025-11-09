@@ -140,5 +140,13 @@ public class PreguntaText extends Pregunta {
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaText) respostesText.remove((RespostaText) r);
     }
+    public String getInfoExportar(){
+        //pregunta/_/obligatoria/_/numop/_/op1/_/...
+        StringBuilder info = new StringBuilder();
+        String aux = "/_/";
+        String ob = String.valueOf(getQuestion());
+        info.append(aux).append("PreguntaText").append(aux).append(getQuestion()).append(aux).append(ob).append(aux);
+        return info.toString();
+    }
 
 }

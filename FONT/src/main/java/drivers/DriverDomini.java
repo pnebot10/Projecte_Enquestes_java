@@ -4,6 +4,7 @@ import controladors.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.util.*;
 import domini.*;
 import dto.EnquestaDTO;
@@ -49,6 +50,7 @@ public class DriverDomini {
                         System.out.println("---------------------------");
                         Pair<String, String> c = d.introduirCredencials();
                         ctrlDomini.crearUsuari(c.getFirst(), c.getSecond());
+                        ctrlDomini.iniciarPlantilles();
                         //TRACTAR EXCEPCIONS AQUI
                     case 2:
                         //iniciar sessio
@@ -65,6 +67,7 @@ public class DriverDomini {
             //Un cop iniciada la sessió, es podrà accedir a les funcionalitats del sistema
             if(sessioIniciada && !sortir) {
                 switch (d.funcionalitatsSistema()) {
+
                     case 1:
                         //tancar sessió
                         ctrlDomini.tancarSessio();
@@ -83,6 +86,33 @@ public class DriverDomini {
                         break;
                     case 3:
                         //crear enquesta plantilla
+                        System.out.println("Selecciona la plantilla que vols utilitzar:");
+                        ArrayList<EnquestaDTO> pl = ctrlDomini.getPlantillesUsuari();
+                        if (pl.isEmpty()) {
+                            System.out.println("No tens cap plantilla per utilitzar.");
+                            break;
+                        }
+
+                        // Mostrar llista d'enquestes
+                        for (int i = 1; i <= pl.size(); i++) {
+                            System.out.println((i) + ". " + pl.get(i).getId());
+                        }
+                        System.out.print("Selecciona el número de la plantilla: ");
+                        //la s no deixa, com s'ha de fer
+                        int seleccio = Integer.parseInt(d.s.nextLine().trim());
+                        EnquestaDTO escollida = pl.get(seleccio);
+                        if (escollida == null) {
+                            System.out.println("Entrada incorrecte.");
+                            //excepcio
+                        }
+                        System.out.println("Creant enquesta amb preguntes de plantilla...");
+                        System.out.println("Introdueix el títol de l'enquesta:");
+                        String titolenq = d.s.nextLine();
+                        System.out.println("Introdueix la descripció de l'enquesta:");
+                        String descenq = d.s.nextLine();
+
+                        ctrlDomini.crearEnquestaplantilla(titolenq, descenq, seleccio);
+                        //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
                         break;
                     case 4:
                         //esborrar enquesta
@@ -150,7 +180,7 @@ public class DriverDomini {
                         break;
                     case 12:
                         // respondre enquesta
-                        Scanner s = new Scanner(System.in);
+
                         System.out.println("Mostrant enquestes a les quals pots respondre...");
                         List<EnquestaDTO> enquestes = ctrlDomini.getEnquestesQuePotRespondre();
 
@@ -168,11 +198,12 @@ public class DriverDomini {
                             // Llegim la selecció de l'usuari
 
                             System.out.print("Selecciona el número de l'enquesta: ");
-                            int seleccio = Integer.parseInt(s.nextLine().trim());
+                            //la s no deixa, com s'ha de fer
+                            int seleccio = Integer.parseInt(d.s.nextLine().trim());
                             EnquestaDTO escollida = enquestes.get(seleccio - 1);
 
                             // Assignem l'enquesta com a actual
-                            ctrlDomini.seleccionarEnquesta(escollida.getId());
+                            ctrlDomini.seleccionarEnquestaPerRespondre(escollida.getId());
                             System.out.println("Has seleccionat: " + escollida.getNom());
 
                             // --- Ara demanem les preguntes ---
@@ -196,7 +227,7 @@ public class DriverDomini {
                                 System.out.print("Resposta: ");
 
                                 // Esperem la resposta de l'usuari
-                                String respostaUsuari = s.nextLine();
+                                String respostaUsuari = d.s.nextLine();
 
                                 // Creem un DTO per enviar la resposta
                                 RespostaDTO respostaDTO = new RespostaDTO(
@@ -222,6 +253,9 @@ public class DriverDomini {
                     case 13:
                         //analitzar enquestes
                         break;
+
+                    case 14:
+                        System.out.println("\n✅ Has respost totes les preguntes de l'enquesta.");
                 }
             }
         }
@@ -263,6 +297,7 @@ public class DriverDomini {
         System.out.println("11. Modificar resposta");
         System.out.println("12. Respondre enquesta");
         System.out.println("13. Analitzar enquesta");
+        System.out.println("14. Modificar permissos");
         String line = s.nextLine();
         try {
             return Integer.parseInt(line.trim());

@@ -139,4 +139,13 @@ public class PreguntaNumeric extends Pregunta {
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaNumeric) respostesNumeric.remove((RespostaNumeric) r);
     }
+
+    public String getInfoExportar(){
+        //pregunta/_/obligatoria/_/numop/_/op1/_/...
+        StringBuilder info = new StringBuilder();
+        String aux = "/_/";
+        String ob = String.valueOf(getQuestion());
+        info.append(aux).append("PreguntaNumeric").append(aux).append(getQuestion()).append(aux).append(ob).append(aux);
+        return info.toString();
+    }
 }

@@ -63,7 +63,7 @@ public class CtrlDomini {
     }
 
     //no es fa servir!!
-    public Usuari getUsuariActual(String nomusuari, String password) {
+    public Usuari getUsuariActual() {
         return usuariActual;
     }
 
@@ -89,6 +89,28 @@ public class CtrlDomini {
     public void tancarSessio() {
         usuariActual = null;
     }
+    //PLANTILLA
+    public void iniciarPlantilles() {
+        ArrayList<Pregunta> preguntes = new ArrayList<>();
+        preguntes.add(new PreguntaText("Com et dius",true));
+        preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
+        Plantilla plantilla = new Plantilla(1,preguntes);
+        preguntes.clear();
+        preguntes.add(new PreguntaText("On vius?",true));
+        preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de crèdit", true));
+        Plantilla plantilla2 = new Plantilla(2,preguntes);
+        usuariActual.associarplantillesusades(plantilla);
+        usuariActual.associarplantillesusades(plantilla2);
+    }
+
+    public ArrayList<EnquestaDTO> getPlantillesUsuari() {
+        ArrayList<EnquestaDTO> plant = new ArrayList<>();
+        ArrayList<Plantilla> plantilles = usuariActual.getplantillesusades();
+        for (Plantilla p : plantilles) {
+            plant.add(new EnquestaDTO(p.getIdPlantilla(),null, null, null));
+        }
+        return
+    }
 
     //ENQUESTA
     /**
@@ -99,7 +121,9 @@ public class CtrlDomini {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      */
-    public void crearEnquestaplantilla(String titol,String desc) {
+    public void crearEnquestaplantilla(String titol,String desc, int seleccio) {
+        plantillaActual = usuariActual.getPlantilla(seleccio);
+
         enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
     }
 
@@ -274,7 +298,7 @@ public class CtrlDomini {
     }
 
 
-    public void seleccionarEnquesta(int idEnquesta) {
+    public void seleccionarEnquestaPerRespondre(int idEnquesta) {
         if (usuariActual == null) {
             throw new IllegalStateException("Cap sessió iniciada.");
         }

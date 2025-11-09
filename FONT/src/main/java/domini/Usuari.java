@@ -60,6 +60,15 @@ public class Usuari {
         return plantilles;
     }
 
+    public Plantilla getPlantilla (int id) {
+        for (Plantilla p : plantilles) {
+            if (p.getIdPlantilla() == id) {
+                return p;
+            }
+        }
+        return null;
+    }
+
     public void  associarplantillesusades(Plantilla plantilla) {
         this.plantilles.add(plantilla);
     }
