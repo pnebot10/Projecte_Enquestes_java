@@ -1,6 +1,7 @@
 package domini;
 import java.util.ArrayList;
 import java.util.Objects;
+import Excepcions.*;
 
 
 public class Usuari {
@@ -60,13 +61,13 @@ public class Usuari {
         return plantilles;
     }
 
-    public Plantilla getPlantilla (int id) {
+    public Plantilla getPlantilla (int id) throws PlantillaNoExistent{
         for (Plantilla p : plantilles) {
             if (p.getIdPlantilla() == id) {
                 return p;
             }
         }
-        return null;
+        throw new PlantillaNoExistent(id);
     }
 
     public void  associarplantillesusades(Plantilla plantilla) {

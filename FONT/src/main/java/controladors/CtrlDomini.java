@@ -1,8 +1,6 @@
 package controladors;
 
-import Excepcions.ContrasenyaIncorrecte;
-import Excepcions.UsuariJaExisteix;
-import Excepcions.UsuariNoExisteix;
+import Excepcions.*;
 import domini.*;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
@@ -145,11 +143,11 @@ public class CtrlDomini {
         ArrayList<Pregunta> preguntes = new ArrayList<>();
         preguntes.add(new PreguntaText("Com et dius",true));
         preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
-        Plantilla plantilla = new Plantilla(1,preguntes);
+        Plantilla plantilla = new Plantilla(0,preguntes);
         preguntes.clear();
         preguntes.add(new PreguntaText("On vius?",true));
         preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de crèdit", true));
-        Plantilla plantilla2 = new Plantilla(2,preguntes);
+        Plantilla plantilla2 = new Plantilla(1,preguntes);
         usuariActual.associarplantillesusades(plantilla);
         usuariActual.associarplantillesusades(plantilla2);
     }
@@ -185,9 +183,8 @@ public class CtrlDomini {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      */
-    public void crearEnquestaplantilla(String titol,String desc, int seleccio) {
+    public void crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
         plantillaActual = usuariActual.getPlantilla(seleccio);
-
         enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
     }
 
@@ -280,11 +277,10 @@ public class CtrlDomini {
         return result;
     }
 
-    public void importarEnquesta(String infoEnquesta){
+    public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta {
         String[] parts = infoEnquesta.split("/_/");
         if(parts.length >= 2) {
             crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
-            //en teoria aqui ja tinc la ENQUESTA ACTUAL creada i ara em falta afegir i crear preguntes.
             int i = 2;
             while(i < parts.length) {
                 String tipuspregunta = parts[i];
@@ -292,7 +288,7 @@ public class CtrlDomini {
                     switch (tipuspregunta) {
                         case "PreguntaText":
                             //Espera: pregunta/_/obligatori/_/
-                            if(i+2 >= parts.length) {} //excepcio pregunta text incompleta
+                            if(i+2 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                             String preg = parts[i + 1];
                             boolean oblig = parts[i + 2].equals("true");
                             crearPreguntaText(preg,oblig);
@@ -300,7 +296,7 @@ public class CtrlDomini {
                             break;
                         case "PreguntaNumeric":
                             //Espera: pregunta/_/obligatori/_/
-                            if(i+2 >= parts.length) {} //excepcio pregunta numeric incompleta
+                            if(i+2 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                             String pregN = parts[i + 1];
                             boolean obligN = parts[i + 2].equals("true");
                             crearPreguntaNumeric(pregN,obligN);
@@ -308,13 +304,13 @@ public class CtrlDomini {
                             break;
                         case "PreguntaOrdenada":
                             //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if(i+3 >= parts.length) {} //excepcio pregunta ordenada incompleta
+                            if(i+3 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                             String pO = parts[i + 1];
                             boolean obligO = (parts[i+2]).equals("true");
                             Integer numOp = Integer.parseInt(parts[i+3]);
                             ArrayList<String> opcions = new ArrayList<>();
                             for(int j = 0; j < numOp; j++) {
-                                if(i+4+j >= parts.length) {} //excepcio pregunta ordenada incompleta
+                                if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcions.add(parts[i+4+j]);
                             }
                             crearPreguntaOrdenada(pO,obligO,opcions);
@@ -323,13 +319,13 @@ public class CtrlDomini {
 
                         case "PreguntaNoOrdenadaMultiple":
                             //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if(i+3 >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                            if(i+3 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                             String pNoM = parts[i + 1];
                             boolean obligNoM = (parts[i+2]).equals("true");
                             Integer numOpNoM = Integer.parseInt(parts[i+3]);
                             Set<String> opcionsNoM = new HashSet<>();
                             for(int j = 0; j < numOpNoM; j++) {
-                                if(i+4+j >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                                if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcionsNoM.add(parts[i+4+j]);
                             }
                             crearPreguntaNoOrdenadaMultiple(pNoM,obligNoM,opcionsNoM);
@@ -337,21 +333,23 @@ public class CtrlDomini {
                             break;
                         case "PreguntaNoOrdenadaUnica":
                             //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if(i+3 >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                            if(i+3 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                             String pNoU = parts[i + 1];
                             boolean obligNoU = (parts[i+2]).equals("true");
                             Integer numOpNoU = Integer.parseInt(parts[i+3]);
                             Set<String> opcionsNoU = new HashSet<>();
                             for(int j = 0; j < numOpNoU; j++) {
-                                if(i+4+j >= parts.length) {} //excepcio pregunta no ordenada multiple incompleta
+                                if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcionsNoU.add(parts[i+4+j]);
                             }
                             crearPreguntaNoOrdenadaUnica(pNoU,obligNoU,opcionsNoU);
                             i = i + 4 + numOpNoU;
                             break;
                         default:
-                            //excepcio de no existeix el tipus de pregunta
+                            throw new NoExisteixTipusPregunta(tipuspregunta);
                     }
+                }else{
+                    throw new IllegalArgumentException("Per importar correctament ha de assignar un tipus de pregunta vàlid");
                 }
             }
 

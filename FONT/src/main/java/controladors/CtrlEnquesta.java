@@ -38,7 +38,6 @@ public class CtrlEnquesta {
         Enquesta novaenq = new Enquesta(titol, desc);
         ArrayList<Pregunta> pr = preguntes;
         novaenq.setPreguntes(pr);
-
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
         Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );
         //afegim el rol a la enquesta creada
@@ -46,8 +45,6 @@ public class CtrlEnquesta {
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
-
-        // Aquí aniria la lògica per desar l'enquesta a la base s'ha de guradar al ctrl de persistència?
     }
     /**
      *Crear una nova enquesta buida
@@ -73,7 +70,7 @@ public class CtrlEnquesta {
     public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
     {
 
-        ctrlPersistencia.getEnquesta(idEnquesta);
+        return ctrlPersistencia.getEnquesta(idEnquesta);
     }
 
 

@@ -80,18 +80,15 @@ public class DriverDomini {
                         catch(UsuariJaExisteix e) {
                             System.out.println(e.getMessage());
                         }
-                        catch(Exception e) {
-                            System.out.println(e.getMessage());
-                        }
-                        //TRACTAR EXCEPCIONS AQUI
                         break;
+                    default:
+                        System.out.println("Has d'introduir un nombre enter que correspongui a una opcio correcte");
                 }
             }
 
             //Un cop iniciada la sessió, es podrà accedir a les funcionalitats del sistema
             if(sessioIniciada && !sortir) {
                 switch (d.funcionalitatsSistema()) {
-
                     case 1:
                         //tancar sessió
                         ctrlDomini.tancarSessio();
@@ -107,51 +104,63 @@ public class DriverDomini {
                             System.out.println("Introdueix la descripció de l'enquesta:");
                             String desc = d.s.nextLine();
                             ctrlDomini.crearEnquestaBuida(titol, desc);
-                            //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
                             d.crearPreguntes();
                         }catch(IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }
+                        break;
+                    case 3:
+                        //crear enquesta plantilla
+                        try {
+                            System.out.println("Selecciona la plantilla que vols utilitzar:");
+                            ArrayList<EnquestaDTO> pl = ctrlDomini.getPlantillesUsuari();
+                            if (pl.isEmpty()) {
+                                System.out.println("No tens cap plantilla per utilitzar.");
+                                break;
+                            }
+
+                            // Mostrar llista d'enquestes
+                            for (int i = 0; i < pl.size(); i++) {
+                                System.out.println((i) + ". " + pl.get(i).getId());
+                            }
+                            boolean noCorrecte = false;
+                            EnquestaDTO escollida = new EnquestaDTO(-1,null,null,null);
+                            int seleccio = 0;
+                            while(!noCorrecte) {
+                                try {
+                                    System.out.print("Selecciona el número de la plantilla: ");
+                                    seleccio = Integer.parseInt(d.s.nextLine().trim());
+                                    escollida = pl.get(seleccio);
+                                    noCorrecte = true;
+                                } catch (IndexOutOfBoundsException e) {
+                                    System.out.println("Has seleccionat una plantilla que no existeix");
+                                } catch (NumberFormatException e) {
+                                    System.out.println("Has d'introduir un nombre enter que identifiqui una plantilla");
+                                }
+                            }
+                            if (escollida == null) {
+                                throw new PlantillaNoExistent(seleccio);
+                            }
+                            System.out.println("Creant enquesta amb preguntes de plantilla...");
+                            System.out.println("Introdueix el títol de l'enquesta:");
+                            String titolenq = d.s.nextLine();
+                            System.out.println("Introdueix la descripció de l'enquesta:");
+                            String descenq = d.s.nextLine();
+                            ctrlDomini.crearEnquestaplantilla(titolenq, descenq, seleccio);
+                        } catch (PlantillaNoExistent e) {
                             System.out.println(e.getMessage());
                         }
                         catch (Exception e) {
                             System.out.println(e.getMessage());
                         }
                         break;
-                    case 3:
-                        //crear enquesta plantilla
-                        System.out.println("Selecciona la plantilla que vols utilitzar:");
-                        ArrayList<EnquestaDTO> pl = ctrlDomini.getPlantillesUsuari();
-                        if (pl.isEmpty()) {
-                            System.out.println("No tens cap plantilla per utilitzar.");
-                            break;
-                        }
-
-                        // Mostrar llista d'enquestes
-                        for (int i = 1; i <= pl.size(); i++) {
-                            System.out.println((i) + ". " + pl.get(i).getId());
-                        }
-                        System.out.print("Selecciona el número de la plantilla: ");
-                        int seleccio = Integer.parseInt(d.s.nextLine().trim());
-                        EnquestaDTO escollida = pl.get(seleccio);
-                        if (escollida == null) {
-                            System.out.println("Entrada incorrecte.");
-                            //excepcio
-                        }
-                        System.out.println("Creant enquesta amb preguntes de plantilla...");
-                        System.out.println("Introdueix el títol de l'enquesta:");
-                        String titolenq = d.s.nextLine();
-                        System.out.println("Introdueix la descripció de l'enquesta:");
-                        String descenq = d.s.nextLine();
-
-                        ctrlDomini.crearEnquestaplantilla(titolenq, descenq, seleccio);
-                        //MIRAR SI HI HA ALGUNA EXCEPCIÓ A TRACTAR
-                        break;
                     case 4:
                         //esborrar enquesta
                         //id.nom
                         //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot esborrar cap enquesta
                         try{
-                        EnquestaDTO e = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-                        ctrlDomini.esborrarEnquesta(e.getId()+"."+e.getNom()); //CANVIAR A ID NOM
+                            EnquestaDTO e = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            ctrlDomini.esborrarEnquesta(e.getId()+"."+e.getNom()); //CANVIAR A ID NOM
                         }catch(NoTeCapEnquesta e){
                             System.out.println(e.getMessage());
                         }catch(IllegalArgumentException e){
@@ -161,7 +170,7 @@ public class DriverDomini {
                     case 5:
                         //importar enquesta
                         StringBuilder contingut = new StringBuilder();
-                        String rutaFitxer = "src/dades.txt"; //CANVIAR LA RUTA AL FITXER QUE VULGUEM
+                        String rutaFitxer = "exportacions/dades.txt";
                         try (BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
                             String linia;
                             while ((linia = br.readLine()) != null) {
@@ -170,10 +179,19 @@ public class DriverDomini {
                         } catch (IOException ex) {
                             System.out.println("Error en llegir el fitxer: " + ex.getMessage());
                         }
-                        String infoEnquesta = contingut.toString();
 
-                        //stringToEnquesta a enquesta
-                        ctrlDomini.importarEnquesta(infoEnquesta);
+                        try {
+                            String infoEnquesta = contingut.toString();
+                            //stringToEnquesta a enquesta
+                            ctrlDomini.importarEnquesta(infoEnquesta);
+                        }catch(NoExisteixTipusPregunta e){
+                            System.out.println(e.getMessage());
+                        }catch(IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }catch(PreguntaIncompleta e){
+                            System.out.println(e.getMessage());
+                        }
+
                         break;
 
                     case 6:
@@ -497,7 +515,7 @@ public class DriverDomini {
                         break;
 
                     case 14:
-
+                        /*
                         System.out.println("Escull a quina enquesta vols modificar permisos:");
                         EnquestaDTO modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                         System.out.println("Selecciona una opcio: ");
@@ -538,8 +556,9 @@ public class DriverDomini {
                                 return;
                         }
 
-
-
+                    */
+                    default:
+                        System.out.println("Has de introduir un nombre enter que correspongui a una opcio");
 
                 }
             }
