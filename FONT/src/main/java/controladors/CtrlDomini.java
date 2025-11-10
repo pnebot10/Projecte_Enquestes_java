@@ -85,7 +85,14 @@ public class CtrlDomini {
             usuariActual = u;
         }
     }
-
+    /**
+     * Se li assigna a un usuari un rol determinat dins d'una enquesta
+     *
+     *
+     * @param usrol El nom d'usuari al que se li assigna el rol
+     * @param rolSeleccionat El rol que tindrà usrol dins l'enquesta
+     * @param enq Enquesta en la que se li assigna el rol a l'usuari usrol
+     */
     public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) {
         //agafar l'enquesta
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
@@ -107,6 +114,13 @@ public class CtrlDomini {
 
     }
 
+    /**
+     * Es desassigna el rol de responent a un usuari dins d'una enquesta
+     *
+     *
+     * @param usrol El nom d'usuari al que se li desassigna el rol
+     * @param enq Enquesta en la que se li desassigna el rol a l'usuari usrol
+     */
     public void desassignarRol (String usrol, EnquestaDTO enq){
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
@@ -135,10 +149,17 @@ public class CtrlDomini {
         ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), u, enquestaact);
 
     }
+    /**
+     * Es tanca la sessió que estava oberta actualment
+     */
     public void tancarSessio() {
         usuariActual = null;
     }
     //PLANTILLA
+
+    /**
+     * Es creen les plantilles les quals l'usuariActual podrà accedir per crear enquestes
+     */
     public void iniciarPlantilles() {
         ArrayList<Pregunta> preguntes = new ArrayList<>();
         preguntes.add(new PreguntaText("Com et dius",true));
@@ -152,6 +173,12 @@ public class CtrlDomini {
         usuariActual.associarplantillesusades(plantilla2);
     }
 
+    /**
+     * Es retorna les plantilles que té accés l'usuari
+     * @return Llista de plantilles en format EnquestaDataTransferObject (pel driver)
+     *
+     *
+     */
     public ArrayList<EnquestaDTO> getPlantillesUsuari() {
         ArrayList<EnquestaDTO> plant = new ArrayList<>();
         ArrayList<Plantilla> plantilles = usuariActual.getplantillesusades();
@@ -163,13 +190,24 @@ public class CtrlDomini {
 
     //ENQUESTA
 
-
+    /**
+     * Se li assigna un titol a l'enquestaActual
+     * @param titol Titol que li assignem a l'enquestaActual
+     *
+     */
     public void setTitol(String titol){
         enquestaActual.setNom(titol);
         //persistència
         enquestaController.setNom(enquestaActual.getId(), titol);
     }
 
+    /**
+     * Se li assigna una descripció a l'enquesta actual
+     *
+     *
+     * @param descripcio Descripció que li assignem a l'enquestaActual
+
+     */
     public void setDescripcio(String descripcio){
         enquestaActual.setDesc(descripcio);
         //persistencia
@@ -260,6 +298,14 @@ public class CtrlDomini {
         return usuariActual.getEnquestesCreador();
     }*/
 
+
+    /**
+     * Funcio que retorna les enquestes de l'usuariActual amb un determinat rol
+     *
+     *
+     * @param trol tipusRol que volem que tingui l'usuari a les enquestes que retornem
+     * @return Llistat (ArrayList) de les enquestes de l'usuari actual amb el trol, en format de DTO.
+     */
     public ArrayList<EnquestaDTO> getEnquestesPerRol(tipusRol trol){
         ArrayList<Rol> rols = usuariActual.getRols();
         ArrayList<EnquestaDTO> result = new ArrayList<>();
@@ -276,7 +322,11 @@ public class CtrlDomini {
         }
         return result;
     }
-
+    /**
+     * Es crea una enquesta a partir d'una enquesta introduida per un fitxer
+     *
+     * @param infoEnquesta Contingut del fitxer en format string
+     */
     public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta {
         String[] parts = infoEnquesta.split("/_/");
         if(parts.length >= 2) {
@@ -355,7 +405,12 @@ public class CtrlDomini {
 
         }
     }
-
+    /**
+     * Es crea un fitxer amb la informació de l'enquesta
+     *
+     * @param idNom Nom de l'enquesta que exportem
+     *
+     */
     public void exportarEnquesta(String idNom){
         enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
         String info = enquestaActual.getInfoExportar();
@@ -423,11 +478,25 @@ public class CtrlDomini {
             preguntaActual = enquestaController.getPreguntaPerId(idPregunta);
     }*/
 
+    /**
+     * S'esborra una pregunta d'una enquesta
+     *
+     *
+     * @param question Enunciat de la pregunta que volem esborrar
+     * @param id_question Id de la pregunta que volem esborrar
+
+     */
     public void esborrarPregunta(String question, int id_question){
         preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }
 
+    /**
+     * Fem que una pregunta sigui la preguntaActual
+     *
+     *
+     * @param idPregunta id de la pregunta que volem seleccionar
+     */
     public void seleccionarPregunta(int idPregunta) {
         if (enquestaActual == null) {
             throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
@@ -448,6 +517,10 @@ public class CtrlDomini {
 
 
     //RESPOSTA
+    /**
+     * Esborrem la respostaActual
+     *
+     */
     public void eliminarRespostaActual() {
         // Part de persistència esborrar en el document
 
@@ -475,7 +548,12 @@ public class CtrlDomini {
         }
 
     }
+    /**
+     * Modifiquem una resposta existent
+     *
+     * @param respostaDTO Resposta ja modificada en format dto
 
+     */
     public void modificarResposta(RespostaDTO respostaDTO) {
         if (usuariActual == null || enquestaActual == null) {
             throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
@@ -505,6 +583,11 @@ public class CtrlDomini {
 
     }
 
+    /**
+     * Creem una resposta a partir d'un fitxer
+     *
+     * @param infoRespostes Contingut del fitxer del que generem la resposta en format string
+     */
     public void importarRespostes(String infoRespostes) {
 
         //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
@@ -567,19 +650,39 @@ public class CtrlDomini {
     //ANALISI D'ENQUESTA
 
     //les dues funcions han de canviar el listcluster a un string molt llarg.
+
+    /**
+     * Es realitza l'anàlisi de l'enquestaActual
+     *
+     */
     public void analitzaEnquesta() {
         enquestaController.analitzaEnquesta(enquestaActual);
     }
 
+    /**
+     * Es du a terme l'anàlisi de l'enquestaActual donat un número de clusters
+     *
+     *
+     * @param k número de clusters que volguem que tregui l'ànalisi
+     */
     public void analitzaEnquestaAmbKClusters(int k) {
         enquestaController.analitzaEnquestaEnKGrups(enquestaActual, k);
     }
 
+    /**
+     * Es comprova la qualitat del clustering aplicat a enquestaActual
+     *
+     */
     public double qualitatClustering() {
         //S?HA DE POSAR EXCEPCIO SI NO EXISTEIX ANALISI ENQUESTA
         return enquestaController.qualitatCluster(enquestaActual);
     }
-
+    /**
+     * Es retorna els usuaris que formen part de cada cluster de enquestaActual
+     *
+     *
+     * @return Llistat dels usuaris per cluster
+     */
     public List<List<String>> obtenirMembresXCluster() {
         if (enquestaActual == null) {
             // EXCEPCIO JA QUE NO TENIM ENQUESTA
@@ -592,6 +695,12 @@ public class CtrlDomini {
         return (enquestaActual.getAnalisiEnquesta()).getMembresPerCluster();
     }
 
+    /**
+     * Retorna els centroid de cada cluster de l'anàlisi de enquestaActual
+     *
+     *
+     * @return Centroid de cada cluster d'un analisi en format List
+     */
     public List<List<String>> obtenirPerfilsXCluster() {
         if (enquestaActual == null) {
             // EXCEPCIO JA QUE NO TENIM ENQUESTA
@@ -605,6 +714,12 @@ public class CtrlDomini {
         return (enquestaActual.getAnalisiEnquesta()).getPerfilsPerCluster();
     }
 
+    /**
+     * Retorna el representant de cada cluster (usuari mes proper al centroid del seu cluster)
+     *
+     *
+     * @return Per cada cluster d'un anàlisi, el username de l'usuari més proper al centroid del seu cluster
+     */
     public List<String> representantsXCluster() {
         if (enquestaActual == null) {
             // EXCEPCIO JA QUE NO TENIM ENQUESTA
@@ -617,29 +732,12 @@ public class CtrlDomini {
     }
 
     //DTO
-    public List<EnquestaDTO> getEnquestesQuePotRespondre() {
-        if (usuariActual == null) {
-            throw new IllegalStateException("Cal iniciar sessió per consultar enquestes.");
-        }
-
-        List<EnquestaDTO> result = new ArrayList<>();
-
-        for (Rol r : usuariActual.getRols()) {
-            if (r.gettRol().equals(tipusRol.RESPONENT)) {
-                Enquesta e = r.getEnquesta();
-                // Construimos el DTO con lo básico (id, nombre, desc, creador)
-                EnquestaDTO dto = new EnquestaDTO(
-                        e.getId(),
-                        e.getNom(),
-                        e.getDesc(),
-                        e.getCreador() // puede ser null si aún no está asignado
-                );
-                result.add(dto);
-            }
-        }
-        return result;
-    }
-
+    /**
+     * S'assigna com a enquestaActual una enquesta seleccionada per l'usuari
+     *
+     *
+     * @param idEnquesta id de l'enquesta que volem com a enquestaActual
+     */
     public void seleccionarEnquesta(int idEnquesta) {
         if (usuariActual == null) {
             throw new IllegalStateException("Cap sessió iniciada.");
@@ -656,6 +754,12 @@ public class CtrlDomini {
         throw new IllegalArgumentException("No existeix l'enquesta.");
     }
 
+    /**
+     * Ens dona el llistat de preguntes de l'enquestaActual
+     *
+     *
+     * @return Llistat de les preguntes de l'enquestaActual en format DTO
+     */
 
     public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
         if (enquestaActual == null) {
