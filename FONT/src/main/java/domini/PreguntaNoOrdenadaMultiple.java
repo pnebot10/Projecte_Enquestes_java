@@ -104,7 +104,14 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
     }
 
     @Override
-    public Resposta<?> crearResposta(Object resp, Usuari u) {
+    /**
+     * Crea una nova resposta per a aquesta pregunta de tipus múltiple no ordenada multiple.
+     * @param resp objecte que conté la resposta que es vol crear.
+     * @param u Usuari que ha respost la pregunta.
+     * @return La resposta creada i associada a aquesta pregunta.
+     * @throws IllegalArgumentException Si el tipus de l'objecte {@code resp} no és vàlid.
+     */
+    public Resposta<?> crearResposta(Object resp, Usuari u)throws IllegalArgumentException {
         ArrayList<String> respostesUsuari;
 
         if (resp instanceof String) {
@@ -124,17 +131,29 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
     }
 
     @Override
+    /**
+     * Desassocia una resposta d'aquesta pregunta.
+     * @param r Resposta que es vol desassociar de la pregunta.
+     */
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaNoOrdenadaMultiple) respostes.remove((RespostaNoOrdenadaMultiple) r);
     }
 
     @Override
+    /**
+    * Retorna totes les respostes associades a aquesta pregunta.
+    * @return Una llista amb totes les respostes de tipus RespostaNoOrdenadaMultiple.
+    */
     public ArrayList<Resposta<?>> getRespostes() {
         return new ArrayList<>(respostes);
     }
 
 
-    // Les subclasses han d'implementar aquest getter
+    /**
+     * Retorna la informació de la pregunta en format exportable.
+     * @return Cadena de text que conté el tipus de pregunta, el text, si és obligatòria,
+     * el nombre d’opcions i cadascuna de les opcions disponibles, separats pel delimitador "/_/".
+     */
     public String getInfoExportar(){
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();
@@ -151,6 +170,10 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
     }
 
     @Override
+    /**
+     * Associa una resposta existent a aquesta pregunta.
+     * @param r Resposta que es vol associar, si és de tipus RespostaNoOrdenadaMultiple.
+     */
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaNoOrdenadaMultiple) respostes.add((RespostaNoOrdenadaMultiple) r);
     }

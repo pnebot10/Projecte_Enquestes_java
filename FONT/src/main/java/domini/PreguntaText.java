@@ -7,6 +7,9 @@ public class PreguntaText extends Pregunta {
 
     private ArrayList<RespostaText> respostesText;
 
+    /**
+     * Constructor per defecte.
+     */
     public PreguntaText() {
         this.respostesText = new ArrayList<>();
     }
@@ -55,28 +58,11 @@ public class PreguntaText extends Pregunta {
         return dLocal;
     }
 
-
-     /* Calcula la distancia de Levenshtein entre dues cadenes de text.
-     * @param S1 La primera cadena de text.
-     * @param S2 La segona cadena de text.
-     * @param l1 La longitud de la primera cadena.
-     * @param l2 La longitud de la segona cadena.
+    /** Calcula la distancia de Levenshtein entre dues cadenes de text.
+     * @param s1 La primera cadena de text.
+     * @param s2 La segona cadena de text.
      * @return La distancia de Levenshtein entre les dues cadenes.
-
-    private int lev(String S1, String S2, int l1, int l2) {
-
-        if (Math.min(l1, l2) == 0) {
-            return Math.max(l1, l2);
-        }
-        int lev1 = lev(S1, S2,l1 - 1, l2) + 1;
-        int lev2 = lev(S1, S2, l1, l2 - 1) + 1;
-        int lev3 = lev(S1, S2, l1 - 1, l2 - 1);
-
-        if (S1.charAt(l1 - 1) != S2.charAt(l2 - 1)) lev3++;
-
-        return Math.min(lev1, Math.min(lev2, lev3));
-    }*/
-
+     * */
     private int lev(String s1, String s2) {
         int l1 = s1.length();
         int l2 = s2.length();
@@ -156,7 +142,12 @@ public class PreguntaText extends Pregunta {
 
         return r;
     }
-
+    /**
+     * Crea una nova resposta per a aquesta pregunta de tipus text.
+     * @param resp objecte que conté la resposta que es vol crear.
+     * @param u Usuari que ha respost la pregunta.
+     * @return La resposta creada i associada a aquesta pregunta.
+     */
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         String respostaText = String.valueOf(resp);
         RespostaText rt = new RespostaText(respostaText, this, u);
@@ -165,19 +156,37 @@ public class PreguntaText extends Pregunta {
     }
 
     @Override
+    /**
+     * Associa una resposta existent a aquesta pregunta.
+     * @param r Resposta que es vol associar, si és de tipus RespostaText.
+     */
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaText) respostesText.add((RespostaText) r);
     }
 
     @Override
+    /**
+     * Retorna totes les respostes associades a aquesta pregunta.
+     * @return Una llista amb totes les respostes de tipus RespostaText.
+     */
     public ArrayList<Resposta<?>> getRespostes() {
         return new ArrayList<Resposta<?>>(respostesText);
     }
 
     @Override
+    /**
+     * Desassocia una resposta d'aquesta pregunta.
+     * @param r Resposta que es vol desassociar de la pregunta.
+     */
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaText) respostesText.remove((RespostaText) r);
     }
+
+    /**
+     * Retorna la informació de la pregunta en format exportable.
+     * @return Cadena de text que conté el tipus de pregunta, el text i si és obligatòria,
+     * separats pel delimitador "/_/".
+     */
     public String getInfoExportar(){
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();

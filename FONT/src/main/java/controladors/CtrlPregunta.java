@@ -1,5 +1,6 @@
 package controladors;
 
+import Excepcions.*;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
@@ -28,12 +29,11 @@ public class CtrlPregunta {
         return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
 
-    public void esborrarPregunta(Pregunta p, Enquesta e) {
+    public void esborrarPregunta(Pregunta p, Enquesta e) throws IllegalArgumentException,PreguntaNoExisteix{
         ctrlPersistencia.esborrarPregunta(p.getIdPregunta(), e.getId());
-        //FA FALTA ESBORRAR LES RESPOSTES ASSOCIADES A AQUESTA PREGUNTA
-        //borrar associacions amb enquesta
+        //borra associacions amb enquesta
         e.eliminarPregunta(p);
-        //borrar associacions amb resposta
+        //borra associacions amb resposta
         p.esborrarPregunta();
     }
 
@@ -45,7 +45,7 @@ public class CtrlPregunta {
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op){
+    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
         Pregunta novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
@@ -59,7 +59,7 @@ public class CtrlPregunta {
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op){
+    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
@@ -71,7 +71,7 @@ public class CtrlPregunta {
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op){
+    public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
@@ -84,7 +84,7 @@ public class CtrlPregunta {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      */
-    public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e){
+    public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
@@ -97,7 +97,7 @@ public class CtrlPregunta {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      */
-    public void crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e){
+    public void crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e)throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaText(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);

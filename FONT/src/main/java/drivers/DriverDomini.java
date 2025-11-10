@@ -109,6 +109,8 @@ public class DriverDomini {
                             d.crearPreguntes();
                         }catch(IllegalArgumentException e){
                             System.out.println(e.getMessage());
+                        }catch(PreguntaJaExisteix e){
+                            System.out.println(e.getMessage());
                         }
                         break;
                     case 3:
@@ -215,9 +217,17 @@ public class DriverDomini {
 
                     case 7:
                         //modificar enquesta
-                        System.out.println("Selecciona el número de l'enquesta que vols modificar:");
-                        EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-                        d.modificarEnquesta(e2);
+                        try {
+                            System.out.println("Selecciona el número de l'enquesta que vols modificar:");
+                            EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            d.modificarEnquesta(e2);
+                        }catch(NoTeCapEnquesta e2){
+                            System.out.println(e2.getMessage());
+                        }catch(IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }catch(PreguntaNoExisteix e){
+                            System.out.println(e.getMessage());
+                        }
 
                         break;
                     case 8:
@@ -631,7 +641,7 @@ public class DriverDomini {
         return preguntes.get(preguntaSelect - 1);
     }
 
-    public void crearPreguntes() throws IllegalArgumentException{
+    public void crearPreguntes() throws IllegalArgumentException, PreguntaJaExisteix{
         int cp;
         while((cp = codiPregunta()) != 0){
             System.out.println("Creant nova pregunta");
@@ -728,7 +738,7 @@ public class DriverDomini {
         return op;
     }
 
-    public void modificarEnquesta(EnquestaDTO e){
+    public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,PreguntaNoExisteix{
         int op;
         while((op = opcio_modificar()) != 0){
             switch(op){
@@ -748,7 +758,6 @@ public class DriverDomini {
                             break;
                         }
                     }
-                    //mirar excepcions
                     break;
                 case 2:
                     crearPreguntes();

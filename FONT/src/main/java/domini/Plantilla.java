@@ -27,40 +27,77 @@ public class Plantilla {
     private ArrayList<Pregunta> preguntes;
 
     //Creadores
+    /**
+     * Creadora per defecte que crea una plantilla sense cap valor associat.
+     */
     public Plantilla() {
         this.preguntes = new ArrayList<>();
     }
 
+    /**
+     * Crea una plantilla amb un identificador específic i inicialitza la llista de
+     * preguntes com a buida.
+     *
+     * @param idPlantilla L'identificador únic de la plantilla.
+     */
     public Plantilla(int idPlantilla) {
-
         this.idPlantilla = idPlantilla;
         this.preguntes = new ArrayList<>();
     }
+
+    /**
+     * Crea i inicialitza una plantilla amb un identificador i una llista de preguntes associades.
+     *
+     * @param idPlantilla L'identificador únic de la plantilla.
+     * @param preguntes La llista de preguntes que formen part de la plantilla.
+     */
     public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes) {
         this.idPlantilla = idPlantilla;
         this.preguntes = preguntes;
     }
 
-
     //Getters
+    /**
+     * Retorna l'identificador únic de la plantilla.
+     * @return L'identificador de la plantilla.
+     */
     public int getIdPlantilla() {
         return idPlantilla;
     }
 
+    /**
+     * Retorna totes les preguntes associades a la plantilla.
+     * @return Una llista amb totes les preguntes que formen part de la plantilla.
+     */
     public ArrayList<Pregunta> getPreguntes() {
         return preguntes;
     }
 
     //Setters
+    /**
+     * Assigna un nou identificador a la plantilla.
+     * @param idPlantilla El nou identificador únic.
+     */
     public void setIdPlantilla(int idPlantilla) {
         this.idPlantilla = idPlantilla;
     }
 
     //Associatives
+    /**
+     * Assigna una nova llista de preguntes a la plantilla. Substitueix totes les preguntes
+     * actuals per les noves preguntes passades com a paràmetre.
+     *
+     * @param preguntes La nova llista de preguntes que es vol associar a la plantilla.
+     */
     public void associaPreguntes(ArrayList<Pregunta> preguntes) {
         this.preguntes = preguntes;
     }
 
+    /**
+     * Afegeix una pregunta a la plantilla.
+     *
+     * @param pregunta La pregunta que es vol afegir a la plantilla.
+     */
     public void associaPregunta(Pregunta pregunta) {
         preguntes.add(pregunta);
     }

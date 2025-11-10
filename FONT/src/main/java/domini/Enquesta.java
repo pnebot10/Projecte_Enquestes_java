@@ -150,7 +150,7 @@ public class Enquesta {
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
     /**
-     * Esborra totes les preguntes i rols associats a l'enquesta.
+     * Esborra totes les preguntes, rols i analisis associats a l'enquesta.
      * Neteja les llistes de preguntes i rols després d'esborrar-los.
      */
     public void eliminarEnquesta(){
@@ -162,13 +162,15 @@ public class Enquesta {
     /**
      * Afegeix la pregunta passada per paràmetre a l'enquesta actual.
      * @param p La pregunta que es vol afegir a l'enquesta.
+     * @exception IllegalArgumentException quan la pregunta que es vol afegir es null.
+     * @exception PreguntaJaExisteix quan l'enquesta ja té la pregunta passada per paràmetre.
      */
-    public void afegirPregunta(Pregunta p){
+    public void afegirPregunta(Pregunta p) throws IllegalArgumentException, PreguntaJaExisteix{
         if(p == null){
-            // EXC La pregunta és null
+            throw new IllegalArgumentException("La pregunta no pot ser nul·la.");
         }
         if(preguntes.contains(p)){
-            // EXC La pregunta ja està associada a l'enquesta
+            throw new PreguntaJaExisteix(p.getQuestion(), p.getIdPregunta());
         }
         preguntes.add(p);
     }
@@ -183,12 +185,19 @@ public class Enquesta {
         preguntes.clear();
     }
 
-    public void eliminarPregunta(Pregunta p){
+    /**
+     * Esborra la pregunta associada a l'enquesta
+     *
+     * @param p la pregunta que es vol eliminar de l'enquesta.
+     * @exception IllegalArgumentException quan la pregunta que es vol esborrar és null.
+     * @exception PreguntaNoExisteix quan la pregunta indicada per paràmetre no està associada a l'enquesta.
+     */
+    public void eliminarPregunta(Pregunta p)throws IllegalArgumentException,PreguntaNoExisteix {
         if(p == null){
-            // EXC La pregunta és null
+            throw new IllegalArgumentException("La pregunta que es vol eliminar no pot ser null");
         }
         if(!preguntes.contains(p)){
-            // EXC La pregunta no està associada a l'enquesta}
+            throw new PreguntaNoExisteix(p.getQuestion(), p.getIdPregunta());
         }
         p.esborrarPregunta();
         preguntes.remove(p);
@@ -271,6 +280,7 @@ public class Enquesta {
     public void desassociarRol(Rol rol) { this.rols.remove(rol); }
 
     //GETTERS
+
     /**
      * Retorna la llista de preguntes associades a l'enquesta.
      *
@@ -289,14 +299,30 @@ public class Enquesta {
         return rols;
     }
 
+    /**
+     * Retorna una representació en format de text de l'identificador de l'enquesta.
+     *
+     * @return una cadena amb el format "id.nom" que identifica l'enquesta.
+     */
     public String idToString(){
         return id+"."+nom;
     }
 
+    /**
+     * Retorna l'objecte AnalisiEnquesta associat a l'enquesta actual.
+     *
+     * @return l'objecte d'anàlisi associat a l'enquesta.
+     */
     public AnalisiEnquesta getAnalisiEnquesta() {
         return analisiEnquesta;
     }
 
+
+    /**
+     * Assigna un nou objecte AnalisiEnquesta a l'enquesta actual.
+     *
+     * @param analisiEnquesta l'objecte d'anàlisi que es vol associar a l'enquesta.
+     */
     public void setAnalisiEnquesta(AnalisiEnquesta analisiEnquesta) {
         this.analisiEnquesta = analisiEnquesta;
     }

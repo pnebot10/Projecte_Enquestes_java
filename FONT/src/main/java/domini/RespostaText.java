@@ -51,6 +51,10 @@ public class RespostaText extends Resposta<String> {
 
 
     @Override
+    /**
+     * Retorna la pregunta a la qual està associada aquesta resposta.
+     * @return L’objecte Pregunta al qual pertany la resposta.
+     */
     public Pregunta getPregunta() {
         return pregunta;
     }

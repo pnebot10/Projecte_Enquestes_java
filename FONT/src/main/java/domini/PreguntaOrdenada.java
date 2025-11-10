@@ -3,11 +3,8 @@ package domini;
 import java.util.ArrayList;
 
 public class PreguntaOrdenada extends Pregunta {
-    //Es de resposta unica
-
     //Opcions disponibles per a la pregunta ordenada
     private ArrayList<String> opcions;
-    // Llista tipada de respostes ordenades
     private ArrayList<RespostaOrdenada> respostesOrdenades;
 
     /**
@@ -152,6 +149,12 @@ public class PreguntaOrdenada extends Pregunta {
         return r1;
     }
 
+    /**
+     * Crea una nova resposta per a aquesta pregunta de tipus ordenada.
+     * @param resp objecte que conté la resposta que es vol crear.
+     * @param u Usuari que ha respost la pregunta.
+     * @return La resposta creada i associada a aquesta pregunta.
+     */
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
         RespostaOrdenada ro = new RespostaOrdenada(respostaint, this, u);
@@ -159,8 +162,11 @@ public class PreguntaOrdenada extends Pregunta {
         return ro;
     }
 
-    // Implementació dels mètodes abstractes per gestionar la llista tipada de respostes
     @Override
+    /**
+     * Associa una resposta existent a aquesta pregunta.
+     * @param r Resposta que es vol associar, si és de tipus RespostaOrdenada.
+     */
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaOrdenada) {
             RespostaOrdenada ro = (RespostaOrdenada) r;
@@ -169,15 +175,28 @@ public class PreguntaOrdenada extends Pregunta {
     }
 
     @Override
+    /**
+     * Retorna totes les respostes associades a aquesta pregunta.
+     * @return Una llista amb totes les respostes de tipus RespostaOrdenada.
+     */
     public ArrayList<Resposta<?>> getRespostes() {
         return new ArrayList<Resposta<?>>(respostesOrdenades);
     }
 
     @Override
+    /**
+     * Desassocia una resposta d'aquesta pregunta.
+     * @param r Resposta que es vol desassociar de la pregunta.
+     */
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaOrdenada) respostesOrdenades.remove((RespostaOrdenada) r);
     }
 
+    /**
+     * Retorna la informació de la pregunta en format exportable.
+     * @return Cadena de text que conté el tipus de pregunta, el text, si és obligatòria,
+     * el nombre d’opcions i cadascuna de les opcions disponibles, separats pel delimitador "/_/".
+     */
     public String getInfoExportar(){
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();

@@ -5,21 +5,37 @@ import java.util.Set;
 
 public abstract class PreguntaNoOrdenada extends Pregunta {
 
-    //private ArrayList<String> opcions;
-
     private Set<String> opcions;
 
-
+    /**
+     * Constructora buida de la classe PreguntaNoOrdenada.
+     * Es crea una instància sense inicialitzar cap atribut.
+     */
     public PreguntaNoOrdenada() {}
 
-
+    /**
+    * Constructora amb paràmetres de la classe PreguntaNoOrdenada.
+    *
+    * Crea i inicialitza la pregunta amb el seu text, si és obligatòria o no,
+    * i el conjunt d'opcions disponibles que l'usuari pot seleccionar.
+    *
+    * @param pregunta el text de la pregunta
+    * @param obligatori indica si la pregunta és obligatòria ({@code true}) o opcional ({@code false})
+    * @param op el conjunt d'opcions de resposta disponibles per a aquesta pregunta
+    */
     public PreguntaNoOrdenada(String pregunta, boolean obligatori, Set<String> op) {
         super(pregunta, obligatori);
         this.opcions = op;
     }
 
-
-    // Les subclasses han d'implementar aquest getter
+    /**
+     * Retorna la informació de la pregunta en format exportable.
+     *
+     * Les subclasses han d'implementar aquest mètode per definir com es
+     * representa la pregunta en format de text.
+     *
+     * @return una cadena amb la informació exportable de la pregunta.
+     */
     public abstract String getInfoExportar();
 
     /**
@@ -28,26 +44,55 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      */
     public abstract void esborrarPregunta();
 
-    /*
-    public ArrayList<String> getOpcions() {
-        //return opcions;
-        return new ArrayList<>(opcions);
-    }*/
-
+    /**
+     * Retorna el conjunt d'opcions de resposta disponibles per a aquesta pregunta.
+     *
+     * @return un conjunt amb totes les opcions possibles de resposta.
+     */
     public Set<String> getOpcions() {
         return opcions;
     }
 
+    /**
+     * Afegeix una nova opció de resposta al conjunt d'opcions de la pregunta.
+     *
+     * @param opcio la nova opció que es vol afegir.
+     */
     public void setOpcio(String opcio) {
         opcions.add(opcio);
     }
 
-    // La implementacio de distance la deixem a les subclasses (Unica / Multiple)
+    /**
+     * Calcula la distància entre dues respostes.
+     *
+     * El mètode s'utilitza per al càlcul de similituds en processos d'anàlisi
+     * com l'agrupament de respostes (clustering). El tipus de distància depèn del
+     * tipus de pregunta (per exemple, distància numèrica o comparació de text).
+     *
+     * @param r1 la primera resposta a comparar.
+     * @param r2 la segona resposta a comparar.
+     * @return el valor numèric que representa la distància entre les dues respostes.
+     */
+    public abstract double distance(Resposta<?> r1, Resposta<?> r2);
 
-    public abstract double distance(Resposta<?> r, Resposta<?> r2);
-
+    /**
+     * Calcula el centre (centroid) d'un conjunt de respostes.
+     *
+     * @param respostes la llista de respostes de les quals es vol calcular el centroid.
+     * @return la resposta que representa el centroid del conjunt.
+     */
     public abstract Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes);
 
+    /**
+     * Crea una nova resposta per a aquesta pregunta.
+     *
+     * Les subclasses han d'implementar aquest mètode per instanciar una
+     * resposta del tipus de pregunta (numèrica, de text, múltiple, etc.).
+     *
+     * @param resp l'objecte resposta de la pregunta.
+     * @param usuariActual l'usuari que ha respost la pregunta.
+     * @return l'objecte Resposta creat i associat a la pregunta.
+     */
     public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
 
 }

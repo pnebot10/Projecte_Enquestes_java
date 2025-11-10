@@ -333,7 +333,7 @@ public class CtrlDomini {
      *
      * @param infoEnquesta Contingut del fitxer en format string
      */
-    public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta {
+    public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix {
         String[] parts = infoEnquesta.split("/_/");
         if(parts.length >= 2) {
             crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
@@ -432,7 +432,7 @@ public class CtrlDomini {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op){
+    public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaOrdenada(pregunta,esObligatoria, enquestaActual, op);
     }
 
@@ -443,7 +443,7 @@ public class CtrlDomini {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Set<String> op){
+    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
     }
 
@@ -454,7 +454,7 @@ public class CtrlDomini {
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Set<String> op){
+    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
     }
 
@@ -464,7 +464,7 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      */
-    public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria){
+    public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNumeric(pregunta, esObligatoria, enquestaActual);
     }
 
@@ -474,7 +474,7 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      */
-    public void crearPreguntaText(String pregunta,  boolean esObligatoria){
+    public void crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
     }
 
@@ -492,7 +492,7 @@ public class CtrlDomini {
      * @param id_question Id de la pregunta que volem esborrar
 
      */
-    public void esborrarPregunta(String question, int id_question){
+    public void esborrarPregunta(String question, int id_question) throws IllegalArgumentException,PreguntaNoExisteix{
         preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }

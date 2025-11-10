@@ -26,6 +26,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         super(pregunta, obligatori, op);
         this.respostesUnica = new ArrayList<>();
     }
+
     /**
      * Esborra totes les respostes associades a aquesta pregunta.
      * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
@@ -36,7 +37,11 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         }
         respostesUnica.clear();
     }
-
+    /**
+     * Retorna la informació de la pregunta en format exportable.
+     * @return Cadena de text que conté el tipus de pregunta, el text, si és obligatòria,
+     * el nombre d’opcions i cadascuna de les opcions disponibles, separats pel delimitador "/_/".
+     */
     public String getInfoExportar(){
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();
@@ -103,6 +108,12 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         return res1;
     }
 
+    /**
+     * Crea una nova resposta per a aquesta pregunta de tipus múltiple no ordenada unica.
+     * @param resp objecte que conté la resposta que es vol crear.
+     * @param u Usuari que ha respost la pregunta.
+     * @return La resposta creada i associada a aquesta pregunta.
+     */
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         String respostaText = String.valueOf(resp);
 
@@ -110,17 +121,30 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         respostesUnica.add(resNOU);
         return resNOU;
     }
+
     @Override
+    /**
+     * Associa una resposta existent a aquesta pregunta.
+     * @param r Resposta que es vol associar, si és de tipus RespostaNoOrdenadaUnica.
+     */
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaNoOrdenadaUnica) respostesUnica.add((RespostaNoOrdenadaUnica) r);
     }
 
     @Override
+    /**
+     * Retorna totes les respostes associades a aquesta pregunta.
+     * @return Una llista amb totes les respostes de tipus RespostaNoOrdenadaUnica.
+     */
     public ArrayList<Resposta<?>> getRespostes() {
         return new ArrayList<>(respostesUnica);
     }
 
     @Override
+    /**
+     * Desassocia una resposta d'aquesta pregunta.
+     * @param r Resposta que es vol desassociar de la pregunta.
+     */
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaNoOrdenadaUnica) respostesUnica.remove((RespostaNoOrdenadaUnica) r);
     }

@@ -2,12 +2,14 @@ package domini;
 import java.util.ArrayList;
 
 public class PreguntaNumeric extends Pregunta {
-
     //pq puguem posar al principi aquestes variables a null ha de ser Double i no double
     Double vMax;
     Double vMin;
     private ArrayList<RespostaNumeric> respostesNumeric;
 
+    /**
+     * Constructor per defecte.
+     */
     public PreguntaNumeric() {
         this.vMax = null;
         this.vMin = null;
@@ -38,18 +40,38 @@ public class PreguntaNumeric extends Pregunta {
         respostesNumeric.clear();
     }
 
+    /**
+     * Retorna el valor màxim de les respostes d’aquesta pregunta.
+     * @return El valor màxim registrat o null si encara no s’ha assignat cap valor.
+     */
     public Double getvMax() {
         return vMax;
     }
 
+    /**
+     * Retorna el valor mínim de les respostes d’aquesta pregunta.
+     * @return El valor mínim registrat o null si encara no s’ha assignat cap valor.
+     */
     public Double getvMin() {
         return vMin;
     }
 
+    /**
+     * Actualitza el valor màxim de les respostes d’aquesta pregunta.
+     * @param vMax Nou valor màxim proposat.
+     * Si el valor actual és null o el nou valor és més gran que l’actual,
+     * s’actualitza el límit màxim.
+     */
     public void setvMax(Double vMax) {
         if (this.vMax == null || vMax > this.vMax) this.vMax = vMax;
     }
 
+    /**
+     * Actualitza el valor mínim de les respostes d’aquesta pregunta.
+     * @param vMin Nou valor mínim proposat.
+     * Si el valor actual és null o el nou valor és més petit que l’actual,
+     * s’actualitza el límit mínim.
+     */
     public void setvMin(Double vMin) {
         if (this.vMin == null || vMin < this.vMin) this.vMin = vMin;
     }
@@ -116,6 +138,12 @@ public class PreguntaNumeric extends Pregunta {
         return result;
     }
 
+    /**
+     * Crea una nova resposta per a aquesta pregunta de tipus númeric.
+     * @param resp objecte que conté la resposta que es vol crear.
+     * @param u Usuari que ha respost la pregunta.
+     * @return La resposta creada i associada a aquesta pregunta.
+     */
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         Double respostadouble = Double.valueOf(String.valueOf(resp));
         setvMax(respostadouble);
@@ -126,20 +154,37 @@ public class PreguntaNumeric extends Pregunta {
     }
 
     @Override
+    /**
+     * Associa una resposta existent a aquesta pregunta.
+     * @param r Resposta que es vol associar, si és de tipus RespostaNumeric.
+     */
     public void associarResposta(Resposta<?> r) {
         if (r instanceof RespostaNumeric) respostesNumeric.add((RespostaNumeric) r);
     }
 
     @Override
+    /**
+     * Retorna totes les respostes associades a aquesta pregunta.
+     * @return Una llista amb totes les respostes de tipus RespostaNumeric.
+     */
     public ArrayList<Resposta<?>> getRespostes() {
         return new ArrayList<Resposta<?>>(respostesNumeric);
     }
 
     @Override
+    /**
+     * Desassocia una resposta d'aquesta pregunta.
+     * @param r Resposta que es vol desassociar de la pregunta.
+     */
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaNumeric) respostesNumeric.remove((RespostaNumeric) r);
     }
 
+    /**
+     * Retorna la informació de la pregunta en format exportable.
+     * @return Cadena de text que conté el tipus de pregunta, el text i si és obligatòria,
+     * separats pel delimitador "/_/".
+     */
     public String getInfoExportar(){
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();

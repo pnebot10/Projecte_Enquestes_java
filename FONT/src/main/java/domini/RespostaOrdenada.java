@@ -46,6 +46,10 @@ public class RespostaOrdenada extends Resposta<Integer> {
     public Integer getAnswer() { return answer; }
 
     @Override
+    /**
+     * Retorna la pregunta a la qual està associada aquesta resposta.
+     * @return L’objecte Pregunta al qual pertany la resposta.
+     */
     public Pregunta getPregunta() { return pregunta; }
 
     /** Getter específic que retorna la pregunta com a PreguntaOrdenada

@@ -33,11 +33,22 @@ public abstract class Resposta<T> {
     }
 
     //Getters
+    /**
+     * Retorna el contingut de la resposta.
+     * @return El valor de la resposta, del tipus genèric T.
+     */
     public abstract T getAnswer();
 
+    /**
+     * Assigna el contingut de la resposta.
+     * @param answer Valor que es vol establir com a resposta, del tipus genèric {@code T}.
+     */
     public abstract void setAnswer(T answer);
 
-    // Cada subclasse implementa com emmagatzema i retorna la seva Pregunta específica
+    /**
+     * Retorna la pregunta a la qual està associada aquesta resposta.
+     * @return L’objecte Pregunta al qual pertany la resposta.
+     */
     public abstract Pregunta getPregunta();
 
     /**
@@ -72,7 +83,8 @@ public abstract class Resposta<T> {
         esborrarRespostaEspecific();
         this.usuari = null;
     }
-    /**  Converteix l'atribut de resposta a String
+    /**
+     * Converteix l'atribut de resposta a String
      */
     public abstract String answerToString();
 
