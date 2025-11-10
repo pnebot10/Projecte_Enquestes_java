@@ -17,7 +17,14 @@
 package domini;
 
 import java.util.ArrayList;
-
+/**
+ * Representa una plantilla d’enquesta utilitzada com a base per crear noves enquestes.
+ *
+ * <p>Una plantilla conté un conjunt de preguntes predefinides que es poden reutilitzar
+ * per generar una nova instància d’{@link Enquesta}. Els usuaris no poden modificar
+ * una plantilla directament; només poden utilitzar-la per duplicar-ne les preguntes
+ * i generar una nova enquesta personalitzada.</p>
+ */
 
 public class Plantilla {
     //Primary key

@@ -1,7 +1,13 @@
 package domini;
 import java.util.ArrayList;
 import Excepcions.*;
-
+/**
+ * Representa una pregunta de tipus numèric dins d'una enquesta.
+ *
+ * <p>Aquesta classe és una subclasse de {@link Pregunta} i implementa
+ * el comportament específic per a preguntes on la resposta és un número
+ * introduit per l’usuari.</p>
+ */
 public class PreguntaNumeric extends Pregunta {
     //pq puguem posar al principi aquestes variables a null ha de ser Double i no double
     Double vMax;

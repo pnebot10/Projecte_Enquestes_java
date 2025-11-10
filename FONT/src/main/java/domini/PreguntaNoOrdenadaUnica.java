@@ -5,7 +5,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import Excepcions.*;
-
+/**
+ * Representa una pregunta de tipus noOrdenada dins d'una enquesta.
+ *
+ * <p>Aquesta classe és una subclasse de {@link PreguntaNoOrdenada} i implementa
+ * el comportament específic per a preguntes on la resposta és una de les
+ * multiples opcions que pot escollir l'usuari.</p>
+ */
 public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
     private ArrayList<RespostaNoOrdenadaUnica> respostesUnica;

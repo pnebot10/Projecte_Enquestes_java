@@ -3,7 +3,12 @@ package domini;
 import java.util.ArrayList;
 import java.util.Set;
 import Excepcions.*;
-
+/**
+ * Representa una pregunta de tipus noOrdenada dins d'una enquesta.
+ *
+ * <p>Aquesta classe és una subclasse abstracta de {@link Pregunta} i implementa
+ * el comportament comú per als dos tipus de preguntes NoOrdenades</p>
+ */
 public abstract class PreguntaNoOrdenada extends Pregunta {
 
     private Set<String> opcions;

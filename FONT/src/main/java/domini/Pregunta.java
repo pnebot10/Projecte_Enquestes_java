@@ -5,7 +5,15 @@ import Excepcions.*;
  Tenim tres subclasses de moment. Potser podriem afegir-ne alguna mes com podria ser Numeric
  Numeric contindria nomes un valor enter o decimal i el valor maxim i minim que pot tenir aquesta pregunta
  */
-
+/**
+ * Representa una pregunta genèrica dins d'una enquesta.
+ *
+ * <p>Aquesta classe abstracta defineix l'estructura bàsica i el comportament comú
+ * de totes les preguntes del sistema (com ara les de tipus numèric, de text o d'opcions múltiples).
+ * Cada subclasse concreta implementa la seva pròpia manera de gestionar respostes,
+ * calcular distàncies i crear instàncies de {@link Resposta}.</p>
+ *
+ */
 public abstract class Pregunta {
     //PROBLEMA AMB IDMAX
     private static int idMax = 0;

@@ -3,6 +3,16 @@ package domini;
 import java.util.ArrayList;
 import java.util.Objects;
 
+
+/**
+ * Representa una resposta associada a una pregunta de tipus {@link PreguntaNoOrdenadaMultiple}.
+ *
+ * <p>En aquest tipus de resposta, l’usuari selecciona una o més opcions d’entre
+ * diverses disponibles.
+ * Aquesta classe concreta implementa els mètodes definits a {@link Resposta},
+ * adaptats al tipus {@code String}.</p>
+
+ */
 public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
 
     //ANSWER GUARDA LES RESPOSTES, NO EL INDEX DE LES RESPOSTES

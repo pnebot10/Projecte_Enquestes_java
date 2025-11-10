@@ -2,6 +2,16 @@ package domini;
 
 import java.util.Objects;
 
+
+/**
+ * Representa una resposta textual associada a una pregunta de tipus {@link PreguntaText}.
+ *
+ * <p>Conté el contingut de la resposta introduïda per l’usuari, així com les referències
+ * a la pregunta i a l’usuari que l’han generada. Aquesta classe concreta implementa
+ * els mètodes abstractes definits a {@link Resposta}, adaptats al tipus de dades
+ * {@code String}.</p>
+
+ */
 public class RespostaText extends Resposta<String> {
 
     private String answer;

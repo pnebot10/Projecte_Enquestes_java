@@ -2,6 +2,17 @@ package domini;
 
 import java.util.Objects;
 
+/**
+ * Representa una resposta associada a una pregunta de tipus {@link PreguntaOrdenada}.
+ *
+ * <p>El valor de la resposta és un {@code Integer} que indica la posició de l'opció
+ * seleccionada dins la llista d’opcions de la pregunta, començant per 0 fins a n−1.</p>
+ *
+ * <p>Aquesta classe concreta implementa els mètodes definits a {@link Resposta},
+ * adaptats a preguntes d’elecció ordenada. També gestiona la relació entre la resposta,
+ * la pregunta i l’usuari que la genera.</p>
+
+ */
 public class RespostaOrdenada extends Resposta<Integer> {
 
     //ANSWER GUARDA LA POSICIO DE L'OPCIO ESCOLLIDA COMENÇANT PER 0 FINS A N-1

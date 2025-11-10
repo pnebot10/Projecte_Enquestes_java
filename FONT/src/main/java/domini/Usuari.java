@@ -3,7 +3,14 @@ import java.util.ArrayList;
 import java.util.Objects;
 import Excepcions.*;
 
-
+/**
+ * Representa un usuari dins el sistema d’enquestes.
+ *
+ * <p>Identificat pel seu username. Un usuari pot tenir múltiples rols en diferents enquestes (com a creador o respondent),
+ * així com diverses respostes i plantilles associades. Aquesta classe s’encarrega de mantenir
+ * aquestes relacions i proporcionar mètodes per gestionar-les.</p>
+ *
+ */
 public class Usuari {
     private String username;
     private String password;

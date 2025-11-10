@@ -3,6 +3,15 @@ package domini;
 import java.util.ArrayList;
 import Excepcions.*;
 
+/**
+ * Representa una enquesta dins del sistema.
+ *
+ * <p>L'identifica l'id i el nom i conté una descripció amb informació de l'enquesta.
+ * Una enquesta conté un conjunt de preguntes, una llista de rols que defineixen
+ * els usuaris que poden interactuar-hi (creadors, responents)
+ * i, opcionalment, un objecte {@link AnalisiEnquesta} associat per analitzar-ne
+ * les respostes.</p>
+ */
 public class Enquesta {
     /*
     Cada vegada que iniciem el projecte es posara a 0.

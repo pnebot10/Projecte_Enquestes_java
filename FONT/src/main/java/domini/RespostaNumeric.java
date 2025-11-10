@@ -1,7 +1,13 @@
 package domini;
 
 import java.util.Objects;
-
+/**
+ * Representa una resposta numèrica associada a una pregunta de tipus {@link PreguntaNumeric}.
+ *
+ * <p>El valor de la resposta és un {@code Double}, que pot representar tant nombres enters
+ * com decimals. Aquesta classe concreta implementa els mètodes definits a {@link Resposta},
+ * adaptats a preguntes de tipus numèric.</p>
+ */
 public class RespostaNumeric extends Resposta<Double> {
 
     private Double answer;

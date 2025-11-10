@@ -11,6 +11,20 @@
 
 package domini;
 
+
+/**
+ * Representa una resposta  associada a una pregunta i a un usuari.
+ *
+ * <p>La classe utilitza un tipus genèric {@code T} per representar el contingut
+ * de la resposta, ja que aquest pot variar segons el tipus de pregunta:
+ * per exemple, {@code String} per preguntes de text, {@code Integer} per
+ * preguntes numèriques, o {@code ArrayList<String>} per preguntes múltiples.</p>
+ *
+ * <p>Aquesta classe defineix el comportament comú de totes les respostes i
+ * estableix la relació bidireccional amb {@link Pregunta} i {@link Usuari}.
+
+ * @param <T> El tipus del valor de la resposta (p. ex. String, Integer...).
+ */
 public abstract class Resposta<T> {
 
     //Primary key && Navigability

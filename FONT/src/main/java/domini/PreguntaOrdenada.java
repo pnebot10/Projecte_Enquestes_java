@@ -2,7 +2,13 @@ package domini;
 
 import java.util.ArrayList;
 import Excepcions.*;
-
+/**
+ * Representa una pregunta de tipus ordenada dins d'una enquesta.
+ *
+ * <p>Aquesta classe és una subclasse de {@link Pregunta} i implementa
+ * el comportament específic per a preguntes on la resposta és escollida
+ * entre un llistat d'opcions de grau de satisfacció</p>
+ */
 public class PreguntaOrdenada extends Pregunta {
     //Opcions disponibles per a la pregunta ordenada
     private ArrayList<String> opcions;

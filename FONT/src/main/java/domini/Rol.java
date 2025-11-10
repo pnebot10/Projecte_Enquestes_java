@@ -1,5 +1,12 @@
 package domini;
-
+/**
+ * Representa la relació entre un {@link Usuari} i una {@link Enquesta} mitjançant un tipus de rol.
+ *
+ * <p>Aquesta classe encapsula la informació necessària per determinar quin
+ * tipus d’accés o permisos té un usuari sobre una enquesta concreta.
+ * Cada instància de {@code Rol} uneix exactament un usuari amb una enquesta i un
+ * {@link tipusRol} específic (com ara CREADOR o RESPONENT).</p>
+ */
 public class Rol {
     tipusRol tRol;
     Usuari usuari;

@@ -57,7 +57,7 @@ public class CtrlPersistencia {
      * - Enquestes: Emmagatzema una map d'enquestes (clau: Integer, valor: Enquesta).
      * - Respostes: Emmagatzema les respostes de les enquestes (clau: Pair&lt;String, Pair&lt;Integer, Integer&gt;&gt;, valor: Resposta&lt;?&lt;).
      * - Plantilles: Emmagatzema plantilles d'enquestes (clau: Integer, valor: Plantilla).
-     * - Preguntes: Emmagatzema preguntes per a les enquestes (clau: Pair&lt;Integer, Integer&g t;, valor: Pregunta).
+     * - Preguntes: Emmagatzema preguntes per a les enquestes (clau: Pair&lt;Integer, Integer&gt;, valor: Pregunta).
      */
     public void inicialitzar() {
         // Inicialitza altres atributs si cal

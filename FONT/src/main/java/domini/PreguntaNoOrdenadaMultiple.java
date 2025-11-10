@@ -2,7 +2,13 @@ package domini;
 
 import java.util.*;
 import Excepcions.*;
-
+/**
+ * Representa una pregunta de tipus noOrdenada dins d'una enquesta.
+ *
+ * <p>Aquesta classe és una subclasse de {@link PreguntaNoOrdenada} i implementa
+ * el comportament específic per a preguntes on la resposta és una o diverses de les
+ * multiples opcions que pot escollir l'usuari.</p>
+ */
 public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
     private ArrayList<RespostaNoOrdenadaMultiple> respostes;

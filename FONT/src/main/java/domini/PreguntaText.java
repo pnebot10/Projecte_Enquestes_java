@@ -2,7 +2,13 @@ package domini;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
+/**
+ * Representa una pregunta de tipus text dins d'una enquesta.
+ *
+ * <p>Aquesta classe és una subclasse de {@link Pregunta} i implementa
+ * el comportament específic per a preguntes on la resposta és una cadena
+ * de text lliure introduïda per l’usuari.</p>
+ */
 public class PreguntaText extends Pregunta {
 
     private ArrayList<RespostaText> respostesText;

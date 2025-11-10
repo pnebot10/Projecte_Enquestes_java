@@ -2,6 +2,15 @@ package domini;
 
 import java.util.Objects;
 
+/**
+ * Representa una resposta associada a una pregunta de tipus {@link PreguntaNoOrdenadaUnica}.
+ *
+ * <p>En aquest tipus de resposta, l’usuari selecciona una única opció d’entre
+ * diverses disponibles.
+ * Aquesta classe concreta implementa els mètodes definits a {@link Resposta},
+ * adaptats al tipus {@code String}.</p>
+
+ */
 public class RespostaNoOrdenadaUnica extends Resposta<String> {
 
     private String answer;
