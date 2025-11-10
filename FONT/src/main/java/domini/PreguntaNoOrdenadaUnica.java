@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import Excepcions.*;
 
 public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
 
@@ -114,8 +115,13 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
      * @param u Usuari que ha respost la pregunta.
      * @return La resposta creada i associada a aquesta pregunta.
      */
-    public Resposta<?> crearResposta(Object resp,Usuari u) {
+    public Resposta<?> crearResposta(Object resp,Usuari u)throws FormatRespostaIncorrecte {
         String respostaText = String.valueOf(resp);
+
+        Set<String> opcions = getOpcions();
+        if (!opcions.contains(respostaText)) {
+            throw new FormatRespostaIncorrecte("La resposta :"+respostaText+" no es valida per a la pregunta :"+getQuestion());
+        }
 
         RespostaNoOrdenadaUnica resNOU = new RespostaNoOrdenadaUnica(respostaText, this, u);
         respostesUnica.add(resNOU);

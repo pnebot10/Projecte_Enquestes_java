@@ -1,6 +1,6 @@
 package domini;
 import java.util.ArrayList;
-
+import Excepcions.*;
 /*
  Tenim tres subclasses de moment. Potser podriem afegir-ne alguna mes com podria ser Numeric
  Numeric contindria nomes un valor enter o decimal i el valor maxim i minim que pot tenir aquesta pregunta
@@ -160,6 +160,6 @@ public abstract class Pregunta {
      * @param usuariActual l'usuari que ha respost la pregunta.
      * @return l'objecte Resposta creat i associat a la pregunta.
      */
-    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
+    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual)throws NumberFormatException, FormatRespostaIncorrecte;
 
 }

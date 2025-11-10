@@ -243,7 +243,7 @@ public class DriverDomini {
 
                         System.out.println("Selecciona la pregunta de la qual vols esborrar la resposta:");
 
-                        PreguntaDTO preguntaEscollida = d.usuariSelecionaPregunta();
+                        PreguntaDTO preguntaEscollida = d.usuariSeleccionaPregunta();
 
                         ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
                         System.out.println("Has seleccionat la pregunta: " + preguntaEscollida.getQuestion());
@@ -258,9 +258,16 @@ public class DriverDomini {
                     case 9:
                         //importar resposta
 
+                        System.out.println("Format fitxer d'importacio de respostes: *.txt");
+                        System.out.println("Format contingut del fitxer importat: //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...");
 
                         StringBuilder respostesImportades =  new StringBuilder();
-                        String rutaFitxerRes = "src/dades.txt";
+
+                        System.out.print("Introdueix PATH del fitxer a importar: ");
+
+
+                        String rutaFitxerRes = d.s.nextLine();
+
                         try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxerRes))) {
                             String linia;
                             while ((linia = br.readLine()) != null) {
@@ -277,15 +284,20 @@ public class DriverDomini {
                         break;
                     case 10:
                         //exportar resposta
-                        /*
-                        //NO ESTA FET
-                        System.out.println("Selecciona el número de l'enquesta que vols exportar les respostes:");
-                        //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
-                        EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
-                        //enq = id.nom
-                        ctrlDomini.exportarEnquesta(e1.getId()+"."+e1.getNom()); //CANVIAR A ID NOM
-                        //PASSAR LES RESPOSTES A UN FITXER
-                        */
+                        System.out.println("Selecciona el numero de l'enquesta que vols exportar les respostes:");
+                        EnquestaDTO enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+
+                        // Assignem l'enquesta com a actual
+                        ctrlDomini.seleccionarEnquesta(enquestaExportarDTO.getId());
+                        System.out.println("Has seleccionat: " + enquestaExportarDTO.getNom());
+
+                        System.out.print("Selecciona el PATH on vols exportar les respostes: ");
+                        String pathExportar = d.s.nextLine();
+
+                        System.out.print("Introdueix el nom del fitxer on vols exportar les respostes (sense extensió): ");
+                        String nomFitxer = d.s.nextLine();
+
+                        ctrlDomini.exportarRespostes(pathExportar, nomFitxer);
                         break;
                     case 11:
                         //modificar resposta
@@ -299,7 +311,7 @@ public class DriverDomini {
 
                         System.out.println("Selecciona la pregunta de la qual vols modificar la resposta:");
 
-                        PreguntaDTO p = d.usuariSelecionaPregunta();
+                        PreguntaDTO p = d.usuariSeleccionaPregunta();
 
                         ctrlDomini.seleccionarPregunta(p.getIdPregunta());
 
@@ -640,7 +652,7 @@ public class DriverDomini {
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
 
-    public PreguntaDTO usuariSelecionaPregunta(){
+    public PreguntaDTO usuariSeleccionaPregunta(){
         List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
         for(int i = 0; i < preguntes.size(); i++) {
             PreguntaDTO p = preguntes.get(i);

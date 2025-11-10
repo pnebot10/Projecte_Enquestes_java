@@ -1,6 +1,7 @@
 package domini;
 
 import java.util.*;
+import Excepcions.*;
 
 public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
@@ -111,18 +112,26 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      * @return La resposta creada i associada a aquesta pregunta.
      * @throws IllegalArgumentException Si el tipus de l'objecte {@code resp} no és vàlid.
      */
-    public Resposta<?> crearResposta(Object resp, Usuari u)throws IllegalArgumentException {
-        ArrayList<String> respostesUsuari;
+    public Resposta<?> crearResposta(Object resp, Usuari u)throws FormatRespostaIncorrecte {
+        ArrayList<String> respostesUsuari = new ArrayList<>();
+
 
         if (resp instanceof String) {
-            respostesUsuari = new ArrayList<>();
-            respostesUsuari.add((String) resp);
+
+            String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+            String[] parts = contingut.split(", ");
+            respostesUsuari = new ArrayList<>(Arrays.asList(parts));
+
         } else if (resp instanceof ArrayList<?>) {
             @SuppressWarnings("unchecked")
             ArrayList<String> temp = (ArrayList<String>) resp;
             respostesUsuari = temp;
-        } else {
-            throw new IllegalArgumentException("Tipus de resposta no vàlid.");
+        }
+
+        for(String s : respostesUsuari) {
+            if (!getOpcions().contains(s)) {
+                throw new FormatRespostaIncorrecte("La resposta " + s + " no es una opcio valida per a la pregunta: " + getQuestion());
+            }
         }
 
         RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);

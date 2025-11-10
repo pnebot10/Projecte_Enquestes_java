@@ -274,17 +274,29 @@ public class CtrlPersistencia {
         return respostes.get(aux);
     }
 
-    /**
-     * Llegeix el que l'usuari escriu per terminal i ho retorna com a objecte
-        aixo ho ha de fer presentacio no persistencia
-     !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-     */
-    public Object obtenirResposta () {
-        Scanner sc = new Scanner(System.in);
-        // Espera a que el usuario escriba algo y pulse Enter
-        return sc.nextLine();
-    }
+    public void exportarRespostes(String path, String nomFitxer, String info){
+        try{
+            Path carpeta = Paths.get(path); // crea la carpeta si no existeix
 
+            Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
+
+            if (!Files.isDirectory(ruta)) {
+                System.err.println("Error: El path especificat no és un directori vàlid: " + path);
+                return; // Sortim de la funció si el directori no existeix
+            }
+
+            Files.writeString(ruta, info, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE);
+        }
+        catch (IOException e) {
+            System.err.println("Error exportant el fitxer: " + e.getMessage());
+            // e.printStackTrace(); // Descomenta si vols veure tots els detalls de l'error
+        }
+
+        System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
+    }
     //PREGUNTA
     /**
      * Guarda una nova pregunta al sistema de persistència.

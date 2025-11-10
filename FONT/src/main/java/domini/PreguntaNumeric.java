@@ -1,5 +1,6 @@
 package domini;
 import java.util.ArrayList;
+import Excepcions.*;
 
 public class PreguntaNumeric extends Pregunta {
     //pq puguem posar al principi aquestes variables a null ha de ser Double i no double
@@ -144,7 +145,7 @@ public class PreguntaNumeric extends Pregunta {
      * @param u Usuari que ha respost la pregunta.
      * @return La resposta creada i associada a aquesta pregunta.
      */
-    public Resposta<?> crearResposta(Object resp,Usuari u) {
+    public Resposta<?> crearResposta(Object resp,Usuari u)throws NumberFormatException {
         Double respostadouble = Double.valueOf(String.valueOf(resp));
         setvMax(respostadouble);
         setvMin(respostadouble);

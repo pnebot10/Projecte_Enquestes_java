@@ -1,6 +1,7 @@
 package domini;
 
 import java.util.ArrayList;
+import Excepcions.*;
 
 public class PreguntaOrdenada extends Pregunta {
     //Opcions disponibles per a la pregunta ordenada
@@ -155,8 +156,13 @@ public class PreguntaOrdenada extends Pregunta {
      * @param u Usuari que ha respost la pregunta.
      * @return La resposta creada i associada a aquesta pregunta.
      */
-    public Resposta<?> crearResposta(Object resp,Usuari u) {
+    public Resposta<?> crearResposta(Object resp,Usuari u)throws NumberFormatException, FormatRespostaIncorrecte {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
+
+        if(respostaint < 0 || respostaint >= opcions.size()) {
+            throw new FormatRespostaIncorrecte("L'opció triada no és vàlida per a aquesta pregunta ordenada.");
+        }
+
         RespostaOrdenada ro = new RespostaOrdenada(respostaint, this, u);
         respostesOrdenades.add(ro);
         return ro;

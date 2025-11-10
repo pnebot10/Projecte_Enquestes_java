@@ -603,13 +603,14 @@ public class CtrlDomini {
     }
 
     /**
-     * Creem una resposta a partir d'un fitxer
+     * Importem les respostes a partir d'un fitxer
      *
      * @param infoRespostes Contingut del fitxer del que generem la resposta en format string
      */
     public void importarRespostes(String infoRespostes) {
 
         //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
+
         String[] parts = infoRespostes.split("/_/");
         if (parts.length >= 3) {
             String nomUsuari = parts[0];
@@ -663,6 +664,22 @@ public class CtrlDomini {
             //excepcio format respostes incorrecte
             //throw new IllegalArgumentException("Format de respostes incorrecte.");
         }
+    }
+
+    public void exportarRespostes(String path, String nomFitxer) {
+        //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
+
+        String info = usuariActual.getUsername() + "/_/" + enquestaActual.getId() + "/_/";
+        ArrayList<Pregunta> preguntes = enquestaActual.getPreguntes();
+
+        for(Pregunta p: preguntes){
+            //Excepcio si no ha respost la pregunta
+            if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
+                Resposta<?> r = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
+                info += p.getIdPregunta() + "/_/" + r.answerToString() + "/_/";
+            }
+        }
+        ctrlPersistencia.exportarRespostes(path, nomFitxer, info);
     }
 
 

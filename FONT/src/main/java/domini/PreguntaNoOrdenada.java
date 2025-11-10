@@ -2,6 +2,7 @@ package domini;
 
 import java.util.ArrayList;
 import java.util.Set;
+import Excepcions.*;
 
 public abstract class PreguntaNoOrdenada extends Pregunta {
 
@@ -93,6 +94,6 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      * @param usuariActual l'usuari que ha respost la pregunta.
      * @return l'objecte Resposta creat i associat a la pregunta.
      */
-    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
+    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual)throws FormatRespostaIncorrecte;
 
 }
