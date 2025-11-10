@@ -383,7 +383,15 @@ public class DriverDomini {
                             );
 
                                 // Enviem la resposta al domini
-                            ctrlDomini.respondrePregunta(respostaDTO1);
+                            try {
+                                ctrlDomini.respondrePregunta(respostaDTO1);
+                            } catch (IllegalStateException e) {
+                                System.out.println(e.getMessage());
+                                break;
+                            } catch (IllegalArgumentException | UsuariJaHaRespostPregunta e) {
+                                System.out.println(e.getMessage());
+                            }
+
                         }
 
                         System.out.println("\n Has respost totes les preguntes de l'enquesta.");
@@ -515,7 +523,7 @@ public class DriverDomini {
                         break;
 
                     case 14:
-                        /*
+
                         System.out.println("Escull a quina enquesta vols modificar permisos:");
                         EnquestaDTO modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                         System.out.println("Selecciona una opcio: ");
@@ -549,14 +557,14 @@ public class DriverDomini {
                                 String usuaridesassig = d.s.nextLine().trim();
 
 
-                                ctrlDomini.desassignarRol( usuariObjectiu , modrol);
+                                ctrlDomini.desassignarRol( usuaridesassig , modrol);
                                 break;
                             default:
                                 System.out.println("Selecció d'analisi no vàlid.");
                                 return;
                         }
 
-                    */
+
                     default:
                         System.out.println("Has de introduir un nombre enter que correspongui a una opcio");
 

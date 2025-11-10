@@ -275,6 +275,12 @@ public class CtrlDomini {
             throw new IllegalArgumentException("Pregunta no trobada a l'enquesta actual.");
         }
 
+        for (Resposta<?> r : p.getRespostes()) {
+            if (r.getUsuari().getUsername().equals(usuariActual.getUsername())) {
+                throw new UsuariJaHaRespostPregunta(p.getQuestion());
+            }
+        }
+
         Resposta<?> respostaCreada = p.crearResposta(respostaDTO.getResposta(), usuariActual);
 
         p.associarResposta(respostaCreada);
