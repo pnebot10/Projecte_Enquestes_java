@@ -64,8 +64,7 @@ public class Enquesta {
 
     /**
      * Retorna l'identificador únic de l'enquesta.
-     *
-     * @param -
+
      * @return retorna l'identificador únic de l'enquesta
      */
     public int getId() {
@@ -74,8 +73,7 @@ public class Enquesta {
 
     /**
      * Retorna la descripció de l'enquesta.
-     *
-     * @param -
+
      * @return retorna la descripció de l'enquesta
      */
     public String getDesc() {
@@ -84,8 +82,6 @@ public class Enquesta {
 
     /**
      * Retorna el nom de l'enquesta.
-     *
-     * @param -
      * @return retorna el nom de l'enquesta
      */
     public String getNom() {
@@ -94,8 +90,6 @@ public class Enquesta {
 
     /**
      * Consulta el nom d'usuari del creador de l'enquesta.
-     *
-     * @param -
      * @return retorna el nom d'usuari del creador de l'enquesta
      */
     public String getCreador(){
@@ -111,8 +105,6 @@ public class Enquesta {
      * La funcó ens permet generar un text que conté el nom i la descripció de l'enquesta, seguits
      *  de la informació de totes les seves preguntes. Cada secció està separada
      *  pel delimitador "/_/", que permet identificar fàcilment els diferents camps de l'enquesta.
-     *
-     * @param -
      * @return Retorna una representació en format de text de la informació de l'enquesta
      * per tal de poder-la exportar a un fitxer.
      */

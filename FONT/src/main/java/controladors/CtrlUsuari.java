@@ -33,7 +33,6 @@ public class CtrlUsuari {
      * Delega a la persitència per crear l'usuari i comprovar les credencials correctes.
      * @param username Nom d'usuari de la persona que es vol identificar.
      * @param password Contrasenya de l'usuari.
-     * @return
      */
     public void crearUsuari(String username, String password) throws UsuariJaExisteix,IllegalArgumentException {
         ctrlPersistencia.crearUsuari(username, password);

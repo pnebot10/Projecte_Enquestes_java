@@ -114,8 +114,8 @@ public class PreguntaNumeric extends Pregunta {
      * El centroid es calcula com la mitjana aritmètica de les respostes no null.
      * Si no hi ha cap resposta vàlida, el centroid serà null.
      *
-     * @param respostes Llista d'objectes Resposta<?> que contenen les respostes numèriques.
-     * @return Un objecte Resposta<?> de tipus numeric que representa el centroid calculat.
+     * @param respostes Llista d'objectes Resposta&lt;?&gt; que contenen les respostes numèriques.
+     * @return Un objecte Resposta&lt;?&gt; de tipus numeric que representa el centroid calculat.
      * Si no hi ha respostes, o totes són null, el centroid serà una RespostaNumeric amb valor null.
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {

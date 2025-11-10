@@ -55,9 +55,9 @@ public class CtrlPersistencia {
      * respostes, plantilles i preguntes.
      * - Usuaris: Emmagatzema una map d'usuaris (clau: String, valor: Usuari).
      * - Enquestes: Emmagatzema una map d'enquestes (clau: Integer, valor: Enquesta).
-     * - Respostes: Emmagatzema les respostes de les enquestes (clau: Pair<String, Pair<Integer, Integer>>, valor: Resposta<?>).
+     * - Respostes: Emmagatzema les respostes de les enquestes (clau: Pair&lt;String, Pair&lt;Integer, Integer&gt;&gt;, valor: Resposta&lt;?&lt;).
      * - Plantilles: Emmagatzema plantilles d'enquestes (clau: Integer, valor: Plantilla).
-     * - Preguntes: Emmagatzema preguntes per a les enquestes (clau: Pair<Integer, Integer>, valor: Pregunta).
+     * - Preguntes: Emmagatzema preguntes per a les enquestes (clau: Pair&lt;Integer, Integer&g t;, valor: Pregunta).
      */
     public void inicialitzar() {
         // Inicialitza altres atributs si cal
@@ -85,7 +85,6 @@ public class CtrlPersistencia {
      * Crea un nou usuari amb les credencials donades.
      * @param username Nom d'usuari de la persona que es vol identificar.
      * @param pwd Contrasenya de l'usuari.
-     * @return
      */
     public void crearUsuari(String username, String pwd) throws UsuariJaExisteix,IllegalArgumentException{
         if(username == null || pwd == null){

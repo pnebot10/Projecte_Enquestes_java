@@ -40,7 +40,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
 
     /**
      * Getter de la resposta
-     * @return ArrayList<String> amb les respostes
+     * @return ArrayList&lt;String&gt; amb les respostes
      */
     public ArrayList<String> getAnswer() {
         return answer;
@@ -48,7 +48,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
 
     /**
      * Setter de la resposta
-     * @param answer ArrayList<String> amb les respostes
+     * @param answer ArrayList&lt;String&gt; amb les respostes
      */
     public void setAnswer(ArrayList<String> answer) {
         this.answer = answer;
