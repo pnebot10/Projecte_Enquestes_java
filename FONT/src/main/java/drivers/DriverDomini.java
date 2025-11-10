@@ -79,6 +79,8 @@ public class DriverDomini {
                         }
                         catch(UsuariJaExisteix e) {
                             System.out.println(e.getMessage());
+                        }catch(UsuariNoExisteix e) {
+                            System.out.println(e.getMessage());
                         }
                         break;
                     default:
@@ -321,108 +323,80 @@ public class DriverDomini {
                         break;
                     case 12:
                         // respondre enquesta
-
-                        System.out.println("Mostrant enquestes a les quals pots respondre...");
-                        System.out.println("Selecciona el numero de l'enquesta que vols respondre:");
-                        EnquestaDTO enDTO = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-                        //part 0 id, part1 nom
-                        /*List<EnquestaDTO> enquestes = ctrlDomini.getEnquestesQuePotRespondre();
-
-                        if (enquestes.isEmpty()) {
-                            System.out.println("No tens cap enquesta per respondre.");
-                            break;
-                        }
-
-                        // Mostrar llista d'enquestes
-                        for (int i = 0; i < enquestes.size(); i++) {
-                            System.out.println((i + 1) + ". " + enquestes.get(i).getNom());
-                        }
-
                         try {
-                            // Llegim la selecció de l'usuari
-
-                            System.out.print("Selecciona el número de l'enquesta: ");
-                            int seleccio = Integer.parseInt(s.nextLine().trim());
-                            EnquestaDTO escollida = enquestes.get(seleccio - 1);
-                            */
-
+                            EnquestaDTO enDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            //part 0 id, part1 nom
                             // Assignem l'enquesta com a actual
-                        ctrlDomini.seleccionarEnquesta(enDTO.getId());
-                        System.out.println("Has seleccionat: " + enDTO.getNom());
+                            ctrlDomini.seleccionarEnquesta(enDTO.getId());
+                            System.out.println("Has seleccionat: " + enDTO.getNom());
 
                             // --- Ara demanem les preguntes ---
-                        List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
+                            List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
 
-                        if (preguntes.isEmpty()) {
-                            System.out.println("Aquesta enquesta no té preguntes.");
-                            break;
-                        }
-
-                            // --- Bucle per respondre les preguntes ---
-                        for (PreguntaDTO p1 : preguntes) {
-                            // Marquem la pregunta actual al domini
-                            ctrlDomini.seleccionarPregunta(p1.getIdPregunta());
-
-                            System.out.println("\n-----------------------------------");
-                            System.out.println("Pregunta: " + p1.getQuestion());
-                            if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
-                                System.out.println("Opcions: " + String.join(", ", p1.getOpcions()));
+                            if (preguntes.isEmpty()) {
+                                System.out.println("Aquesta enquesta no té preguntes.");
+                                break;
                             }
-                            System.out.print("Resposta: ");
+                            // --- Bucle per respondre les preguntes ---
+                            for (PreguntaDTO p1 : preguntes) {
+                                // Marquem la pregunta actual al domini
+                                ctrlDomini.seleccionarPregunta(p1.getIdPregunta());
+
+                                System.out.println("\n-----------------------------------");
+                                System.out.println("Pregunta: " + p1.getQuestion());
+                                if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
+                                    System.out.println("Opcions: " + String.join(", ", p1.getOpcions()));
+                                }
+                                System.out.print("Resposta: ");
 
                                 // Esperem la resposta de l'usuari
-                            String respostaUsuari1 = d.s.nextLine();
+                                String respostaUsuari1 = d.s.nextLine();
 
                                 // Creem un DTO per enviar la resposta
-                            RespostaDTO respostaDTO1 = new RespostaDTO(
-                                    p1.getIdPregunta(),
-                                    p1.getTipus(),
-                                    respostaUsuari1,
-                                    ctrlDomini.getUsuariActual().getUsername()
+                                RespostaDTO respostaDTO1 = new RespostaDTO(
+                                        p1.getIdPregunta(),
+                                        p1.getTipus(),
+                                        respostaUsuari1,
+                                        ctrlDomini.getUsuariActual().getUsername()
                                         //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
-                            );
+                                );
 
                                 // Enviem la resposta al domini
-                            try {
-                                ctrlDomini.respondrePregunta(respostaDTO1);
-                            } catch (IllegalStateException e) {
-                                System.out.println(e.getMessage());
-                                break;
-                            } catch (IllegalArgumentException | UsuariJaHaRespostPregunta e) {
-                                System.out.println(e.getMessage());
+                                try {
+                                    ctrlDomini.respondrePregunta(respostaDTO1);
+                                } catch (IllegalStateException e) {
+                                    System.out.println(e.getMessage());
+                                    break;
+                                } catch (IllegalArgumentException | UsuariJaHaRespostPregunta e) {
+                                    System.out.println(e.getMessage());
+                                }
+
                             }
 
+                            System.out.println("\n Has respost totes les preguntes de l'enquesta.");
+                        }catch (Exception e) {
+                            System.out.println(e.getMessage());
                         }
-
-                        System.out.println("\n Has respost totes les preguntes de l'enquesta.");
                         break;
-                         /*catch (Exception exc) {
-                        /*} catch (Exception en) {
-                            System.out.println("Selecció no vàlida.");                        }*/
 
                     case 13:
                         System.out.println("Mostrant les enquestes que pots analitzar:");
                         //Aquesta funcio es podria passar a una generica i que haguessis de passar un rol¿?
                         //FALTA AFEGIR EL PODER DONAR ROLS
                         List<EnquestaDTO> enquestesAnalitzar = ctrlDomini.getEnquestesPerRol(tipusRol.CREADOR);
-
                         if (enquestesAnalitzar.isEmpty()) {
                             System.out.println("No tens cap enquesta per respondre.");
                             break;
                         }
-
                         for (int i = 0; i < enquestesAnalitzar.size(); i++) {
                             System.out.println((i + 1) + ". " + enquestesAnalitzar.get(i).getNom());
                         }
-
                         try {
                             // Llegim la selecció de l'usuari
                             System.out.print("Selecciona el número de l'enquesta a analitzar: ");
                             int seleccio1 = Integer.parseInt(d.s.nextLine().trim()) - 1;
 
                             EnquestaDTO escollida3 = enquestesAnalitzar.get(seleccio1);
-
-
                             // Assignem l'enquesta com a actual
 
                             System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
@@ -453,7 +427,6 @@ public class DriverDomini {
                             }
 
                             System.out.println("Analisi completada amb exit!");
-
                             System.out.println("1. Mostrar analisi complet.");
                             System.out.println("2. Mostrar membres de cada cluster.");
                             System.out.println("3. Mostrar usuaris representatius de cada cluster.");
@@ -461,14 +434,12 @@ public class DriverDomini {
                             System.out.println("5. Mostrar qualitat del clustering.");
                             System.out.println("Prem qualsevol altre numero per sortir.");
 
-
                             int dadesAMostrar = Integer.parseInt(d.s.nextLine().trim());
 
                             List<List<String>> membres = ctrlDomini.obtenirMembresXCluster();
                             List<List<String>> perfils = ctrlDomini.obtenirPerfilsXCluster();
                             List<String> representants = ctrlDomini.representantsXCluster();
                             double qualitat = ctrlDomini.qualitatClustering();
-
 
                             switch (dadesAMostrar) {
                                 case 1:
@@ -481,7 +452,6 @@ public class DriverDomini {
                                         System.out.println();
                                     }
                                     System.out.println("Qualitat del clustering: " + qualitat);
-
                                     break;
                                 case 2:
                                     System.out.println("Mostrant membres dels clusters...");
@@ -491,7 +461,6 @@ public class DriverDomini {
                                         System.out.println();
                                     }
                                     break;
-
                                 case 3:
                                     System.out.println("Mostrant usuaris representatius de cada cluster...");
                                     for (int i = 0; i < membres.size(); i++) {
@@ -516,14 +485,11 @@ public class DriverDomini {
                                     System.out.println("Selecció d'analisi no vàlid.");
                                     break;
                             }
-
                         } catch (Exception en) {
                             System.out.println("Seleccio d'enquesta no valida.");
                         }
                         break;
-
                     case 14:
-
                         System.out.println("Escull a quina enquesta vols modificar permisos:");
                         EnquestaDTO modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                         System.out.println("Selecciona una opcio: ");
@@ -533,38 +499,49 @@ public class DriverDomini {
                         int eleccioRol = Integer.parseInt(d.s.nextLine().trim());
                         switch (eleccioRol) {
                             case 1:
-                                System.out.print("Introdueix l'usuari que vols assignar-li un rol");
-                                String usuariObjectiu = d.s.nextLine().trim();
-                                System.out.println("Escull quin rol vols assignar:");
-                                System.out.println("1. RESPONENT");
-                                System.out.println("2. CREADOR");
-
-                                int tipus = Integer.parseInt(d.s.nextLine().trim());
-                                tipusRol rolSeleccionat;
-
-                                switch (tipus) {
-                                    case 1 -> rolSeleccionat = tipusRol.RESPONENT;
-                                    case 2 -> rolSeleccionat = tipusRol.CREADOR;
-                                    default -> {
-                                        System.out.println("Rol no vàlid.");
-                                        return;
+                                try {
+                                    System.out.print("Introdueix l'usuari que vols assignar-li un rol");
+                                    String usuariObjectiu = d.s.nextLine().trim();
+                                    System.out.println("Escull quin rol vols assignar:");
+                                    System.out.println("1. RESPONENT");
+                                    System.out.println("2. CREADOR");
+                                    int tipus = Integer.parseInt(d.s.nextLine().trim());
+                                    tipusRol rolSeleccionat = tipusRol.RESPONENT;
+                                    switch (tipus) {
+                                        case 1:
+                                            rolSeleccionat = tipusRol.RESPONENT;
+                                            break;
+                                        case 2:
+                                            rolSeleccionat = tipusRol.CREADOR;
+                                            break;
+                                        default: {
+                                            System.out.println("Número indicat no vàlid.");
+                                            break;
+                                        }
                                     }
+                                    ctrlDomini.assignarRol(usuariObjectiu, rolSeleccionat, modrol);
+                                } catch (NumberFormatException e) {
+                                    System.out.println(e.getMessage());
+                                } catch(IllegalArgumentException e) {
+                                    System.out.println(e.getMessage());
+                                } catch (UsuariNoExisteix e){
+                                    System.out.println(e.getMessage());
                                 }
-                                ctrlDomini.assignarRol( usuariObjectiu, rolSeleccionat, modrol);
                                 break;
                             case 2:
-                                System.out.print("Introdueix l'usuari que vols desassignar-li el rol de responent" );
-                                String usuaridesassig = d.s.nextLine().trim();
-
-
-                                ctrlDomini.desassignarRol( usuaridesassig , modrol);
+                                try {
+                                    System.out.print("Introdueix l'usuari que vols desassignar-li el rol de responent");
+                                    String usuaridesassig = d.s.nextLine().trim();
+                                    ctrlDomini.desassignarRol(usuaridesassig, modrol);
+                                }catch (NumberFormatException e) {
+                                    System.out.println(e.getMessage());
+                                }
                                 break;
                             default:
                                 System.out.println("Selecció d'analisi no vàlid.");
                                 return;
                         }
-
-
+                        break;
                     default:
                         System.out.println("Has de introduir un nombre enter que correspongui a una opcio");
 

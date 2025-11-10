@@ -1,6 +1,7 @@
 package domini;
 
 import java.util.ArrayList;
+import Excepcions.*;
 
 public class Enquesta {
     /*
@@ -16,7 +17,6 @@ public class Enquesta {
     private ArrayList<Pregunta> preguntes;
     private AnalisiEnquesta analisiEnquesta;
 
-    //interface kmeans
     /**
      * Crea i inicialitza l'enquesta amb els paràmetres indicats.
      * Estableix un identificador únic per a l'enquesta.
@@ -107,6 +107,15 @@ public class Enquesta {
         return null;
     }
 
+    /**
+     * La funcó ens permet generar un text que conté el nom i la descripció de l'enquesta, seguits
+     *  de la informació de totes les seves preguntes. Cada secció està separada
+     *  pel delimitador "/_/", que permet identificar fàcilment els diferents camps de l'enquesta.
+     *
+     * @param -
+     * @return Retorna una representació en format de text de la informació de l'enquesta
+     * per tal de poder-la exportar a un fitxer.
+     */
     public String getInfoExportar(){
         StringBuilder info = new StringBuilder();
         String aux = "/_/";
@@ -117,20 +126,26 @@ public class Enquesta {
             String infoP = p.getInfoExportar();
             info.append(infoP);
         }
-
         return info.toString();
     }
 
-    public Pregunta getPregunta(String question, int id){
-        //no se si cal afegir aquesta funció a enquestaDTO
+    /**
+     * El mètode cerca dins la llista de preguntes de l'enquesta una instància concreta de pregunta
+     * identificada pels valors que es passen per paràmetre.
+     *
+     * @param question el text de la pregunta que es vol buscar.
+     * @param id l'identificador de la pregunta que es vol cercar.
+     *
+     * @return Retorna la pregunta identificada pels paràmetres.
+     * @exception PreguntaNoExisteix si no existeix cap pregunta amb els valors passats per paràmetre.
+     */
+    public Pregunta getPregunta(String question, int id)throws PreguntaNoExisteix{
         for(Pregunta p: preguntes){
             if(p.getQuestion().equals(question) && p.getIdPregunta() == id){
                 return p;
             }
         }
-        //excepcio de no existeix la pregunta amb question i id
-        //CANVIAR AIXO
-        return null;
+        throw new PreguntaNoExisteix(question,id);
     }
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA

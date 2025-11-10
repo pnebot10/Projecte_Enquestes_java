@@ -131,8 +131,9 @@ public class CtrlPersistencia {
             throw new UsuariNoExisteix(username);
         }
     }
-    public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) {
+    public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) throws IllegalArgumentException, UsuariNoExisteix {
         Usuari u = usuaris.get(usnm);
+        if (u == null) throw new UsuariNoExisteix(usnm);
         Pair<Integer,tipusRol> p1 = new Pair<>(encid,trol);
         Pair <String, Pair<Integer,tipusRol>> p2 = new Pair<>(usnm,p1);
         Rol r = rols.get(p2);
@@ -142,8 +143,7 @@ public class CtrlPersistencia {
             return u;
         }
         else {
-            //error, usuari ja te enquesta
-            return null;
+            throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
         }
     }
     public void desassignarRol(String usnm, int encid, Usuari u, Enquesta e) {

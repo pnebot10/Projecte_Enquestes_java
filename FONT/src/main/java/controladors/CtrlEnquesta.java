@@ -35,7 +35,7 @@ public class CtrlEnquesta {
      * @param preguntes Les preguntes provinents de la plantilla que volem que tingui l'enquesta
      */
     public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) {
-        Enquesta novaenq = new Enquesta(titol, desc);
+        Enquesta novaenq = new Enquesta(desc, titol);
         ArrayList<Pregunta> pr = preguntes;
         novaenq.setPreguntes(pr);
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari

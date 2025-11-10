@@ -93,7 +93,7 @@ public class CtrlDomini {
      * @param rolSeleccionat El rol que tindrà usrol dins l'enquesta
      * @param enq Enquesta en la que se li assigna el rol a l'usuari usrol
      */
-    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) {
+    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq)throws IllegalArgumentException, UsuariNoExisteix {
         //agafar l'enquesta
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
@@ -106,12 +106,12 @@ public class CtrlDomini {
         if (enquestaact == null) {
             throw new IllegalArgumentException("enq no existent");
         }
-        Rol rolasignat = new Rol (rolSeleccionat, null, enquestaact);
+
         Usuari u = ctrlPersistencia.getUsuariPerRol (usrol,rolSeleccionat,enquestaact.getId());
+        Rol rolasignat = new Rol (rolSeleccionat, u, enquestaact);
         rolasignat.setUsuari(u);
         u.afegirRol(rolasignat);
         enquestaact.addRol(rolasignat);
-
     }
 
     /**
@@ -496,6 +496,11 @@ public class CtrlDomini {
         preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }
+    /*
+    public void modificarPregunta(String question, int id_question){
+        preguntaActual = enquestaActual.getPregunta(question, id_question);
+        preguntaActual.esborrarPregunta(); //esborro totes les respostes de la pregunta
+    }/*
 
     /**
      * Fem que una pregunta sigui la preguntaActual
