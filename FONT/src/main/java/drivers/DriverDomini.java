@@ -512,7 +512,7 @@ public class DriverDomini {
                         switch (eleccioRol) {
                             case 1:
                                 try {
-                                    System.out.print("Introdueix l'usuari que vols assignar-li un rol");
+                                    System.out.print("Introdueix l'usuari que vols assignar-li un rol:");
                                     String usuariObjectiu = d.s.nextLine().trim();
                                     System.out.println("Escull quin rol vols assignar:");
                                     System.out.println("1. RESPONENT");

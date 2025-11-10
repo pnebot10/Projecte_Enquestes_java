@@ -106,6 +106,14 @@ public class CtrlDomini {
         if (enquestaact == null) {
             throw new IllegalArgumentException("enq no existent");
         }
+        //comprovar si ja existeix el rol
+        ArrayList<Rol> rolsenq = enquestaact.getRols();
+        for (Rol re : rolsenq) {
+            if (re.getUsuari().getUsername().equals(usrol) && re.gettRol().equals(rolSeleccionat)) {
+                throw new IllegalArgumentException("rol ja assignat");
+            }
+        }
+
 
         Usuari u = ctrlPersistencia.getUsuariPerRol (usrol,rolSeleccionat,enquestaact.getId());
         Rol rolasignat = new Rol (rolSeleccionat, u, enquestaact);
