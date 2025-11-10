@@ -344,6 +344,7 @@ public class DriverDomini {
                             List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
 
                             if (preguntes.isEmpty()) {
+                                //potser canviar per excepcio
                                 System.out.println("Aquesta enquesta no té preguntes.");
                                 break;
                             }
@@ -378,10 +379,11 @@ public class DriverDomini {
                                     System.out.println(e.getMessage());
                                     break;
                                 } catch (IllegalArgumentException | UsuariJaHaRespostPregunta e) {
-                                    System.out.println(e.getMessage());
+                                    System.out.println(e.getMessage()+e);
                                 }
 
                             }
+
 
                             System.out.println("\n Has respost totes les preguntes de l'enquesta.");
                         }catch (Exception e) {
@@ -578,6 +580,9 @@ public class DriverDomini {
         String usuari = s.nextLine();
         System.out.println("Introdueix la teva contrasenya:");
         String contrasenya = s.nextLine();
+        if (contrasenya.isBlank() || usuari.isBlank()) {
+            throw new IllegalArgumentException("El nom d'usuari o la contrassenya no poden estar buits.");
+        }
         return new Pair<>(usuari, contrasenya);
     }
 
@@ -605,7 +610,7 @@ public class DriverDomini {
         }
     }
 
-    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol)throws NoTeCapEnquesta, IllegalArgumentException{
+    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);
         if(e.isEmpty()) {
             throw new NoTeCapEnquesta();
@@ -615,9 +620,20 @@ public class DriverDomini {
             System.out.println(enDTO.getId() + ". " + enDTO.getNom());
         }
         Scanner s1 = new Scanner(System.in);
-        String num_enquesta = s1.nextLine();
+
+        int idEnq = -1;
+
+        while (idEnq == -1) {
+            try {
+                String num_enquesta = s1.nextLine();
+                idEnq = Integer.parseInt(num_enquesta);
+            } catch (NumberFormatException n) {
+                System.out.println("Has d'introduir un numero.");
+            }
+        }
+
         for(EnquestaDTO enDTO : e) {
-            if(enDTO.getId() == Integer.parseInt(num_enquesta)){
+            if(enDTO.getId() == idEnq){
                 return enDTO;
             }
         }

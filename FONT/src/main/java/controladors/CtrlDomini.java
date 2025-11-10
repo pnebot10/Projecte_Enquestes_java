@@ -283,7 +283,7 @@ public class CtrlDomini {
 
         Resposta<?> respostaCreada = p.crearResposta(respostaDTO.getResposta(), usuariActual);
 
-        p.associarResposta(respostaCreada);
+        //p.associarResposta(respostaCreada);
         usuariActual.associarRespostes(respostaCreada);
 
         ctrlPersistencia.guardarResposta(
