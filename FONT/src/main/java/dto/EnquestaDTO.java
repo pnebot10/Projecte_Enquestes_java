@@ -18,6 +18,10 @@ public class EnquestaDTO {
     private String creador;
     private List<PreguntaDTO> preguntes;
 
+    public EnquestaDTO(){
+
+    }
+
     public EnquestaDTO(int id, String nom, String desc, String creador) {
         this.id = id;
         this.nom = nom;

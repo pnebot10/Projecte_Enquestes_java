@@ -191,23 +191,27 @@ public class CtrlPersistencia {
     public void esborrarEnquesta(int idEnquesta) {
         enquestes.remove(idEnquesta);
         //esborro les preguntes que tenen aquesta enquesta associada
-        for (Map.Entry<Pair<Integer, Integer>, Pregunta> p : preguntes.entrySet()) {
-            if (p.getKey().getSecond() == idEnquesta) {
-                preguntes.remove(p.getKey());
+        Iterator<Map.Entry<Pair<Integer, Integer>, Pregunta>> itPreguntes = preguntes.entrySet().iterator();
+        while (itPreguntes.hasNext()) {
+            Map.Entry<Pair<Integer, Integer>, Pregunta> entry = itPreguntes.next();
+            if (entry.getKey().getSecond() == idEnquesta) {
+                itPreguntes.remove();
             }
         }
         //esborro les respostes que tenen aquesta enquesta associada
-        for (Map.Entry<Pair<String, Pair<Integer, Integer>>, Resposta<?>> r : respostes.entrySet()) {
-            if (r.getKey().getSecond().getSecond() == idEnquesta) {
-                respostes.remove(r.getKey());
+        Iterator<Map.Entry<Pair<String, Pair<Integer, Integer>>, Resposta<?>>> itRespostes = respostes.entrySet().iterator();
+        while (itRespostes.hasNext()) {
+            Map.Entry<Pair<String, Pair<Integer, Integer>>, Resposta<?>> entry = itRespostes.next();
+            if (entry.getKey().getSecond().getSecond() == idEnquesta) {
+                itRespostes.remove();
             }
         }
-
         //esborro els rols que tenen aquesta enquesta associada
-
-        for (Map.Entry<Pair<String, Pair<Integer, tipusRol>>, Rol> r : rols.entrySet()) {
-            if (r.getKey().getSecond().getFirst() == idEnquesta) {
-                rols.remove(r.getKey());
+        Iterator<Map.Entry<Pair<String, Pair<Integer, tipusRol>>, Rol>> itRols = rols.entrySet().iterator();
+        while (itRols.hasNext()) {
+            Map.Entry<Pair<String, Pair<Integer, tipusRol>>, Rol> entry = itRols.next();
+            if (entry.getKey().getSecond().getFirst() == idEnquesta) {
+                itRols.remove();
             }
         }
     }

@@ -526,13 +526,20 @@ public class DriverDomini {
                         }
                         break;
                     case 14:
-                        System.out.println("Escull a quina enquesta vols modificar permisos:");
-                        EnquestaDTO modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-                        System.out.println("Selecciona una opcio: ");
-                        System.out.println("1. Donar un rol a un usuari");
-                        System.out.println("2. Treure un rol a un usuari");
-
-                        int eleccioRol = Integer.parseInt(d.s.nextLine().trim());
+                        int eleccioRol = 0;
+                        EnquestaDTO modrol = new EnquestaDTO();
+                        try {
+                            System.out.println("Escull a quina enquesta vols modificar permisos:");
+                            modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            System.out.println("Selecciona una opcio: ");
+                            System.out.println("1. Donar un rol a un usuari");
+                            System.out.println("2. Treure un rol a un usuari");
+                            eleccioRol = Integer.parseInt(d.s.nextLine().trim());
+                        }catch (NoTeCapEnquesta en) {
+                            System.out.println(en.getMessage());
+                        }catch (IllegalArgumentException en) {
+                            System.out.println(en.getMessage());
+                        }
                         switch (eleccioRol) {
                             case 1:
                                 try {
@@ -561,6 +568,8 @@ public class DriverDomini {
                                 } catch(IllegalArgumentException e) {
                                     System.out.println(e.getMessage());
                                 } catch (UsuariNoExisteix e){
+                                    System.out.println(e.getMessage());
+                                } catch (RolJaAssociat e){
                                     System.out.println(e.getMessage());
                                 }
                                 break;
