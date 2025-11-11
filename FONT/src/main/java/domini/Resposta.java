@@ -101,8 +101,17 @@ public abstract class Resposta<T> {
      * Converteix l'atribut de resposta a String
      */
     public abstract String answerToString();
-
+    /**
+     * Compara si dues respostes són iguals.
+     *
+     * @param o Objecte a comparar.
+     * @return True si són iguals, false altrament.
+     */
     public abstract boolean equals(Object o);
-
+    /**
+     * Retorna el codi hash associat a la resposta.
+     *
+     * @return El valor hash de la resposta.
+     */
     public abstract int hashCode();
 }

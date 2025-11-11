@@ -173,12 +173,25 @@ public class Usuari {
         respostes.remove(r);
     }
 
+    /**
+     * Compara aquest objecte amb un altre per determinar si són iguals.
+     * <p>
+     * Dos objectes {@code Usuari} són considerats iguals si tenen el mateix valor de {@code username}.
+     * </p>
+     *
+     * @param o Objecte amb el qual comparar.
+     * @return {@code true} si aquest objecte i l'altre tenen el mateix {@code username}; {@code false} altrament.
+     */
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Usuari usuari)) return false;
         return Objects.equals(username, usuari.username);
     }
-
+    /**
+     * Retorna el codi hash d'aquest usuari basant-se en el camp {@code username}.
+     *
+     * @return Valor hash del {@code username}.
+     */
     @Override
     public int hashCode() {
         return Objects.hashCode(username);

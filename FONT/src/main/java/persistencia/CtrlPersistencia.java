@@ -10,7 +10,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 
-
+/**
+ * Controlador encarregat de gestionar la capa de persistència de l’aplicació d’enquestes.
+ * Implementa patrons Singleton i encapsula tota la gestió en memòria de les entitats
+ * principals del sistema (usuaris, enquestes, preguntes, respostes, plantilles i rols).
+ * Ofereix mètodes per crear, consultar, modificar i eliminar aquestes entitats i
+ * exportar/importar dades des de/vers arxius.
+ *
+ */
 public class CtrlPersistencia {
     private static CtrlPersistencia singletonObject;
     /*
@@ -82,9 +89,11 @@ public class CtrlPersistencia {
 
 
     /**
-     * Crea un nou usuari amb les credencials donades.
-     * @param username Nom d'usuari de la persona que es vol identificar.
-     * @param pwd Contrasenya de l'usuari.
+     * Crea un usuari nou amb credencials especificades.
+     * @param username Nom d’usuari.
+     * @param pwd Contrasenya.
+     * @throws UsuariJaExisteix Si l’usuari ja existeix.
+     * @throws IllegalArgumentException Si el nom d’usuari o la contrasenya són null.
      */
     public void crearUsuari(String username, String pwd) throws UsuariJaExisteix,IllegalArgumentException{
         if(username == null || pwd == null){
@@ -104,6 +113,9 @@ public class CtrlPersistencia {
      * @param pwd Contrasenya de l'usuari.
      * @return L'Usuari que coincideix amb les credencials,
      * o null si no existeix o la contrasenya no és correcta.
+     * @throws IllegalArgumentException Si algun paràmetre és null.
+     * @throws ContrasenyaIncorrecte Si la contrasenya no coincideix.
+     * @throws UsuariNoExisteix Si l’usuari no existeix.
      */
     public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
         if (username == null || pwd == null){
@@ -122,6 +134,12 @@ public class CtrlPersistencia {
         }
     }
 
+    /**
+     * Retorna l’usuari pel seu nom d’usuari.
+     * @param username Nom d’usuari a buscar.
+     * @return Instància {@link Usuari} trobada.
+     * @throws UsuariNoExisteix Si no existeix cap usuari amb aquest nom.
+     */
     public Usuari getUsuari(String username) throws UsuariNoExisteix {
         if (usuaris.containsKey(username)) {
             Usuari u = usuaris.get(username);
@@ -130,6 +148,20 @@ public class CtrlPersistencia {
             throw new UsuariNoExisteix(username);
         }
     }
+
+    /**
+     * Obté un usuari vinculat a un rol determinat dins d'una enquesta concreta.
+     * <p>
+     * Si encara no té el rol assignat a l'enquesta, el crea, el vincula i el retorna.
+     * </p>
+     *
+     * @param usnm Nom d'usuari que volem consultar.
+     * @param trol Tipus de rol que volem assignar o consultar.
+     * @param encid Identificador de l'enquesta.
+     * @return Instància de l'usuari associat.
+     * @throws IllegalArgumentException Si l'usuari ja tenia el rol assignat.
+     * @throws UsuariNoExisteix Si l'usuari no existeix.
+     */
     public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) throws IllegalArgumentException, UsuariNoExisteix {
         Usuari u = usuaris.get(usnm);
         if (u == null) throw new UsuariNoExisteix(usnm);
@@ -145,6 +177,16 @@ public class CtrlPersistencia {
             throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
         }
     }
+
+    /**
+     * Desassigna el rol de responent a un usuari dins d'una enquesta, eliminant la referència
+     * al rol, i actualitzant usuaris i enquestes.
+     *
+     * @param usnm Nom d'usuari a qui desassignem el rol.
+     * @param encid Identificador de l'enquesta.
+     * @param u Instància d'usuari actualitzada.
+     * @param e Instància d'enquesta actualitzada.
+     */
     public void desassignarRol(String usnm, int encid, Usuari u, Enquesta e) {
         Pair<Integer,tipusRol> p1 = new Pair<>(encid,tipusRol.RESPONENT);
         Pair<String,Pair<Integer,tipusRol>> p2 = new Pair<> (usnm,p1);
@@ -155,7 +197,13 @@ public class CtrlPersistencia {
 
 
     //ENQUESTA
-
+    /**
+     * Actualitza el nom d'una enquesta especificada pel seu identificador.
+     * Si l'enquesta no existeix, no fa res.
+     *
+     * @param id Identificador de l'enquesta.
+     * @param nom Nou nom per a l'enquesta.
+     */
     public void setNom(int id, String nom){
         Enquesta e = enquestes.get(id);
         if(e == null){
@@ -164,7 +212,13 @@ public class CtrlPersistencia {
             e.setNom(nom);
         }
     }
-
+    /**
+     * Actualitza la descripció d'una enquesta especificada pel seu identificador.
+     * Si l'enquesta no existeix, no fa res.
+     *
+     * @param id Identificador de l'enquesta.
+     * @param desc Nova descripció per a l'enquesta.
+     */
     public void setDescripcio(int id, String desc){
         Enquesta e = enquestes.get(id);
         if(e == null){
@@ -215,7 +269,10 @@ public class CtrlPersistencia {
             }
         }
     }
-
+    /**
+     * Exporta una enquesta a un arxiu de text.
+     * @param info Contingut textual de l’enquesta.
+     */
     public void exportarEnquesta(String info){
         try {
             String nomFitxer = "dades.txt";
@@ -227,7 +284,11 @@ public class CtrlPersistencia {
             System.out.println(e.getMessage());
         }
     }
-
+    /**
+     * Retorna una enquesta pel seu identificador.
+     * @param idEnquesta Identificador únic.
+     * @return Instància d’{@link Enquesta}.
+     */
     public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
     {return enquestes.get(idEnquesta);}
 
@@ -271,12 +332,26 @@ public class CtrlPersistencia {
         return respostes.containsKey(aux);
     }
 
+    /**
+     * Retorna la resposta guardada d’un usuari per una pregunta i enquesta.
+     * @param username L’usuari.
+     * @param idPregunta La pregunta.
+     * @param idEnquesta L’enquesta.
+     * @return Resposta trobada, o null si no existeix.
+     */
     public Resposta<?> getResposta (String username,int idPregunta, int idEnquesta){
         Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
         return respostes.get(aux);
     }
 
+    /**
+     * Exporta les respostes a un arxiu de text especificat.
+     * @param path Ruta on desar.
+     * @param nomFitxer Nom del fitxer.
+     * @param info Contingut de les respostes.
+     * @throws IOException Si hi ha un error d’escriptura.
+     */
     public void exportarRespostes(String path, String nomFitxer, String info)throws IOException {
 
             Path carpeta = Paths.get(path); // crea la carpeta si no existeix

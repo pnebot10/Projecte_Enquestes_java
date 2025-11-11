@@ -128,7 +128,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      * @return La resposta creada i associada a aquesta pregunta.
      * @throws IllegalArgumentException Si el tipus de l'objecte {@code resp} no és vàlid.
      */
-    public Resposta<?> crearResposta(Object resp, Usuari u) {
+    public Resposta<?> crearResposta(Object resp, Usuari u) throws IllegalArgumentException {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
         ArrayList<String> respostesUsuari = new ArrayList<String>();
 

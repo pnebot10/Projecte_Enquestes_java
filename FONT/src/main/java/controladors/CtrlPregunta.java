@@ -6,7 +6,14 @@ import persistencia.CtrlPersistencia;
 
 import java.util.ArrayList;
 import java.util.Set;
+/**
+ * Controlador de la lògica de preguntes en el sistema d'enquestes.
 
+ * Permet crear preguntes de diferents tipus (text, numèrica, ordenada, única, múltiple)
+ * i les vincula amb l'enquesta corresponent. També controla l'eliminació correcta
+ * i la gestió d'associacions amb preguntes i respostes.
+
+ */
 public class CtrlPregunta {
 
     private static CtrlPregunta singletonObject;
@@ -61,6 +68,7 @@ public class CtrlPregunta {
      * @param e l’enquesta a la qual pertany la pregunta.
      * @throws IllegalArgumentException si la pregunta és {@code null}.
      * @throws PreguntaNoExisteix si la pregunta no existeix a persistència.
+     * @throws PreguntaNoExisteix si la pregunta no existeix en l'enquesta.
      */
     public void esborrarPregunta(Pregunta p, Enquesta e) throws IllegalArgumentException,PreguntaNoExisteix{
         ctrlPersistencia.esborrarPregunta(p.getIdPregunta(), e.getId());
@@ -77,6 +85,8 @@ public class CtrlPregunta {
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @throws IllegalArgumentException si els paràmetres són invàlids.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
         Pregunta novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
@@ -91,6 +101,8 @@ public class CtrlPregunta {
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @throws IllegalArgumentException si els paràmetres són invàlids.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Enquesta e, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
@@ -103,6 +115,8 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @throws IllegalArgumentException si els paràmetres són invàlids.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
@@ -116,6 +130,8 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
+     * @throws IllegalArgumentException si els paràmetres són invàlids.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
@@ -129,6 +145,8 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
+     * @throws IllegalArgumentException si els paràmetres són invàlids.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public void crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e)throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaText(pregunta, esObligatoria);

@@ -2,6 +2,13 @@ package domini;
 
 import java.util.ArrayList;
 
+/**
+ * Classe que representa un clúster de la segmentació d'una enquesta.
+ * Emmagatzema el centroid (conjunt de respostes representatives), la llista de membres (usuaris més propers al centroid),
+ * i el seu representant (usuari més proper al centroid).
+ * Proporciona mètodes per gestionar membres, obtenir i modificar el centroid, i assignar el representant.
+
+ */
 public class Cluster {
 
     private Usuari representant;

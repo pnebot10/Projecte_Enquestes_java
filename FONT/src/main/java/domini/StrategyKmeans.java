@@ -1,7 +1,14 @@
 package domini;
 
 import java.util.*;
-
+/**
+ * Implementació de l'estratègia de clustering K-means i K-means++ per analitzar resultats d'enquestes.
+ * Permet agrupar usuaris en clústers segons el patró de respostes, utilitzant estratègies configurables de distància.
+ * Proporciona anàlisi òptima automàtica (amb càlcul dinàmic de k), agrupació forçada (k especificat),
+ * i avaluació quantitativa de la qualitat dels clústers.
+ * Incorpora la inicialització K-means++, càlcul de nous centroides, assignació de membres,
+ * càlcul de representants i determinació de la k òptima mitjançant el mètode del colze o silhouette.
+ */
 public class StrategyKmeans implements IntClustering {
 
     private Distancia distancia;
@@ -137,7 +144,16 @@ public class StrategyKmeans implements IntClustering {
         calculaRepresentantsClusters(clusters, respostes);
         return clusters;
     }
-
+    /**
+     * Avalua la qualitat dels grups (clústers) generats mitjançant l'algorisme K-means,
+     * utilitzant la fórmula de silhouette.
+     * La qualitat es calcula a partir de la distància mitjana entre perfils dins del mateix grup
+     * i la distància respecte als clústers més propers, retornant un valor decimal que indica
+     * la cohesió i separació dels grups. Un valor alt indica bona agrupació interna i separació clara.
+     * @param clusters Llista de clústers avaluats.
+     * @param preguntes Llista de preguntes de l'enquesta (amb respostes associades).
+     * @return Valor decimal que mesura la qualitat dels grups segons la fórmula silhouette.
+     */
     public double avaluaQualitatCluster(List<Cluster> clusters, ArrayList<Pregunta> preguntes) {
         //Inicialitzar respostes
         //Cost O(n*m)
@@ -392,7 +408,16 @@ public class StrategyKmeans implements IntClustering {
             c.setRepresentant(representant);
         }
     }
-
+    /**
+     * Calcula el valor WCSS (Within-Cluster Sum of Squares), que mesura la suma total de distàncies quadrades
+     * de cada membre al centroid del seu clúster.
+     * Aquesta mètrica permet avaluar la compacitat interna dels clústers generats per l'algorisme K-means.
+     * S'utilitza especialment per determinar el valor òptim de k mitjançant el mètode del colze.
+     *
+     * @param clusters Llista de clústers actuals.
+     * @param respostes Mapa d'usuaris i les seves respostes individuals.
+     * @return Valor decimal de la suma total de distàncies quadrades (WCSS) dins de tots els clústers.
+     */
     private double calcularWCSS(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         double wcss = 0.0;
 
@@ -411,6 +436,15 @@ public class StrategyKmeans implements IntClustering {
         return wcss;
     }
 
+    /**
+     * Determina el valor òptim de k (nombre de clústers) segons el mètode del colze,
+     * analitzant la corba WCSS en funció de k.
+     * Es calcula WCSS per diversos valors de k i es busca el punt on la disminució de WCSS s’alenteix de manera significativa ("colze"),
+     * que indica una bona agrupació sense sobresegmentació. En cas de molt poques dades, retorna 2 per defecte.
+     * @param preguntes Llista de preguntes de l'enquesta.
+     * @param respostes Mapa de respostes dels usuaris.
+     * @return Valor òptim de k determinat pel mètode del colze.
+     */
     private int elbowMethod(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
 
         int maxK = Math.min(respostes.size() - 1, 10);

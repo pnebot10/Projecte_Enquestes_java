@@ -3,6 +3,9 @@ package controladors;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
+/**
+ * Controlador de la lògica de respostes en el sistema d'enquestes.
+ */
 public class CtrlResposta {
 
     private static CtrlResposta singletonObject;

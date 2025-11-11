@@ -77,7 +77,11 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
     public String answerToString() {
         return answer;
     }
-
+    /**
+     * Compara si dues respostes múltiples són iguals.
+     * @param o Objecte a comparar.
+     * @return True si són iguals, False altrament.
+     */
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -90,7 +94,10 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
                 Objects.equals(getUsuari(), rN.getUsuari()) &&
                 Objects.equals(this.pregunta, rN.getPreguntaNoOrdenadaUnica());
     }
-
+    /**
+     * Retorna el valor hash de la resposta múltiple.
+     * @return Valor del hash calculat.
+     */
     public int hashCode() {
         return Objects.hash(answer, getUsuari(), pregunta);
     }

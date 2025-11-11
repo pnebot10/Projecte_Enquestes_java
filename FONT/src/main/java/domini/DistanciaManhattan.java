@@ -3,7 +3,12 @@ package domini;
 import java.util.ArrayList;
 
 
-
+/**
+ * Implementació de l'estratègia de càlcul de distància de Manhattan entre dos perfils de respostes.
+ * Aquesta classe calcula la distància de Manhattan entre les respostes de dos usuaris,
+ * utilitzant sumes absolutes d'atributs i tractant casos especials de respostes buides.
+ * S'utilitza en la comparació de perfils dins l'anàlisi de clusters.
+ */
 public class DistanciaManhattan implements Distancia {
 
     public DistanciaManhattan() {}

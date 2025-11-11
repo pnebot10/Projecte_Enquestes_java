@@ -14,7 +14,13 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.io.IOException;
-
+/**
+ * Controlador principal de la capa de domini.
+ * <p>
+ * Implementa el patró Singleton i gestiona la comunicació amb els subcontroladors
+ * de domini (usuari, enquesta, pregunta, resposta) i la capa de persistència.
+ * </p>
+ */
 public class CtrlDomini {
     private CtrlUsuari usuariController;
     private CtrlEnquesta enquestaController;
@@ -44,6 +50,10 @@ public class CtrlDomini {
         }
         return singletonObject;
     }
+
+    /**
+     * Inicialitza tots els controladors i la persistència necessària.
+     */
     public void inicialitzar() {
         usuariController = CtrlUsuari.getInstance();
         enquestaController = CtrlEnquesta.getInstance();
@@ -272,6 +282,7 @@ public class CtrlDomini {
      *
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @throws IllegalArgumentException Si el titol de l'enquesta és null o invàlid
      */
     public void crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
         enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
@@ -286,6 +297,7 @@ public class CtrlDomini {
      * Esborra l'enquesta actual si l'usuari actual és el creador de l'enquesta.
      * Aquest mètode comprova la propietat de l'enquesta abans de procedir a l'esborrat.
      * Si l'usuari no és el creador, es llença una excepció.
+     * @param idNom Nom de l'enquesta que volem esborrar
      */
     public void esborrarEnquesta(String idNom) {
         //comprovar si l'usuari actual es el creador de l'enquesta
@@ -296,6 +308,7 @@ public class CtrlDomini {
     }
     /**
      *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
+     * @param respostaDTO Resposta en formatDTO, conté també l'entrada de l'usuari
      */
     public void respondrePregunta(RespostaDTO respostaDTO) {
         if (usuariActual == null || enquestaActual == null) {
@@ -374,6 +387,10 @@ public class CtrlDomini {
      * Es crea una enquesta a partir d'una enquesta introduida per un fitxer
      *
      * @param infoEnquesta Contingut del fitxer en format string
+     * @throws NoExisteixTipusPregunta Si el tipus de pregunta no existeix.
+     * @throws IllegalArgumentException Si hi ha paràmetres invàlids.
+     * @throws PreguntaIncompleta Si falta informació de la pregunta.
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix.
      */
     public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix {
         String[] parts = infoEnquesta.split("/_/");
@@ -473,6 +490,8 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @throws  IllegalArgumentException Si algun paràmetre és invàlid.
+     * @throws  PreguntaJaExisteix Si la pregunta ja existeix.
      */
     public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaOrdenada(pregunta,esObligatoria, enquestaActual, op);
@@ -484,6 +503,8 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
     public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
@@ -495,6 +516,9 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix
+     *
      */
     public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
@@ -505,6 +529,8 @@ public class CtrlDomini {
      *
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
     public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNumeric(pregunta, esObligatoria, enquestaActual);
@@ -515,6 +541,8 @@ public class CtrlDomini {
      *
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
     public void crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
@@ -532,6 +560,8 @@ public class CtrlDomini {
      *
      * @param question Enunciat de la pregunta que volem esborrar
      * @param id_question Id de la pregunta que volem esborrar
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix
 
      */
     public void esborrarPregunta(String question, int id_question) throws IllegalArgumentException,PreguntaNoExisteix{
@@ -542,15 +572,16 @@ public class CtrlDomini {
     public void modificarPregunta(String question, int id_question){
         preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaActual.esborrarPregunta(); //esborro totes les respostes de la pregunta
-    }/*
+    }*/
 
     /**
      * Fem que una pregunta sigui la preguntaActual
      *
      *
      * @param idPregunta id de la pregunta que volem seleccionar
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
      */
-    public void seleccionarPregunta(int idPregunta) {
+    public void seleccionarPregunta(int idPregunta) throws IllegalArgumentException {
         if (enquestaActual == null) {
             throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
         }
@@ -565,7 +596,14 @@ public class CtrlDomini {
 
         throw new IllegalArgumentException("No s'ha trobat cap pregunta amb ID " + idPregunta);
     }
-
+    /**
+     * Converteix una llista d'objectes Pregunta en una llista d'objectes PreguntaDTO.
+     * Analitza cada pregunta per obtenir el tipus i les opcions (si escau),
+     * i construeix l'objecte PreguntaDTO associat amb la informació corresponent.
+     *
+     * @param preguntas Llista de preguntes (objectes de domini) que es vol convertir.
+     * @return Una ArrayList amb cada pregunta convertida a format PreguntaDTO.
+     */
     public ArrayList<PreguntaDTO> PreguntaDTOConverter (ArrayList<Pregunta> preguntas){
         ArrayList<PreguntaDTO> preguntaDTO = new ArrayList<>();
         for (Pregunta p : preguntas) {
@@ -596,7 +634,6 @@ public class CtrlDomini {
      * Esborrem la respostaActual
      *
      * @throws IllegalArgumentException per indicar que no es pot esborrar la resposta d'una pregunta obligatòria.
-     * @throws IllegalArgumentException per indicar que no existeix cap resposta per a la pregunta d'aquesta enquesta.
      */
     public void eliminarRespostaActual() throws IllegalArgumentException{
         String username = usuariActual.getUsername();
@@ -656,6 +693,9 @@ public class CtrlDomini {
      * Importem les respostes a partir d'un fitxer
      *
      * @param infoRespostes Contingut del fitxer del que generem la resposta en format string
+     * @throws FormatRespostaIncorrecte si el format de la resposta es incorrecte
+     * @throws NumberFormatException Si el format d'un idPregunta no és un nombre enter.
+     *
      */
     public void importarRespostes(String infoRespostes) throws FormatRespostaIncorrecte, NumberFormatException{
 
@@ -706,7 +746,14 @@ public class CtrlDomini {
 
     }
 
-
+    /**
+     * Exporta les respostes a un fitxer, amb el format idPregunta/_/resposta/_/...
+     * Només exporta les respostes de l'usuari actual per l'enquesta seleccionada.
+     *
+     * @param path Ruta on es vol guardar el fitxer.
+     * @param nomFitxer Nom del fitxer de sortida.
+     * @throws IOException Si no hi ha respostes a exportar o hi ha un error d'escriptura.
+     */
     public void exportarRespostes(String path, String nomFitxer) throws IOException {
         //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
 
@@ -841,9 +888,10 @@ public class CtrlDomini {
      *
      *
      * @return Llistat de les preguntes de l'enquestaActual en format DTO
+     * @throws NoTePreguntes si l'enquesta no té preguntes
      */
 
-    public List<PreguntaDTO> getPreguntesDeEnquestaActual() throws EnquestaNoExisteix{
+    public List<PreguntaDTO> getPreguntesDeEnquestaActual() throws NoTePreguntes{
         if (enquestaActual == null) {
             throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
         }
@@ -852,7 +900,7 @@ public class CtrlDomini {
         System.out.println("L'enquesta actual és " + enquestaActual.getNom());
         for (Pregunta p : enquestaActual.getPreguntes()) {
             String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
-            if (enquestaActual.getPreguntes().isEmpty()) throw new EnquestaNoExisteix("");
+            if (enquestaActual.getPreguntes().isEmpty()) throw new NoTePreguntes("");
             List<String> opcions = null;
 
             //Si és una pregunta amb opcions (NoOrdenada o Ordenada)

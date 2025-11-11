@@ -2,7 +2,12 @@ package domini;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Interfície que defineix el contracte per implementar estratègies d'anàlisi de clustering sobre preguntes i respostes.
+ * Permet analitzar un conjunt de preguntes per extraure agrupacions òptimes o forçades (k clusters),
+ * així com calcular la qualitat de la segmentació. S'utilitza per definir i personalitzar
+ * diferents tècniques de clustering dins el sistema d'enquestes.
+ */
 public interface IntClustering {
 
     /**

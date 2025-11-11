@@ -3,6 +3,16 @@ package domini;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe que implementa la lògica d'anàlisi de clusters sobre una enquesta.
+ * Proporciona l'estructura i els mètodes necessaris per aplicar estratègies
+ * de clustering configurable sobre les respostes d'una enquesta, calcular la qualitat
+ * dels grups resultants, i obtenir la informació dels membres, perfils i representants
+ * de cada cluster. El constructor permet configurar la instància amb l'enquesta
+ * i l'estratègia d'agrupació desitjada. Les operacions d'anàlisi i consulta
+ * se sostenen sobre l'atribut privat clusters.
+ */
+
 public class AnalisiEnquesta {
 
     private List<Cluster> clusters;
@@ -63,7 +73,7 @@ public class AnalisiEnquesta {
     }
 
     /** Mètode que retorna una llista on cada element representa els membres d'un cluster. Cada element de la llista
-     * es una llista de strings amb els noms d'usuari dels membres del cluster corresponent.
+     * és una llista de strings amb els noms d'usuari dels membres del cluster corresponent.
      * @return Retorna una llista de llistes de strings amb els noms d'usuari dels membres de cada cluster.
      */
     public List<List<String>> getMembresPerCluster() {

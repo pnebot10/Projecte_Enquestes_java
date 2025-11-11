@@ -7,7 +7,10 @@ import persistencia.CtrlPersistencia;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
-
+/**
+ * Classe de control del domini encarregada de gestionar la creació, modificació,
+ * accés i anàlisi de les enquestes.
+ */
 public class CtrlEnquesta {
 
     private static CtrlEnquesta singletonObject;
@@ -18,7 +21,12 @@ public class CtrlEnquesta {
         ctrlPersistencia = CtrlPersistencia.getInstance();
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
     }
-
+    /**
+     * Retorna la instància única del controlador d'enquestes.
+     * Si la instància no existeix, la crea mitjançant el constructor privat de la classe.
+     *
+     * @return Instància única de CtrlEnquesta.
+     */
     public static CtrlEnquesta getInstance() {
         if (singletonObject == null) {
             singletonObject = new CtrlEnquesta();
@@ -100,7 +108,12 @@ public class CtrlEnquesta {
     public void setNom(int id, String titol){
         ctrlPersistencia.setNom(id,titol);
     }
-
+    /**
+     * Actualitza la descripció de l'enquesta amb l'identificador indicat.
+     *
+     * @param desc Nova descripció.
+     * @param id Identificador de l'enquesta que volem modificar.
+     */
     public void setDescripcio(int id, String desc){
         ctrlPersistencia.setDescripcio(id, desc);
     }
@@ -114,11 +127,15 @@ public class CtrlEnquesta {
     He suposat que cridar a analitzaEnquesta fa l'analisi de l'enquesta, pero que no et retorna res, nomes l'assigna a l'enquesta.
     En cas de voler els resultats, s'han de demanar un per un (com la qualitat del cluster)
     */
-
+    /**
+     * Assigna l'estratègia de clustering basat en K-means i la distància euclidiana.
+     */
     public void setKMeansDistanciaEuclidea() {
         this.clusteringStrategy = new StrategyKmeans(new DistanciaEuclidea());
     }
-
+    /**
+     * Assigna l'estratègia de clustering basat en K-means i la distància Manhattan.
+     */
     public void setKMeansDistanciaManhattan() {
         this.clusteringStrategy = new StrategyKmeans(new DistanciaManhattan());
     }

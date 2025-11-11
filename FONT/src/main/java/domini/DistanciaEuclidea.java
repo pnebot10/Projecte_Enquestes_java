@@ -1,7 +1,12 @@
 package domini;
 
 import java.util.ArrayList;
-
+/**
+ * Implementació de l'estratègia de càlcul de distància Euclídea entre dues persones.
+ * Aquesta classe calcula la distància Euclídea entre dos perfils de respostes,
+ * tenint en compte casos especials com preguntes no contestades per cap o només un dels usuaris.
+ * S'utilitza en la comparació de perfils per a l'anàlisi de clústers.
+ */
 public class DistanciaEuclidea implements Distancia {
 
     public DistanciaEuclidea() {}
