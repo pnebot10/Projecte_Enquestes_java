@@ -276,7 +276,7 @@ public class DriverDomini {
                         break;
                     case 9:
                         //importar resposta
-                        System.out.println("Selecciona el numero de l'enquesta que vols importar les respostes:");
+                        System.out.println("Important respostes...:");
                         EnquestaDTO enquestaImportar = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
 
@@ -299,7 +299,7 @@ public class DriverDomini {
                         try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxerRes))) {
                             String linia;
                             while ((linia = br.readLine()) != null) {
-                                respostesImportades.append(linia).append("\n");
+                                respostesImportades.append(linia);
                             }
                         } catch (IOException ex) {
                             System.out.println("Error en llegir el fitxer: " + ex.getMessage());
@@ -361,7 +361,11 @@ public class DriverDomini {
 
                             System.out.println("Pregunta: " + p.getQuestion());
                             if (p.getOpcions() != null && !p.getOpcions().isEmpty()) {
-                                System.out.println("Opcions: " + String.join(", ", p.getOpcions()));
+                                System.out.println("Opcions:");
+                                List<String> opcions1 = p.getOpcions();
+                                for(int i = 0; i < opcions1.size(); ++i){
+                                    System.out.println("\t"+(i+1)+". "+opcions1.get(i));
+                                }
                             }
                             if (p.estaResposta()) {
                                 System.out.println("Resposta actual: " + p.getRespostaUsuari());
@@ -755,7 +759,14 @@ public class DriverDomini {
             System.out.println((i + 1) + ". " + p.getQuestion());
             if(p.estaResposta())
             {
-                System.out.println(p.getRespostaUsuari());
+                if(p.getTipus().equals("ORDENADA")){
+                    List<String> opcions = p.getOpcions();
+                    System.out.println(opcions.get(Integer.parseInt(p.getRespostaUsuari())));
+                }
+                else{
+                    System.out.println(p.getRespostaUsuari());
+                }
+
             }
 
         }

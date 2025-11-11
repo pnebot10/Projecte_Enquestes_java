@@ -133,24 +133,28 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         ArrayList<String> respostesUsuari = new ArrayList<String>();
 
             String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+
             String[] parts = contingut.split(", ");
             respostesUsuari = new ArrayList<String>();
 
             Set<String> opcions = getOpcions();
+
+
             int i = 1;
             int i2 = 0;
             int opt = Integer.parseInt(parts[0]);
 
             for(String op: opcions){
+
                 if(i == opt){
                 respostesUsuari.add(op);
-                if(i2 + 1 < parts.length)
-                    i2++;
+                if(i2 + 1 < parts.length) i2++;
 
                 opt = Integer.parseInt(parts[i2]);
-            }
+                }
             ++i;
-        }
+            }
+
 
         RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);
         respostes.add(respostaNOM);
@@ -169,6 +173,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
 
             String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+
             String[] parts = contingut.split(", ");
             respostesUsuari = new ArrayList<String>(Arrays.asList(parts));
 
