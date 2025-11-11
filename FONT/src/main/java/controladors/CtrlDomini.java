@@ -10,8 +10,10 @@ import dto.EnquestaDTO;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.io.IOException;
 
 public class CtrlDomini {
     private CtrlUsuari usuariController;
@@ -419,7 +421,7 @@ public class CtrlDomini {
                             String pNoM = parts[i + 1];
                             boolean obligNoM = (parts[i+2]).equals("true");
                             Integer numOpNoM = Integer.parseInt(parts[i+3]);
-                            Set<String> opcionsNoM = new HashSet<>();
+                            Set<String> opcionsNoM = new LinkedHashSet<>();
                             for(int j = 0; j < numOpNoM; j++) {
                                 if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcionsNoM.add(parts[i+4+j]);
@@ -433,7 +435,7 @@ public class CtrlDomini {
                             String pNoU = parts[i + 1];
                             boolean obligNoU = (parts[i+2]).equals("true");
                             Integer numOpNoU = Integer.parseInt(parts[i+3]);
-                            Set<String> opcionsNoU = new HashSet<>();
+                            Set<String> opcionsNoU = new LinkedHashSet<>();
                             for(int j = 0; j < numOpNoU; j++) {
                                 if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcionsNoU.add(parts[i+4+j]);
@@ -655,79 +657,72 @@ public class CtrlDomini {
      *
      * @param infoRespostes Contingut del fitxer del que generem la resposta en format string
      */
-    public void importarRespostes(String infoRespostes) {
+    public void importarRespostes(String infoRespostes) throws FormatRespostaIncorrecte, NumberFormatException{
 
-        //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
+        //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2/_/idPregunta3/_/resposta3...
 
         String[] parts = infoRespostes.split("/_/");
 
-        if (parts.length >= 3) {
-            String nomUsuari = parts[0];
-            int idEnquesta = -1;
-            try {
-                idEnquesta = Integer.parseInt(parts[1]);
-            }
-            catch (NumberFormatException e){
-                    //excepcio id enquesta no valid
-                System.out.println("Format de l'ID d'enquesta no vàlid.");
-                return;
-            }
+        if(parts.length < 2){
+            throw new FormatRespostaIncorrecte("Insuficientes dades per importar respostes.");
 
-        //EXCEPCIO SI NO EXISTEIX L'ENQUESTA O L'USUARI
-        Enquesta enquestaImportar = enquestaController.getEnquesta(idEnquesta);
-        Usuari usuariResponent = usuariController.getUsuari(nomUsuari);
-
-        //COMPROVEM QUE L'USUARI TE ROL RESPONENT SOBRE L'ENQUESTA
-
-            int i = 2;
-            Pregunta preguntaImportar;
-            int idPregunta = -1;
-
-        while (i < parts.length) {
-            try{
-                idPregunta = Integer.parseInt(parts[i]);
-            }
-            catch(NumberFormatException e){
-                //excepcio id pregunta no valid
-                System.out.println("Format de l'ID de pregunta no vàlid.");
-                return;
-            }
-
-            //EXCEPCIÓ SI NO EXISTEIX
-            preguntaImportar = preguntaController.getPregunta(idPregunta, idEnquesta);
-
-
-            String respostaStr = parts[i + 1];
-
-            //Creem la instancia de la nova resposta i l'associem
-            Resposta<?> respostaImportada = preguntaImportar.crearResposta(respostaStr, usuariResponent);
-            usuariResponent.associarRespostes(respostaImportada);
-
-            //Guardem a persistencia la resposta
-            ctrlPersistencia.guardarResposta(nomUsuari, idPregunta, idEnquesta, respostaImportada);
-
-            i += 2;
         }
-    }
-        else{
-            //excepcio format respostes incorrecte
-            //throw new IllegalArgumentException("Format de respostes incorrecte.");
+
+        int idEnquesta = enquestaActual.getId();
+        String nomUsuari = usuariActual.getUsername();
+
+        int idPregunta;
+        ArrayList<Pregunta> preguntesEnquesta = new ArrayList<Pregunta>();
+
+        //COMPROVEM PRIMER SI LA IMPORTACIÓ ES CORRECTA
+        for(int i = 0; i < parts.length; i += 2){
+
+            idPregunta = Integer.parseInt(parts[i]);
+
+            if(!preguntaController.existeixPregunta(idPregunta, idEnquesta)){
+
+                throw new FormatRespostaIncorrecte ("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
+            }
+            Pregunta p = preguntaController.getPregunta(idPregunta, idEnquesta);
+
+            if(p.isRespostaValida(parts[i+1])){
+                preguntesEnquesta.add(p);
+            }
         }
+
+
+        //CREA LES RESPOSTES SI EL FORMAT ES CORRECTE
+
+        for(int i = 0; i < parts.length; i += 2) {
+
+            Pregunta p = preguntesEnquesta.get(i / 2);
+
+            Resposta<?> respostaCreada = p.crearResposta(parts[i + 1], usuariActual);
+        }
+
+        System.out.println("Respostes importades correctament.");
+
     }
 
-    public void exportarRespostes(String path, String nomFitxer) {
-        //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
 
-        String info = usuariActual.getUsername() + "/_/" + enquestaActual.getId() + "/_/";
+    public void exportarRespostes(String path, String nomFitxer) throws IOException {
+        //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
+
+        String info = "";
         ArrayList<Pregunta> preguntes = enquestaActual.getPreguntes();
 
         for(Pregunta p: preguntes){
-            //Excepcio si no ha respost la pregunta
+
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
                 Resposta<?> r = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
                 info += p.getIdPregunta() + "/_/" + r.answerToString() + "/_/";
             }
         }
+            if(info.isEmpty()){
+                throw new IOException("L'usuari no té respostes a l'enquesta seleccionada.");
+            }
+            info = info.substring(0, info.length() - 3); //ELIMINEM L'ULTIM /_/
+
         ctrlPersistencia.exportarRespostes(path, nomFitxer, info);
     }
 

@@ -162,16 +162,26 @@ public class PreguntaOrdenada extends Pregunta {
      * @param u Usuari que ha respost la pregunta.
      * @return La resposta creada i associada a aquesta pregunta.
      */
-    public Resposta<?> crearResposta(Object resp,Usuari u)throws NumberFormatException, FormatRespostaIncorrecte {
+    public Resposta<?> crearResposta(Object resp,Usuari u) {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
-
-        if(respostaint < 0 || respostaint >= opcions.size()) {
-            throw new FormatRespostaIncorrecte("L'opció triada no és vàlida per a aquesta pregunta ordenada.");
-        }
 
         RespostaOrdenada ro = new RespostaOrdenada(respostaint, this, u);
         respostesOrdenades.add(ro);
         return ro;
+    }
+
+    /**
+     * Verifica si una resposta és vàlida segons les regles de la pregunta.
+     * @param resp l'objecte resposta que es vol validar.
+     * @return {@code true} si la resposta és vàlida.
+     * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
+     */
+    public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
+        Integer respostaint = Integer.valueOf(String.valueOf(resp));
+        if(respostaint < 0 || respostaint >= opcions.size()) {
+            throw new FormatRespostaIncorrecte("L'opció triada"+ respostaint +"no és vàlida per a aquesta pregunta: "+getQuestion());
+        }
+        return true;
     }
 
     @Override

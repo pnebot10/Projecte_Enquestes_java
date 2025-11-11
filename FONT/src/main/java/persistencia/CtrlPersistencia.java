@@ -173,17 +173,6 @@ public class CtrlPersistencia {
             e.setNom(desc);
         }
     }
-
-    /**
-     * Comprovar si l'enquesta amb l'id passat per paràmetre
-     * existeix a persistència
-     *
-     * @return booleà que indica si l'enquesta amb l'id passat per paràmetre existeix.
-     */
-    public boolean existeixEnquesta(int id){
-        return enquestes.containsKey(id);
-    }
-
     /**
      * Guarda una nova enquesta al sistema de persistència.
      *
@@ -288,8 +277,8 @@ public class CtrlPersistencia {
         return respostes.get(aux);
     }
 
-    public void exportarRespostes(String path, String nomFitxer, String info){
-        try{
+    public void exportarRespostes(String path, String nomFitxer, String info)throws IOException {
+
             Path carpeta = Paths.get(path); // crea la carpeta si no existeix
 
             Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
@@ -303,11 +292,7 @@ public class CtrlPersistencia {
                     StandardOpenOption.CREATE,
                     StandardOpenOption.TRUNCATE_EXISTING,
                     StandardOpenOption.WRITE);
-        }
-        catch (IOException e) {
-            System.err.println("Error exportant el fitxer: " + e.getMessage());
-            // e.printStackTrace(); // Descomenta si vols veure tots els detalls de l'error
-        }
+
 
         System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
     }
@@ -341,7 +326,7 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @return la instancia de pregunta.
      */
-    public Pregunta getPregunta (int idPregunta, int idEnquesta) //throws PreguntaNoExisteix
+    public Pregunta getPregunta (int idPregunta, int idEnquesta)
     {
         Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
         return preguntes.get(p);

@@ -6,7 +6,7 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class PreguntaNoOrdenadaMultipleTest {
@@ -45,7 +45,7 @@ public class PreguntaNoOrdenadaMultipleTest {
 
     @Test
     public void testConstructorComplet() {
-        Set<String> opcions = new HashSet<>();
+        Set<String> opcions = new LinkedHashSet<>();
         opcions.add("Opció 1");
         opcions.add("Opció 2");
 
@@ -174,13 +174,18 @@ public class PreguntaNoOrdenadaMultipleTest {
 
     @Test
     public void testCrearResposta() {
-        ArrayList<String> respostaData = new ArrayList<>();
-        respostaData.add("A");
-        respostaData.add("B");
+        //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
+        Set<String> opcions = new LinkedHashSet<>();
+        opcions.add("Blau");
+        opcions.add("Vermell");
+        opcions.add("Verd");
 
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple("Quin és el teu color preferit?", true, opcions);
+        String respostaData = "[1, 2]"; // Resposta que selecciona "Blau" i "Vermell"
         Usuari usuari = mock(Usuari.class);
 
-        Resposta<?> resposta = pregunta.crearResposta(respostaData, usuari);
+        assertTrue(p.isRespostaValida(respostaData));
+        Resposta<?> resposta = p.crearResposta(respostaData, usuari);
         assertNotNull(resposta);
         assertTrue(resposta instanceof RespostaNoOrdenadaMultiple);
         //no cal mirar que es crei be, aixo es comprovat a RespostaNoOrdenadaMultipleTest

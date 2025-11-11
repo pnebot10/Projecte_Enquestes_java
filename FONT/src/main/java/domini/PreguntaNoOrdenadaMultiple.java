@@ -95,7 +95,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         }
 
         Integer max = Integer.MIN_VALUE;
-        ArrayList<String> cjtRespostesComunes = new ArrayList<>();
+        ArrayList<String> cjtRespostesComunes = new ArrayList<String>();
 
         for (Integer value : res.values()) if (value > max) max = value;
 
@@ -118,31 +118,59 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      * @return La resposta creada i associada a aquesta pregunta.
      * @throws IllegalArgumentException Si el tipus de l'objecte {@code resp} no és vàlid.
      */
-    public Resposta<?> crearResposta(Object resp, Usuari u)throws FormatRespostaIncorrecte {
-        ArrayList<String> respostesUsuari = new ArrayList<>();
-
-
-        if (resp instanceof String) {
+    public Resposta<?> crearResposta(Object resp, Usuari u) {
+        //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
+        ArrayList<String> respostesUsuari = new ArrayList<String>();
 
             String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
             String[] parts = contingut.split(", ");
-            respostesUsuari = new ArrayList<>(Arrays.asList(parts));
+            respostesUsuari = new ArrayList<String>();
 
-        } else if (resp instanceof ArrayList<?>) {
-            @SuppressWarnings("unchecked")
-            ArrayList<String> temp = (ArrayList<String>) resp;
-            respostesUsuari = temp;
-        }
+            Set<String> opcions = getOpcions();
+            int i = 1;
+            int i2 = 0;
+            int opt = Integer.parseInt(parts[0]);
 
-        for(String s : respostesUsuari) {
-            if (!getOpcions().contains(s)) {
-                throw new FormatRespostaIncorrecte("La resposta " + s + " no es una opcio valida per a la pregunta: " + getQuestion());
+            for(String op: opcions){
+                if(i == opt){
+                respostesUsuari.add(op);
+                if(i2 + 1 < parts.length)
+                    i2++;
+
+                opt = Integer.parseInt(parts[i2]);
             }
+            ++i;
         }
 
         RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);
         respostes.add(respostaNOM);
         return respostaNOM;
+    }
+
+
+    /**
+     * Verifica si una resposta és vàlida segons les regles de la pregunta.
+     * @param resp l'objecte resposta que es vol validar.
+     * @return {@code true} si la resposta és vàlida.
+     * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
+     */
+    public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
+        ArrayList<String> respostesUsuari = new ArrayList<String>();
+
+
+            String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+            String[] parts = contingut.split(", ");
+            respostesUsuari = new ArrayList<String>(Arrays.asList(parts));
+
+
+        int opt = 0;
+        for(String s : respostesUsuari) {
+            opt = Integer.parseInt(s);
+            if (opt < 0 || opt > getOpcions().size()) {
+                throw new FormatRespostaIncorrecte("L'opció " + opt + " no es una opcio valida per a la pregunta: " + getQuestion());
+            }
+        }
+        return true;
     }
 
     @Override

@@ -151,13 +151,24 @@ public class PreguntaNumeric extends Pregunta {
      * @param u Usuari que ha respost la pregunta.
      * @return La resposta creada i associada a aquesta pregunta.
      */
-    public Resposta<?> crearResposta(Object resp,Usuari u)throws NumberFormatException {
+    public Resposta<?> crearResposta(Object resp,Usuari u) {
         Double respostadouble = Double.valueOf(String.valueOf(resp));
         setvMax(respostadouble);
         setvMin(respostadouble);
         RespostaNumeric resposta = new RespostaNumeric(respostadouble, this, u);
         respostesNumeric.add(resposta);
         return resposta;
+    }
+
+    /**
+     * Verifica si una resposta és vàlida segons les regles de la pregunta.
+     * @param resp l'objecte resposta que es vol validar.
+     * @return {@code true} si la resposta és vàlida.
+     * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
+     */
+    public boolean isRespostaValida(Object resp)throws NumberFormatException {
+        Double respostadouble = Double.valueOf(String.valueOf(resp));
+        return true;
     }
 
     @Override

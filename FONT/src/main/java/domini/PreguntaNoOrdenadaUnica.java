@@ -121,17 +121,32 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
      * @param u Usuari que ha respost la pregunta.
      * @return La resposta creada i associada a aquesta pregunta.
      */
-    public Resposta<?> crearResposta(Object resp,Usuari u)throws FormatRespostaIncorrecte {
-        String respostaText = String.valueOf(resp);
+    public Resposta<?> crearResposta(Object resp,Usuari u) {
+        //Format per respondre una pregunta no ordenada unica: "1"(El numero de la opcio escollida)
 
-        Set<String> opcions = getOpcions();
-        if (!opcions.contains(respostaText)) {
-            throw new FormatRespostaIncorrecte("La resposta :"+respostaText+" no es valida per a la pregunta :"+getQuestion());
-        }
+        ArrayList<String> opcions = new ArrayList<>(getOpcions());
+        String respostaText = opcions.get(Integer.parseInt(String.valueOf(resp)) - 1);
+
 
         RespostaNoOrdenadaUnica resNOU = new RespostaNoOrdenadaUnica(respostaText, this, u);
         respostesUnica.add(resNOU);
         return resNOU;
+    }
+
+    /**
+     * Verifica si una resposta és vàlida segons les regles de la pregunta.
+     * @param resp l'objecte resposta que es vol validar.
+     * @return {@code true} si la resposta és vàlida.
+     * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
+     */
+    public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
+        Set<String> opcions = getOpcions();
+
+        int respostaInt = Integer.parseInt(String.valueOf(resp));
+        if(respostaInt < 1 || respostaInt > opcions.size()) {
+            throw new FormatRespostaIncorrecte("La opcio resposta :"+respostaInt+" no es valida per a la pregunta : "+getQuestion());
+        }
+        return true;
     }
 
     @Override

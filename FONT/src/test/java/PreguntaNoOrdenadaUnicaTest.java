@@ -6,7 +6,7 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashLinkSet;
 import java.util.Set;
 
 public class PreguntaNoOrdenadaUnicaTest {
@@ -44,7 +44,7 @@ public class PreguntaNoOrdenadaUnicaTest {
 
     @Test
     public void testConstructorComplet() {
-        Set<String> opcions = new HashSet<>();
+        Set<String> opcions = new HashLinkSet<>();
         opcions.add("Opció 1");
         opcions.add("Opció 2");
 
@@ -110,12 +110,18 @@ public class PreguntaNoOrdenadaUnicaTest {
 
     @Test
     public void testCrearResposta() {
-        Usuari usuari = mock(Usuari.class);
-        Object respostaObj = "Resposta Test";
+        Set<String> opcions = new HashLinkSet<>();
+        opcions.add("Blau");
+        opcions.add("Vermell");
 
-        Resposta<?> resposta = pregunta.crearResposta(respostaObj, usuari);
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica("Color preferit", true, opcions);
+        Usuari usuari = mock(Usuari.class);
+
+        Object respostaObj = "1";
+
+        Resposta<?> resposta = p.crearResposta(respostaObj, usuari);
         assertNotNull(resposta);
         assertTrue(resposta instanceof RespostaNoOrdenadaUnica);
-        assertEquals("Resposta Test", ((RespostaNoOrdenadaUnica) resposta).getAnswer());
+        assertEquals("Blau", ((RespostaNoOrdenadaUnica) resposta).getAnswer());
     }
 }

@@ -276,9 +276,18 @@ public class DriverDomini {
                         break;
                     case 9:
                         //importar resposta
+                        System.out.println("Selecciona el numero de l'enquesta que vols importar les respostes:");
+                        EnquestaDTO enquestaImportar = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
-                        System.out.println("Format fitxer d'importacio de respostes: *.txt");
-                        System.out.println("Format contingut del fitxer importat: //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...");
+
+                        // Assignem l'enquesta com a actual
+                        ctrlDomini.seleccionarEnquesta(enquestaImportar.getId());
+                        System.out.println("---------------------------");
+                        System.out.println("Has seleccionat: " + enquestaImportar.getNom());
+                        System.out.println("---------------------------");
+
+                        System.out.println("Formats fitxer d'importacio de respostes: *.txt");
+                        System.out.println("Format contingut del fitxer importat en .txt: //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...");
 
                         StringBuilder respostesImportades =  new StringBuilder();
 
@@ -294,11 +303,19 @@ public class DriverDomini {
                             }
                         } catch (IOException ex) {
                             System.out.println("Error en llegir el fitxer: " + ex.getMessage());
+                            break;
                         }
+
                         String infoRespostes = respostesImportades.toString();
 
+                        try{
 
-                        ctrlDomini.importarRespostes(infoRespostes);
+                            ctrlDomini.importarRespostes(infoRespostes);
+                        }
+                        catch (Exception e){
+                            System.out.println(e.getMessage());
+                            System.out.println("No s'han importat les respostes.");
+                        }
 
                         break;
                     case 10:
@@ -316,7 +333,13 @@ public class DriverDomini {
                         System.out.print("Introdueix el nom del fitxer on vols exportar les respostes (sense extensió): ");
                         String nomFitxer = d.s.nextLine();
 
-                        ctrlDomini.exportarRespostes(pathExportar, nomFitxer);
+                        try{
+                            ctrlDomini.exportarRespostes(pathExportar, nomFitxer);
+                        }
+                        catch (Exception e){
+                            System.out.println(e.getMessage());
+                            System.out.println("No s'han exportat les respostes.");
+                        }
                         break;
                     case 11:
                         //modificar resposta
@@ -393,13 +416,24 @@ public class DriverDomini {
                                 System.out.println("\n-----------------------------------");
                                 System.out.println("Pregunta: " + p1.getQuestion());
                                 if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
-                                    System.out.println("Opcions: " + String.join(", ", p1.getOpcions()));
+                                    System.out.println("Opcions:");
+                                    List<String> opcions = p1.getOpcions();
+                                    for(int i = 0; i < opcions.size(); ++i){
+                                        System.out.println("\t"+(i+1)+". "+opcions.get(i));
+                                    }
+                                }
+                                if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
+                                    System.out.println("Format per respondre: [1, 2], posant els numeros de les opcions escollides separades per comes i dins de claudators.");
+                                }
+                                else if(p1.getTipus().equals("NOORDENADAUNICA")){
+                                    System.out.println("Format per respondre: 1, posant el numero de l'opcio escollida.");
                                 }
                                 System.out.print("Resposta: ");
 
                                 // Esperem la resposta de l'usuari
                                 String respostaUsuari1 = d.s.nextLine();
 
+                                System.out.println("\n-----------------------------------");
                                 // Creem un DTO per enviar la resposta
                                 RespostaDTO respostaDTO1 = new RespostaDTO(
                                         p1.getIdPregunta(),

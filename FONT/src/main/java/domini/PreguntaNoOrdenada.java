@@ -99,6 +99,19 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      * @param usuariActual l'usuari que ha respost la pregunta.
      * @return l'objecte Resposta creat i associat a la pregunta.
      */
-    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual)throws FormatRespostaIncorrecte;
+    public abstract Resposta<?> crearResposta (Object resp, Usuari usuariActual);
+
+    /**
+     * Verifica si una resposta és vàlida segons les regles de la pregunta.
+     *
+     * Les subclasses han d'implementar aquest mètode per definir els criteris
+     * específics de validació segons el tipus de pregunta.
+     *
+     * @param resp l'objecte resposta que es vol validar.
+     * @return {@code true} si la resposta és vàlida, {@code false} en cas contrari.
+     * @throws NumberFormatException si la resposta no té el format numèric correcte (si s'aplica).
+     * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
+     */
+    public abstract boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException;
 
 }

@@ -6,7 +6,7 @@ import static org.junit.Assert.*;
 import domini.*;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -33,7 +33,7 @@ public class TestFuncionalitatAnalisi {
         // 3. Creem Preguntes REALS
         // (Assumeixo que les teves classes tenen constructors i mètodes)
         PreguntaNumeric pEdat = new PreguntaNumeric("Edat", false);
-        Set<String> opsDia = new HashSet<String>();
+        Set<String> opsDia = new LinkedHashSet<String>();
         opsDia.add("Dilluns");
         opsDia.add("Dimarts");
         opsDia.add("Dimecres");
@@ -42,7 +42,7 @@ public class TestFuncionalitatAnalisi {
         opsDia.add("Dissabte");
         opsDia.add("Diumenge");
         PreguntaNoOrdenadaUnica pDia = new PreguntaNoOrdenadaUnica("Quin dia es?", false, opsDia);
-        Set<String> opsColor = new HashSet<>();
+        Set<String> opsColor = new LinkedHashSet<>();
         opsColor.add("Vermell");
         opsColor.add("Blau");
         opsColor.add("Verd");
@@ -73,35 +73,24 @@ public class TestFuncionalitatAnalisi {
         pEdat.crearResposta(15, u5);
         pEdat.crearResposta(70, u6);
         //Pregunta 2: Dia
-        pDia.crearResposta("Dilluns", u1);
-        pDia.crearResposta("Dimarts", u2);
-        pDia.crearResposta("Dilluns", u3);
-        pDia.crearResposta("Dimecres", u4);
-        pDia.crearResposta("Dilluns", u5);
-        pDia.crearResposta("Dissabte", u6);
+        pDia.crearResposta("1", u1); //Dilluns -> 1
+        pDia.crearResposta("2", u2); //Dimarts -> 2
+        pDia.crearResposta("1", u3); //Dilluns -> 1
+        pDia.crearResposta("3", u4); //Dimecres -> 3
+        pDia.crearResposta("1", u5); //Dilluns -> 1
+        pDia.crearResposta("6", u6); //Dissabte -> 6
         //Pregunta 3: Colors
-        ArrayList<String> resColorsU1 = new ArrayList<>();
-        resColorsU1.add("Vermell");
-        resColorsU1.add("Blau");
+        String resColorsU1 = "[1, 2]"; //Vermell, Blau
         pColors.crearResposta(resColorsU1, u1);
-        ArrayList<String> resColorsU2 = new ArrayList<>();
-        resColorsU2.add("Negre");
-        resColorsU2.add("Blanc");
+        String resColorsU2 = "[5, 6]"; //Negre, Blanc
         pColors.crearResposta(resColorsU2, u2);
-        ArrayList<String> resColorsU3 = new ArrayList<>();
-        resColorsU3.add("Vermell");
-        resColorsU3.add("Groc");
+        String resColorsU3 = "[1, 4]"; //Vermell, Groc
         pColors.crearResposta(resColorsU3, u3);
-        ArrayList<String> resColorsU4 = new ArrayList<>();
-        resColorsU4.add("Blanc");
-        resColorsU4.add("Negre");
+        String resColorsU4 = "[5, 6]"; //Negre, Blanc
         pColors.crearResposta(resColorsU4, u4);
-        ArrayList<String> resColorsU5 = new ArrayList<>();
-        resColorsU5.add("Blau");
-        resColorsU5.add("Vermell");
+        String resColorsU5 = "[1, 2]"; //Vermell, Blau
         pColors.crearResposta(resColorsU5, u5);
-        ArrayList<String> resColorsU6 = new ArrayList<>();
-        resColorsU6.add("Groc");
+        String resColorsU6 = "[4]"; //Groc
         pColors.crearResposta(resColorsU6, u6);
         //Pregunta 4: Nom
         pNom.crearResposta("Alice", u1);

@@ -39,6 +39,18 @@ public class CtrlPregunta {
         return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
 
+
+    /**
+     * Comprova si una pregunta existeix en la capa de persistència.
+     *
+     * @param idPregunta l’identificador únic de la pregunta.
+     * @param idEnquesta l’identificador de l’enquesta a la qual pertany la pregunta.
+     * @return true si la pregunta existeix, false altrament.
+     */
+    public boolean existeixPregunta(int idPregunta, int idEnquesta) {
+        return ctrlPersistencia.existeixPregunta(idPregunta, idEnquesta);
+    }
+
     /**
      * Elimina una pregunta d’una enquesta i de la persistència.
      *
