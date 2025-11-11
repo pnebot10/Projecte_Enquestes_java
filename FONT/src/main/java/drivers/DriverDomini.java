@@ -672,6 +672,7 @@ public class DriverDomini {
 
         for(EnquestaDTO enDTO : e) {
             if(enDTO.getId() == idEnq){
+                ctrlDomini.seleccionarEnquesta(idEnq);
                 return enDTO;
             }
         }
@@ -824,6 +825,7 @@ public class DriverDomini {
                     //Esborrar pregunta
                     System.out.println("Selecciona el nombre de la pregunta que vulguis esborrar:");
                     List<PreguntaDTO> p = e.getPreguntes();
+                    System.out.println("L'enquesta té" + p.size() + "preguntes");
                     for(PreguntaDTO pp : p){
                         System.out.println(pp.getIdPregunta() + "." + pp.getQuestion());
                     }

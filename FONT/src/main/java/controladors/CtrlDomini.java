@@ -7,6 +7,7 @@ import dto.RespostaDTO;
 import persistencia.CtrlPersistencia;
 import dto.EnquestaDTO;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -340,11 +341,14 @@ public class CtrlDomini {
         ArrayList<EnquestaDTO> result = new ArrayList<>();
         for (Rol r : rols){
             if(r.gettRol() == tipusRol.CREADOR || r.gettRol() == trol){
+                ArrayList<Pregunta> paux = r.getEnquesta().getPreguntes();
+                ArrayList<PreguntaDTO> pdto = PreguntaDTOConverter(paux);
                 EnquestaDTO e = new EnquestaDTO(
                         r.getEnquesta().getId(),
                         r.getEnquesta().getNom(),
                         r.getEnquesta().getDesc(),
-                        r.getEnquesta().getCreador()
+                        r.getEnquesta().getCreador(),
+                        pdto
                 );
                 result.add(e);
             }
@@ -547,7 +551,29 @@ public class CtrlDomini {
         throw new IllegalArgumentException("No s'ha trobat cap pregunta amb ID " + idPregunta);
     }
 
+    public ArrayList<PreguntaDTO> PreguntaDTOConverter (ArrayList<Pregunta> preguntas){
+        ArrayList<PreguntaDTO> preguntaDTO = new ArrayList<>();
+        for (Pregunta p : preguntas) {
+            String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
+            List<String> opcions = null;
+            if (p instanceof PreguntaNoOrdenada) {
+                opcions = ((PreguntaNoOrdenada) p).getOpcions().stream().toList();
+            } else if (p instanceof PreguntaOrdenada) {
+                opcions = ((PreguntaOrdenada) p).getOpcions();
+            }
 
+            PreguntaDTO pdto = new PreguntaDTO (
+                    p.getIdPregunta(),
+                    p.getQuestion(),
+                    p.getObligatori(),
+                    tipus,
+                    opcions
+
+            );
+            preguntaDTO.add(pdto);
+        }
+        return preguntaDTO;
+    }
 
 
     //RESPOSTA
@@ -812,16 +838,16 @@ public class CtrlDomini {
      * @return Llistat de les preguntes de l'enquestaActual en format DTO
      */
 
-    public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
+    public List<PreguntaDTO> getPreguntesDeEnquestaActual() throws EnquestaNoExisteix{
         if (enquestaActual == null) {
             throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
         }
 
         List<PreguntaDTO> preguntesDTO = new ArrayList<>();
-
+        System.out.println("L'enquesta actual és " + enquestaActual.getNom());
         for (Pregunta p : enquestaActual.getPreguntes()) {
             String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
-
+            if (enquestaActual.getPreguntes().isEmpty()) throw new EnquestaNoExisteix("");
             List<String> opcions = null;
 
             //Si és una pregunta amb opcions (NoOrdenada o Ordenada)
