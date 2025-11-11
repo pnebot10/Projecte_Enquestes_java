@@ -120,7 +120,7 @@ public class CtrlDomini {
         //comprovar si ja existeix el rol
         ArrayList<Rol> rolsenq = enquestaact.getRols();
         for (Rol re : rolsenq) {
-            if (re.getUsuari().getUsername().equals(usrol) && re.gettRol().equals(rolSeleccionat)) {
+            if (re.getUsuari().getUsername().equals(usrol) && (re.gettRol().equals(rolSeleccionat) || re.gettRol().equals(tipusRol.CREADOR))) {
                 throw new RolJaAssociat("");
             }
         }
