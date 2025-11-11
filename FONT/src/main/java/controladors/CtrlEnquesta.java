@@ -67,6 +67,11 @@ public class CtrlEnquesta {
         return novaenq;
     }
 
+    /**
+     *Ens dona l'enquesta amb el id que li passem
+     * @param idEnquesta id que identifica l'enquesta que volem obtenir
+     * @return Retorna l'enquesta amb idEnquesta
+     */
     public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
     {
 
@@ -83,6 +88,13 @@ public class CtrlEnquesta {
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
 
+    /**
+     *Guarda a persistència el títol de l'enquesta amb id que li passem
+     *
+     *
+     * @param titol El títol que volem que tingui l'enquesta
+     * @param id Id de l'enquesta on volem guardar el títol
+     */
     public void setNom(int id, String titol){
         ctrlPersistencia.setNom(id,titol);
     }
@@ -109,18 +121,36 @@ public class CtrlEnquesta {
         this.clusteringStrategy = new StrategyKmeans(new DistanciaManhattan());
     }
 
+    /**
+     *Du a terme l'anàlisi per l'enquestaActual
+     *
+     *
+     * @param enquestaActual Enquesta a la qual fem l'anàlisi
+     */
     public void analitzaEnquesta(Enquesta enquestaActual) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         analisi.executaAnalisiEnquestaOptim();
         enquestaActual.setAnalisiEnquesta(analisi);
     }
 
+    /**
+     *Du a terme l'anàlisi per l'enquestaActual i determinem el número de clusters que volem
+     *
+     *
+     * @param enquestaActual Enquesta a la qual fem l'anàlisi
+     * @param k Número de clusters que volem a l'anàlisi
+     */
     public void analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         analisi.executaAnalisiEnquestaAmbKClusters(k);
         enquestaActual.setAnalisiEnquesta(analisi);
     }
 
+    /**
+     * Es comprova la qualitat del clustering aplicat a enquestaActual
+     * @return double que defineix la qualitat de l'anàlisi
+     *
+     */
     public double qualitatCluster(Enquesta enquestaActual) {
         AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
         if (analisi != null) {

@@ -13,6 +13,11 @@ public class CtrlResposta {
 
     private CtrlResposta() {};
 
+    /**
+     * Retorna la instància única de  CtrlResposta i si no hi ha la crea.
+     *
+     * @return la instància singleton del controlador de respostes.
+     */
     public static CtrlResposta getInstance() {
         if (singletonObject == null) {
             singletonObject = new CtrlResposta();
@@ -20,17 +25,39 @@ public class CtrlResposta {
         return singletonObject;
     }
 
+
+    /**
+     * Elimina una resposta de la capa de persistència.
+     *
+     * @param username el nom d’usuari propietari de la resposta.
+     * @param idPregunta l’identificador de la pregunta associada.
+     * @param idEnquesta l’identificador de l’enquesta a la qual pertany la resposta.
+     */
     public void esborrarResposta(String username, int idPregunta, int idEnquesta) {
         ctrlPersistencia.eliminarResposta(username, idPregunta, idEnquesta);
 
     }
 
 
-
+    /**
+     * Comprova si existeix una resposta associada a un usuari, una pregunta i una enquesta.
+     *
+     * @param username el nom d’usuari que es vol comprovar.
+     * @param idPregunta l’identificador de la pregunta.
+     * @param idEnquesta l’identificador de l’enquesta.
+     * @return true si la resposta existeix, false altrament.
+     */
     public boolean existeixResposta(String username, int idPregunta, int idEnquesta) {
         return ctrlPersistencia.existeixResposta(username, idPregunta, idEnquesta);
     }
-
+    /**
+     * Recupera una resposta específica des de la capa de persistència.
+     *
+     * @param username el nom d’usuari propietari de la resposta.
+     * @param idPregunta l’identificador de la pregunta associada.
+     * @param idEnquesta l’identificador de l’enquesta a la qual pertany la resposta.
+     * @return un objecte {@link Resposta} corresponent als identificadors indicats.
+     */
     public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) {
         return ctrlPersistencia.getResposta(username, idPregunta, idEnquesta);
     }

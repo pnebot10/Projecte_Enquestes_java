@@ -13,7 +13,11 @@ public class CtrlPregunta {
     CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance(); //PREGUNTAR
 
     private CtrlPregunta() {};
-
+    /**
+     * Retorna la instància única de CtrlPregunta i si no existeix la crea.
+     *
+     * @return la instància singleton del controlador de preguntes.
+     */
     public static CtrlPregunta getInstance() {
         if (singletonObject == null) {
             singletonObject = new CtrlPregunta();
@@ -21,7 +25,13 @@ public class CtrlPregunta {
         return singletonObject;
     }
 
-
+    /**
+     * Recupera una pregunta des de la capa de persistència.
+     *
+     * @param idPregunta l’identificador únic de la pregunta.
+     * @param idEnquesta l’identificador de l’enquesta a la qual pertany la pregunta.
+     * @return l’objecte {@link Pregunta} associat als identificadors.
+     */
 
     public Pregunta getPregunta(int idPregunta, int idEnquesta) //throws PreguntaNoExisteix
     {
@@ -29,6 +39,17 @@ public class CtrlPregunta {
         return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
 
+    /**
+     * Elimina una pregunta d’una enquesta i de la persistència.
+     *
+     * <p>Aquest mètode garanteix que es desassociïn correctament totes les relacions
+     * entre la pregunta, l’enquesta i les respostes associades.</p>
+     *
+     * @param p la pregunta que es vol eliminar.
+     * @param e l’enquesta a la qual pertany la pregunta.
+     * @throws IllegalArgumentException si la pregunta és {@code null}.
+     * @throws PreguntaNoExisteix si la pregunta no existeix a persistència.
+     */
     public void esborrarPregunta(Pregunta p, Enquesta e) throws IllegalArgumentException,PreguntaNoExisteix{
         ctrlPersistencia.esborrarPregunta(p.getIdPregunta(), e.getId());
         //borra associacions amb enquesta
