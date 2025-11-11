@@ -240,6 +240,9 @@ public class DriverDomini {
                         }catch(PreguntaNoExisteix e){
                             System.out.println(e.getMessage());
                         }
+                        catch (NoTePreguntes e3) {
+                            System.out.println(e3.getMessage());
+                        }
 
                         break;
                     case 8:
@@ -529,17 +532,12 @@ public class DriverDomini {
                         int eleccioRol = 0;
                         EnquestaDTO modrol = new EnquestaDTO();
                         try {
-                            System.out.println("Escull a quina enquesta vols modificar permisos:");
                             modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                             System.out.println("Selecciona una opcio: ");
                             System.out.println("1. Donar un rol a un usuari");
                             System.out.println("2. Treure un rol a un usuari");
                             eleccioRol = Integer.parseInt(d.s.nextLine().trim());
-                        }catch (NoTeCapEnquesta en) {
-                            System.out.println(en.getMessage());
-                        }catch (IllegalArgumentException en) {
-                            System.out.println(en.getMessage());
-                        }
+
                         switch (eleccioRol) {
                             case 1:
                                 try {
@@ -560,7 +558,7 @@ public class DriverDomini {
                                         default: {
                                             //CUIDADO, no salta excepcio i assigna el rol igualment
                                             System.out.println("Número indicat no vàlid.");
-                                            break;
+                                            throw new IllegalArgumentException("Ha de ser un número del 1 al 2");
                                         }
                                     }
                                     ctrlDomini.assignarRol(usuariObjectiu, rolSeleccionat, modrol);
@@ -586,6 +584,11 @@ public class DriverDomini {
                             default:
                                 System.out.println("Selecció d'analisi no vàlid.");
                                 return;
+                        }
+                        }catch (NoTeCapEnquesta en) {
+                            System.out.println(en.getMessage());
+                        }catch (IllegalArgumentException en) {
+                            System.out.println(en.getMessage());
                         }
                         break;
                     default:
@@ -731,6 +734,9 @@ public class DriverDomini {
             System.out.println("--------------------");
             System.out.println("Introdueix la pregunta:");
             String pregunta = s.nextLine();
+            if (pregunta.isBlank()) {
+                throw new IllegalArgumentException("Pregunta invalida");
+            }
             boolean noCorrecte = false;
             boolean op = true;
             while(!noCorrecte) {
@@ -844,7 +850,7 @@ public class DriverDomini {
      * @throws IllegalArgumentException Si s’introdueixen opcions incorrectes o dades invàlides.
      * @throws PreguntaNoExisteix Si s’intenta eliminar una pregunta que no existeix.
      */
-    public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,PreguntaNoExisteix{
+    public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,PreguntaNoExisteix, NoTePreguntes{
         int op;
         while((op = opcio_modificar()) != 0){
             switch(op){
@@ -852,6 +858,7 @@ public class DriverDomini {
                     //Esborrar pregunta
                     System.out.println("Selecciona el nombre de la pregunta que vulguis esborrar:");
                     List<PreguntaDTO> p = e.getPreguntes();
+                    if (p.size() == 0) throw new NoTePreguntes("");
                     System.out.println("L'enquesta té " + p.size() + " preguntes");
                     for(PreguntaDTO pp : p){
                         System.out.println(pp.getIdPregunta() + "." + pp.getQuestion());

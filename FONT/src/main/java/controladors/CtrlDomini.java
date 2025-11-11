@@ -653,17 +653,18 @@ public class CtrlDomini {
         //FORMAT: nomUsuari/_/idEnquesta/_/idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
 
         String[] parts = infoRespostes.split("/_/");
+
         if (parts.length >= 3) {
             String nomUsuari = parts[0];
             int idEnquesta = -1;
             try {
                 idEnquesta = Integer.parseInt(parts[1]);
             }
-        catch(NumberFormatException e){
-            //excepcio id enquesta no valid
-            System.out.println("Format de l'ID d'enquesta no vàlid.");
-            return;
-        }
+            catch (NumberFormatException e){
+                    //excepcio id enquesta no valid
+                System.out.println("Format de l'ID d'enquesta no vàlid.");
+                return;
+            }
 
         //EXCEPCIO SI NO EXISTEIX L'ENQUESTA O L'USUARI
         Enquesta enquestaImportar = enquestaController.getEnquesta(idEnquesta);
