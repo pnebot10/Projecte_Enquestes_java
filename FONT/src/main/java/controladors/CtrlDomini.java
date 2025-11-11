@@ -61,6 +61,9 @@ public class CtrlDomini {
      *
      * @param nomusuari El nom d'usuari que l'usuari introdueix per crear-lo.
      * @param password La contrasenya associada al nom d'usuari.
+     * @throws UsuariJaExisteix Si l'usuari que es vol crear ja existeix
+     * @throws IllegalArgumentException Si el paràmetre passat és buit o invàlid
+     *
      */
     public void crearUsuari(String nomusuari, String password) throws UsuariJaExisteix,IllegalArgumentException {
         usuariController.crearUsuari(nomusuari, password);
@@ -77,6 +80,9 @@ public class CtrlDomini {
      *
      * @param nomusuari El nom d'usuari que l'usuari introdueix per iniciar la sessió.
      * @param password La contrasenya associada al nom d'usuari per validar la sessió.
+     * @throws IllegalArgumentException Si el paràmetre passat és buit o invàlid
+     * @throws ContrasenyaIncorrecte La contrasenya introduida no és correcte
+     * @throws UsuariNoExisteix L'usuari nomusuari no existeix
      */
     public void iniciarSessio(String nomusuari, String password) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
         // Deleguem la lògica d'autenticació al CtrlUsuari (que usa CtrlPersistencia)
@@ -92,8 +98,12 @@ public class CtrlDomini {
      * @param usrol El nom d'usuari al que se li assigna el rol
      * @param rolSeleccionat El rol que tindrà usrol dins l'enquesta
      * @param enq Enquesta en la que se li assigna el rol a l'usuari usrol
+     * @throws IllegalArgumentException Si el paràmetre passat és buit o invàlid
+     * @throws UsuariNoExisteix L'usuari usrol no existeix
+     * @throws RolJaAssociat Usrol ja té el rolSeleccionat a l'enquesta
+     *
      */
-    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq)throws IllegalArgumentException, UsuariNoExisteix {
+    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq)throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat {
         //agafar l'enquesta
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
@@ -104,13 +114,13 @@ public class CtrlDomini {
             }
         }
         if (enquestaact == null) {
-            throw new IllegalArgumentException("enq no existent");
+            throw new EnquestaNoExisteix("");
         }
         //comprovar si ja existeix el rol
         ArrayList<Rol> rolsenq = enquestaact.getRols();
         for (Rol re : rolsenq) {
             if (re.getUsuari().getUsername().equals(usrol) && re.gettRol().equals(rolSeleccionat)) {
-                throw new IllegalArgumentException("rol ja assignat");
+                throw new RolJaAssociat("");
             }
         }
 
@@ -128,8 +138,10 @@ public class CtrlDomini {
      *
      * @param usrol El nom d'usuari al que se li desassigna el rol
      * @param enq Enquesta en la que se li desassigna el rol a l'usuari usrol
+     * @throws EnquestaNoExisteix L'enquesta enq no existeix
+     * @throws UsuariNoTePermis El permis que vols desassociar no existeix
      */
-    public void desassignarRol (String usrol, EnquestaDTO enq){
+    public void desassignarRol (String usrol, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis {
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
         for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
@@ -139,7 +151,7 @@ public class CtrlDomini {
             }
         }
         if (enquestaact == null) {
-            throw new IllegalArgumentException("enq no existent");
+            throw new EnquestaNoExisteix("");
         }
         ArrayList<Rol> rolasignat = enquestaact.getRols();
         Usuari u = null;
@@ -152,7 +164,7 @@ public class CtrlDomini {
             }
         }
         if (u == null) {
-            throw new IllegalArgumentException("u no te rol de responent");
+            throw new UsuariNoTePermis("");
         }
         ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), u, enquestaact);
 
@@ -184,15 +196,16 @@ public class CtrlDomini {
     /**
      * Es retorna les plantilles que té accés l'usuari
      * @return Llista de plantilles en format EnquestaDataTransferObject (pel driver)
-     *
+     * @throws NoTeCapPlantilla L'usuari no té cap plantilla
      *
      */
-    public ArrayList<EnquestaDTO> getPlantillesUsuari() {
+    public ArrayList<EnquestaDTO> getPlantillesUsuari() throws NoTeCapPlantilla {
         ArrayList<EnquestaDTO> plant = new ArrayList<>();
         ArrayList<Plantilla> plantilles = usuariActual.getplantillesusades();
         for (Plantilla p : plantilles) {
             plant.add(new EnquestaDTO(p.getIdPlantilla(),null, null, null));
         }
+        if (plant.isEmpty()) throw new NoTeCapPlantilla("");
         return plant;
     }
 
@@ -228,9 +241,11 @@ public class CtrlDomini {
      *
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
     public void crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
         plantillaActual = usuariActual.getPlantilla(seleccio);
+        if (plantillaActual == null) throw new PlantillaNoExistent(seleccio);
         enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
     }
 

@@ -28,7 +28,13 @@ public class DriverDomini {
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
     private Scanner s = new Scanner(System.in);
 
-
+    /**
+     * Punt d’entrada del programa.
+     * <p>Inicia un bucle d’interacció amb l’usuari que permet executar les diverses funcionalitats
+     * del sistema d’enquestes (crear usuari, iniciar sessió, crear enquestes, respondre-les, etc.).</p>
+     *
+     * @param args Arguments de línia de comandes (no s’utilitzen).
+     */
     public static void main(String[] args) {
         DriverDomini d = new DriverDomini();
         boolean sortir = false;
@@ -573,7 +579,11 @@ public class DriverDomini {
             }
         }
     }
-
+    /**
+     * Mostra el menú inicial per gestionar la sessió d’usuari (crear o iniciar sessió).
+     *
+     * @return Un enter que indica l’opció escollida per l’usuari:
+     */
     private int paginaInicial() {
         System.out.println("Tria una opcio:");
         System.out.println("0. Sortir");
@@ -586,7 +596,12 @@ public class DriverDomini {
             return -1;
         }
     }
-
+    /**
+     * Demana a l’usuari les seves credencials per crear o iniciar sessió.
+     *
+     * @return Un Pair amb el nom d’usuari i la contrasenya.
+     * @throws IllegalArgumentException Si algun dels camps introduïts està buit.
+     */
     private Pair<String, String> introduirCredencials() {
         System.out.println("Introdueix el teu nom d'usuari:");
         String usuari = s.nextLine();
@@ -597,7 +612,11 @@ public class DriverDomini {
         }
         return new Pair<>(usuari, contrasenya);
     }
-
+    /**
+     * Mostra el menú principal amb totes les funcionalitats disponibles un cop iniciada la sessió.
+     *
+     * @return Un enter que representa l’opció seleccionada per l’usuari.
+     */
     private int funcionalitatsSistema() {
         System.out.println("Tria una opcio:");
         System.out.println("1. Tancar sessio");
@@ -621,7 +640,14 @@ public class DriverDomini {
             return -1;
         }
     }
-
+    /**
+     * Permet a l’usuari seleccionar una enquesta d’entre les disponibles segons el seu rol.
+     *
+     * @param trol Tipus de rol amb el qual es filtren les enquestes (CREADOR o RESPONENT).
+     * @return L’objecte EnquestaDTO corresponent a l’enquesta seleccionada.
+     * @throws NoTeCapEnquesta Si l’usuari no té cap enquesta amb el rol especificat.
+     * @throws IllegalArgumentException Si s’introdueix un identificador invàlid.
+     */
     public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);
         if(e.isEmpty()) {
@@ -651,7 +677,11 @@ public class DriverDomini {
         }
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
-
+    /**
+     * Permet seleccionar una pregunta d’entre les preguntes de l’enquesta actual.
+     *
+     * @return L’objecte PreguntaDTO corresponent a la pregunta seleccionada.
+     */
     public PreguntaDTO usuariSeleccionaPregunta(){
         List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
         for(int i = 0; i < preguntes.size(); i++) {
@@ -668,7 +698,13 @@ public class DriverDomini {
 
         return preguntes.get(preguntaSelect - 1);
     }
-
+    /**
+     * <p>Permet a l’usuari definir el tipus de pregunta (numèrica, text, ordenada, no ordenada, etc.),
+     * el seu enunciat i si és obligatòria o no. I llavors, crear la pregunta</p>
+     *
+     * @throws IllegalArgumentException Si s’introdueix un tipus de pregunta no vàlid.
+     * @throws PreguntaJaExisteix Si ja existeix una pregunta amb el mateix contingut.
+     */
     public void crearPreguntes() throws IllegalArgumentException, PreguntaJaExisteix{
         int cp;
         while((cp = codiPregunta()) != 0){
@@ -721,7 +757,11 @@ public class DriverDomini {
         }
 
     }
-
+    /**
+     * Mostra el menú de selecció del tipus de pregunta a crear.
+     *
+     * @return Un enter que representa el tipus de pregunta escollit:
+     */
     public int codiPregunta(){
         System.out.println("Quin tipus de pregunta vols afegir a l'enquesta?");
         System.out.println("0. No vull afegir més preguntes");
@@ -737,7 +777,11 @@ public class DriverDomini {
             return -1;
         }
     }
-
+    /**
+     * Permet introduir de manera iterativa les opcions d’una pregunta amb respostes predefinides.
+     *
+     * @return Una llista d’opcions introduïdes per l’usuari.
+     */
     public ArrayList<String> introduirOpcionsPregunta(){
         ArrayList<String> op = new ArrayList<>();
         System.out.println("Afegint opcions:");
@@ -765,7 +809,13 @@ public class DriverDomini {
         }
         return op;
     }
-
+    /**
+     * Permet modificar una enquesta ja existent (esborrar o afegir preguntes, canviar títol o descripció).
+     *
+     * @param e Enquesta que es vol modificar, en format EnquestaDTO.
+     * @throws IllegalArgumentException Si s’introdueixen opcions incorrectes o dades invàlides.
+     * @throws PreguntaNoExisteix Si s’intenta eliminar una pregunta que no existeix.
+     */
     public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,PreguntaNoExisteix{
         int op;
         while((op = opcio_modificar()) != 0){
@@ -808,6 +858,11 @@ public class DriverDomini {
         }
     }
 
+    /**
+     * Mostra el menú de modificació d’una enquesta.
+     *
+     * @return Un enter que indica l’opció escollida per l’usuari:
+     */
     public int opcio_modificar(){
         System.out.println("Quina modificació vols fer a l'enquesta?");
         System.out.println("0. No vull modificar res mes");
