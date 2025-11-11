@@ -70,9 +70,22 @@ public class CtrlDomini {
         usuariController.crearUsuari(nomusuari, password);
     }
 
-    //no es fa servir!!
+    /**
+     * Retorna l'usuari que està utilitzant el sistema i té la sessió iniciada.
+     *
+     * @return l'usuari actual que te la sessió iniciada
+     */
     public Usuari getUsuariActual() {
         return usuariActual;
+    }
+
+    /**
+     * Retorna l'enquesta que s'està utilitzant el sistema.
+     *
+     * @return l'enquesta actual.
+     */
+    public Enquesta getEnquestaActual() {
+        return enquestaActual;
     }
 
     /**
@@ -258,7 +271,7 @@ public class CtrlDomini {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      */
-    public void crearEnquestaBuida(String titol, String desc) {
+    public void crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
         enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
         //ha de retornar l'enquesta per posar-la com a enquesta actual?
     }

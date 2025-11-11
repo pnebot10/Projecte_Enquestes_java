@@ -1,5 +1,6 @@
 package controladors;
 
+import Excepcions.PlantillaNoExistent;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
@@ -53,10 +54,11 @@ public class CtrlEnquesta {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
+     * @throws  IllegalArgumentException el titol de l'enquesta no pot ser null.
      */
-    public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) {
+    public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException {
+        if(titol == null) throw new IllegalArgumentException("El titol de l'enquesta no pot ser null");
         Enquesta novaenq = new Enquesta(desc, titol);
-
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
         Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );
         //afegim el rol a la enquesta creada

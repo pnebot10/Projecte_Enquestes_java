@@ -583,7 +583,7 @@ public class DriverDomini {
                                 break;
                             default:
                                 System.out.println("Selecció d'analisi no vàlid.");
-                                return;
+                                break;
                         }
                         }catch (NoTeCapEnquesta en) {
                             System.out.println(en.getMessage());
