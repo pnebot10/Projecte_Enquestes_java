@@ -111,6 +111,9 @@ public class DriverDomini {
                             String titol = d.s.nextLine();
                             System.out.println("Introdueix la descripció de l'enquesta:");
                             String desc = d.s.nextLine();
+                            if (titol.isBlank()) {
+                                throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
+                            }
                             ctrlDomini.crearEnquestaBuida(titol, desc);
                             d.crearPreguntes();
                         }catch(IllegalArgumentException e){
@@ -156,6 +159,9 @@ public class DriverDomini {
                             String titolenq = d.s.nextLine();
                             System.out.println("Introdueix la descripció de l'enquesta:");
                             String descenq = d.s.nextLine();
+                            if (titolenq.isBlank()) {
+                                throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
+                            }
                             ctrlDomini.crearEnquestaplantilla(titolenq, descenq, seleccio);
                         } catch (PlantillaNoExistent e) {
                             System.out.println(e.getMessage());
@@ -825,7 +831,7 @@ public class DriverDomini {
                     //Esborrar pregunta
                     System.out.println("Selecciona el nombre de la pregunta que vulguis esborrar:");
                     List<PreguntaDTO> p = e.getPreguntes();
-                    System.out.println("L'enquesta té" + p.size() + "preguntes");
+                    System.out.println("L'enquesta té " + p.size() + " preguntes");
                     for(PreguntaDTO pp : p){
                         System.out.println(pp.getIdPregunta() + "." + pp.getQuestion());
                     }
@@ -846,6 +852,9 @@ public class DriverDomini {
                     //canviar el títol
                     System.out.println("Escriu el nou titol de l'enquesta:");
                     String titol = s.nextLine();
+                    if (titol.isBlank()) {
+                        throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
+                    }
                     ctrlDomini.setTitol(titol);
 
                 case 4:
