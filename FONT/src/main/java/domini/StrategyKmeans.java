@@ -28,7 +28,7 @@ public class StrategyKmeans implements IntClustering {
      * i cada columna a una pregunta. Quan un usuari no ha respost a una pregunta, la posició corresponponent és null.
      */
     private Map<Usuari, ArrayList<Resposta<?>>> inicialitzaRespostes(ArrayList<Pregunta> preguntes) {
-        //Conjunt de respostes dels usuaris de nU*nP
+        //Conjunt de respostes dels usuaris de n*m (n=numero de preguntes, m=numero d'usuaris que han respost a l'enquesta)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = new HashMap<>();
 
         //Numero de columnes = numero de preguntes
@@ -43,6 +43,7 @@ public class StrategyKmeans implements IntClustering {
         En el seguent bucle el que es fa es inicialitzar una matriu amb el tamany esmentat i havent-la inicialitzat a null.
          */
 
+        //Cost de recórrer totes les preguntes i totes les respostes d'aquestes: O(n*m)
         for (Pregunta p : preguntes) {
             for (Resposta<?> r : p.getRespostes()) {
                 Usuari u = r.getUsuari();
@@ -50,18 +51,21 @@ public class StrategyKmeans implements IntClustering {
             }
         }
 
-        //Loop per totes les preguntes
+
+        /*
+        Ara omplim la matriu amb les respostes reals dels usuaris a les preguntes
+        Cost de recórrer totes les preguntes i totes les respostes d'aquestes: O(n*m)
+         */
         for (int i = 0; i < nCols; i++) {
             Pregunta p_i = preguntes.get(i);
             //Per cada pregunta rebem les respostes, NOMES aquelles que no son null
             for (Resposta<?> r : p_i.getRespostes()) {
-                //Agafem l'array de les respostes i en canviem
+                //Agafem l'array de les respostes i el canviem
                 ArrayList<Resposta<?>> rAux = respostes.get(r.getUsuari());
                 rAux.set(i, r);
-                //no es necessari al utilitzar punters.
-                //respostes.put(r.getUsuari(), rAux);
             }
         }
+        //Cost total O(2*n*m) = O(n*m)
         return respostes;
     }
 
@@ -75,19 +79,14 @@ public class StrategyKmeans implements IntClustering {
      */
     public List<Cluster> analitzaOptim(ArrayList<Pregunta> preguntes) {
         //inicialitzem les respostes dels usuaris
+        //Cost O(n*m)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
-        //inicialitzem la k
-        Pair<Integer, Double> kSilhouette = trobaKOptima(preguntes, respostes);
-        //retornem els clusters
-        double s = Double.MIN_VALUE;
-
-        List<Cluster> clusters = new ArrayList<>();
-
-        //while (s != kSilhouette.getSecond()) {
-            clusters = kmeansStrat(preguntes, respostes, kSilhouette.getFirst());
-            s = avaluaQualitatCluster(clusters, preguntes);
-        //}
-        return clusters;
+        //inicialitzem la k per trobar el numero de clusters optim
+        //Cost
+        int kOptima = trobaKOptima(preguntes, respostes);
+        //retornem l'analisi amb k optima i l'algorisme kmeans + kmeans++
+        //Cost
+        return kmeansStrat(preguntes, respostes, kOptima);
     }
 
     /**
@@ -140,8 +139,11 @@ public class StrategyKmeans implements IntClustering {
     }
 
     public double avaluaQualitatCluster(List<Cluster> clusters, ArrayList<Pregunta> preguntes) {
-        //inicialitzem les respostes dels usuaris
+        //Inicialitzar respostes
+        //Cost O(n*m)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
+        //Retornem la qualitat dels clusters segons la formula silhouette
+        //Cost O(k^2 * m^2 * n) on k es el numero de clusters, m el numero d'usuaris i n el numero de preguntes
         return silhouette(clusters, respostes);
     }
 
@@ -157,8 +159,11 @@ public class StrategyKmeans implements IntClustering {
      * Un valor negatiu indica que els individus podrien estar millor agrupats en un altre clúster.
      */
     private double  silhouette(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+        //Valor de silhouette total
         double s = 0;
+        //Numero d'individus considerats
         int nIndividus = 0;
+        //Cosrt
         for (Cluster c : clusters) {
             //No podem calcular la silhouette per un cluster amb 0 o 1 membres
             if (c.getMembres().size() <= 1) continue;
@@ -188,16 +193,9 @@ public class StrategyKmeans implements IntClustering {
                 //Al no tractar clusters de tamany 0 o 1, no tindrem divisió per 0
                 a = a/(c.getMembres().size()-1);
                 double denominador = Math.max(a,b);
-                if (denominador == 0) {
-                    s += 0.0;
-                } else {
-                    s += (b-a)/denominador;
-                }
-
-
+                if (denominador != 0) s += (b-a)/denominador;
                 ++nIndividus;
             }
-
         }
         //Potser excepcio ¿?
         if (nIndividus == 0) return 0.0;
@@ -213,8 +211,7 @@ public class StrategyKmeans implements IntClustering {
      * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
      * @return Valor òptim de k per l'algorisme Kmeans.
      */
-    private Pair<Integer, Double> trobaKOptima(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
-        double maxS = Double.MIN_VALUE;
+    private int trobaKOptima(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         //int k = 2;
         /*
         for (int i = 2; i < Math.min(respostes.size(), 10); i++) {
@@ -227,9 +224,7 @@ public class StrategyKmeans implements IntClustering {
                 }
             }
         }*/
-        int k = elbowMethod(preguntes, respostes);
-        maxS = -2;
-        return new Pair<>(k, maxS);
+        return elbowMethod(preguntes, respostes);
     }
 
     /**

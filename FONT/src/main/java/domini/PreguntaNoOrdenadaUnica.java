@@ -77,8 +77,9 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         RespostaNoOrdenadaUnica r2 = (RespostaNoOrdenadaUnica) rUser2;
         if (r1.getAnswer() == null && r2.getAnswer() == null) return 0.0;
         else if (r1.getAnswer() == null || r2.getAnswer() == null) return 1.0;
-
+        //Cost O(t) al comprarar nomes strings
         if (r1.getAnswer().equals(r2.getAnswer())) return 0;
+        //Cost total O(t)
         return 1;
     }
 

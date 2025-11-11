@@ -68,11 +68,15 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         if (sizeS1 == 0 || sizeS2 == 0) return 0.0;
 
         // Convertir a sets de strings
+        //Cost O(k) sent k el nombre maxim d'opcions seleccionades en una resposta
         Set<String> interseccio = new HashSet<>(r1.getAnswer());
+        //Calcula la intersecció d'ambdos conjunts
+        //Cost O(k)
         interseccio.retainAll(r2.getAnswer());
 
         // El tamany de la unio es calcula sumant els tamanys dels dos conjunts i restant la intersecció
         double jaccard = (double) interseccio.size() / (double) (sizeS1 + sizeS2 - interseccio.size());
+        //Cost O(k)
         return 1.0 - jaccard;
     }
 
@@ -86,6 +90,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         Map<String, Integer> res = new HashMap<>();
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
+        //Cost O(m*k) on m es el nombre de respostes i k el nombre maxim d'opcions seleccionades en una resposta
         for (Resposta<?> resposta : respostes) {
             RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) resposta;
             if (r1.getAnswer() == null) continue;
@@ -97,8 +102,12 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         Integer max = Integer.MIN_VALUE;
         ArrayList<String> cjtRespostesComunes = new ArrayList<String>();
 
+        //Agafa el valor maxim
+        //Cost O(k)
         for (Integer value : res.values()) if (value > max) max = value;
 
+        //Agafa totes les claus que tenen el valor maxim
+        //Cost O(k)
         for (Map.Entry<String, Integer> entry : res.entrySet()) {
             if (entry.getValue().equals(max)) {
                 cjtRespostesComunes.add(entry.getKey());
@@ -107,6 +116,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
         RespostaNoOrdenadaMultiple res1 = new RespostaNoOrdenadaMultiple();
         res1.setAnswer(cjtRespostesComunes);
+        //Cost total O(m*k)
         return res1;
     }
 

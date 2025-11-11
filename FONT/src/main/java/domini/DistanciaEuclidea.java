@@ -25,6 +25,7 @@ public class DistanciaEuclidea implements Distancia {
         double distancia = 0;
 
         //Recorrem totes les respostes a les preguntes
+        //Cost O(n) *
         for (int i = 0; i < size; i++) {
             if (Persona1.get(i) == null && Persona2.get(i) == null)  distancia += 0;
             else if (Persona1.get(i) == null || Persona2.get(i) == null) distancia += 1;
