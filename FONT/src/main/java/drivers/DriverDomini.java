@@ -558,6 +558,7 @@ public class DriverDomini {
                                             rolSeleccionat = tipusRol.CREADOR;
                                             break;
                                         default: {
+                                            //CUIDADO, no salta excepcio i assigna el rol igualment
                                             System.out.println("Número indicat no vàlid.");
                                             break;
                                         }
@@ -723,7 +724,9 @@ public class DriverDomini {
      */
     public void crearPreguntes() throws IllegalArgumentException, PreguntaJaExisteix{
         int cp;
-        while((cp = codiPregunta()) != 0){
+        int nOpc = 5;
+        //Si s'afegeixen mes opcions, canviar-ho també a codiPregunta()
+        while((cp = codiPregunta(nOpc)) != 0){
             System.out.println("Creant nova pregunta");
             System.out.println("--------------------");
             System.out.println("Introdueix la pregunta:");
@@ -778,7 +781,7 @@ public class DriverDomini {
      *
      * @return Un enter que representa el tipus de pregunta escollit:
      */
-    public int codiPregunta(){
+    public int codiPregunta(int nOpc){
         System.out.println("Quin tipus de pregunta vols afegir a l'enquesta?");
         System.out.println("0. No vull afegir més preguntes");
         System.out.println("1. Pregunta Numerica");
@@ -786,12 +789,21 @@ public class DriverDomini {
         System.out.println("3. Pregunta Ordenada");
         System.out.println("4. Pregunta No Ordenada Unica");
         System.out.println("5. Pregunta No Ordenada Multiple");
-        String line = s.nextLine();
-        try {
-            return Integer.parseInt(line.trim());
-        } catch (NumberFormatException e) {
-            return -1;
-        }
+        String line;
+        int codi = -1;
+        do {
+            line = s.nextLine();
+            try {
+                codi = Integer.parseInt(line.trim());
+                if (codi < 0 || codi > nOpc) {
+                    System.out.println("Has d'introduir un nombre entre 0 i 5.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Has d'introduir un numero.");
+            }
+        } while (codi < 0 || codi > nOpc);
+
+        return codi;
     }
     /**
      * Permet introduir de manera iterativa les opcions d’una pregunta amb respostes predefinides.

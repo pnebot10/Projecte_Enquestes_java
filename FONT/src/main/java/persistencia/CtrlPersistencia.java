@@ -218,7 +218,7 @@ public class CtrlPersistencia {
 
     public void exportarEnquesta(String info){
         try {
-            String nomFitxer = "enquesta_exportada.txt";
+            String nomFitxer = "dades.txt";
             Path carpeta = Paths.get("exportacions");
             Files.createDirectories(carpeta); // crea la carpeta si no existeix
             Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet

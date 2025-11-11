@@ -213,11 +213,11 @@ public class PreguntaOrdenada extends Pregunta {
         //pregunta/_/obligatoria/_/numop/_/op1/_/...
         StringBuilder info = new StringBuilder();
         String aux = "/_/";
-        String ob = String.valueOf(getQuestion());
+        String ob = String.valueOf(getObligatori());
         info.append(aux).append("PreguntaOrdenada").append(aux).append(getQuestion()).append(aux).append(ob).append(aux);
-        info.append(String.valueOf(opcions.size())).append(aux);
+        info.append(String.valueOf(opcions.size()));
         for (String opcio : opcions) {
-            info.append(opcio).append(aux);
+            info.append(aux).append(opcio);
         }
         return info.toString();
     }
