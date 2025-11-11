@@ -219,7 +219,7 @@ public class CtrlDomini {
         for (Plantilla p : plantilles) {
             plant.add(new EnquestaDTO(p.getIdPlantilla(),null, null, null));
         }
-        if (plant.isEmpty()) throw new NoTeCapPlantilla("");
+        if (plant.isEmpty()) throw new NoTeCapPlantilla();
         return plant;
     }
 
@@ -593,33 +593,27 @@ public class CtrlDomini {
     /**
      * Esborrem la respostaActual
      *
+     * @throws IllegalArgumentException per indicar que no es pot esborrar la resposta d'una pregunta obligatòria.
+     * @throws IllegalArgumentException per indicar que no existeix cap resposta per a la pregunta d'aquesta enquesta.
      */
-    public void eliminarRespostaActual() {
-        // Part de persistència esborrar en el document
-
+    public void eliminarRespostaActual() throws IllegalArgumentException{
         String username = usuariActual.getUsername();
         int idPregunta = preguntaActual.getIdPregunta();
         int idEnquesta = enquestaActual.getId();
-
         if(respostaController.existeixResposta(username, idPregunta, idEnquesta)) {
-
             if(preguntaActual.getObligatori()) {
-                //throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatòria");
+                throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatòria");
             }
             else{
                 respostaActual = respostaController.getResposta(username, idPregunta, idEnquesta);
-
-
                 respostaController.esborrarResposta(username, idEnquesta, idPregunta);
                 // Dessasociar instancies
-
                 usuariActual.desassociarResposta(respostaActual);
                 preguntaActual.desassociarResposta(respostaActual);
             }
         } else {
-            //throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
+            throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
         }
-
     }
     /**
      * Modifiquem una resposta existent

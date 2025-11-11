@@ -1,7 +1,7 @@
 package Excepcions;
 
 public class NoTePreguntes extends RuntimeException {
-    public NoTePreguntes(String message) {
+    public NoTePreguntes() {
         super("L'enquesta no té cap pregunta");
     }
 }
