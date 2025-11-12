@@ -6,6 +6,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Array;
+import java.nio.file.Path;
 import java.util.*;
 import domini.*;
 import dto.EnquestaDTO;
@@ -181,9 +182,14 @@ public class DriverDomini {
                     case 5:
                         //importar enquesta
                         StringBuilder contingut = new StringBuilder();
-                        System.out.println("Introdueix el nom del fitxer de la carpeta exportacions que vols importar:");
-                        String line = d.s.nextLine();
-                        String rutaFitxer = "exportacions/"+ line;
+                        System.out.print("Selecciona el PATH on tens el fitxer amb l'enquesta que vols importar: ");
+                        String carpeta = d.s.nextLine().trim();
+
+                        System.out.print("Introdueix el nom del fitxer de l'enquesta que vols importar (sense extensio): ");
+                        String line = d.s.nextLine().trim();
+                        String rutaFitxer = carpeta + "\\" + line + ".txt";
+
+                        //String rutaFitxer = "exportacions/"+ line;
                         try (BufferedReader br = new BufferedReader(new FileReader(rutaFitxer))) {
                             String linia;
                             while ((linia = br.readLine()) != null) {
@@ -213,8 +219,16 @@ public class DriverDomini {
                         try {
                             //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
                             EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+
+                            System.out.println("Has seleccionat: " + e1.getNom());
+
+                            System.out.print("Selecciona el PATH on vols exportar l'enquesta: ");
+                            String path = d.s.nextLine().trim();
+
+                            System.out.print("Introdueix el nom del fitxer on vols exportar l'enquesta (sense extensio): ");
+                            String nomFitxer = d.s.nextLine().trim();
                             //enq = id.nom
-                            ctrlDomini.exportarEnquesta(e1.getId() + "." + e1.getNom()); //CANVIAR A ID NOM
+                            ctrlDomini.exportarEnquesta(e1.getId() + "." + e1.getNom(), path, nomFitxer); //CANVIAR A ID NOM
                         }catch(NoTeCapEnquesta e1){
                             System.out.println(e1.getMessage());
                         }catch (IllegalArgumentException e2){
@@ -323,7 +337,6 @@ public class DriverDomini {
                         break;
                     case 10:
                         //exportar resposta
-                        System.out.println("Selecciona el numero de l'enquesta que vols exportar les respostes:");
                         EnquestaDTO enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
                         // Assignem l'enquesta com a actual

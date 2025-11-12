@@ -283,8 +283,28 @@ public class CtrlPersistencia {
     /**
      * Exporta una enquesta a un arxiu de text.
      * @param info Contingut textual de l’enquesta.
+     * @param path directori on es vol exportar l'enquesta.
+     * @param nomFitxer nom del fitxer on vols exportar l'enquesta.
      */
-    public void exportarEnquesta(String info){
+    public void exportarEnquesta(String info, String path, String nomFitxer)throws IOException{
+
+        Path carpeta = Paths.get(path); // crea la carpeta si no existeix
+        nomFitxer += ".txt";
+
+        Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
+
+        if (!Files.isDirectory(carpeta)) {
+            System.err.println("Error: El path especificat no és un directori vàlid: " + path);
+            return; // Sortim de la funció si el directori no existeix
+        }
+
+        Files.writeString(ruta, info, StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING,
+                StandardOpenOption.WRITE);
+
+        System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
+        /*
         try {
             String nomFitxer = "dades.txt";
             Path carpeta = Paths.get("exportacions");
@@ -293,7 +313,7 @@ public class CtrlPersistencia {
             Files.writeString(ruta, info, StandardCharsets.UTF_8);
         } catch (IOException e) {
             System.out.println(e.getMessage());
-        }
+        }*/
     }
     /**
      * Retorna una enquesta pel seu identificador.
@@ -380,25 +400,6 @@ public class CtrlPersistencia {
                 StandardOpenOption.WRITE);
 
         System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
-        /*
-         Path ruta = Paths.get(path);
-             //tenir el path complet
-
-            if (!Files.isDirectory(carpeta)) {
-                System.err.println("Error: El path especificat no és un directori vàlid: " + path);
-                return; // Sortim de la funció si el directori no existeix
-            }
-
-            path += "/" + nomFitxer;
-            ruta = Paths.get(path);
-
-            Files.writeString(ruta, info, StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.TRUNCATE_EXISTING,
-                    StandardOpenOption.WRITE);
-
-
-        System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);*/
     }
     //PREGUNTA
     /**

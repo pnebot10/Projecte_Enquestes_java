@@ -478,10 +478,10 @@ public class CtrlDomini {
      * @param idNom Nom de l'enquesta que exportem
      *
      */
-    public void exportarEnquesta(String idNom){
+    public void exportarEnquesta(String idNom,String path, String nomFitxer)throws IOException{
         enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
         String info = enquestaActual.getInfoExportar();
-        ctrlPersistencia.exportarEnquesta(info);
+        ctrlPersistencia.exportarEnquesta(info, path, nomFitxer);
 
     }
 
