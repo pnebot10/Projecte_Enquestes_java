@@ -61,16 +61,16 @@ public class PreguntaNoOrdenadaMultipleTest {
         when(r2.getAnswer()).thenReturn(null);
         assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
         when(r1.getAnswer()).thenReturn(null);
-        when(r2.getAnswer()).thenReturn(new ArrayList<>());
+        when(r2.getAnswer()).thenReturn(new LinkedHashSet<>());
         assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
-        when(r1.getAnswer()).thenReturn(new ArrayList<>());
+        when(r1.getAnswer()).thenReturn(new LinkedHashSet<>());
         when(r2.getAnswer()).thenReturn(null);
         assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
-        when(r1.getAnswer()).thenReturn(new ArrayList<>());
-        when(r2.getAnswer()).thenReturn(new ArrayList<>());
+        when(r1.getAnswer()).thenReturn(new LinkedHashSet<>());
+        when(r2.getAnswer()).thenReturn(new LinkedHashSet<>());
         assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
-        ArrayList<String> ans1 = new ArrayList<>();
-        ArrayList<String> ans2 = new ArrayList<>();
+        Set<String> ans1 = new LinkedHashSet<>();
+        Set<String> ans2 = new LinkedHashSet<>();
         ans1.add("1");
         ans1.add("2");
         ans2.add("3");
@@ -104,13 +104,13 @@ public class PreguntaNoOrdenadaMultipleTest {
     @Test
     public void testCalculaCentroidBuit() {
         ArrayList<Resposta<?>> respostes = new ArrayList<>();
-        ArrayList<String> ans1 = new ArrayList<>();
+        Set<String> ans1 = new LinkedHashSet<>();
         when(r1.getAnswer()).thenReturn(ans1);
         when(r2.getAnswer()).thenReturn(null);
         when(r3.getAnswer()).thenReturn(null);
-        ArrayList<String> ans4 = new ArrayList<>();
+        Set<String> ans4 = new LinkedHashSet<>();
         when(r4.getAnswer()).thenReturn(ans4);
-        ArrayList<String> ans5 = new ArrayList<>();
+        Set<String> ans5 = new LinkedHashSet<>();
         when(r5.getAnswer()).thenReturn(ans5);
 
         respostes.add(r1);
@@ -128,27 +128,27 @@ public class PreguntaNoOrdenadaMultipleTest {
     public void testCalculaCentroid() {
         ArrayList<Resposta<?>> respostes = new ArrayList<>();
 
-        ArrayList<String> ans1 = new ArrayList<>();
+        Set<String> ans1 = new LinkedHashSet<>();
         ans1.add("A");
         ans1.add("B");
         when(r1.getAnswer()).thenReturn(ans1);
 
-        ArrayList<String> ans2 = new ArrayList<>();
+        Set<String> ans2 = new LinkedHashSet<>();
         ans2.add("B");
         ans2.add("C");
         when(r2.getAnswer()).thenReturn(ans2);
 
-        ArrayList<String> ans3 = new ArrayList<>();
+        Set<String> ans3 = new LinkedHashSet<>();
         ans3.add("A");
         ans3.add("C");
         when(r3.getAnswer()).thenReturn(ans3);
 
-        ArrayList<String> ans4 = new ArrayList<>();
+        Set<String> ans4 = new LinkedHashSet<>();
         ans4.add("D");
         ans4.add("E");
         when(r4.getAnswer()).thenReturn(ans4);
 
-        ArrayList<String> ans5 = new ArrayList<>();
+        Set<String> ans5 = new LinkedHashSet<>();
         ans5.add("F");
         ans5.add("X");
         when(r5.getAnswer()).thenReturn(ans5);
@@ -164,7 +164,7 @@ public class PreguntaNoOrdenadaMultipleTest {
         assertTrue(centroid instanceof RespostaNoOrdenadaMultiple);
 
         @SuppressWarnings("unchecked")
-        ArrayList<String> centroidAns = (ArrayList<String>) centroid.getAnswer();
+        Set<String> centroidAns = (Set<String>) centroid.getAnswer();
         // Les opcions A, B i C apareixen 2 vegades cadascuna, per tant totes haurien d'estar al centroid
         assertTrue(centroidAns.contains("A"));
         assertTrue(centroidAns.contains("B"));
@@ -181,7 +181,7 @@ public class PreguntaNoOrdenadaMultipleTest {
         opcions.add("Verd");
 
         PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple("Quin és el teu color preferit?", true, opcions);
-        String respostaData = "[1, 2]"; // Resposta que selecciona "Blau" i "Vermell"
+        String respostaData = "1, 2"; // Resposta que selecciona "Blau" i "Vermell"
         Usuari usuari = mock(Usuari.class);
 
         assertTrue(p.isRespostaValida(respostaData));

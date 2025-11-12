@@ -29,7 +29,7 @@ public class TestPlantilla {
 
     @Test
     public void testCreacioPlantillaAmbParametres() {
-        plantilla = new Plantilla(1);
+        plantilla = new Plantilla(1, "plantilla de test");
         assertEquals("L'identificador no coincideix", 1, plantilla.getIdPlantilla());
         assertNotNull("La llista de preguntes no hauria de ser null", plantilla.getPreguntes());
         assertTrue("La llista de preguntes hauria d'estar buida", plantilla.getPreguntes().isEmpty());

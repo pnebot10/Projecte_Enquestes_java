@@ -132,7 +132,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
         Set<String> respostesUsuari = new LinkedHashSet<>();
 
-        String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+        String contingut = ((String) resp);
 
         String[] parts = contingut.split(", ");
 
@@ -147,7 +147,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
             }
             if (opt < 1 || opt > opcions.size())
                 throw new IllegalArgumentException("L'opció " + opt + " no es una opcio valida per a la pregunta: " + getQuestion());
-            respostesUsuari.add(opcions.get(opt));
+            respostesUsuari.add(opcions.get(opt-1));
         }
 
         RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);

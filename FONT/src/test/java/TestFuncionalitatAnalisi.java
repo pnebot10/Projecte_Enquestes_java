@@ -80,17 +80,17 @@ public class TestFuncionalitatAnalisi {
         pDia.crearResposta("1", u5); //Dilluns -> 1
         pDia.crearResposta("6", u6); //Dissabte -> 6
         //Pregunta 3: Colors
-        String resColorsU1 = "[1, 2]"; //Vermell, Blau
+        String resColorsU1 = "1, 2"; //Vermell, Blau
         pColors.crearResposta(resColorsU1, u1);
-        String resColorsU2 = "[5, 6]"; //Negre, Blanc
+        String resColorsU2 = "5, 6"; //Negre, Blanc
         pColors.crearResposta(resColorsU2, u2);
-        String resColorsU3 = "[1, 4]"; //Vermell, Groc
+        String resColorsU3 = "1, 4"; //Vermell, Groc
         pColors.crearResposta(resColorsU3, u3);
-        String resColorsU4 = "[5, 6]"; //Negre, Blanc
+        String resColorsU4 = "5, 6"; //Negre, Blanc
         pColors.crearResposta(resColorsU4, u4);
-        String resColorsU5 = "[1, 2]"; //Vermell, Blau
+        String resColorsU5 = "1, 2"; //Vermell, Blau
         pColors.crearResposta(resColorsU5, u5);
-        String resColorsU6 = "[4]"; //Groc
+        String resColorsU6 = "4"; //Groc
         pColors.crearResposta(resColorsU6, u6);
         //Pregunta 4: Nom
         pNom.crearResposta("Alice", u1);
