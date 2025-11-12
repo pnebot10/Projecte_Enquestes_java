@@ -90,7 +90,7 @@ public class StrategyKmeans implements IntClustering {
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         //inicialitzem la k per trobar el numero de clusters optim
         //Cost
-        int kOptima = trobaKOptima(preguntes, respostes);
+        int kOptima = elbowMethod(preguntes, respostes);
         //retornem l'analisi amb k optima i l'algorisme kmeans + kmeans++
         //Cost
         return kmeansStrat(preguntes, respostes, kOptima);
@@ -224,30 +224,6 @@ public class StrategyKmeans implements IntClustering {
         return s/(double) nIndividus;
     }
 
-    /**
-     * Mètode que troba el valor òptim de k (nombre de clústers) per l'algorisme Kmeans.
-     * S'executa l'algorisme Kmeans per valors de k entre 2 i min(n/2, 10) on n és el nombre d'usuaris.
-     * Es calcula la qualitat dels clústers creats per cada valor de k utilitzant la fórmula de silhouette.
-     * El valor de k que produeix la millor qualitat de clústers és seleccionat com el valor òptim.
-     * @param preguntes Llista de preguntes de l'enquesta.
-     * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
-     * @return Valor òptim de k per l'algorisme Kmeans.
-     */
-    private int trobaKOptima(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
-        //int k = 2;
-        /*
-        for (int i = 2; i < Math.min(respostes.size(), 10); i++) {
-            //Volem repetir varies vegades per evitar valors atípics (inicialització dolenta)
-            for (int j = 0; j < 10; ++j) {
-                double aux = silhouette(kmeansStrat(preguntes, respostes, i), respostes);
-                if (aux > maxS) {
-                    maxS = aux;
-                    k = i;
-                }
-            }
-        }*/
-        return elbowMethod(preguntes, respostes);
-    }
 
     /**
      * Mètode que inicialitza els centroids per l'algorisme Kmeans.
