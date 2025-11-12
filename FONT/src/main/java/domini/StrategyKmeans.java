@@ -234,19 +234,25 @@ public class StrategyKmeans implements IntClustering {
      */
     private List<ArrayList<Resposta<?>>> inicialitzaCentroids(Map<Usuari, ArrayList<Resposta<?>>> respostes, int k) {
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
+        //Si no hi ha respostes -> retornem centroids buids. Si hi ha menys respostes que k, retornem totes les respostes com a centroids
         if (respostes == null || respostes.isEmpty()) return centroids;
         else if (respostes.size() <= k) {
+            //Afegim totes les respostes com a centroids
             centroids.addAll(respostes.values());
             return centroids;
         }
 
+        //Ho passem a llista per accedir mes facilment
         List<ArrayList<Resposta<?>>> respostesUsuari = new ArrayList<>(respostes.values());
-        int rand = (int) (Math.random() * respostesUsuari.size());
 
-        // 1. Selecciona el primer centroid aleatòriament
+        //1. Escollim el primer centroid aleatoriament
+        int rand = (int) (Math.random() * respostesUsuari.size());
         centroids.add(new ArrayList<>(respostesUsuari.get(rand)));
 
-        // 2. Selecciona els següents centroides
+        respostesUsuari.remove(rand);
+
+        // 2. Seleccionem el seguent centroid segons la distancia minima al centroid ja escollit
+        // Tot i aixo, els centroids restants s'escullen segons probabilitat, i a mes distancia mes probabilitat
         while (centroids.size() < k) {
             ArrayList<Double> distancies = new ArrayList<>();
             double suma = 0;
@@ -268,6 +274,7 @@ public class StrategyKmeans implements IntClustering {
                 acumulat += distancies.get(i);
                 if (acumulat >= r) {
                     centroids.add(new ArrayList<>(respostesUsuari.get(i)));
+                    respostesUsuari.remove(i);
                     break;
                 }
             }
@@ -341,12 +348,15 @@ public class StrategyKmeans implements IntClustering {
     private List<Cluster> assignarCentroids(List<ArrayList<Resposta<?>>> centroids, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         List<Cluster> clusters = new ArrayList<>();
 
-        //Els centroids segueixen sent els mateixos.
+        //Els centroids segueixen sent els mateixos. Inicialitzem els clusters amb aquests centroids
+        //Cost O(k) -> com K <= 10 -> O(1)
         for (ArrayList<Resposta<?>> centroid : centroids) {
             clusters.add(new Cluster(centroid));
         }
 
         //Per cada resposta a una enquesta d'un usuari, calcula la distancia a cada centroid i l'assigna al cluster més proper
+        //Cost O(m*k) -> com K <= 10 -> O(m). m = numero d'usuaris que han respost a l'enquesta
+        //O(m) * O(distancia) =
         for (Map.Entry<Usuari, ArrayList<Resposta<?>>> resposta : respostes.entrySet()) {
             double minDistancia = Double.MAX_VALUE;
             int clusterMesProper = -1;
