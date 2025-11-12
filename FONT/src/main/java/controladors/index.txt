@@ -1,0 +1,7 @@
+En aquest directori es troben els seguents codis:
+
+> CtrlDomini.java: Controlador principal de la capa de domini, delega certes funcionalitats als altres controladors (patró delegacio).
+> CtrlEnquesta.java: Controlador encarregat de gestionar la creació, modificació, accés i anàlisi de les enquestes. També a accedir al control de persistencia.
+> CtrlPregunta.java: Controlador encarregat de la lògica de preguntes en el sistema d'enquestes, i accedir a persistencia.
+> CtrlResposta.java: Controlador encarregat de la lògica de respostes en el sistema d'enquestes, i accedir a persistencia.
+> CtrlUsuari.java: Controlador encarregat de la lògica d'usuaris en el sistema d'enquestes, i accedir a persistencia.

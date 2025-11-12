@@ -62,9 +62,6 @@ public class CtrlDomini {
         ctrlPersistencia = CtrlPersistencia.getInstance();
         // Inicialitza altres atributs si cal
     }
-    public void associarUsuariActual(){
-
-    }
 
     //USUARI
 
@@ -466,7 +463,7 @@ public class CtrlDomini {
                             throw new NoExisteixTipusPregunta(tipuspregunta);
                     }
                 }else{
-                    throw new IllegalArgumentException("Per importar correctament ha de assignar un tipus de pregunta vàlid");
+                    throw new IllegalArgumentException("Per importar correctament ha de assignar un tipus de pregunta valid");
                 }
             }
 
@@ -549,12 +546,6 @@ public class CtrlDomini {
     public void crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
     }
-
-    /* POTSER ES NECESSARI MES ENDEVANT
-    public void seleccionarPregunta(int idPregunta) {
-        if()
-            preguntaActual = enquestaController.getPreguntaPerId(idPregunta);
-    }*/
 
     /**
      * S'esborra una pregunta d'una enquesta
@@ -643,7 +634,7 @@ public class CtrlDomini {
         int idEnquesta = enquestaActual.getId();
         if(respostaController.existeixResposta(username, idPregunta, idEnquesta)) {
             if(preguntaActual.getObligatori()) {
-                throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatòria");
+                throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatoria");
             }
             else{
                 respostaActual = respostaController.getResposta(username, idPregunta, idEnquesta);
@@ -664,7 +655,7 @@ public class CtrlDomini {
      */
     public void modificarResposta(RespostaDTO respostaDTO) {
         if (usuariActual == null || enquestaActual == null) {
-            throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
+            throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
         }
 
         if(preguntaActual.getIdPregunta() != respostaDTO.getIdPregunta()) {
@@ -721,26 +712,18 @@ public class CtrlDomini {
 
             idPregunta = Integer.parseInt(parts[i]);
             if(!preguntaController.existeixPregunta(idPregunta, idEnquesta)){
-
                 throw new FormatRespostaIncorrecte ("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
             }
             Pregunta p = preguntaController.getPregunta(idPregunta, idEnquesta);
-
             if(p.isRespostaValida(parts[i+1])){
                 preguntesEnquesta.add(p);
             }
 
         }
-
-
-
-
         //CREA LES RESPOSTES SI EL FORMAT ES CORRECTE
 
         for(int i = 0; i < parts.length; i += 2) {
-
             Pregunta p = preguntesEnquesta.get(i / 2);
-
             Resposta<?> respostaCreada = p.crearResposta(parts[i + 1], usuariActual);
         }
 
@@ -871,7 +854,7 @@ public class CtrlDomini {
      */
     public void seleccionarEnquesta(int idEnquesta) {
         if (usuariActual == null) {
-            throw new IllegalStateException("Cap sessió iniciada.");
+            throw new IllegalStateException("Cap sessio iniciada.");
         }
 
         // Busquem entre els rols de l’usuari alguna enquesta amb aquest ID
@@ -899,7 +882,7 @@ public class CtrlDomini {
         }
 
         List<PreguntaDTO> preguntesDTO = new ArrayList<>();
-        System.out.println("L'enquesta actual és " + enquestaActual.getNom());
+        System.out.println("L'enquesta actual es " + enquestaActual.getNom());
         for (Pregunta p : enquestaActual.getPreguntes()) {
             String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
             if (enquestaActual.getPreguntes().isEmpty()) throw new NoTePreguntes();

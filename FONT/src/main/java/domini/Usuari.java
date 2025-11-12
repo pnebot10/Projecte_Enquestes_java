@@ -4,9 +4,11 @@ import java.util.Objects;
 import Excepcions.*;
 
 /**
- * Representa un usuari dins el sistema d’enquestes.
+ * Aquesta classe fa referència a les persones que utilitzaràn l'aplicació. Aquestes persones estàn identificades al sistema
+ * pel seu nom d'usuari i per accedir (iniciar sessió) al sistema necessitaràn aquest no d'usuari i la seva contrasenya.
  *
- * <p>Identificat pel seu username. Un usuari pot tenir múltiples rols en diferents enquestes (com a creador o respondent),
+ *
+ * <p>Un usuari pot tenir múltiples rols en diferents enquestes (com a creador o respondent),
  * així com diverses respostes i plantilles associades. Aquesta classe s’encarrega de mantenir
  * aquestes relacions i proporcionar mètodes per gestionar-les.</p>
  *

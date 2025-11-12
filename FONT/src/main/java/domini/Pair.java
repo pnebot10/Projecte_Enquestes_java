@@ -1,9 +1,9 @@
 package domini;
 
 /**
- * Clase genérica que representa un par (dos valores relacionados).
- * @param <K> tipo del primer elemento (clave)
- * @param <V> tipo del segundo elemento (valor)
+ * Classe genèrica que representa un parell de valores relacionats.
+ * @param <K> tipus del primer element (clau)
+ * @param <V> tipus del segon element (valor)
  */
 public class Pair<K, V> {
 
@@ -11,9 +11,9 @@ public class Pair<K, V> {
     private V second;
 
     /**
-     * Crea un nuevo par con los valores dados.
-     * @param first primer elemento
-     * @param second segundo elemento
+     * Crea un nou par amb els valors donats.
+     * @param first primer element.
+     * @param second segon element.
      */
     public Pair(K first, V second) {
         this.first = first;
@@ -21,15 +21,15 @@ public class Pair<K, V> {
     }
 
     /**
-     * Devuelve el primer elemento del par.
-     * @return el primer elemento
+     * Retorna el primer element del parell de valors.
+     * @return el primer element.
      */
     public K getFirst() {
         return first;
     }
 
     /**
-     * Devuelve el segundo elemento del par.
+     * Retorna el segon element del parell de valors.
      * @return el segundo elemento
      */
     public V getSecond() {
@@ -38,33 +38,26 @@ public class Pair<K, V> {
 
     /**
      * Cambia el primer elemento del par.
-     * @param first nuevo valor para el primer elemento
+     * @param first nuevo valor para el primer elemento.
      */
     public void setFirst(K first) {
         this.first = first;
     }
 
-    /**
-     * Cambia el segundo elemento del par.
-     * @param second nuevo valor para el segundo elemento
-     */
-    public void setSecond(V second) {
-        this.second = second;
-    }
 
-    /**
-     * Representación en texto del par.
-     * @return cadena con el formato (first, second)
-     */
     @Override
+    /**
+     * Retorna el contingut del parell en format string.
+     * @return el parell en format string, de la forma (first,second).
+     */
     public String toString() {
         return "(" + first + ", " + second + ")";
     }
 
     /**
-     * Compara dos pares según sus valores.
-     * @param obj otro objeto a comparar
-     * @return true si ambos pares tienen los mismos valores
+     * Compara dos pairs segons els seus valors.
+     * @param obj objecte amb el que comparar el pair.
+     * @return boleà indicant si els dos pairs tenen el mateix valor.
      */
     @Override
     public boolean equals(Object obj) {
@@ -77,8 +70,8 @@ public class Pair<K, V> {
     }
 
     /**
-     * Calcula el hash del par (útil para usarlo en colecciones como HashMap o HashSet)
-     * @return valor hash del par
+     * Calcula el hash del parell.
+     * @return valor hash del parell.
      */
     @Override
     public int hashCode() {

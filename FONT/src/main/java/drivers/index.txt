@@ -1,0 +1,4 @@
+En aquest directori es troba el seguent codi:
+
+> DriverDomini.java: driver executable que ens permet interaccionar amb la consola i el ctrl de domini per dur a terme totes les
+                funcionalitats del nostre sistema.

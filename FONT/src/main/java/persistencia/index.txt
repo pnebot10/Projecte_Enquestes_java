@@ -1,0 +1,2 @@
+En aquest directori es troba el codi del CtrlPersistencia.java que es l'encarregat de gestionar la capa de
+persistencia de l’aplicacio d’enquestes.

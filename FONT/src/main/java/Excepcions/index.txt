@@ -1,0 +1,21 @@
+En aquest directori es troben els seguents codis d'excepcions:
+
+> ContrasenyaIncorrecte
+> EnquestaExcepcions
+> EnquestaNoExisteix
+> FormatRespostaIncorrecte
+> NoExisteixTipusPregunta
+> NoTeCapEnquesta
+> NoTeCapPlantilla
+> NoTePreguntes
+> PlantillaNoExistent
+> PreguntaExcepcions
+> PreguntaIncompleta
+> PreguntaJaExisteix
+> PreguntaNoExisteix
+> RolJaAssociat
+> UsuariExcepcions
+> UsuariJaExisteix
+> UsuariJaHaRespostPregunta
+> UsuariNoExisteix
+> UsuariNoTePermis

@@ -6,6 +6,9 @@ package domini;
  * tipus d’accés o permisos té un usuari sobre una enquesta concreta.
  * Cada instància de {@code Rol} uneix exactament un usuari amb una enquesta i un
  * {@link tipusRol} específic (com ara CREADOR o RESPONENT).</p>
+ *
+ * Per tant, els atributs necessaris per aquesta classe son: el tipus de rol i l'Enquesta i
+ * l'usuari al qual se'ls hi assigna el rol.
  */
 public class Rol {
     tipusRol tRol;

@@ -195,16 +195,14 @@ public class DriverDomini {
                             while ((linia = br.readLine()) != null) {
                                 contingut.append(linia).append("\n");
                             }
-                        } catch (IOException ex) {
-                            System.out.println("Error en llegir el fitxer: " + ex.getMessage());
-                        }
 
-                        try {
                             String infoEnquesta = contingut.toString();
                             //stringToEnquesta a enquesta
                             ctrlDomini.importarEnquesta(infoEnquesta);
                             System.out.println("Enquesta importada correctament!");
-                        }catch(NoExisteixTipusPregunta e){
+                        } catch (IOException ex) {
+                            System.out.println("Error en llegir el fitxer: " + ex.getMessage());
+                        } catch(NoExisteixTipusPregunta e){
                             System.out.println(e.getMessage());
                         }catch(IllegalArgumentException e){
                             System.out.println(e.getMessage());
@@ -259,9 +257,7 @@ public class DriverDomini {
                     case 8:
                         //esborrar resposta
                         try {
-                            System.out.println("Selecciona el numero de l'enquesta que vols esborrar alguna resposta:");
                             EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
-
 
                             // Assignem l'enquesta com a actual
                             ctrlDomini.seleccionarEnquesta(escollida1.getId());
@@ -279,7 +275,7 @@ public class DriverDomini {
 
                             ctrlDomini.eliminarRespostaActual();
 
-                            System.out.println("---Resposta esborrada amb exit---");
+                            System.out.println("Resposta esborrada amb exit!");
                         }catch(IllegalArgumentException e){
                             System.out.println(e.getMessage());
                         }catch(IndexOutOfBoundsException e){
@@ -296,7 +292,6 @@ public class DriverDomini {
                         System.out.println("Important respostes...:");
                         EnquestaDTO enquestaImportar = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
-
                         // Assignem l'enquesta com a actual
                         ctrlDomini.seleccionarEnquesta(enquestaImportar.getId());
                         System.out.println("---------------------------");
@@ -309,8 +304,6 @@ public class DriverDomini {
                         StringBuilder respostesImportades =  new StringBuilder();
 
                         System.out.print("Introdueix PATH del fitxer a importar: ");
-
-
                         String rutaFitxerRes = d.s.nextLine();
 
                         try( BufferedReader br = new BufferedReader(new FileReader(rutaFitxerRes))) {
@@ -326,7 +319,6 @@ public class DriverDomini {
                         String infoRespostes = respostesImportades.toString();
 
                         try{
-
                             ctrlDomini.importarRespostes(infoRespostes);
                         }
                         catch (Exception e){
@@ -337,6 +329,7 @@ public class DriverDomini {
                         break;
                     case 10:
                         //exportar resposta
+                        try{
                         EnquestaDTO enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
                         // Assignem l'enquesta com a actual
@@ -346,11 +339,10 @@ public class DriverDomini {
                         System.out.print("Selecciona el PATH on vols exportar les respostes: ");
                         String pathExportar = d.s.nextLine();
 
-                        System.out.print("Introdueix el nom del fitxer on vols exportar les respostes (sense extensió): ");
+                        System.out.print("Introdueix el nom del fitxer on vols exportar les respostes (sense extensio): ");
                         String nomFitxer = d.s.nextLine();
 
-                        try{
-                            ctrlDomini.exportarRespostes(pathExportar, nomFitxer);
+                        ctrlDomini.exportarRespostes(pathExportar, nomFitxer);
                         }
                         catch (Exception e){
                             System.out.println(e.getMessage());
@@ -412,6 +404,8 @@ public class DriverDomini {
                         }catch(NoTeCapEnquesta | IllegalArgumentException e){
                             System.out.println(e.getMessage());
                         }catch (EnquestaNoExisteix | NoTePreguntes e){
+                            System.out.println(e.getMessage());
+                        }catch (Exception e){
                             System.out.println(e.getMessage());
                         }
                         break;
@@ -620,7 +614,7 @@ public class DriverDomini {
                                             rolSeleccionat = tipusRol.CREADOR;
                                             break;
                                         default:
-                                            throw new IllegalArgumentException("Número indicat no valid, ha de ser un numero del 1 al 2");
+                                            throw new IllegalArgumentException("Numero indicat no valid, ha de ser un numero del 1 al 2");
                                     }
                                     ctrlDomini.assignarRol(usuariObjectiu, rolSeleccionat, modrol);
                                 } catch (Exception e) {
@@ -637,7 +631,7 @@ public class DriverDomini {
                                 }
                                 break;
                             default:
-                                System.out.println("Selecció d'analisi no vàlid.");
+                                System.out.println("Seleccio d'analisi no vàlid.");
                                 break;
                         }
                         }catch (NoTeCapEnquesta en) {
@@ -759,7 +753,7 @@ public class DriverDomini {
      * @throws IndexOutOfBoundsException quan l'usuari selecciona una pregunta que no està oferta dins les opcions.
      * @throws NoTePreguntes quan l'enquesta no té cap pregunta per seleccionar.
      */
-    public PreguntaDTO usuariSeleccionaPregunta() throws IndexOutOfBoundsException, NoTePreguntes{
+    public PreguntaDTO usuariSeleccionaPregunta() throws IndexOutOfBoundsException, NoTePreguntes, NumberFormatException{
         List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
         if(preguntes.size() == 0) throw new NoTePreguntes();
         for(int i = 0; i < preguntes.size(); i++) {
@@ -969,7 +963,7 @@ public class DriverDomini {
      * @return Un enter que indica l’opció escollida per l’usuari:
      */
     public int opcio_modificar(){
-        System.out.println("Quina modificació vols fer a l'enquesta?");
+        System.out.println("Quina modificacio vols fer a l'enquesta?");
         System.out.println("0. No vull modificar res mes");
         System.out.println("1. Vull esborrar una pregunta");
         System.out.println("2. Vull afegir una o varies preguntes");
