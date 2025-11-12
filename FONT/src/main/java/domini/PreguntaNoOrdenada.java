@@ -1,7 +1,6 @@
 package domini;
 
 import java.util.ArrayList;
-import java.util.Set;
 import Excepcions.*;
 /**
  * Representa una pregunta de tipus noOrdenada dins d'una enquesta.
@@ -11,7 +10,7 @@ import Excepcions.*;
  */
 public abstract class PreguntaNoOrdenada extends Pregunta {
 
-    private Set<String> opcions;
+    private ArrayList<String> opcions;
 
     /**
      * Constructora buida de la classe PreguntaNoOrdenada.
@@ -29,7 +28,7 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
     * @param obligatori indica si la pregunta és obligatòria ({@code true}) o opcional ({@code false})
     * @param op el conjunt d'opcions de resposta disponibles per a aquesta pregunta
     */
-    public PreguntaNoOrdenada(String pregunta, boolean obligatori, Set<String> op) {
+    public PreguntaNoOrdenada(String pregunta, boolean obligatori, ArrayList<String> op) {
         super(pregunta, obligatori);
         this.opcions = op;
     }
@@ -55,7 +54,7 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      *
      * @return un conjunt amb totes les opcions possibles de resposta.
      */
-    public Set<String> getOpcions() {
+    public ArrayList<String> getOpcions() {
         return opcions;
     }
 

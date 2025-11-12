@@ -45,7 +45,7 @@ public class PreguntaNoOrdenadaMultipleTest {
 
     @Test
     public void testConstructorComplet() {
-        Set<String> opcions = new LinkedHashSet<>();
+        ArrayList<String> opcions = new ArrayList<String>();
         opcions.add("Opció 1");
         opcions.add("Opció 2");
 
@@ -175,7 +175,7 @@ public class PreguntaNoOrdenadaMultipleTest {
     @Test
     public void testCrearResposta() {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
-        Set<String> opcions = new LinkedHashSet<>();
+        ArrayList<String> opcions = new ArrayList<String>();
         opcions.add("Blau");
         opcions.add("Vermell");
         opcions.add("Verd");

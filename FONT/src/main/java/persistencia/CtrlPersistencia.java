@@ -197,6 +197,17 @@ public class CtrlPersistencia {
 
 
     //ENQUESTA
+
+    /**
+     * Comprovar si l'enquesta amb l'id passat per paràmetre
+     * existeix a persistència
+     *
+     * @return booleà que indica si l'enquesta amb l'id passat per paràmetre existeix.
+     */
+    public boolean existeixEnquesta(int id){
+        return enquestes.containsKey(id);
+    }
+
     /**
      * Actualitza el nom d'una enquesta especificada pel seu identificador.
      * Si l'enquesta no existeix, no fa res.

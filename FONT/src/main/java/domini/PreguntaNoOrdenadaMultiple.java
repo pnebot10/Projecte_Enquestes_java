@@ -26,7 +26,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
      * @param op Les opcions disponibles per a la pregunta.
      */
-    public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, Set<String> op) {
+    public PreguntaNoOrdenadaMultiple(String pregunta, boolean obligatori, ArrayList<String> op) {
         super(pregunta, obligatori, op);
         this.respostes = new ArrayList<>();
     }
@@ -137,7 +137,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
             String[] parts = contingut.split(", ");
             respostesUsuari = new ArrayList<String>();
 
-            Set<String> opcions = getOpcions();
+            ArrayList<String> opcions = getOpcions();
 
 
             int i = 1;
@@ -220,7 +220,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         String ob = String.valueOf(getQuestion());
         info.append(ob).append(aux);
 
-        Set<String> opcions = getOpcions();
+        ArrayList<String> opcions = getOpcions();
         info.append(String.valueOf(opcions.size()));
         for(String s : opcions) info.append(aux).append(s);
 

@@ -6,7 +6,7 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
-import java.util.HashLinkSet;
+
 import java.util.Set;
 
 public class PreguntaNoOrdenadaUnicaTest {
@@ -44,7 +44,7 @@ public class PreguntaNoOrdenadaUnicaTest {
 
     @Test
     public void testConstructorComplet() {
-        Set<String> opcions = new HashLinkSet<>();
+        ArrayList<String> opcions = new ArrayList<String>();
         opcions.add("Opció 1");
         opcions.add("Opció 2");
 
@@ -110,7 +110,7 @@ public class PreguntaNoOrdenadaUnicaTest {
 
     @Test
     public void testCrearResposta() {
-        Set<String> opcions = new HashLinkSet<>();
+        ArrayList<String> opcions = new ArrayList<String>();
         opcions.add("Blau");
         opcions.add("Vermell");
 

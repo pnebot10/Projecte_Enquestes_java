@@ -826,12 +826,12 @@ public class DriverDomini {
                     break;
                 case 4:
                     //pregunta no ordenada unica
-                    Set<String> oNU = new HashSet<>(introduirOpcionsPregunta());
+                    ArrayList<String> oNU = new ArrayList<>(introduirOpcionsPregunta());
                     ctrlDomini.crearPreguntaNoOrdenadaUnica(pregunta, op, oNU);
                     break;
                 case 5:
                     //pregunta no ordenada multiple
-                    Set<String> oNM = new HashSet<>(introduirOpcionsPregunta());
+                    ArrayList<String> oNM = new ArrayList<>(introduirOpcionsPregunta());
                     ctrlDomini.crearPreguntaNoOrdenadaMultiple(pregunta, op, oNM);
                     break;
                 default:

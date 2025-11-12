@@ -33,7 +33,7 @@ public class TestFuncionalitatAnalisi {
         // 3. Creem Preguntes REALS
         // (Assumeixo que les teves classes tenen constructors i mètodes)
         PreguntaNumeric pEdat = new PreguntaNumeric("Edat", false);
-        Set<String> opsDia = new LinkedHashSet<String>();
+        ArrayList<String> opsDia = new ArrayList<>();
         opsDia.add("Dilluns");
         opsDia.add("Dimarts");
         opsDia.add("Dimecres");
@@ -42,7 +42,7 @@ public class TestFuncionalitatAnalisi {
         opsDia.add("Dissabte");
         opsDia.add("Diumenge");
         PreguntaNoOrdenadaUnica pDia = new PreguntaNoOrdenadaUnica("Quin dia es?", false, opsDia);
-        Set<String> opsColor = new LinkedHashSet<>();
+        ArrayList<String> opsColor = new ArrayList<>();
         opsColor.add("Vermell");
         opsColor.add("Blau");
         opsColor.add("Verd");

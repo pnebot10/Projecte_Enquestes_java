@@ -438,7 +438,7 @@ public class CtrlDomini {
                             String pNoM = parts[i + 1];
                             boolean obligNoM = (parts[i+2]).equals("true");
                             Integer numOpNoM = Integer.parseInt(parts[i+3]);
-                            Set<String> opcionsNoM = new LinkedHashSet<>();
+                            ArrayList<String> opcionsNoM = new ArrayList<>();
                             for(int j = 0; j < numOpNoM; j++) {
                                 if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcionsNoM.add(parts[i+4+j]);
@@ -452,7 +452,7 @@ public class CtrlDomini {
                             String pNoU = parts[i + 1];
                             boolean obligNoU = (parts[i+2]).equals("true");
                             Integer numOpNoU = Integer.parseInt(parts[i+3]);
-                            Set<String> opcionsNoU = new LinkedHashSet<>();
+                            ArrayList<String> opcionsNoU = new ArrayList<>();
                             for(int j = 0; j < numOpNoU; j++) {
                                 if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcionsNoU.add(parts[i+4+j]);
@@ -506,7 +506,7 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
     }
 
@@ -520,7 +520,7 @@ public class CtrlDomini {
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      *
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Set<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
     }
 
