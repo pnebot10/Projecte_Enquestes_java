@@ -102,7 +102,7 @@ public class PreguntaOrdenada extends Pregunta {
         RespostaOrdenada r2 = (RespostaOrdenada) rUser2;
 
         double max = opcions.size() - 1;
-
+        //Cost O(1)
         return Math.abs(r1.getAnswer() - r2.getAnswer()) / (max);
     }
 
@@ -118,30 +118,26 @@ public class PreguntaOrdenada extends Pregunta {
         ArrayList<Integer> res = new ArrayList<>();
 
         //Inicialitzem el vector a 0
+        //Cost O(k) sent k el nombre d'opcions
         for (int i = 0; i < opcions.size(); i++) {
             res.add(0);
         }
 
-        //Per cada resposta agafem el numero anterior i li sumem 1
-        //Com sabem que son enters ho podem fer aixi.
+        /*
+        Per cada resposta agafem el numero anterior i li sumem 1
+        Com sabem que son enters ho podem fer aixi.
+        Cost O(m) sent m el nombre d'usuaris que han respost -> num. respostes
+        */
         for (int i = 0; i < respostes.size(); ++i) {
             RespostaOrdenada r1 = (RespostaOrdenada) respostes.get(i);
             if (r1.getAnswer() == null) continue;
             res.set(r1.getAnswer(), res.get(r1.getAnswer()) + 1);
         }
-        /*
-        for (Resposta<?> resposta : respostes) {
-            RespostaOrdenada r1 = (RespostaOrdenada) resposta;
-            if (r1.getAnswer() == null) continue;
-            int id = res.get(r1.getAnswer());
-            res.set(r1.getAnswer(), res.get(r1.getAnswer()) + 1);
-        }*/
 
-        //Recorrem les respostes per a saber quin es el que mes es repeteix
-
-        //Treiem el
         int max = -1;
         int idx = -1;
+        //Busquem la posicio amb mes respostes
+        //Cost O(k) sent k el nombre d'opcions
         for (int i = 0; i < res.size(); i++) {
             if (max < res.get(i)) {
                 max = res.get(i);
@@ -151,8 +147,8 @@ public class PreguntaOrdenada extends Pregunta {
 
         RespostaOrdenada r1 = new RespostaOrdenada();
         r1.setAnswer(idx);
-        //AQUI HI HA UN PROBLEMA SI NO HI HA RESPOSTES, CREC
         if (idx == -1) r1.setAnswer(0);
+        //Cost total O(m + k)
         return r1;
     }
 

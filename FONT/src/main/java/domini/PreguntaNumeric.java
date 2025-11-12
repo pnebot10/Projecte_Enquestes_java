@@ -112,6 +112,7 @@ public class PreguntaNumeric extends Pregunta {
         else if (x1==null || x2==null) return 1;
 
         if (vMax.equals(vMin)) return 0.0;
+        //Cost O(1)
         return Math.abs(x1-x2) /  (vMax - vMin);
     }
 
@@ -128,9 +129,8 @@ public class PreguntaNumeric extends Pregunta {
         RespostaNumeric result = new RespostaNumeric();
         double N = respostes.size();
 
-        //SI VMAX < VMIN ES QUE ALGUNA COSA HA ANAT MALAMENT exc
-
         double suma = 0;
+        //Cost O(m) on m es el nombre de usuaris -> num. max de respostes.
         for (Resposta<?> r : respostes) {
             RespostaNumeric r1 = (RespostaNumeric) r;
             if (r1.getAnswer() == null) {
@@ -142,6 +142,7 @@ public class PreguntaNumeric extends Pregunta {
         if (N == 0) return result;
 
         result.setAnswer(suma/N);
+        //Cost O(m)
         return result;
     }
 

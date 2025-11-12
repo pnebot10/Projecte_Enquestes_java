@@ -58,54 +58,52 @@ public class PreguntaText extends Pregunta {
         int length1 = r1.getAnswer().length();
         int length2 = r2.getAnswer().length();
 
-        double dLocal = lev(r1.getAnswer(), r2.getAnswer()/*, length1, length2*/) - Math.abs(length1 - length2);
+        ArrayList<ArrayList<Integer>> helper = new ArrayList<>();
+        //Inicialitza una matriu auxiliar per a l'algorisme de Lev, i aixi evitar recalculs
+        //Cost O(l1*l2)
+        for (int i = 0; i <= length1; i++) {
+            ArrayList<Integer> row = new ArrayList<>();
+            for (int j = 0; j <= length2; j++) {
+                row.add(-1);
+            }
+            helper.add(row);
+        }
+
+        //Calcula la distancia de Levenshtein
+        //Cost O(l1*l2)
+        double dLocal = lev(r1.getAnswer(), r2.getAnswer(), length1, length2, helper) - Math.abs(length1 - length2);
         dLocal = dLocal/(Math.max(length1,length2)-Math.abs(length1-length2));
 
+        //Cost total O(l1*l2)
         return dLocal;
     }
 
     /** Calcula la distancia de Levenshtein entre dues cadenes de text.
-     * @param s1 La primera cadena de text.
-     * @param s2 La segona cadena de text.
+     * @param S1 La primera cadena de text.
+     * @param S2 La segona cadena de text.
+     * @param l1 La longitud de la primera cadena.
+     * @param l2 La longitud de la segona cadena.
      * @return La distancia de Levenshtein entre les dues cadenes.
      * */
-    private int lev(String s1, String s2) {
-        int l1 = s1.length();
-        int l2 = s2.length();
+    private int lev(String S1, String S2, int l1, int l2, ArrayList<ArrayList<Integer>> helper) {
 
-        // La matriu 'dp' guarda els resultats intermedis
-        int[][] dp = new int[l1 + 1][l2 + 1];
+        if (helper.get(l1).get(l2) != -1) return helper.get(l1).get(l2);
 
-        // 1. Inicialitzem la primera fila i columna
-        // Cost de convertir un string buit a s2[0..j] (j insercions)
-        for (int j = 0; j <= l2; j++) {
-            dp[0][j] = j;
+        if (Math.min(l1, l2) == 0) {
+            helper.get(l1).set(l2, Math.max(l1, l2));
+            return helper.get(l1).get(l2);
         }
-        // Cost de convertir s1[0..i] a un string buit (i eliminacions)
-        for (int i = 0; i <= l1; i++) {
-            dp[i][0] = i;
-        }
+        int lev1 = lev(S1, S2,l1 - 1, l2, helper) + 1;
+        int lev2 = lev(S1, S2, l1, l2 - 1, helper) + 1;
+        int lev3 = lev(S1, S2, l1 - 1, l2 - 1,helper);
 
-        // 2. Omplim la resta de la matriu
-        for (int i = 1; i <= l1; i++) {
-            for (int j = 1; j <= l2; j++) {
+        if (S1.charAt(l1 - 1) != S2.charAt(l2 - 1)) lev3++;
 
-                // Si els caràcters són iguals, el cost de substitució és 0
-                // Si no, és 1
-                int cost = (s1.charAt(i - 1) == s2.charAt(j - 1)) ? 0 : 1;
-
-                // El cost d'aquesta cel·la és el mínim de les 3 operacions:
-                int eliminacio = dp[i - 1][j] + 1;       // Venir de dalt
-                int insercio = dp[i][j - 1] + 1;         // Venir de l'esquerra
-                int substitucio = dp[i - 1][j - 1] + cost; // Venir de la diagonal
-
-                dp[i][j] = Math.min(eliminacio, Math.min(insercio, substitucio));
-            }
-        }
-
-        // El resultat final és a la cantonada inferior dreta
-        return dp[l1][l2];
+        helper.get(l1).set(l2, Math.min(lev1, Math.min(lev2, lev3)));
+        //Cost total O(l1*l2)
+        return helper.get(l1).get(l2);
     }
+
 
     /**
      * Calcula el centroid de les respostes de text.
@@ -116,6 +114,8 @@ public class PreguntaText extends Pregunta {
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         Map<String, Integer> freq = new HashMap<>();
 
+        //Per cada resposta comptem la frequencia de cada paraula
+        //Cost O(m*p) on m es el nombre de respostes i p el numero de paraules diferents
         for (Resposta<?> r : respostes) {
             String answer = ((RespostaText) r).getAnswer();
             if (answer != null) {
@@ -129,25 +129,31 @@ public class PreguntaText extends Pregunta {
             }
         }
 
-        // Buscar la frecuencia máxima
+        // Busquem quina es la frequencia maxima
+        //Cost O(p) on p es el numero de paraules diferents
         int maxFreq = 0;
         for (int f : freq.values()) {
             if (f > maxFreq) maxFreq = f;
         }
-        // Recoger todas las palabras con frecuencia máxima
+
+        // Posem totes les paraules que tenen la frequencia maxima en un array
+        //Cost O(p) on p es el numero de paraules diferents
         ArrayList<String> centroidWords = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : freq.entrySet()) {
             if (entry.getValue() == maxFreq) {
                 centroidWords.add(entry.getKey());
             }
         }
+
         // Unir les paraules en un sol string
         String centroidText = String.join(" ", centroidWords);
         RespostaText r = new RespostaText();
         r.setAnswer(centroidText);
 
+        //Cost total O(m*p)
         return r;
     }
+
     /**
      * Crea una nova resposta per a aquesta pregunta de tipus text.
      * @param resp objecte que conté la resposta que es vol crear.

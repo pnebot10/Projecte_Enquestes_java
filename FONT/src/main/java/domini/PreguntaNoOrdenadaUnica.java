@@ -96,6 +96,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         res1.setAnswer("");
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
+        //Cost O(m) on m es el numero de usuaris -> num. max de respostes
         for (Resposta<?> resposta : respostes) {
             RespostaNoOrdenadaUnica r1 = (RespostaNoOrdenadaUnica) resposta;
             res.put(r1.getAnswer(), res.getOrDefault(r1.getAnswer(), 0) + 1);
@@ -106,6 +107,8 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         //Treiem el
         int max = -1;
         String valMax = ((RespostaNoOrdenadaUnica) respostes.getFirst()).getAnswer();
+
+        //Cost O(k) on k es el numero d'opcions diferents.
         for (Map.Entry<String, Integer> r : res.entrySet()) {
             if (max < r.getValue()) {
                 max = r.getValue();
@@ -113,6 +116,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
             }
         }
         res1.setAnswer(valMax);
+        //Cost O(m + k)
         return res1;
     }
 
