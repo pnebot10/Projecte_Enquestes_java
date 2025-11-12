@@ -29,6 +29,7 @@ import java.util.ArrayList;
 public class Plantilla {
     //Primary key
     private int idPlantilla;
+    private String nomPlantilla;
 
     //Navigability
     private ArrayList<Pregunta> preguntes;
@@ -47,8 +48,9 @@ public class Plantilla {
      *
      * @param idPlantilla L'identificador únic de la plantilla.
      */
-    public Plantilla(int idPlantilla) {
+    public Plantilla(int idPlantilla, String nomPlantilla) {
         this.idPlantilla = idPlantilla;
+        this.nomPlantilla = nomPlantilla;
         this.preguntes = new ArrayList<>();
     }
 
@@ -58,9 +60,10 @@ public class Plantilla {
      * @param idPlantilla L'identificador únic de la plantilla.
      * @param preguntes La llista de preguntes que formen part de la plantilla.
      */
-    public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes) {
+    public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes, String nomPlantilla) {
         this.idPlantilla = idPlantilla;
         this.preguntes = preguntes;
+        this.nomPlantilla =  nomPlantilla;
     }
 
     //Getters
@@ -71,7 +74,9 @@ public class Plantilla {
     public int getIdPlantilla() {
         return idPlantilla;
     }
-
+    public String getNomPlantilla() {
+        return nomPlantilla;
+    }
     /**
      * Retorna totes les preguntes associades a la plantilla.
      * @return Una llista amb totes les preguntes que formen part de la plantilla.

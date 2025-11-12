@@ -210,11 +210,11 @@ public class CtrlDomini {
         ArrayList<Pregunta> preguntes = new ArrayList<>();
         preguntes.add(new PreguntaText("Com et dius",true));
         preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
-        Plantilla plantilla = new Plantilla(0,preguntes);
+        Plantilla plantilla = new Plantilla(0,preguntes,"Predeterminat");
         preguntes.clear();
         preguntes.add(new PreguntaText("On vius?",true));
         preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de crèdit", true));
-        Plantilla plantilla2 = new Plantilla(1,preguntes);
+        Plantilla plantilla2 = new Plantilla(1,preguntes,"EnquestaEstafa");
         usuariActual.associarplantillesusades(plantilla);
         usuariActual.associarplantillesusades(plantilla2);
     }
@@ -229,7 +229,7 @@ public class CtrlDomini {
         ArrayList<EnquestaDTO> plant = new ArrayList<>();
         ArrayList<Plantilla> plantilles = usuariActual.getplantillesusades();
         for (Plantilla p : plantilles) {
-            plant.add(new EnquestaDTO(p.getIdPlantilla(),null, null, null));
+            plant.add(new EnquestaDTO(p.getIdPlantilla(),p.getNomPlantilla(), null, null));
         }
         if (plant.isEmpty()) throw new NoTeCapPlantilla();
         return plant;
