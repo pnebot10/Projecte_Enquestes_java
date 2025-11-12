@@ -6,6 +6,9 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class RespostaNoOrdenadaMultipleTest {
 
@@ -36,7 +39,7 @@ public class RespostaNoOrdenadaMultipleTest {
     @Test
     public void testConstructorComplet() {
 
-        ArrayList<String> answers = new ArrayList<>();
+        Set<String> answers = new LinkedHashSet<>();
         answers.add("Videojocs");
         answers.add("Cinema");
 
@@ -51,13 +54,13 @@ public class RespostaNoOrdenadaMultipleTest {
      */
     @Test
     public void testSetAnswer() {
-        ArrayList<String> answers = new ArrayList<>();
+        Set<String> answers = new LinkedHashSet<>();
         answers.add("Videojocs");
         answers.add("Cinema");
 
         RespostaNoOrdenadaMultiple p = new RespostaNoOrdenadaMultiple(answers, pregunta, usuari);
 
-        ArrayList<String> newAnswers = new ArrayList<>();
+        Set<String> newAnswers = new LinkedHashSet<>();
         newAnswers.add("Esports");
         newAnswers.add("Música");
 
@@ -69,7 +72,7 @@ public class RespostaNoOrdenadaMultipleTest {
      */
     @Test
     public void testAnswerToString() {
-        ArrayList<String> answers = new ArrayList<>();
+        Set<String> answers = new HashSet<>();
         answers.add("Basquet");
         answers.add("Padel");
 

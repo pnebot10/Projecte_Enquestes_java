@@ -100,7 +100,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         }
 
         Integer max = Integer.MIN_VALUE;
-        ArrayList<String> cjtRespostesComunes = new ArrayList<String>();
+        Set<String> cjtRespostesComunes = new LinkedHashSet<>();
 
         //Agafa el valor maxim
         //Cost O(k)
@@ -130,12 +130,12 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      */
     public Resposta<?> crearResposta(Object resp, Usuari u) throws IllegalArgumentException {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
-        ArrayList<String> respostesUsuari = new ArrayList<String>();
+        Set<String> respostesUsuari ;
 
             String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
 
             String[] parts = contingut.split(", ");
-            respostesUsuari = new ArrayList<String>();
+            respostesUsuari = new LinkedHashSet<>();
 
             ArrayList<String> opcions = getOpcions();
 
