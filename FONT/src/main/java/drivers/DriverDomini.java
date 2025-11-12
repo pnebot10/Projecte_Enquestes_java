@@ -172,6 +172,7 @@ public class DriverDomini {
                         //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot esborrar cap enquesta
                         try{
                             EnquestaDTO e = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            if(e == null)break;
                             ctrlDomini.esborrarEnquesta(e.getId()+"."+e.getNom()); //CANVIAR A ID NOM
                         }catch(NoTeCapEnquesta e){
                             System.out.println(e.getMessage());
@@ -217,7 +218,7 @@ public class DriverDomini {
                         try {
                             //posar un trycatch per si no existeix cap enquesta o no te el rol correcte i escriure que no pot exportar cap enquesta
                             EnquestaDTO e1 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-
+                            if(e1 == null)break;
                             System.out.println("Has seleccionat: " + e1.getNom());
 
                             System.out.print("Selecciona el PATH on vols exportar l'enquesta: ");
@@ -241,6 +242,7 @@ public class DriverDomini {
                         //modificar enquesta
                         try {
                             EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            if(e2 == null)break;
                             d.modificarEnquesta(e2);
                         }catch(NoTeCapEnquesta e2){
                             System.out.println(e2.getMessage());
@@ -257,16 +259,20 @@ public class DriverDomini {
                     case 8:
                         //esborrar resposta
                         try {
-                            EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            boolean b = false;
+                            PreguntaDTO preguntaEscollida = null;
+                            while(!b){
+                                EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                                if(escollida1 == null)break;
+                                // Assignem l'enquesta com a actual
+                                ctrlDomini.seleccionarEnquesta(escollida1.getId());
+                                System.out.println("Has seleccionat: " + escollida1.getNom());
 
-                            // Assignem l'enquesta com a actual
-                            ctrlDomini.seleccionarEnquesta(escollida1.getId());
-                            System.out.println("Has seleccionat: " + escollida1.getNom());
+                                System.out.println("Selecciona la pregunta de la qual vols esborrar la resposta:");
 
-                            System.out.println("Selecciona la pregunta de la qual vols esborrar la resposta:");
-
-                            PreguntaDTO preguntaEscollida = d.usuariSeleccionaPregunta();
-
+                                preguntaEscollida = d.usuariSeleccionaPregunta();
+                                if(preguntaEscollida != null)b = true;
+                            }
                             ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
                             System.out.println("Has seleccionat la pregunta: " + preguntaEscollida.getQuestion());
                             if (preguntaEscollida.estaResposta()) {
@@ -291,7 +297,7 @@ public class DriverDomini {
                         //importar resposta
                         System.out.println("Important respostes...:");
                         EnquestaDTO enquestaImportar = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
-
+                        if(enquestaImportar == null)break;
                         // Assignem l'enquesta com a actual
                         ctrlDomini.seleccionarEnquesta(enquestaImportar.getId());
                         System.out.println("---------------------------");
@@ -331,7 +337,7 @@ public class DriverDomini {
                         //exportar resposta
                         try{
                         EnquestaDTO enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
-
+                        if(enquestaExportarDTO == null)break;
                         // Assignem l'enquesta com a actual
                         ctrlDomini.seleccionarEnquesta(enquestaExportarDTO.getId());
                         System.out.println("Has seleccionat: " + enquestaExportarDTO.getNom());
@@ -352,16 +358,23 @@ public class DriverDomini {
                     case 11:
                         //modificar resposta
                         try {
-                            System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
-                            EnquestaDTO escollida2 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            boolean b1 = false;
+                            PreguntaDTO p = null;
+                            while(!b1){
+                                System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
+                                EnquestaDTO escollida2 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                                if(escollida2 == null)break;
+                                // Assignem l'enquesta com a actual
+                                ctrlDomini.seleccionarEnquesta(escollida2.getId());
+                                System.out.println("Has seleccionat: " + escollida2.getNom());
 
-                            // Assignem l'enquesta com a actual
-                            ctrlDomini.seleccionarEnquesta(escollida2.getId());
-                            System.out.println("Has seleccionat: " + escollida2.getNom());
+                                System.out.println("Selecciona la pregunta de la qual vols modificar la resposta:");
 
-                            System.out.println("Selecciona la pregunta de la qual vols modificar la resposta:");
+                                p = d.usuariSeleccionaPregunta();
 
-                            PreguntaDTO p = d.usuariSeleccionaPregunta();
+                                if(p != null)b1 = true;
+                            }
+
                             //s'ha de tractar la excepcio indexoutofbounds
 
                             ctrlDomini.seleccionarPregunta(p.getIdPregunta());
@@ -419,6 +432,7 @@ public class DriverDomini {
                         // respondre enquesta
                         try {
                             EnquestaDTO enDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            if(enDTO == null)break;
                             //part 0 id, part1 nom
                             // Assignem l'enquesta com a actual
                             ctrlDomini.seleccionarEnquesta(enDTO.getId());
@@ -597,6 +611,7 @@ public class DriverDomini {
                         EnquestaDTO modrol = new EnquestaDTO();
                         try {
                             modrol = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            if(modrol == null)break;
                             System.out.println("Selecciona una opcio: ");
                             System.out.println("1. Donar un rol a un usuari");
                             System.out.println("2. Treure un rol a un usuari");
@@ -728,17 +743,19 @@ public class DriverDomini {
             throw new NoTeCapEnquesta();
         }
         System.out.println("Selecciona el numero de l'enquesta:");
+        System.out.println("-1. Surt del cas d'us.");
         for(EnquestaDTO enDTO : e) {
             System.out.println(enDTO.getId() + ". " + enDTO.getNom());
         }
         Scanner s1 = new Scanner(System.in);
 
-        int idEnq = -1;
+        int idEnq = -2;
 
-        while (idEnq == -1) {
+        while (idEnq == -2) {
             try {
                 String num_enquesta = s1.nextLine();
                 idEnq = Integer.parseInt(num_enquesta);
+                if(idEnq == -1)return null;
             } catch (NumberFormatException n) {
                 System.out.println("Has d'introduir un numero.");
             }
@@ -762,9 +779,10 @@ public class DriverDomini {
     public PreguntaDTO usuariSeleccionaPregunta() throws IndexOutOfBoundsException, NoTePreguntes, NumberFormatException{
         List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
         if(preguntes.size() == 0) throw new NoTePreguntes();
+        System.out.println("-1. Tornar a escollir l'enquesta.");
         for(int i = 0; i < preguntes.size(); i++) {
             PreguntaDTO p = preguntes.get(i);
-            System.out.println((i + 1) + ". " + p.getQuestion());
+            System.out.println("\n"+(i + 1) + ". " + p.getQuestion());
             if(p.estaResposta())
             {
                 if(p.getTipus().equals("ORDENADA")){
@@ -772,7 +790,7 @@ public class DriverDomini {
                     System.out.println(opcions.get(Integer.parseInt(p.getRespostaUsuari())-1));
                 }
                 else{
-                    System.out.println(p.getRespostaUsuari());
+                    System.out.println("Resposta actual: " +p.getRespostaUsuari());
                 }
 
             }
@@ -780,7 +798,7 @@ public class DriverDomini {
         }
 
         int preguntaSelect = Integer.parseInt(s.nextLine().trim());
-
+        if(preguntaSelect == -1)return null;
 
         return preguntes.get(preguntaSelect - 1);
     }
