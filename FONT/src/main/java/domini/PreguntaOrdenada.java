@@ -159,7 +159,7 @@ public class PreguntaOrdenada extends Pregunta {
      * @return La resposta creada i associada a aquesta pregunta.
      */
     public Resposta<?> crearResposta(Object resp,Usuari u) {
-        Integer respostaint = Integer.valueOf(String.valueOf(resp));
+        Integer respostaint = Integer.parseInt(String.valueOf(resp))-1;
 
         RespostaOrdenada ro = new RespostaOrdenada(respostaint, this, u);
         respostesOrdenades.add(ro);

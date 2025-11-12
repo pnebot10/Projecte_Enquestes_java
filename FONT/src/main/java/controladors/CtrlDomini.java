@@ -922,7 +922,10 @@ public class CtrlDomini {
 
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
                 Resposta<?> resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
-                dto.setRespostaUsuari(resposta.answerToString());
+                if (resposta instanceof RespostaOrdenada) {
+                    int helper = ((RespostaOrdenada) resposta).getAnswer() + 1;
+                    dto.setRespostaUsuari(Integer.toString(helper));
+                } else dto.setRespostaUsuari(resposta.answerToString());
             }
 
             preguntesDTO.add(dto);

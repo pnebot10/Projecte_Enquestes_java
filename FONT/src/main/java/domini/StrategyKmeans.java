@@ -126,6 +126,7 @@ public class StrategyKmeans implements IntClustering {
     private List<Cluster> kmeansStrat(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes, int k) {
         final int maxIteracions = 300;
         boolean hasFinished = false;
+        //Cost O(n*m)
         List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids(respostes, k);
 
         //Llista de clusters inicials que es retornaran
@@ -192,13 +193,10 @@ public class StrategyKmeans implements IntClustering {
                     if (cb.getMembres().isEmpty()) continue;
                     double bAux = 0;
                     for (Usuari membreB : cb.getMembres()) {
+                        double dist = distancia.calcularDistancia(respostes.get(membre), respostes.get(membreB));
                         if (c.equals(cb)) {
-                            if (!membre.equals(membreB)) {
-                                a += distancia.calcularDistancia(respostes.get(membre), respostes.get(membreB));
-                            }
-                        } else {
-                            bAux += distancia.calcularDistancia(respostes.get(membre), respostes.get(membreB));
-                        }
+                            if (!membre.equals(membreB)) a += dist;
+                        } else bAux += dist;
                     }
                     if (!c.equals(cb)) {
                         //No tenim problemes ja que el cluster no es buit

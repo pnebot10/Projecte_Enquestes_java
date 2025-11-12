@@ -769,7 +769,7 @@ public class DriverDomini {
             {
                 if(p.getTipus().equals("ORDENADA")){
                     List<String> opcions = p.getOpcions();
-                    System.out.println(opcions.get(Integer.parseInt(p.getRespostaUsuari())));
+                    System.out.println(opcions.get(Integer.parseInt(p.getRespostaUsuari())-1));
                 }
                 else{
                     System.out.println(p.getRespostaUsuari());
