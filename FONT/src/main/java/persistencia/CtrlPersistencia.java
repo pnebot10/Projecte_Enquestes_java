@@ -365,14 +365,19 @@ public class CtrlPersistencia {
      */
     public void exportarRespostes(String path, String nomFitxer, String info)throws IOException {
 
-            Path carpeta = Paths.get(path); // crea la carpeta si no existeix
+            Path ruta = Paths.get(path);
 
-            Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
+        nomFitxer += ".txt";
+
+             //tenir el path complet
 
             if (!Files.isDirectory(ruta)) {
                 System.err.println("Error: El path especificat no és un directori vàlid: " + path);
                 return; // Sortim de la funció si el directori no existeix
             }
+
+            path += "/" + nomFitxer;
+            ruta = Paths.get(path);
 
             Files.writeString(ruta, info, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,

@@ -2,6 +2,7 @@ package domini;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Set;
 
 
 /**
@@ -13,10 +14,10 @@ import java.util.Objects;
  * adaptats al tipus {@code String}.</p>
 
  */
-public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
+public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
 
     //ANSWER GUARDA LES RESPOSTES, NO EL INDEX DE LES RESPOSTES
-    private ArrayList<String> answer;
+    private Set<String> answer;
     private PreguntaNoOrdenadaMultiple pregunta;
 
     /**
@@ -34,7 +35,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
      * @param pregunta la pregunta de tipus text a la qual pertany aquesta resposta.
      * @param usuari  l’usuari que ha respost la pregunta.
      */
-    public RespostaNoOrdenadaMultiple(ArrayList<String> answers, PreguntaNoOrdenadaMultiple pregunta, Usuari usuari) {
+    public RespostaNoOrdenadaMultiple(Set<String> answers, PreguntaNoOrdenadaMultiple pregunta, Usuari usuari) {
         super(usuari);
         this.answer = answers;
         this.pregunta = pregunta;
@@ -52,7 +53,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
      * Getter de la resposta
      * @return ArrayList&lt;String&gt; amb les respostes
      */
-    public ArrayList<String> getAnswer() {
+    public Set<String> getAnswer() {
         return answer;
     }
 
@@ -60,7 +61,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<ArrayList<String>> {
      * Setter de la resposta
      * @param answer ArrayList&lt;String&gt; amb les respostes
      */
-    public void setAnswer(ArrayList<String> answer) {
+    public void setAnswer(Set<String> answer) {
         this.answer = answer;
     }
 
