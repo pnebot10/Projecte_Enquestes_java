@@ -108,7 +108,7 @@ public class DriverDomini {
                             Scanner sc = new Scanner(System.in);
                             System.out.println("Creant enquesta nova...");
                             System.out.println("Introdueix el titol de l'enquesta:");
-                            String titol = d.s.nextLine();
+                            String titol = d.s.nextLine().trim();
                             if (titol.isBlank()) {
                                 throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
                             }
@@ -151,7 +151,7 @@ public class DriverDomini {
 
                             System.out.println("Creant enquesta amb preguntes de plantilla...");
                             System.out.println("Introdueix el títol de l'enquesta:");
-                            String titolenq = d.s.nextLine();
+                            String titolenq = d.s.nextLine().trim();
                             System.out.println("Introdueix la descripció de l'enquesta:");
                             String descenq = d.s.nextLine();
                             if (titolenq.isBlank()) throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
@@ -273,6 +273,9 @@ public class DriverDomini {
                         }catch (NoTePreguntes e){
                             System.out.println(e.getMessage());
                         }
+                        catch (NoTeCapEnquesta e){
+                            System.out.println(e.getMessage());
+                        }
                         break;
                     case 9:
                         //importar resposta
@@ -389,13 +392,9 @@ public class DriverDomini {
                             ctrlDomini.modificarResposta(respostaDTO);
 
                             System.out.println("---Resposta modificada amb exit---");
-                        }catch(NoTeCapEnquesta e){
+                        }catch(NoTeCapEnquesta | IllegalArgumentException e){
                             System.out.println(e.getMessage());
-                        }catch (IllegalArgumentException e){
-                            System.out.println(e.getMessage());
-                        }catch (EnquestaNoExisteix e){
-                            System.out.println(e.getMessage());
-                        } catch (NoTePreguntes e){
+                        }catch (EnquestaNoExisteix | NoTePreguntes e){
                             System.out.println(e.getMessage());
                         }
                         break;
@@ -427,10 +426,10 @@ public class DriverDomini {
                                     }
                                 }
                                 if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
-                                    System.out.println("Format per respondre: [1, 2], posant els numeros de les opcions escollides separades per comes i dins de claudators.");
+                                    System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format: [1, 2].");
                                 }
-                                else if(p1.getTipus().equals("NOORDENADAUNICA")){
-                                    System.out.println("Format per respondre: 1, posant el numero de l'opcio escollida.");
+                                else if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("ORDENADA")){
+                                    System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");
                                 }
                                 System.out.print("Resposta: ");
 
@@ -446,20 +445,13 @@ public class DriverDomini {
                                         ctrlDomini.getUsuariActual().getUsername()
                                         //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
                                 );
-
                                 // Enviem la resposta al domini
                                 try {
                                     ctrlDomini.respondrePregunta(respostaDTO1);
-                                } catch (IllegalStateException e) {
-                                    System.out.println(e.getMessage());
-                                    break;
-                                } catch (IllegalArgumentException | UsuariJaHaRespostPregunta e) {
+                                } catch (IllegalStateException | IllegalArgumentException | UsuariJaHaRespostPregunta e) {
                                     System.out.println(e.getMessage()+e);
                                 }
-
                             }
-
-
                             System.out.println("\n Has respost totes les preguntes de l'enquesta.");
                         }catch (NoTePreguntes e) {
                             System.out.println(e.getMessage());
@@ -609,13 +601,7 @@ public class DriverDomini {
                                             throw new IllegalArgumentException("Número indicat no valid, ha de ser un numero del 1 al 2");
                                     }
                                     ctrlDomini.assignarRol(usuariObjectiu, rolSeleccionat, modrol);
-                                } catch (NumberFormatException e) {
-                                    System.out.println(e.getMessage());
-                                } catch(IllegalArgumentException e) {
-                                    System.out.println(e.getMessage());
-                                } catch (UsuariNoExisteix e){
-                                    System.out.println(e.getMessage());
-                                } catch (RolJaAssociat e){
+                                } catch (Exception e) {
                                     System.out.println(e.getMessage());
                                 }
                                 break;
@@ -624,7 +610,7 @@ public class DriverDomini {
                                     System.out.print("Introdueix l'usuari que vols desassignar-li el rol de responent");
                                     String usuaridesassig = d.s.nextLine().trim();
                                     ctrlDomini.desassignarRol(usuaridesassig, modrol);
-                                }catch (NumberFormatException e) {
+                                }catch (Exception e) {
                                     System.out.println(e.getMessage());
                                 }
                                 break;
@@ -670,7 +656,7 @@ public class DriverDomini {
      */
     private Pair<String, String> introduirCredencials() {
         System.out.println("Introdueix el teu nom d'usuari:");
-        String usuari = s.nextLine();
+        String usuari = s.nextLine().trim();
         System.out.println("Introdueix la teva contrasenya:");
         String contrasenya = s.nextLine();
         if (contrasenya.isBlank() || usuari.isBlank()) {

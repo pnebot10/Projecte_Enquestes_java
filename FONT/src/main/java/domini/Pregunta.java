@@ -1,10 +1,7 @@
 package domini;
 import java.util.ArrayList;
 import Excepcions.*;
-/*
- Tenim tres subclasses de moment. Potser podriem afegir-ne alguna mes com podria ser Numeric
- Numeric contindria nomes un valor enter o decimal i el valor maxim i minim que pot tenir aquesta pregunta
- */
+
 /**
  * Representa una pregunta genèrica dins d'una enquesta.
  *
@@ -15,9 +12,7 @@ import Excepcions.*;
  *
  */
 public abstract class Pregunta {
-    //PROBLEMA AMB IDMAX
     private static int idMax = 0;
-
     private int idPregunta;
     private String question;
     private boolean obligatori;
