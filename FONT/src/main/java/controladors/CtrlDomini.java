@@ -900,7 +900,7 @@ public class CtrlDomini {
         System.out.println("L'enquesta actual és " + enquestaActual.getNom());
         for (Pregunta p : enquestaActual.getPreguntes()) {
             String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
-            if (enquestaActual.getPreguntes().isEmpty()) throw new NoTePreguntes("");
+            if (enquestaActual.getPreguntes().isEmpty()) throw new NoTePreguntes();
             List<String> opcions = null;
 
             //Si és una pregunta amb opcions (NoOrdenada o Ordenada)
