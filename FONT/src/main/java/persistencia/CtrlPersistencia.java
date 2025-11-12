@@ -325,7 +325,7 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      */
     public void eliminarResposta (String username,int idPregunta, int idEnquesta){
-        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        Pair<Integer, Integer> ids = new Pair<>(idEnquesta, idPregunta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
         respostes.remove(aux);
     }
