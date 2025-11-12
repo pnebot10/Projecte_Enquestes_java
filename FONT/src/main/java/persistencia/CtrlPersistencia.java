@@ -366,6 +366,7 @@ public class CtrlPersistencia {
     public void exportarRespostes(String path, String nomFitxer, String info)throws IOException {
         Path carpeta = Paths.get(path); // crea la carpeta si no existeix
         nomFitxer += ".txt";
+
         Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
 
         if (!Files.isDirectory(carpeta)) {
