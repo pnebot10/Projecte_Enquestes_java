@@ -160,7 +160,7 @@ public class StrategyKmeans implements IntClustering {
         //Cost O(n*m)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         //Retornem la qualitat dels clusters segons la formula silhouette
-        //Cost O(k^2 * m^2 * n) on k es el numero de clusters, m el numero d'usuaris i n el numero de preguntes
+        //Cost O(m^2) * max(O(l1*l2), O(k), O(t))
         return silhouette(clusters, respostes);
     }
 
@@ -174,13 +174,21 @@ public class StrategyKmeans implements IntClustering {
      * Un valor proper a 1 indica que els individus estan ben agrupats dins del seu clúster i lluny dels altres clústers.
      * Un valor proper a 0 indica que els individus estan a la mateixa distància dels seus propis clústers i dels altres clústers.
      * Un valor negatiu indica que els individus podrien estar millor agrupats en un altre clúster.
+     * En cas de tenir un sol cluster o tenir n clusters amb 1 individu per cluster es retorna 0.0.
      */
     private double  silhouette(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         //Valor de silhouette total
         double s = 0;
         //Numero d'individus considerats
         int nIndividus = 0;
-        //Cosrt
+        //Si nomes hi ha un cluster, no es pot calcular la silhouette
+        if (clusters.size() <= 1) return 0.0;
+        /*
+        On m es el numero d'usuaris, l1 i l2 el tamany dels strings de les respostes de text
+        k es el numero d'opcions en una pregunta no ordenada multiple i t la longitud
+        maxima d'una opcio d'una resposta d'una pregunta no ordenada multiple.
+        Cost O(m^2) * max(O(l1*l2), O(k), O(t))
+        */
         for (Cluster c : clusters) {
             //No podem calcular la silhouette per un cluster amb 0 o 1 membres
             if (c.getMembres().size() <= 1) continue;
@@ -198,21 +206,21 @@ public class StrategyKmeans implements IntClustering {
                             if (!membre.equals(membreB)) a += dist;
                         } else bAux += dist;
                     }
+                    //Si el cluster es diferent, calculem la distancia mitjana al cluster
                     if (!c.equals(cb)) {
                         //No tenim problemes ja que el cluster no es buit
                         bAux = bAux/(cb.getMembres()).size();
                         b = Math.min(bAux, b);
                     }
                 }
-                //Al no tractar clusters de tamany 0 o 1, no tindrem divisió per 0
                 a = a/(c.getMembres().size()-1);
                 double denominador = Math.max(a,b);
                 if (denominador != 0) s += (b-a)/denominador;
                 ++nIndividus;
             }
         }
-        //Potser excepcio ¿?
         if (nIndividus == 0) return 0.0;
+        //Complexitat total O(m^2) * max(O(l1*l2), O(k), O(t))
         return s/(double) nIndividus;
     }
 
