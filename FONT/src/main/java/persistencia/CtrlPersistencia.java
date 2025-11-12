@@ -364,14 +364,26 @@ public class CtrlPersistencia {
      * @throws IOException Si hi ha un error d’escriptura.
      */
     public void exportarRespostes(String path, String nomFitxer, String info)throws IOException {
-
-            Path ruta = Paths.get(path);
-
+        Path carpeta = Paths.get(path); // crea la carpeta si no existeix
         nomFitxer += ".txt";
+        Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
 
+        if (!Files.isDirectory(carpeta)) {
+            System.err.println("Error: El path especificat no és un directori vàlid: " + path);
+            return; // Sortim de la funció si el directori no existeix
+        }
+
+        Files.writeString(ruta, info, StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING,
+                StandardOpenOption.WRITE);
+
+        System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
+        /*
+         Path ruta = Paths.get(path);
              //tenir el path complet
 
-            if (!Files.isDirectory(ruta)) {
+            if (!Files.isDirectory(carpeta)) {
                 System.err.println("Error: El path especificat no és un directori vàlid: " + path);
                 return; // Sortim de la funció si el directori no existeix
             }
@@ -385,7 +397,7 @@ public class CtrlPersistencia {
                     StandardOpenOption.WRITE);
 
 
-        System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
+        System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);*/
     }
     //PREGUNTA
     /**

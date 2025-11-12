@@ -1,1 +1,1 @@
-jj/_/jj/_/PreguntaText/_/On vius?/_/true/_/PreguntaNumeric/_/Dona'm el num de la teva targeta de crèdit/_/true
+EnquestaProva/_/descripciodeprova/_/PreguntaText/_/Com et dius?/_/true/_/PreguntaNumeric/_/Edat?/_/true/_/PreguntaOrdenada/_/Ordena preferències/_/false/_/3/_/Mar/_/Muntanya/_/Ciutat/_/PreguntaNoOrdenadaMultiple/_/Quins colors t'agraden?/_/Quins colors t'agraden?/_/3/_/Vermell/_/Verd/_/Blau/_/PreguntaNoOrdenadaUnica/_/Tria un color/_/Tria un color/_/3/_/Vermell/_/Verd/_/Blau

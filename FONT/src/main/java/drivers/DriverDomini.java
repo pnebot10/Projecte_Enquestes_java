@@ -350,7 +350,6 @@ public class DriverDomini {
                             System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
                             EnquestaDTO escollida2 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
 
-
                             // Assignem l'enquesta com a actual
                             ctrlDomini.seleccionarEnquesta(escollida2.getId());
                             System.out.println("Has seleccionat: " + escollida2.getNom());
@@ -387,7 +386,6 @@ public class DriverDomini {
                                     ctrlDomini.getUsuariActual().getUsername()
 
                             );
-
                             // Enviem la nova resposta al domini
                             ctrlDomini.modificarResposta(respostaDTO);
 
