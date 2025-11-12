@@ -159,7 +159,7 @@ public class PreguntaOrdenada extends Pregunta {
      * @return La resposta creada i associada a aquesta pregunta.
      */
     public Resposta<?> crearResposta(Object resp,Usuari u) {
-        Integer respostaint = Integer.parseInt(String.valueOf(resp))-1;
+        Integer respostaint = Integer.parseInt(String.valueOf(resp));
 
         RespostaOrdenada ro = new RespostaOrdenada(respostaint, this, u);
         respostesOrdenades.add(ro);
@@ -174,8 +174,8 @@ public class PreguntaOrdenada extends Pregunta {
      */
     public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
-        if(respostaint < 0 || respostaint >= opcions.size()) {
-            throw new FormatRespostaIncorrecte("L'opció triada"+ respostaint +"no és vàlida per a aquesta pregunta: "+getQuestion());
+        if(respostaint < 1 || respostaint > opcions.size()) {
+            throw new FormatRespostaIncorrecte("L'opció triada "+ respostaint +" no és vàlida per a aquesta pregunta: "+getQuestion());
         }
         return true;
     }

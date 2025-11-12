@@ -375,7 +375,13 @@ public class DriverDomini {
                                 }
                             }
                             if (p.estaResposta()) {
-                                System.out.println("Resposta actual: " + p.getRespostaUsuari());
+                                if(p.getTipus().equals("ORDENADA")){
+                                    List<String> opcions = p.getOpcions();
+                                    System.out.println("Resposta actual: " + opcions.get(Integer.parseInt(p.getRespostaUsuari())-1));
+                                }
+                                else {
+                                    System.out.println("Resposta actual: " + p.getRespostaUsuari());
+                                }
                             }
 
                             if(p.getTipus().equals("NOORDENADAMULTIPLE")){

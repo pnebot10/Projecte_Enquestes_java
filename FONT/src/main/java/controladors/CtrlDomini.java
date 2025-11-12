@@ -725,6 +725,15 @@ public class CtrlDomini {
         for(int i = 0; i < parts.length; i += 2) {
             Pregunta p = preguntesEnquesta.get(i / 2);
             Resposta<?> respostaCreada = p.crearResposta(parts[i + 1], usuariActual);
+
+            usuariActual.associarRespostes(respostaCreada);
+
+            ctrlPersistencia.guardarResposta(
+                    usuariActual.getUsername(),
+                    p.getIdPregunta(),
+                    enquestaActual.getId(),
+                    respostaCreada
+            );
         }
 
         System.out.println("Respostes importades correctament.");
@@ -905,10 +914,8 @@ public class CtrlDomini {
 
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
                 Resposta<?> resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
-                if (resposta instanceof RespostaOrdenada) {
-                    int helper = ((RespostaOrdenada) resposta).getAnswer() + 1;
-                    dto.setRespostaUsuari(Integer.toString(helper));
-                } else dto.setRespostaUsuari(resposta.answerToString());
+
+                 dto.setRespostaUsuari(resposta.answerToString());
             }
 
             preguntesDTO.add(dto);
