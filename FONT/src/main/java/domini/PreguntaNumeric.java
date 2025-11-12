@@ -196,6 +196,24 @@ public class PreguntaNumeric extends Pregunta {
      */
     public void desassociarResposta(Resposta<?> r) {
         if (r instanceof RespostaNumeric) respostesNumeric.remove((RespostaNumeric) r);
+
+        if(respostesNumeric.isEmpty()){
+            vMax = null;
+            vMin = null;
+        }
+        else{
+            Double vMinL = vMax;
+            Double vMaxL = vMin;
+            Double asw;
+            for(RespostaNumeric r2 : respostesNumeric) {
+                asw = r2.getAnswer();
+                if(asw < vMinL)vMinL = asw;
+                if(asw > vMaxL)vMaxL = asw;
+            }
+            vMin = vMinL;
+            vMax = vMaxL;
+        }
+
     }
 
     /**

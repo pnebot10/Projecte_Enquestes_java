@@ -386,6 +386,12 @@ public class DriverDomini {
                                 System.out.println("Resposta actual: " + p.getRespostaUsuari());
                             }
 
+                            if(p.getTipus().equals("NOORDENADAMULTIPLE")){
+                                System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format(separats per una coma i espai): 1, 2.");
+                            }
+                            else if(p.getTipus().equals("NOORDENADAUNICA") || p.getTipus().equals("ORDENADA")){
+                                System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");
+                            }
                             System.out.print("Nova Resposta: ");
 
                             // Esperem la resposta de l'usuari
@@ -439,7 +445,7 @@ public class DriverDomini {
                                         }
                                     }
                                     if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
-                                        System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format: [1, 2].");
+                                        System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format(separats per una coma i espai): 1, 2.");
                                     }
                                     else if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("ORDENADA")){
                                         System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");

@@ -166,7 +166,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         ArrayList<String> respostesUsuari = new ArrayList<String>();
 
 
-            String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+            String contingut = ((String) resp);
 
             String[] parts = contingut.split(", ");
             respostesUsuari = new ArrayList<String>(Arrays.asList(parts));
@@ -211,7 +211,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         StringBuilder info = new StringBuilder();
         String aux = "/_/";
         info.append(aux).append("PreguntaNoOrdenadaMultiple").append(aux).append(getQuestion()).append(aux);
-        String ob = String.valueOf(getQuestion());
+        String ob = String.valueOf(getObligatori());
         info.append(ob).append(aux);
 
         ArrayList<String> opcions = getOpcions();
