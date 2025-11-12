@@ -130,7 +130,7 @@ public class DriverDomini {
                             if (pl.isEmpty()) throw new NoTeCapPlantilla();
                             // Mostrar llista d'enquestes
                             for (int i = 0; i < pl.size(); i++) {
-                                System.out.println((i) + ". " + pl.get(i).getId());
+                                System.out.println((i) + ". " + pl.get(i).getNom());
                             }
                             boolean noCorrecte = false;
                             EnquestaDTO escollida = new EnquestaDTO(-1,null,null,null);
