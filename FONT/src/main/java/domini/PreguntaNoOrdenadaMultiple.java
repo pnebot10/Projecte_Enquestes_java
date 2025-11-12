@@ -130,31 +130,25 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      */
     public Resposta<?> crearResposta(Object resp, Usuari u) throws IllegalArgumentException {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
-        Set<String> respostesUsuari ;
+        Set<String> respostesUsuari = new LinkedHashSet<>();
 
-            String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
+        String contingut = ((String) resp).substring(1, ((String) resp).length() - 1);
 
-            String[] parts = contingut.split(", ");
-            respostesUsuari = new LinkedHashSet<>();
+        String[] parts = contingut.split(", ");
 
-            ArrayList<String> opcions = getOpcions();
+        ArrayList<String> opcions = getOpcions();
 
-
-            int i = 1;
-            int i2 = 0;
-            int opt = Integer.parseInt(parts[0]);
-
-            for(String op: opcions){
-
-                if(i == opt){
-                respostesUsuari.add(op);
-                if(i2 + 1 < parts.length) i2++;
-
-                opt = Integer.parseInt(parts[i2]);
-                }
-            ++i;
+        for (String part : parts) {
+            int opt;
+            try {
+                opt = Integer.parseInt(part);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("La resposta ha de ser una llista d'opcions en format enter per a la pregunta: " + getQuestion());
             }
-
+            if (opt < 1 || opt > opcions.size())
+                throw new IllegalArgumentException("L'opció " + opt + " no es una opcio valida per a la pregunta: " + getQuestion());
+            respostesUsuari.add(opcions.get(opt));
+        }
 
         RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);
         respostes.add(respostaNOM);

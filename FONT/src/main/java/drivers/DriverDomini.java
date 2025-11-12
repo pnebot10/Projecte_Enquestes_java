@@ -429,39 +429,44 @@ public class DriverDomini {
 
                                 System.out.println("\n-----------------------------------");
                                 System.out.println("Pregunta: " + p1.getQuestion());
-                                if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
-                                    System.out.println("Opcions:");
-                                    List<String> opcions = p1.getOpcions();
-                                    for(int i = 0; i < opcions.size(); ++i){
-                                        System.out.println("\t"+(i+1)+". "+opcions.get(i));
+                                boolean correcte = false;
+                                while (!correcte) {
+                                    if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
+                                        System.out.println("Opcions:");
+                                        List<String> opcions = p1.getOpcions();
+                                        for(int i = 0; i < opcions.size(); ++i){
+                                            System.out.println("\t"+(i+1)+". "+opcions.get(i));
+                                        }
+                                    }
+                                    if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
+                                        System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format: [1, 2].");
+                                    }
+                                    else if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("ORDENADA")){
+                                        System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");
+                                    }
+                                    System.out.print("Resposta: ");
+
+                                    // Esperem la resposta de l'usuari
+                                    String respostaUsuari1 = d.s.nextLine();
+
+                                    System.out.println("\n-----------------------------------");
+                                    // Creem un DTO per enviar la resposta
+                                    RespostaDTO respostaDTO1 = new RespostaDTO(
+                                            p1.getIdPregunta(),
+                                            p1.getTipus(),
+                                            respostaUsuari1,
+                                            ctrlDomini.getUsuariActual().getUsername()
+                                            //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
+                                    );
+                                    // Enviem la resposta al domini
+                                    try {
+                                        ctrlDomini.respondrePregunta(respostaDTO1);
+                                        correcte = true;
+                                    } catch (IllegalStateException | IllegalArgumentException | UsuariJaHaRespostPregunta e) {
+                                        System.out.println(e.getMessage());
                                     }
                                 }
-                                if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
-                                    System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format: [1, 2].");
-                                }
-                                else if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("ORDENADA")){
-                                    System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");
-                                }
-                                System.out.print("Resposta: ");
 
-                                // Esperem la resposta de l'usuari
-                                String respostaUsuari1 = d.s.nextLine();
-
-                                System.out.println("\n-----------------------------------");
-                                // Creem un DTO per enviar la resposta
-                                RespostaDTO respostaDTO1 = new RespostaDTO(
-                                        p1.getIdPregunta(),
-                                        p1.getTipus(),
-                                        respostaUsuari1,
-                                        ctrlDomini.getUsuariActual().getUsername()
-                                        //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
-                                );
-                                // Enviem la resposta al domini
-                                try {
-                                    ctrlDomini.respondrePregunta(respostaDTO1);
-                                } catch (IllegalStateException | IllegalArgumentException | UsuariJaHaRespostPregunta e) {
-                                    System.out.println(e.getMessage()+e);
-                                }
                             }
                             System.out.println("\n Has respost totes les preguntes de l'enquesta.");
                         }catch (NoTePreguntes e) {
