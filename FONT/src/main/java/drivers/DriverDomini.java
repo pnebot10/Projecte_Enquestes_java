@@ -108,7 +108,7 @@ public class DriverDomini {
                             Scanner sc = new Scanner(System.in);
                             System.out.println("Creant enquesta nova...");
                             System.out.println("Introdueix el titol de l'enquesta:");
-                            String titol = d.s.nextLine();
+                            String titol = d.s.nextLine().trim();
                             if (titol.isBlank()) {
                                 throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
                             }
@@ -151,7 +151,7 @@ public class DriverDomini {
 
                             System.out.println("Creant enquesta amb preguntes de plantilla...");
                             System.out.println("Introdueix el títol de l'enquesta:");
-                            String titolenq = d.s.nextLine();
+                            String titolenq = d.s.nextLine().trim();
                             System.out.println("Introdueix la descripció de l'enquesta:");
                             String descenq = d.s.nextLine();
                             if (titolenq.isBlank()) throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
@@ -271,6 +271,9 @@ public class DriverDomini {
                         }catch(IndexOutOfBoundsException e){
                             System.out.println("Cal seleccionar una pregunta existent de les opcions");
                         }catch (NoTePreguntes e){
+                            System.out.println(e.getMessage());
+                        }
+                        catch (NoTeCapEnquesta e){
                             System.out.println(e.getMessage());
                         }
                         break;
@@ -670,7 +673,7 @@ public class DriverDomini {
      */
     private Pair<String, String> introduirCredencials() {
         System.out.println("Introdueix el teu nom d'usuari:");
-        String usuari = s.nextLine();
+        String usuari = s.nextLine().trim();
         System.out.println("Introdueix la teva contrasenya:");
         String contrasenya = s.nextLine();
         if (contrasenya.isBlank() || usuari.isBlank()) {
