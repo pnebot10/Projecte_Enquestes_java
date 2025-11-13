@@ -402,7 +402,7 @@ public class CtrlDomini {
      * @throws PreguntaIncompleta Si falta informació de la pregunta.
      * @throws PreguntaJaExisteix Si la pregunta ja existeix.
      */
-    public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix {
+    public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix {
         String[] parts = infoEnquesta.split("/_/");
         if(parts.length >= 2) {
             crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
@@ -479,6 +479,7 @@ public class CtrlDomini {
             }
 
         }
+        return enquestaActual;
     }
     /**
      * Es crea un fitxer amb la informació de l'enquesta

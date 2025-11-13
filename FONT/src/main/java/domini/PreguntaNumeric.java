@@ -237,7 +237,7 @@ public class PreguntaNumeric extends Pregunta {
      * @return la informació de la pregunta en format String.
      */
     public String preguntaToString(){
-        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori() + "\n";
+        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori();
         return res;
     }
 }

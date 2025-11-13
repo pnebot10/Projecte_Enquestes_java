@@ -132,8 +132,8 @@ public class DriverEnquesta {
                         }
                         String infoEnquesta = contingut.toString();
                         //stringToEnquesta a enquesta
-                        ctrlDomini.importarEnquesta(infoEnquesta);
-                        System.out.println("Enquesta importada correctament!");
+                        Enquesta e = ctrlDomini.importarEnquesta(infoEnquesta);
+                        System.out.println(e.enquestaToString());
                     } catch (IOException ex) {
                         System.out.println("Error en llegir el fitxer: " + ex.getMessage());
                     } catch(NoExisteixTipusPregunta e){
