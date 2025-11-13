@@ -23,7 +23,7 @@ En aquest directori es troben els seguents codis:
 >RespostaOrdenada.java: Representa una resposta associada a una pregunta de tipus PreguntaOrdenada.
 >RespostaText.java: Representa una resposta textual associada a una pregunta de tipus PreguntaText.
 >Rol.java: Representa la relació entre un Usuari i una Enquesta mitjançant un tipus de rol.
->StrategyKmena.java: Implementació de l'estratègia de clustering K-means i K-means++ per analitzar resultats d'enquestes. Implementa la interficie IntClustering.
+>StrategyKmens.java: Implementació de l'estratègia de clustering K-means i K-means++ per analitzar resultats d'enquestes. Implementa la interficie IntClustering.
 >Usuari.java: Classe que fa referència a les persones que utilitzaràn l'aplicació.
 >tipusRol.enumeration: Enumeracio que indica els tipus de rol.
 

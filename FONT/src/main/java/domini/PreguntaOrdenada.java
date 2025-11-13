@@ -101,7 +101,8 @@ public class PreguntaOrdenada extends Pregunta {
         RespostaOrdenada r1 = (RespostaOrdenada) rUser1;
         RespostaOrdenada r2 = (RespostaOrdenada) rUser2;
 
-        double max = opcions.size() - 1;
+        //numero max es n
+        double max = opcions.size();
         //Cost O(1)
         return Math.abs(r1.getAnswer() - r2.getAnswer()) / (max);
     }
@@ -147,7 +148,7 @@ public class PreguntaOrdenada extends Pregunta {
 
         RespostaOrdenada r1 = new RespostaOrdenada();
         r1.setAnswer(idx);
-        if (idx == -1) r1.setAnswer(0);
+        if (idx == -1) r1.setAnswer(1);
         //Cost total O(m + k)
         return r1;
     }
