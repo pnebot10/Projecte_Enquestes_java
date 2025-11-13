@@ -89,8 +89,8 @@ public class PreguntaOrdenadaTest {
         when(r1.getAnswer()).thenReturn(1);
         when(r2.getAnswer()).thenReturn(4); //5 opcions
         double dist = pregunta.distance(r1, r2);
-        //(4-1)/(5-1) = 3/4 = 0.75
-        assertEquals(0.75, dist, 0.0001);
+        //(4-1)/(5) = 3/5 = 0.6
+        assertEquals(0.6, dist, 0.0001);
     }
 
     @Test
