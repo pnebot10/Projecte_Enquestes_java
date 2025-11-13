@@ -83,7 +83,18 @@ public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
      * [res1, res2, res3]. Sent res1, res2, res3 les respostes donades per l'usuari en string.
      */
     public String answerToString() {
-        return answer.toString();
+        String ret = "";
+        boolean first = true;
+        for(String s : answer) {
+            if(first) {
+                ret = s;
+                first = false;
+            }
+            else{
+                ret += "&" + s;
+            }
+        }
+        return ret;
     }
 
     /**

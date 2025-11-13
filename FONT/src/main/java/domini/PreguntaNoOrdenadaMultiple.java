@@ -130,25 +130,13 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      */
     public Resposta<?> crearResposta(Object resp, Usuari u) throws IllegalArgumentException {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
-        Set<String> respostesUsuari = new LinkedHashSet<>();
 
         String contingut = ((String) resp);
 
-        String[] parts = contingut.split(", ");
+        String[] parts = contingut.split("&");
 
-        ArrayList<String> opcions = getOpcions();
 
-        for (String part : parts) {
-            int opt;
-            try {
-                opt = Integer.parseInt(part);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("La resposta ha de ser una llista d'opcions en format enter per a la pregunta: " + getQuestion());
-            }
-            if (opt < 1 || opt > opcions.size())
-                throw new IllegalArgumentException("L'opció " + opt + " no es una opcio valida per a la pregunta: " + getQuestion());
-            respostesUsuari.add(opcions.get(opt-1));
-        }
+        Set<String> respostesUsuari = new LinkedHashSet<>(Arrays.asList(parts));
 
         RespostaNoOrdenadaMultiple respostaNOM = new RespostaNoOrdenadaMultiple(respostesUsuari, this, u);
         respostes.add(respostaNOM);
@@ -168,17 +156,15 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
             String contingut = ((String) resp);
 
-            String[] parts = contingut.split(", ");
+            String[] parts = contingut.split("&");
             respostesUsuari = new ArrayList<String>(Arrays.asList(parts));
 
+            ArrayList<String> opcions = getOpcions();
 
-        int opt = 0;
-        for(String s : respostesUsuari) {
-            opt = Integer.parseInt(s);
-            if (opt < 0 || opt > getOpcions().size()) {
-                throw new FormatRespostaIncorrecte("L'opció " + opt + " no es una opcio valida per a la pregunta: " + getQuestion());
+            if (!opcions.containsAll(respostesUsuari)) {
+                throw new FormatRespostaIncorrecte("Alguna de les respostes NO és una opció valida per a la pregunta: " + getQuestion());
             }
-        }
+
         return true;
     }
 

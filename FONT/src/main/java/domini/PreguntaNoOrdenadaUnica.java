@@ -129,11 +129,9 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
     public Resposta<?> crearResposta(Object resp,Usuari u) {
         //Format per respondre una pregunta no ordenada unica: "1"(El numero de la opcio escollida)
 
-        ArrayList<String> opcions = new ArrayList<>(getOpcions());
-        String respostaText = opcions.get(Integer.parseInt(String.valueOf(resp)) - 1);
 
 
-        RespostaNoOrdenadaUnica resNOU = new RespostaNoOrdenadaUnica(respostaText, this, u);
+        RespostaNoOrdenadaUnica resNOU = new RespostaNoOrdenadaUnica(String.valueOf(resp), this, u);
         respostesUnica.add(resNOU);
         return resNOU;
     }
@@ -147,9 +145,8 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
     public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
         ArrayList<String> opcions = getOpcions();
 
-        int respostaInt = Integer.parseInt(String.valueOf(resp));
-        if(respostaInt < 1 || respostaInt > opcions.size()) {
-            throw new FormatRespostaIncorrecte("La opcio resposta :"+respostaInt+" no es valida per a la pregunta : "+getQuestion());
+        if(!opcions.contains(String.valueOf(resp))) {
+            throw new FormatRespostaIncorrecte("La opcio resposta :"+resp+" no es valida per a la pregunta : "+getQuestion());
         }
         return true;
     }

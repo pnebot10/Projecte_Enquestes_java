@@ -117,8 +117,9 @@ public class PreguntaNoOrdenadaUnicaTest {
         PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica("Color preferit", true, opcions);
         Usuari usuari = mock(Usuari.class);
 
-        Object respostaObj = "1";
+        Object respostaObj = "Blau";
 
+        assertTrue(p.isRespostaValida(respostaObj));
         Resposta<?> resposta = p.crearResposta(respostaObj, usuari);
         assertNotNull(resposta);
         assertTrue(resposta instanceof RespostaNoOrdenadaUnica);

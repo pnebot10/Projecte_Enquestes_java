@@ -181,7 +181,7 @@ public class PreguntaNoOrdenadaMultipleTest {
         opcions.add("Verd");
 
         PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple("Quin és el teu color preferit?", true, opcions);
-        String respostaData = "1, 2"; // Resposta que selecciona "Blau" i "Vermell"
+        String respostaData = "Blau&Vermell"; // Resposta que selecciona "Blau" i "Vermell"
         Usuari usuari = mock(Usuari.class);
 
         assertTrue(p.isRespostaValida(respostaData));

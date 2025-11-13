@@ -72,13 +72,13 @@ public class RespostaNoOrdenadaMultipleTest {
      */
     @Test
     public void testAnswerToString() {
-        Set<String> answers = new HashSet<>();
+        Set<String> answers = new LinkedHashSet<>();
         answers.add("Basquet");
         answers.add("Padel");
 
         RespostaNoOrdenadaMultiple p = new RespostaNoOrdenadaMultiple(answers, pregunta, usuari);
 
-        String expectedString = "[Basquet, Padel]";
+        String expectedString = "Basquet&Padel";
         assertEquals(expectedString, p.answerToString());
     }
 }

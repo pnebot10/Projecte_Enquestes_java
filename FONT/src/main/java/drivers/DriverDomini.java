@@ -5,17 +5,13 @@ import controladors.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.lang.reflect.Array;
-import java.nio.file.Path;
+
 import java.util.*;
 import domini.*;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 
 /**
  * Aquest Driver serveix per poder provar el sistema general utilitzant la terminal,
@@ -306,7 +302,7 @@ public class DriverDomini {
 
                         System.out.println("Formats fitxer d'importacio de respostes: *.txt");
                         System.out.println("Format contingut del fitxer importat en .txt: //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...");
-
+                        System.out.println("Format resposta NO ordenada multiple: resposta1&resposta2&... (separades per '&' sense espais)");
                         StringBuilder respostesImportades =  new StringBuilder();
 
                         System.out.print("Introdueix PATH del fitxer a importar: ");
