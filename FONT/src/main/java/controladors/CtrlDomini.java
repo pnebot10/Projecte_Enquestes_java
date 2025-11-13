@@ -89,6 +89,12 @@ public class CtrlDomini {
     }
 
     /**
+     * Retorna el nomusuari que està utilitzant el sistema i té la sessió iniciada.
+     *
+     * @return l'username de l'usuariactual que té la sessió iniciada
+     */
+    public String getNomusuariActual() {return usuariActual.getUsername();}
+    /**
      * Retorna l'enquesta que s'està utilitzant el sistema.
      *
      * @return l'enquesta actual.
