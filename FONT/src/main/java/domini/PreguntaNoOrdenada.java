@@ -115,14 +115,9 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
 
     /**
      * Permet obtenir la informació de la pregunta en format string.
-     *
+     * @param mostrarResposta boolea q ens indica si volem imprimir les respostes
+     * @param username string que ens indica l'username de l'usuari del que volem imprimir la resposta
      * @return la informació de la pregunta en format String.
      */
-    public String preguntaToString(){
-        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori() + " opcions: ";
-        for(String op: opcions){
-            res += op + " ";
-        }
-        return res;
-    }
+    public abstract String preguntaToString(boolean mostrarResposta, String username);
 }

@@ -332,13 +332,15 @@ public class Enquesta {
     /**
      * Converteix la informació de l'enquesta a string
      *
+     * @param mostrarResposta boolea que ens indica si es vol convertir a string la resposta.
+     * @param username string que ens indica l'username de l'usuari que ha fet la resposta que volem
      * @return la informació de l'enquesta en format string.
      */
-    public String enquestaToString(){
+    public String enquestaToString(boolean mostrarResposta, String username){
         String res = "INFROMACIO ENQUESTA\nId enquesta:" + id + "\nnom: " + nom + "\ndesc: " + desc + "\n";
         //preguntes de l'enquesta
         for(Pregunta p: preguntes){
-            res += p.preguntaToString() + "\n";
+            res += p.preguntaToString(mostrarResposta,username) + "\n";
         }
         return res;
     }

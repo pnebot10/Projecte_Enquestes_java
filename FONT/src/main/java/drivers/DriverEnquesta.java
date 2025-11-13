@@ -9,8 +9,11 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import domini.*;
+import dto.PreguntaDTO;
+import dto.RespostaDTO;
 
 public class DriverEnquesta {
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
@@ -21,6 +24,36 @@ public class DriverEnquesta {
         //crear un usuari
         ctrlDomini.crearUsuari("nomUsuari", "contrasenya");
         ctrlDomini.iniciarSessio("nomUsuari", "contrasenya");
+        ArrayList<String> opcord =  new ArrayList<>();
+        ArrayList<String> opbuit =  new ArrayList<>();
+        ArrayList<String> opnoord =  new ArrayList<>();
+        opcord.add("Molt be");
+        opcord.add("Be");
+        opcord.add("Neutre");
+        opcord.add("Malament");
+        opnoord.add("Vermell");
+        opnoord.add("Blau");
+        opnoord.add("Groc");
+        Enquesta enq1 = ctrlDomini.crearEnquestaBuida("TOT OBLIGATORI", "aquesta enquesta te totes les preguntes");
+        PreguntaNumeric pn1 = ctrlDomini.crearPreguntaNumeric("Quants anys tens", true);
+        PreguntaText pt1 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaOrdenada po1 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
+        PreguntaNoOrdenadaUnica pnou1 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit", true, opnoord );
+        PreguntaNoOrdenadaMultiple pnom1 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
+
+        Enquesta enq2 = ctrlDomini.crearEnquestaBuida("TOT noOBLIGATORI", "aquesta enquesta te totes les preguntes noobligatories");
+        PreguntaNumeric pn2 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
+        PreguntaText pt2 = ctrlDomini.crearPreguntaText("On vius? (pregunta no obligatoria)", false);
+        PreguntaOrdenada po2 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta (pregunta no obligatoria)",false,opcord);
+        PreguntaNoOrdenadaUnica pnou2 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria",false,opnoord);
+        PreguntaNoOrdenadaMultiple pnom2 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color preferit (pregunta no obligatoria",false,opnoord);
+
+        Enquesta enq3 = ctrlDomini.crearEnquestaBuida("Intercalat", "aquesta enquesta te totes les preguntes noobligatories");
+        PreguntaNumeric pn3 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
+        PreguntaText pt3 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaOrdenada po3 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
+        PreguntaNoOrdenadaUnica pnou3 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria",false,opnoord);
+        PreguntaNoOrdenadaMultiple pnom3 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
 
         System.out.println("Driver enquesta");
         while(true) {
@@ -59,7 +92,7 @@ public class DriverEnquesta {
                         if (titolenq.isBlank())
                             throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
                         Enquesta enq = ctrlDomini.crearEnquestaplantilla(titolenq, descenq, seleccio);
-                        System.out.println(enq.enquestaToString());
+                        System.out.println(enq.enquestaToString(false,""));
                     } catch (PlantillaNoExistent e) {
                         System.out.println(e.getMessage());
                     } catch (NoTeCapPlantilla e) {
@@ -83,7 +116,7 @@ public class DriverEnquesta {
                         String desc = d.s.nextLine();
                         Enquesta enq = ctrlDomini.crearEnquestaBuida(titol, desc);
                         d.crearPreguntes();
-                        System.out.println(enq.enquestaToString());
+                        System.out.println(enq.enquestaToString(false,""));
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     } catch (PreguntaJaExisteix e) {
@@ -133,7 +166,7 @@ public class DriverEnquesta {
                         String infoEnquesta = contingut.toString();
                         //stringToEnquesta a enquesta
                         Enquesta e = ctrlDomini.importarEnquesta(infoEnquesta);
-                        System.out.println(e.enquestaToString());
+                        System.out.println(e.enquestaToString(false,""));
                     } catch (IOException ex) {
                         System.out.println("Error en llegir el fitxer: " + ex.getMessage());
                     } catch(NoExisteixTipusPregunta e){
@@ -145,14 +178,91 @@ public class DriverEnquesta {
                     }
                     break;
                 case 4:
-                    //Respondre enquesta
+                    //respondre enquesta
+                    try {
+                        EnquestaDTO enDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                        if(enDTO == null)break;
+                        //part 0 id, part1 nom
+                        // Assignem l'enquesta com a actual
+                         Enquesta enq = ctrlDomini.seleccionarEnquesta(enDTO.getId());
+                        System.out.println("Has seleccionat: " + enDTO.getNom());
+
+                        // --- Ara demanem les preguntes ---
+                        List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
+
+                        if (preguntes.isEmpty()) {throw new NoTePreguntes();}
+                        // --- Bucle per respondre les preguntes ---
+                        for (PreguntaDTO p1 : preguntes) {
+                            // Marquem la pregunta actual al domini
+                            ctrlDomini.seleccionarPregunta(p1.getIdPregunta());
+
+                            System.out.println("\n-----------------------------------");
+                            System.out.println("Pregunta: " + p1.getQuestion());
+                            boolean correcte = false;
+                            while (!correcte) {
+                                if (p1.getOpcions() != null && !p1.getOpcions().isEmpty()) {
+                                    System.out.println("Opcions:");
+                                    List<String> opcions = p1.getOpcions();
+                                    for(int i = 0; i < opcions.size(); ++i){
+                                        System.out.println("\t"+(i+1)+". "+opcions.get(i));
+                                    }
+                                }
+                                if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
+                                    System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format(separats per una coma i espai): 1, 2.");
+                                }
+                                else if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("ORDENADA")){
+                                    System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");
+                                }
+                                System.out.print("Resposta: ");
+
+                                // Esperem la resposta de l'usuari
+                                String respostaUsuari1 = d.s.nextLine();
+                                if (!respostaUsuari1.isBlank()) {
+                                    System.out.println("\n-----------------------------------");
+                                    // Creem un DTO per enviar la resposta
+                                    RespostaDTO respostaDTO1 = new RespostaDTO(
+                                            p1.getIdPregunta(),
+                                            p1.getTipus(),
+                                            respostaUsuari1,
+                                            ctrlDomini.getUsuariActual().getUsername()
+                                            //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
+                                    );
+                                    // Enviem la resposta al domini
+                                    try {
+                                        ctrlDomini.respondrePregunta(respostaDTO1);
+                                        correcte = true;
+                                    } catch (IllegalStateException | IllegalArgumentException | UsuariJaHaRespostPregunta e) {
+                                        System.out.println(e.getMessage());
+                                        break;
+                                    }
+                                } else if (p1.isObligatoria()) {
+                                    System.out.println("\n La pregunta es obligatoria a respondre");
+
+                                }
+                                else correcte = true;
+
+                            }
+
+                        }
+
+                        System.out.println("\n Has respost totes les preguntes de l'enquesta.");
+                        System.out.println(enq.enquestaToString(true,ctrlDomini.getUsuariActual().getUsername()));
+
+                    }catch (NoTePreguntes e) {
+                        System.out.println(e.getMessage());
+                    }catch (Exception e){
+                        System.out.println(e.getMessage());
+                    }
                     break;
 
             }
         }
 
     }
-
+    /**
+     * Mostra el menú de selecció d'accions a fer
+     * @return Un enter que representa l'accio seleccionada
+     */
     public int triaOpcioEnquesta(){
         System.out.println("Selecciona quina funcionalitat vols dur a terme:");
         System.out.println("0. Crear enquesta plantilla");
@@ -167,7 +277,11 @@ public class DriverEnquesta {
             return -1;
         }
     }
-
+    /**
+     * Demana a l'usuari tota la informacio necessaria per crear la pregunta, i si es correcte la crea
+     * @throws  IllegalArgumentException Si l'entrada no es valida
+     * @throws  PreguntaJaExisteix Si la pregunta ja existeix
+     */
     public void crearPreguntes() throws IllegalArgumentException, PreguntaJaExisteix{
         int cp;
         int nOpc = 5;
@@ -228,7 +342,7 @@ public class DriverEnquesta {
 
     /**
      * Mostra el menú de selecció del tipus de pregunta a crear.
-     *
+     * @param nOpc Int que indica el número d'opcions que es poden escollir
      * @return Un enter que representa el tipus de pregunta escollit:
      */
     public int codiPregunta(int nOpc){
