@@ -91,14 +91,14 @@ public class RespostaNumeric extends Resposta<Double> {
 
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
-                Objects.equals(getUsuari(), rN.getUsuari()) &&
+               // Objects.equals(getUsuari(), rN.getUsuari()) &&
                 Objects.equals(this.pregunta, rN.getPreguntaNumeric());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.
      * @return Valor del hash calculat.
      */    public int hashCode() {
-        return Objects.hash(answer, getUsuari(), pregunta);
+        return Objects.hash(answer/*, getUsuari()*/, pregunta);
     }
 
 

@@ -127,7 +127,11 @@ public class StrategyKmeans implements IntClustering {
         final int maxIteracions = 300;
         boolean hasFinished = false;
         //Cost O(n*m)
-        List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids(respostes, k);
+        //Eliminem repetits de respostes per inicialitzar centroids
+        Set<ArrayList<Resposta<?>>> senseRepetits = new HashSet<>(respostes.values());
+        List<ArrayList<Resposta<?>>> senseRepetitsLlista = new ArrayList<>(senseRepetits);
+        //Inicialitzem centroids amb kmeans++
+        List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids(senseRepetitsLlista, k);
 
         //Llista de clusters inicials que es retornaran
         List<Cluster> clusters = new ArrayList<>();
@@ -202,12 +206,12 @@ public class StrategyKmeans implements IntClustering {
                     double bAux = 0;
                     for (Usuari membreB : cb.getMembres()) {
                         double dist = distancia.calcularDistancia(respostes.get(membre), respostes.get(membreB));
-                        if (c.equals(cb)) {
-                            if (!membre.equals(membreB)) a += dist;
+                        if (c==cb) {
+                            if (membre != membreB) a += dist;
                         } else bAux += dist;
                     }
                     //Si el cluster es diferent, calculem la distancia mitjana al cluster
-                    if (!c.equals(cb)) {
+                    if (c != cb) {
                         //No tenim problemes ja que el cluster no es buit
                         bAux = bAux/(cb.getMembres()).size();
                         b = Math.min(bAux, b);
@@ -228,28 +232,25 @@ public class StrategyKmeans implements IntClustering {
     /**
      * Mètode que inicialitza els centroids per l'algorisme Kmeans.
      * Basat en l'algorisme Kmeans++.
-     * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
+     * @param respostesNoRepetides Mapa de respostes dels usuaris a les preguntes de l'enquesta.
      * @param k Nombre de centroids a inicialitzar.
      * @return Llista de centroids inicials.
      */
-    private List<ArrayList<Resposta<?>>> inicialitzaCentroids(Map<Usuari, ArrayList<Resposta<?>>> respostes, int k) {
+    private List<ArrayList<Resposta<?>>> inicialitzaCentroids(List<ArrayList<Resposta<?>>> respostesNoRepetides, int k) {
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
         //Si no hi ha respostes -> retornem centroids buids. Si hi ha menys respostes que k, retornem totes les respostes com a centroids
-        if (respostes == null || respostes.isEmpty()) return centroids;
-        else if (respostes.size() <= k) {
+        if (respostesNoRepetides == null || respostesNoRepetides.isEmpty()) return centroids;
+        else if (respostesNoRepetides.size() <= k) {
             //Afegim totes les respostes com a centroids
-            centroids.addAll(respostes.values());
+            centroids.addAll(respostesNoRepetides);
             return centroids;
         }
 
-        //Ho passem a llista per accedir mes facilment
-        List<ArrayList<Resposta<?>>> respostesUsuari = new ArrayList<>(respostes.values());
-
         //1. Escollim el primer centroid aleatoriament
-        int rand = (int) (Math.random() * respostesUsuari.size());
-        centroids.add(new ArrayList<>(respostesUsuari.get(rand)));
+        int rand = (int) (Math.random() * respostesNoRepetides.size());
+        centroids.add(new ArrayList<>(respostesNoRepetides.get(rand)));
 
-        respostesUsuari.remove(rand);
+        respostesNoRepetides.remove(rand);
 
         // 2. Seleccionem el seguent centroid segons la distancia minima al centroid ja escollit
         // Tot i aixo, els centroids restants s'escullen segons probabilitat, i a mes distancia mes probabilitat
@@ -257,10 +258,10 @@ public class StrategyKmeans implements IntClustering {
             ArrayList<Double> distancies = new ArrayList<>();
             double suma = 0;
 
-            for (int i = 0; i < respostesUsuari.size(); i++) {
+            for (int i = 0; i < respostesNoRepetides.size(); i++) {
                 double minDist = Double.MAX_VALUE;
                 for (ArrayList<Resposta<?>> centroid : centroids) {
-                    double dist = distancia.calcularDistancia(respostesUsuari.get(i), centroid);
+                    double dist = distancia.calcularDistancia(respostesNoRepetides.get(i), centroid);
                     if (dist < minDist) minDist = dist;
                 }
                 distancies.add(minDist * minDist);
@@ -270,11 +271,11 @@ public class StrategyKmeans implements IntClustering {
             double r = Math.random() * suma;
             double acumulat = 0;
 
-            for (int i = 0; i < respostesUsuari.size(); i++) {
+            for (int i = 0; i < respostesNoRepetides.size(); i++) {
                 acumulat += distancies.get(i);
                 if (acumulat >= r) {
-                    centroids.add(new ArrayList<>(respostesUsuari.get(i)));
-                    respostesUsuari.remove(i);
+                    centroids.add(new ArrayList<>(respostesNoRepetides.get(i)));
+                    respostesNoRepetides.remove(i);
                     break;
                 }
             }
