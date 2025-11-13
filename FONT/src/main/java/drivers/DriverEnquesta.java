@@ -255,6 +255,25 @@ public class DriverEnquesta {
                     }
                     break;
 
+                case 5:
+                    //modificar enquesta
+                    try {
+                        EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                        System.out.println("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :" + e2.getNom());
+                        if(e2 == null)break;
+                        d.modificarEnquesta(e2);
+                    }catch(NoTeCapEnquesta e2){
+                        System.out.println(e2.getMessage());
+                    }catch(IllegalArgumentException e){
+                        System.out.println(e.getMessage());
+                    }catch(PreguntaNoExisteix e){
+                        System.out.println(e.getMessage());
+                    }
+                    catch (NoTePreguntes e3) {
+                        System.out.println(e3.getMessage());
+                    }
+
+
             }
         }
 
@@ -270,6 +289,7 @@ public class DriverEnquesta {
         System.out.println("2. Exportar enquesta");
         System.out.println("3. Importar enquesta");
         System.out.println("4. Respondre enquesta");
+        System.out.println("5. Modificar enquesta");
         String line = s.nextLine();
         try {
             return Integer.parseInt(line.trim());
@@ -443,5 +463,85 @@ public class DriverEnquesta {
         }
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
-}
+/**
+ * Permet modificar una enquesta ja existent (esborrar o afegir preguntes, canviar títol o descripció).
+ *
+ * @param e Enquesta que es vol modificar, en format EnquestaDTO.
+ * @throws IllegalArgumentException Si s’introdueixen opcions incorrectes o dades invàlides.
+ * @throws PreguntaNoExisteix Si s’intenta eliminar una pregunta que no existeix.
+ */
+public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,PreguntaNoExisteix, NoTePreguntes{
+    int op;
+    while((op = opcio_modificar()) != 0){
+        switch(op){
+            case 1:
+                //Esborrar pregunta
+                System.out.println("Selecciona el nombre de la pregunta que vulguis esborrar:");
+                List<PreguntaDTO> p = e.getPreguntes();
+                if (p.size() == 0) throw new NoTePreguntes();
+                System.out.println("L'enquesta té " + p.size() + " preguntes");
+                for(PreguntaDTO pp : p){
+                    System.out.println(pp.getIdPregunta() + "." + pp.getQuestion());
+                }
+                String preg_a_esborrar = s.nextLine();
 
+                for(PreguntaDTO pp : p){
+                    String aux = String.valueOf(pp.getIdPregunta());
+                    if(aux.startsWith(preg_a_esborrar)){
+                        ctrlDomini.esborrarPregunta(pp.getQuestion(), pp.getIdPregunta());
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                crearPreguntes();
+                break;
+            case 3:
+                //canviar el títol
+                System.out.println("Escriu el nou titol de l'enquesta:");
+                String titol = s.nextLine();
+                if (titol.isBlank()) {
+                    throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
+                }
+                ctrlDomini.setTitol(titol);
+                break;
+
+            case 4:
+                //canviar la descripció
+                System.out.println("Escriu la nova descripcio de l'enquesta:");
+                String desc = s.nextLine();
+                ctrlDomini.setDescripcio(desc);
+                break;
+
+            default:
+                //excepcio ha triat una opció que no existeix
+        }
+    }
+
+    /**
+     * Mostra el menú de modificació d’una enquesta.
+     *
+     * @return Un enter que indica l’opció escollida per l’usuari:
+     */
+}
+    /**
+     * Mostra el menú de modificació d’una enquesta.
+     *
+     * @return Un enter que indica l’opció escollida per l’usuari:
+     */
+    public int opcio_modificar(){
+        System.out.println("Quina modificacio vols fer a l'enquesta?");
+        System.out.println("0. No vull modificar res mes");
+        System.out.println("1. Vull esborrar una pregunta");
+        System.out.println("2. Vull afegir una o varies preguntes");
+        System.out.println("3. Vull canviar el titol");
+        System.out.println("4. Vull canviar la descripcio");
+        String line = s.nextLine();
+        try {
+            return Integer.parseInt(line.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+}

@@ -244,7 +244,7 @@ public class PreguntaNumeric extends Pregunta {
             for (Resposta r : respostesNumeric) {
 
                 if (r.getUsuari().getUsername().equals(username)) {
-                    res += "la resposta es ";
+                    res += " la resposta es ";
                     res += " " + r.answerToString();
                 }
             }

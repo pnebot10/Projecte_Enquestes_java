@@ -235,7 +235,7 @@ public class CtrlPersistencia {
         if(e == null){
 
         }else{
-            e.setNom(desc);
+            e.setDesc(desc);
         }
     }
     /**
