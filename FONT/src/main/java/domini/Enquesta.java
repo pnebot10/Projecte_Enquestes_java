@@ -329,4 +329,19 @@ public class Enquesta {
     }
 
 
+    /**
+     * Converteix la informació de l'enquesta a string
+     *
+     * @return la informació de l'enquesta en format string.
+     */
+    public String enquestaToString(){
+        String res = "INFROMACIO ENQUESTA\n Id enquesta:" + id + "\n nom: " + nom + "\n desc: " + desc + "\n";
+        //preguntes de l'enquesta
+        for(Pregunta p: preguntes){
+            res += p.preguntaToString() + "\n";
+        }
+        return res;
+    }
+
+
 }

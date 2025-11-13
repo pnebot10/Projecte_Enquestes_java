@@ -113,4 +113,16 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      */
     public abstract boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException;
 
+    /**
+     * Permet obtenir la informació de la pregunta en format string.
+     *
+     * @return la informació de la pregunta en format String.
+     */
+    public String preguntaToString(){
+        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori() + " opcions: ";
+        for(String op: opcions){
+            res += op + " ";
+        }
+        return res;
+    }
 }

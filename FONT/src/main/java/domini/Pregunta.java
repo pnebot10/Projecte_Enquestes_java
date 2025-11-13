@@ -179,4 +179,11 @@ public abstract class Pregunta {
     public boolean isRespostaValida(Object resp)throws NumberFormatException, FormatRespostaIncorrecte{
         return true;
     }
+
+    /**
+     * Permet obtenir la informació de la pregunta en format string.
+     *
+     * @return la informació de la pregunta en format String.
+     */
+    public abstract String preguntaToString();
 }

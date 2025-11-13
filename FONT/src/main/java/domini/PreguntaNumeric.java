@@ -230,4 +230,14 @@ public class PreguntaNumeric extends Pregunta {
         info.append(aux).append("PreguntaNumeric").append(aux).append(getQuestion()).append(aux).append(ob);
         return info.toString();
     }
+
+    /**
+     * Permet obtenir la informació de la pregunta en format string.
+     *
+     * @return la informació de la pregunta en format String.
+     */
+    public String preguntaToString(){
+        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori() + "\n";
+        return res;
+    }
 }

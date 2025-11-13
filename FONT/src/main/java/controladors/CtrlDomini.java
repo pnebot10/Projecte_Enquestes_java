@@ -113,6 +113,7 @@ public class CtrlDomini {
         if (u != null) {
             usuariActual = u;
         }
+        iniciarPlantilles();
     }
     /**
      * Se li assigna a un usuari un rol determinat dins d'una enquesta
@@ -266,12 +267,14 @@ public class CtrlDomini {
      *
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @return retorna l'enquesta creada.
      * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
-    public void crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
+    public Enquesta crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
         plantillaActual = usuariActual.getPlantilla(seleccio);
         if (plantillaActual == null) throw new PlantillaNoExistent(seleccio);
-        enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
+        enquestaActual = enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
+        return enquestaActual;
     }
 
     /**
@@ -281,10 +284,12 @@ public class CtrlDomini {
      *
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @return retorna l'enquesta creada.
      * @throws IllegalArgumentException Si el titol de l'enquesta és null o invàlid
      */
-    public void crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
+    public Enquesta crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
         enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
+        return enquestaActual;
         //ha de retornar l'enquesta per posar-la com a enquesta actual?
     }
 

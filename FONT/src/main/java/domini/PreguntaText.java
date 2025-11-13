@@ -208,4 +208,14 @@ public class PreguntaText extends Pregunta {
         return info.toString();
     }
 
+    /**
+     * Permet obtenir la informació de la pregunta en format string.
+     *
+     * @return la informació de la pregunta en format String.
+     */
+    public String preguntaToString(){
+        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori() + "\n";
+        return res;
+    }
+
 }

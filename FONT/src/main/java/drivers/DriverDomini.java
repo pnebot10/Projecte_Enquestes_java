@@ -70,7 +70,6 @@ public class DriverDomini {
                         try {
                             Pair<String, String> credencials = d.introduirCredencials();
                             ctrlDomini.iniciarSessio(credencials.getFirst(), credencials.getSecond());
-                            ctrlDomini.iniciarPlantilles();
                             System.out.println("Sessio iniciada correctament amb: " + credencials.getFirst() + "\n");
                             sessioIniciada = true;
                         }
@@ -206,7 +205,6 @@ public class DriverDomini {
                         }catch(PreguntaIncompleta e){
                             System.out.println(e.getMessage());
                         }
-
                         break;
 
                     case 6:
@@ -996,6 +994,8 @@ public class DriverDomini {
             return -1;
         }
     }
+
+
 
 
 

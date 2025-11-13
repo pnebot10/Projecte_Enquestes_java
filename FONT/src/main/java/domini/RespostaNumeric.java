@@ -101,4 +101,6 @@ public class RespostaNumeric extends Resposta<Double> {
         return Objects.hash(answer, getUsuari(), pregunta);
     }
 
+
+
 }
