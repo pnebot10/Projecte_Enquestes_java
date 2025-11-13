@@ -57,6 +57,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
         return answer;
     }
 
+
     /**
      * Setter de la resposta
      * @param answer ArrayList&lt;String&gt; amb les respostes

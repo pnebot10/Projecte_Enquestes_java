@@ -5,6 +5,7 @@ import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
 import controladors.CtrlDomini;
 import domini.Pair;
+import domini.Usuari;
 
 import java.util.Scanner;
 
@@ -17,6 +18,7 @@ public class DriverUsuari {
     public static void main(String[] args) {
         boolean sortir = false;
         int estat = 0;
+        ctrlDomini.crearUsuari("admin","admin");
         DriverUsuari d = new DriverUsuari();
         boolean sessioIniciada = false;
         System.out.println("Driver Usuari");
@@ -67,7 +69,7 @@ public class DriverUsuari {
 
             }
             while (sessioIniciada) {
-                System.out.println("Has iniciat sessió correctament amb l'usuari" + ctrlDomini.getNomusuariActual());
+                System.out.println("Has iniciat sessió correctament amb l'usuari " + ctrlDomini.getNomusuariActual());
                 if (d.TancaSessio() == 0) {
                         sessioIniciada = false;
                 }
