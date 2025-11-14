@@ -144,10 +144,10 @@ public class CtrlEnquesta {
     }
 
     /**
-     *Du a terme l'anàlisi per l'enquestaActual
+     *Du a terme l'analisi per l'enquestaActual
      *
      *
-     * @param enquestaActual Enquesta a la qual fem l'anàlisi
+     * @param enquestaActual Enquesta a la qual fem l'analisi
      */
     public void analitzaEnquesta(Enquesta enquestaActual) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
@@ -156,7 +156,18 @@ public class CtrlEnquesta {
     }
 
     /**
-     *Du a terme l'anàlisi per l'enquestaActual i determinem el número de clusters que volem
+     *Du a terme l'analisi per l'enquestaActual buscant la maxima qualitat possible
+     *
+     * @param enquestaActual Enquesta a la qual fem l'analisi
+     */
+    public void analitzaEnquestaMaximaQualitat (Enquesta enquestaActual) {
+        AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
+        analisi.executaAnalisiMaximaQualitat();
+        enquestaActual.setAnalisiEnquesta(analisi);
+    }
+
+    /**
+     *Du a terme l'analisi per l'enquestaActual i determinem el numero de clusters que volem
      *
      *
      * @param enquestaActual Enquesta a la qual fem l'anàlisi

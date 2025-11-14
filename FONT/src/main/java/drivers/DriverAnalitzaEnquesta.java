@@ -176,8 +176,9 @@ public class DriverAnalitzaEnquesta {
                                 System.out.println("Selecciona una opcio: ");
                                 System.out.println("1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.");
                                 System.out.println("2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
+                                System.out.println("3. Amb un nombre de clusters que dona la maxima qualitat.");
                                 tipusAnalisi = Integer.parseInt(d.s.nextLine().trim());
-                                if (tipusAnalisi > 2 | tipusAnalisi < 1) {
+                                if (tipusAnalisi > 3 | tipusAnalisi < 1) {
                                     System.out.println("Has de triar una opcio de les anteriors");
                                     tipusAnalisi = -1;
                                 }
@@ -209,6 +210,10 @@ public class DriverAnalitzaEnquesta {
                             case 2:
                                 System.out.println("Analitzant enquesta amb nombre optim de clusters...");
                                 ctrlDomini.analitzaEnquesta();
+                                break;
+                            case 3:
+                                System.out.println("Analitzant enquesta amb nombre de clusters que dona la maxima qualitat...");
+                                ctrlDomini.analitzaEnquestaMaximaQualitat();
                                 break;
                             default:
                                 System.out.println("Selecció d'analisi no valid.");

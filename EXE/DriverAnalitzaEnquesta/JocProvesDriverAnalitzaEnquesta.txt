@@ -39,7 +39,7 @@ Altres elements integrats a la prova:
 
             Ara el driver mostra com vols que es faci el clustering:
             Per tal de començar l'analisi has d'escollir com vols que s'analitzi.
-                1. L'usuari tria una opcio diferent a 1 i 2. El sistema imprimeix: Has de triar una opcio de les anteriors i
+                1. L'usuari tria una opcio diferent a 1, 2 i 3. El sistema imprimeix: Has de triar una opcio de les anteriors i
                 torna a mostrar la seleccio d'opcions.
                 2. L'usuari tria la opcio 1. LLavors mostra: Introdueix el nombre de clusters K:
                 I pots ficar el numero de clusters en els que estaran distribuides les respostes.
@@ -205,6 +205,7 @@ Altres elements integrats a la prova:
     Selecciona una opcio:
     1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.
     2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.
+    3. Amb un nombre de clusters que dona la maxima qualitat.
 
     Menu quan has seleccionat com vols que s'analitzi:
 

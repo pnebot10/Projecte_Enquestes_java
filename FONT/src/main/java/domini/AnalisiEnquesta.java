@@ -9,11 +9,11 @@ import java.util.List;
 
 /**
  * Classe que implementa la lògica d'anàlisi de clusters sobre una enquesta.
- * Proporciona l'estructura i els mètodes necessaris per aplicar estratègies
+ * Proporciona l'estructura i els metodes necessaris per aplicar estrategies
  * de clustering configurable sobre les respostes d'una enquesta, calcular la qualitat
  * dels grups resultants, i obtenir la informació dels membres, perfils i representants
  * de cada cluster. El constructor permet configurar la instància amb l'enquesta
- * i l'estratègia d'agrupació desitjada. Les operacions d'anàlisi i consulta
+ * i l'estrategia d'agrupació desitjada. Les operacions d'anàlisi i consulta
  * se sostenen sobre l'atribut privat clusters.
  */
 
@@ -36,7 +36,18 @@ public class AnalisiEnquesta {
     }
 
     /**
-     * Mètode que executa l'anàlisi de l'enquesta amb un nombre òptim de clusters segons la interfície de clustering
+     * Metode que executa l'analisi de l'enquesta amb un nombre de clusters que dona la maxima qualitat.
+     * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per executar l'algorisme KMeans.
+     * @throws NoTePreguntes Si l'enquesta no te preguntes.
+     */
+    public void executaAnalisiMaximaQualitat() throws NoHiHaRespostesSuficients, NoTePreguntes {
+        clusters = intClustering.analitzaMaximaQualitat(enquesta.getPreguntes());
+        qualitatCluster  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
+    }
+
+
+    /**
+     * Metode que executa l'anàlisi de l'enquesta amb un nombre optim de clusters segons la interficie de clustering.
      * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per executar l'algorisme KMeans.
      * @throws NoTePreguntes Si l'enquesta no te preguntes.
      */
@@ -46,7 +57,7 @@ public class AnalisiEnquesta {
     }
 
     /**
-     * Mètode que executa l'anàlisi de l'enquesta amb un nombre k de clusters segons la interfície de clustering
+     * Metode que executa l'anàlisi de l'enquesta amb un nombre k de clusters segons la interfície de clustering
      * @param k Numero de clusters que volem
      * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per executar l'algorisme KMeans.
      * @throws NoTePreguntes Si l'enquesta no te preguntes.
@@ -58,7 +69,7 @@ public class AnalisiEnquesta {
     }
 
     /**
-     * Mètode que desassocia els atributs de l'anàlisi d'enquesta
+     * Metode que desassocia els atributs de l'anàlisi d'enquesta
      */
     public void desassociaEnquesta() {
         this.enquesta = null;
@@ -66,7 +77,7 @@ public class AnalisiEnquesta {
     }
 
     /**
-     * Mètode que retorna la llista de clusters de la classe AnalisiEnquesta
+     * Metode que retorna la llista de clusters de la classe AnalisiEnquesta
      * @return Retorna una llista de clusters de la classe AnalisiEnquesta
      */
     public List<Cluster> getClusters() {
@@ -74,15 +85,15 @@ public class AnalisiEnquesta {
     }
 
     /**
-     * Mètode que retorna la qualitat dels clusters de l'anàlisi d'enquesta
+     * Metode que retorna la qualitat dels clusters de l'anàlisi d'enquesta
      * @return Retorna un double que representa la qualitat dels clusters
      */
     public double getQualitatCluster() {
         return qualitatCluster;
     }
 
-    /** Mètode que retorna una llista on cada element representa els membres d'un cluster. Cada element de la llista
-     * és una llista de strings amb els noms d'usuari dels membres del cluster corresponent.
+    /** Metode que retorna una llista on cada element representa els membres d'un cluster. Cada element de la llista
+     * es una llista de strings amb els noms d'usuari dels membres del cluster corresponent.
      * @return Retorna una llista de llistes de strings amb els noms d'usuari dels membres de cada cluster.
      */
     public List<List<String>> getMembresPerCluster() {
@@ -97,7 +108,7 @@ public class AnalisiEnquesta {
         return rpc;
     }
 
-    /** Mètode que retorna una llista on cada element representa el perfil del centroid d'un cluster.
+    /** Metode que retorna una llista on cada element representa el perfil del centroid d'un cluster.
      * Cada element de la llista es una llista de strings amb les respostes del centroid del cluster corresponent.
      * @return Retorna una llista de llistes de strings amb les respostes del centroid de cada cluster.
      */
@@ -113,7 +124,7 @@ public class AnalisiEnquesta {
         return ppc;
     }
 
-    /** Mètode que retorna una llista amb els noms d'usuari dels representants de cada cluster.
+    /** Metode que retorna una llista amb els noms d'usuari dels representants de cada cluster.
      * @return Retorna una llista de strings amb els noms d'usuari dels representants de cada cluster.
      */
     public List<String> getRepresentantsCluster() {

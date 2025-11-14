@@ -547,7 +547,12 @@ public class DriverDomini {
                                     System.out.println("Selecciona una opcio: ");
                                     System.out.println("1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.");
                                     System.out.println("2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
+                                    System.out.println("3. Amb un nombre de clusters que permet treure la maxima qualitat. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
                                     tipusAnalisi = Integer.parseInt(d.s.nextLine().trim());
+                                    if (tipusAnalisi < 1 || tipusAnalisi > 3) {
+                                        System.out.println("Selecciona una de les opcions vàlides.");
+                                        tipusAnalisi = -1;
+                                    }
                                 } catch (NumberFormatException nfe) {
                                     System.out.println("Selecciona una de les opcions vàlides.");
                                 }
@@ -576,6 +581,10 @@ public class DriverDomini {
                                 case 2:
                                     System.out.println("Analitzant enquesta amb nombre optim de clusters...");
                                     ctrlDomini.analitzaEnquesta();
+                                    break;
+                                case 3:
+                                    System.out.println("Analitzant enquesta per treure la maxima qualitat...");
+                                    ctrlDomini.analitzaEnquestaMaximaQualitat();
                                     break;
                                 default:
                                     System.out.println("Selecció d'analisi no valid.");

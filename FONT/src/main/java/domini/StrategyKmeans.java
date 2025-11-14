@@ -82,11 +82,71 @@ public class StrategyKmeans implements IntClustering {
 
 
     /**
-     * Mètode que analitza les preguntes i retorna una llista de clústers creats segons l'algorisme KMeans i KMeans++.
-     * El nombre de clústers k s'ha de determinar automàticament per a que sigui l'òptim.
-     * La inicialització s'ha realitzat amb l'algorisme KMeans++.
+     * Metode que analitza les preguntes i retorna una llista de clusters creats segons l'algorisme KMeans i KMeans++.
+     * El nombre de clusters k s'ha de determinar automaticament per a que sigui el que obte la maxima qualitat (depen tambe de la probabilitat)
+     * La inicialitzacio s'ha realitzat amb l'algorisme KMeans++.
      * @param preguntes Llista de preguntes de l'enquesta.
-     * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per determinar un k òptim o per executar l'algorisme KMeans.
+     * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per determinar un k optim o per executar l'algorisme KMeans.
+     * @throws NoTePreguntes Si l'enquesta no te preguntes.
+     * @return Llista de clusters creats segons l'algorisme KMeans i KMeans++ amb k clusters seleccionats de forma optima.
+     */
+    public List<Cluster> analitzaMaximaQualitat(ArrayList<Pregunta> preguntes) throws NoTePreguntes, NoHiHaRespostesSuficients {
+        if (preguntes.isEmpty()) throw new NoTePreguntes();
+        //inicialitzem les respostes dels usuaris
+        //Cost O(n*m)
+        Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
+        if (respostes.isEmpty()) throw new NoHiHaRespostesSuficients("No hi ha respostes suficients per executar l'algorisme.");
+        //inicialitzem la k per trobar el numero de clusters optim
+        //Cost O(n*m^2*l^2)
+        int kOptima = trobaKMaximaQualitat(preguntes, respostes);
+        //retornem l'analisi amb k optima i l'algorisme kmeans + kmeans++
+        //Cost O(n*m*l^2)
+        List<Cluster> res;
+        try {
+            res = kmeansStrat(preguntes, respostes, kOptima);
+        } catch (KNoValida e) {
+            throw new NoHiHaRespostesSuficients("No hi ha respostes suficients per determinar un k òptim");
+        }
+        //Com sabem que aqui el numero de clusters SI que es constant -> O(n*m^2*l^2).
+        return res;
+    }
+
+    /**
+     * Metode que troba el k que dona la maxima qualitat segons l'analisi de les preguntes i respostes.
+     * Prova k des de 2 fins al minim entre 10 i respostes.size(). Retorna el k que dona la millor qualitat segons la formula silhouette.
+     * @param preguntes Llista de preguntes de l'enquesta.
+     * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
+     * @return El k que dona la millor qualitat segons la formula silhouette.
+     */
+    private int trobaKMaximaQualitat(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+        double millorQualitat = -2;
+        int kOptima = 1;
+        //Provem k des de 2 fins a 10
+        for (int k = 1; k <= Math.min(10, respostes.size()); ++k) {
+            List<Cluster> clusters;
+
+            //Cost O(n*m*l^2) (considerem c constant en aquest cas)
+            clusters = kmeansStrat(preguntes, respostes, k);
+
+            //Cost O(n*m^2*l^2)
+            double qualitat = avaluaQualitatCluster(clusters, preguntes);
+            if (qualitat > millorQualitat) {
+                millorQualitat = qualitat;
+                kOptima = k;
+            }
+        }
+
+        //Cost total O(n*m^2*l^2)
+        return kOptima;
+    }
+
+
+    /**
+     * Metode que analitza les preguntes i retorna una llista de clusters creats segons l'algorisme KMeans i KMeans++.
+     * El nombre de clusters k s'ha de determinar automaticament per a que sigui l'optim.
+     * La inicialitzacio s'ha realitzat amb l'algorisme KMeans++.
+     * @param preguntes Llista de preguntes de l'enquesta.
+     * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per determinar un k optim o per executar l'algorisme KMeans.
      * @throws NoTePreguntes Si l'enquesta no te preguntes.
      * @return Llista de clústers creats segons l'algorisme KMeans i KMeans++ amb k clusters seleccionats de forma òptima.
      */

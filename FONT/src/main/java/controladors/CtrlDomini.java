@@ -797,8 +797,14 @@ public class CtrlDomini {
     }
 
     /**
+     * Es du a terme l'anàlisi de l'enquestaActual per obtenir la màxima qualitat possible
+     */
+    public void analitzaEnquestaMaximaQualitat () {
+        enquestaController.analitzaEnquestaMaximaQualitat(enquestaActual);
+    }
+
+    /**
      * Es du a terme l'anàlisi de l'enquestaActual donat un número de clusters
-     *
      *
      * @param k número de clusters que volguem que tregui l'ànalisi
      */

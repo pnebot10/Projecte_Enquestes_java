@@ -18,6 +18,13 @@ public interface IntClustering {
     List<Cluster> analitzaOptim(ArrayList<Pregunta> preguntes);
 
     /**
+     * Analitza les preguntes i retorna una llista de clusters amb el numero de clusters que dona la maxima qualitat.
+     * @param preguntes Conjunt de preguntes a analitzar que te associades les seves respostes.
+     * @return Llista de clusters obtinguda de l'analisi.
+     */
+    List<Cluster> analitzaMaximaQualitat(ArrayList<Pregunta> preguntes);
+
+    /**
      * Analitza les preguntes i retorna una llista de k clusters.
      * @param preguntes Conjunt de preguntes a analitzar que te associades les seves respostes.
      * @param k Numero de clusters que es volen obtenir.
