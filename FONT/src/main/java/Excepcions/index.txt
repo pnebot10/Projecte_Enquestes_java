@@ -19,4 +19,6 @@ En aquest directori es troben els seguents codis d'excepcions:
 > UsuariJaHaRespostPregunta
 > UsuariNoExisteix
 > UsuariNoTePermis
+> KNoValida
+> NoHiHaRespostesSuficients
 > package-info.java: Fitxer generat automàticament que conté informació del paquet.

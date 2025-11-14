@@ -23,8 +23,8 @@ public class DistanciaManhattan implements Distancia {
      */
     public double calcularDistancia(ArrayList<Resposta<?>> Persona1, ArrayList<Resposta<?>> Persona2) {
         //Alguna cosa ha surtit malament. Les dues persones han de tenir el mateix nombre de respostes.
-        //mes tard s'hauria de posar una excepcio
         if (Persona1.size() != Persona2.size()) return 1;
+        if (Persona1.isEmpty()) return 0;
 
         //El tamany de les dues llistes sempre sera igual
         int size = Persona1.size();

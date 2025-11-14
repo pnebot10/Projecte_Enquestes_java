@@ -1,3 +1,4 @@
+import Excepcions.KNoValida;
 import org.junit.Before;
 
 import static org.mockito.Mockito.*;
@@ -34,7 +35,7 @@ public class StrategyKmeansTest {
     private RespostaNoOrdenadaMultiple p3r1u2, p3r2u5, p3r3u1;
     private RespostaNoOrdenadaUnica p4r1u3, p4r2u5, p4r3u1, p4r4u2;
     private RespostaOrdenada p5r1u1, p5r2u2, p5r3u3, p5r4u4, p5r5u5;
-    private Cluster c1, c2, c3, c4, c5;
+    private Cluster c1, c2, c3;
 
     private ArrayList<Pregunta> preguntes;
 
@@ -74,8 +75,6 @@ public class StrategyKmeansTest {
         c1 = mock(Cluster.class);
         c2 = mock(Cluster.class);
         c3 = mock(Cluster.class);
-        c4 = mock(Cluster.class);
-        c5 = mock(Cluster.class);
 
         preguntes = new ArrayList<>();
         rU1 = new ArrayList<>();
@@ -257,8 +256,6 @@ public class StrategyKmeansTest {
 
         when(distanciaManhattan.calcularDistancia(rU4, rU5)).thenReturn(0.3);
         when(distanciaManhattan.calcularDistancia(rU5, rU4)).thenReturn(0.3);
-
-        //when(distanciaManhattan.calcularDistancia(respostesU1, respostesU2)).thenReturn(0.2);
     }
 
     @Test
@@ -278,7 +275,6 @@ public class StrategyKmeansTest {
     public void testAvaluaQualitatCluster() {
         strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
         List<Cluster> clusters = new ArrayList<>();
-        //que fer si hi ha k clusters i k-1 estan buits o k-2 ...
         assertEquals(0.0, strategyKmeansTest.avaluaQualitatCluster(clusters, preguntes), 0.001);
         clusters.add(c1);
         clusters.add(c2);
@@ -290,8 +286,6 @@ public class StrategyKmeansTest {
 
     @Test
     public void testAnalitzaOptim() {
-        //COMPROVAR JA QUE NO HAURIEM DE CREAR OBJECTES DE DOMINI!!!!!!
-        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
         List<Cluster> result = strategyKmeansTest.analitzaOptim(preguntes);
         assertEquals(2, result.size());
@@ -323,28 +317,28 @@ public class StrategyKmeansTest {
         assertEquals(5, result.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test(expected = KNoValida.class)
     public void testAnalitzaEnKGrupsMassaClustersEucl() {
         strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
         List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 6);
         assertEquals(5, result.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test(expected = KNoValida.class)
     public void testAnalitzaEnKGrupsMassaClustersManh() {
         strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
         List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 6);
         assertEquals(5, result.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test(expected = KNoValida.class)
     public void testAnalitzaEnKGrupsPocsClustersEucl() {
         strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
         List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 0);
         assertEquals(0, result.size());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test(expected = KNoValida.class)
     public void testAnalitzaEnKGrupsPocsClustersManh() {
         strategyKmeansTest = new StrategyKmeans(distanciaManhattan);
         List<Cluster> result = strategyKmeansTest.analitzaEnKGrups(preguntes, 0);

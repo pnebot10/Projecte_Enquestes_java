@@ -69,7 +69,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
 
         // Convertir a sets de strings
         //Cost O(k) sent k el nombre maxim d'opcions seleccionades en una resposta
-        Set<String> interseccio = new HashSet<>(r1.getAnswer());
+        Set<String> interseccio = new LinkedHashSet<>(r1.getAnswer());
         //Calcula la intersecció d'ambdos conjunts
         //Cost O(k)
         interseccio.retainAll(r2.getAnswer());

@@ -1,5 +1,9 @@
 package domini;
 
+import Excepcions.KNoValida;
+import Excepcions.NoHiHaRespostesSuficients;
+import Excepcions.NoTePreguntes;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,8 +37,10 @@ public class AnalisiEnquesta {
 
     /**
      * Mètode que executa l'anàlisi de l'enquesta amb un nombre òptim de clusters segons la interfície de clustering
+     * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per executar l'algorisme KMeans.
+     * @throws NoTePreguntes Si l'enquesta no te preguntes.
      */
-    public void executaAnalisiEnquestaOptim() {
+    public void executaAnalisiEnquestaOptim() throws NoHiHaRespostesSuficients, NoTePreguntes {
         clusters = intClustering.analitzaOptim(enquesta.getPreguntes());
         qualitatCluster  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
     }
@@ -42,8 +48,11 @@ public class AnalisiEnquesta {
     /**
      * Mètode que executa l'anàlisi de l'enquesta amb un nombre k de clusters segons la interfície de clustering
      * @param k Numero de clusters que volem
+     * @throws NoHiHaRespostesSuficients Si no hi ha respostes suficients per executar l'algorisme KMeans.
+     * @throws NoTePreguntes Si l'enquesta no te preguntes.
+     * @throws KNoValida Si k no està entre 1 i el nombre de respostes d'usuaris.
      */
-    public void executaAnalisiEnquestaAmbKClusters(int k) {
+    public void executaAnalisiEnquestaAmbKClusters(int k) throws NoHiHaRespostesSuficients, KNoValida, NoTePreguntes {
         clusters = intClustering.analitzaEnKGrups(enquesta.getPreguntes(), k);
         qualitatCluster  = intClustering.avaluaQualitatCluster(clusters, enquesta.getPreguntes());
     }

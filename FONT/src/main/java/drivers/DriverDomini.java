@@ -501,42 +501,77 @@ public class DriverDomini {
                         break;
 
                     case 13:
-                        System.out.println("Mostrant les enquestes que pots analitzar:");
-                        //Aquesta funcio es podria passar a una generica i que haguessis de passar un rol¿?
-                        //FALTA AFEGIR EL PODER DONAR ROLS
-                        List<EnquestaDTO> enquestesAnalitzar = ctrlDomini.getEnquestesPerRol(tipusRol.CREADOR);
-                        if (enquestesAnalitzar.isEmpty()) {
-                            System.out.println("No tens cap enquesta per respondre.");
-                            break;
-                        }
-                        for (int i = 0; i < enquestesAnalitzar.size(); i++) {
-                            System.out.println((i + 1) + ". " + enquestesAnalitzar.get(i).getNom());
-                        }
+                        //Cas de analitzar una enquesta
                         try {
-                            // Llegim la selecció de l'usuari
-                            System.out.print("Selecciona el numero de l'enquesta a analitzar: ");
-                            int seleccio1 = Integer.parseInt(d.s.nextLine().trim()) - 1;
 
-                            EnquestaDTO escollida3 = enquestesAnalitzar.get(seleccio1);
-                            // Assignem l'enquesta com a actual
+                            EnquestaDTO escollida3 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            if (escollida3 == null) break;
 
                             System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
-                            System.out.println("Per tal de començar l'analisi has d'escollir com vols que s'analitzi.");
+
+                            System.out.println("Escull com vols que es calculi la distancia entre respostes:");
                             System.out.println("Selecciona una opcio: ");
-                            System.out.println("1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.");
-                            System.out.println("2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
+                            System.out.println("0. Distancia per defecte (Euclidiana).");
+                            System.out.println("1. Distancia Euclidiana.");
+                            System.out.println("2. Distancia de Manhattan.");
+                            int tipusDistancia = -1;
+
+                            try {
+                                tipusDistancia = Integer.parseInt(d.s.nextLine().trim());
+                            } catch (NumberFormatException nfe) {
+                                tipusDistancia = 0; // Assignem la distancia per defecte si l'entrada no és un número vàlid
+                            }
+
+                            switch (tipusDistancia) {
+                                case 1:
+                                    ctrlDomini.setKMeansDistanciaEuclidea();
+                                    System.out.println("Metode de distancia Euclidiana seleccionat.");
+                                    break;
+                                case 2:
+                                    ctrlDomini.setKMeansDistanciaManhattan();
+                                    System.out.println("Metode de distancia de Manhattan seleccionat.");
+                                    break;
+                                default:
+                                    System.out.println("Metode per defecte seleccionat: Euclidiana.");
+                                    break;
+                            }
+
 
                             //canviar el assignada
                             ctrlDomini.seleccionarEnquesta(escollida3.getId());
 
-                            int tipusAnalisi = Integer.parseInt(d.s.nextLine().trim());
+                            int tipusAnalisi = -1;
+                            while (tipusAnalisi == -1) {
+                                try {
+                                    System.out.println("Per tal de començar l'analisi has d'escollir com vols que s'analitzi.");
+                                    System.out.println("Selecciona una opcio: ");
+                                    System.out.println("1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.");
+                                    System.out.println("2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
+                                    tipusAnalisi = Integer.parseInt(d.s.nextLine().trim());
+                                } catch (NumberFormatException nfe) {
+                                    System.out.println("Selecciona una de les opcions vàlides.");
+                                }
+                            }
 
                             switch (tipusAnalisi) {
                                 case 1:
                                     System.out.print("Introdueix el nombre de clusters K: ");
-                                    int k = Integer.parseInt(d.s.nextLine().trim());
+                                    int k = -1;
+                                    while (k == -1) {
+                                        try {
+                                            k = Integer.parseInt(d.s.nextLine().trim());
+                                            if (k <= 0) {
+                                                System.out.println("Introdueix un numero enter positiu per K.");
+                                                k = -1;
+                                            }
+                                        } catch (NumberFormatException nfe) {
+                                            System.out.println("Introdueix un numero enter vàlid per K.");
+                                        }
+
+                                    }
                                     System.out.println("Analitzant enquesta amb " + k + " clusters...");
                                     ctrlDomini.analitzaEnquestaAmbKClusters(k);
+
                                     break;
                                 case 2:
                                     System.out.println("Analitzant enquesta amb nombre optim de clusters...");
@@ -548,69 +583,29 @@ public class DriverDomini {
                             }
 
                             System.out.println("Analisi completada amb exit!");
-                            System.out.println("1. Mostrar analisi complet.");
-                            System.out.println("2. Mostrar membres de cada cluster.");
-                            System.out.println("3. Mostrar usuaris representatius de cada cluster.");
-                            System.out.println("4. Mostrar perfils de cada cluster.");
-                            System.out.println("5. Mostrar qualitat del clustering.");
-                            System.out.println("Prem qualsevol altre numero per sortir.");
+                            d.mostraDadesAnalisiEnquesta();
 
-                            int dadesAMostrar = Integer.parseInt(d.s.nextLine().trim());
-
-                            List<List<String>> membres = ctrlDomini.obtenirMembresXCluster();
-                            List<List<String>> perfils = ctrlDomini.obtenirPerfilsXCluster();
-                            List<String> representants = ctrlDomini.representantsXCluster();
-                            double qualitat = ctrlDomini.qualitatClustering();
-
-                            switch (dadesAMostrar) {
-                                case 1:
-                                    System.out.println("Mostrant analisi complet...");
-                                    for (int i = 0; i < membres.size(); i++) {
-                                        System.out.println("Cluster " + (i + 1) + ":");
-                                        System.out.println("Membres: " + String.join(", ", membres.get(i)));
-                                        System.out.println("Perfil: " + String.join(", ", perfils.get(i)));
-                                        System.out.println("Representant: " + representants.get(i));
-                                        System.out.println();
-                                    }
-                                    System.out.println("Qualitat del clustering: " + qualitat);
-                                    break;
-                                case 2:
-                                    System.out.println("Mostrant membres dels clusters...");
-                                    for (int i = 0; i < membres.size(); i++) {
-                                        System.out.println("Cluster " + (i + 1) + ":");
-                                        System.out.println("Membres: " + String.join(", ", membres.get(i)));
-                                        System.out.println();
-                                    }
-                                    break;
-                                case 3:
-                                    System.out.println("Mostrant usuaris representatius de cada cluster...");
-                                    for (int i = 0; i < membres.size(); i++) {
-                                        System.out.println("Cluster " + (i + 1) + ":");
-                                        System.out.println("Representant: " + representants.get(i));
-                                        System.out.println();
-                                    }
-                                    break;
-                                case 4:
-                                    System.out.println("Mostrant perfils de cada cluster...");
-                                    for (int i = 0; i < membres.size(); i++) {
-                                        System.out.println("Cluster " + (i + 1) + ":");
-                                        System.out.println("Perfil: " + String.join(", ", perfils.get(i)));
-                                        System.out.println();
-                                    }
-                                    break;
-                                case 5:
-                                    System.out.println("Mostrant qualitat del clustering...");
-                                    System.out.println("Qualitat del clustering: " + qualitat);
-                                    break;
-                                default:
-                                    System.out.println("Selecció d'analisi no vàlid.");
-                                    break;
-                            }
-                        } catch (Exception en) {
+                        } catch (KNoValida | NoHiHaRespostesSuficients | NoTeCapEnquesta | NoTePreguntes | IllegalStateException en) {
                             System.out.println(en.getMessage());
+                        } catch (NumberFormatException en1) {
+                            System.out.println("Seleccio d'enquesta no valida.");
                         }
                         break;
                     case 14:
+                        //Cas mostra analisi enquesta
+                        try {
+                            EnquestaDTO escollida3 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            if (escollida3 == null) break;
+                            System.out.println("Analisi de l'enquesta:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
+                            d.mostraDadesAnalisiEnquesta();
+
+                        } catch (NoTeCapEnquesta | IllegalStateException en) {
+                            System.out.println(en.getMessage());
+                        } catch (NumberFormatException en1) {
+                            System.out.println("Seleccio d'enquesta no valida.");
+                        }
+                        break;
+                    case 15:
                         int eleccioRol = 0;
                         EnquestaDTO modrol = new EnquestaDTO();
                         try {
@@ -725,7 +720,8 @@ public class DriverDomini {
         System.out.println("11. Modificar resposta");
         System.out.println("12. Respondre enquesta");
         System.out.println("13. Analitzar enquesta");
-        System.out.println("14. Modificar permissos");
+        System.out.println("14. Mostrar analisi enquesta");
+        System.out.println("15. Modificar permissos");
         String line = s.nextLine();
         try {
             return Integer.parseInt(line.trim());
@@ -1004,9 +1000,75 @@ public class DriverDomini {
         }
     }
 
+    /**
+     * Mostra les dades resultants de l’anàlisi d’una enquesta segons l’opció escollida per l’usuari.
+     */
+    public void mostraDadesAnalisiEnquesta() {
+        System.out.println("1. Mostrar analisi complet.");
+        System.out.println("2. Mostrar membres de cada cluster.");
+        System.out.println("3. Mostrar usuaris representatius de cada cluster.");
+        System.out.println("4. Mostrar perfils de cada cluster.");
+        System.out.println("5. Mostrar qualitat del clustering.");
+        System.out.println("Prem qualsevol altre numero per sortir.");
 
 
+        int dadesAMostrar = -1;
+        while (dadesAMostrar == -1) {
+            try {
+                dadesAMostrar = Integer.parseInt(s.nextLine().trim());
+            } catch (NumberFormatException nfe) {
+                System.out.println("Selecciona una de les opcions vàlides.");
+            }
+        }
 
+        List<List<String>> membres = ctrlDomini.obtenirMembresXCluster();
+        List<List<String>> perfils = ctrlDomini.obtenirPerfilsXCluster();
+        List<String> representants = ctrlDomini.representantsXCluster();
+        double qualitat = ctrlDomini.qualitatClustering();
+        switch (dadesAMostrar) {
+            case 1:
+                System.out.println("Mostrant analisi complet...");
+                for (int i = 0; i < membres.size(); i++) {
+                    System.out.println("Cluster " + (i + 1) + ":");
+                    System.out.println("Membres: " + String.join(", ", membres.get(i)));
+                    System.out.println("Perfil: " + String.join(", ", perfils.get(i)));
+                    System.out.println("Representant: " + representants.get(i));
+                    System.out.println();
+                }
+                System.out.println("Qualitat del clustering: " + qualitat);
+                break;
+            case 2:
+                System.out.println("Mostrant membres dels clusters...");
+                for (int i = 0; i < membres.size(); i++) {
+                    System.out.println("Cluster " + (i + 1) + ":");
+                    System.out.println("Membres: " + String.join(", ", membres.get(i)));
+                    System.out.println();
+                }
+                break;
+            case 3:
+                System.out.println("Mostrant usuaris representatius de cada cluster...");
+                for (int i = 0; i < membres.size(); i++) {
+                    System.out.println("Cluster " + (i + 1) + ":");
+                    System.out.println("Representant: " + representants.get(i));
+                    System.out.println();
+                }
+                break;
+            case 4:
+                System.out.println("Mostrant perfils de cada cluster...");
+                for (int i = 0; i < membres.size(); i++) {
+                    System.out.println("Cluster " + (i + 1) + ":");
+                    System.out.println("Perfil: " + String.join(", ", perfils.get(i)));
+                    System.out.println();
+                }
+                break;
+            case 5:
+                System.out.println("Mostrant qualitat del clustering...");
+                System.out.println("Qualitat del clustering: " + qualitat);
+                break;
+            default:
+                break;
+        }
+    }
 
 
 }

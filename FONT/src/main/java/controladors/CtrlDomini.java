@@ -817,7 +817,7 @@ public class CtrlDomini {
     /**
      * Es retorna els usuaris que formen part de cada cluster de enquestaActual
      *
-     *
+     * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
      * @return Llistat dels usuaris per cluster
      */
     public List<List<String>> obtenirMembresXCluster() {
@@ -866,6 +866,14 @@ public class CtrlDomini {
             throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
         }
         return (enquestaActual.getAnalisiEnquesta()).getRepresentantsCluster();
+    }
+
+    public void setKMeansDistanciaEuclidea() {
+        enquestaController.setKMeansDistanciaEuclidea();
+    }
+
+    public void setKMeansDistanciaManhattan() {
+        enquestaController.setKMeansDistanciaManhattan();
     }
 
     //DTO

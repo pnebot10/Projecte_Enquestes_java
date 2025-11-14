@@ -86,7 +86,7 @@ public class PreguntaOrdenada extends Pregunta {
      * Retorna 0 si no hi ha opcions per evitar divisió per zero.
      * Retorna 0 si les dues respostes son nulles.
      * Retorna 1 si una de les dues respostes es nulla.
-     * Retorna un valor entre 0 i 1 seguint la formula |r1 - r2| / (max - 1)
+     * Retorna un valor entre 0 i 1 seguint la formula |r1 - r2| / (max)
      * on max es el nombre d'opcions disponibles per a la pregunta ordenada,
      * en cas contrari.
      */
