@@ -102,6 +102,55 @@ A continuació es detallen les proves que es realitzaran:
              idPregunta = 23 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
 
     4.Respondre enquesta
+        1. S'intenta respondre una enquesta que no existeix, exemple de valor 5, el sistema informa: No has seleccionat una enquesta existent
+        2. S'intenta respondre una enquesta existent i que no ha respos abans, exemple de valor 0. El sistema imprimeix per pantalla
+        una pregunta obligatoria, l'usuari la respon amb un format correcte. Es va repetint aquest proces amb totes les
+        preguntes de l'enquesta fins que l'usuari a respos correctament cadascuna d'elles.
+        El sistema mostra tota la informació de les respostes realitzades:
+        Id enquesta:0
+        nom: TOT OBLIGATORI
+        desc: aquesta enquesta te totes les preguntes
+        idPregunta = 4 pregunta: Quants anys tens obligatoria: true la resposta es  20.0
+        idPregunta = 5 pregunta: Quin és el teu nom obligatoria: true la resposta es Arnau
+        idPregunta = 6 pregunta: Que et sembla l'enquesta obligatoria: true opcions: Molt be Be Neutre Malament la resposta es Molt be
+        idPregunta = 7 pregunta: Color preferit obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
+        idPregunta = 8 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Vermell&Blau&Groc
+
+        3. S'intenta respondre una enquesta existent, exemple de valor 0. El sistema imprimeix per pantalla una pregunta
+        obligatoria, i l'usuari la respon amb un format incorrecte. El sistema informa ::: HACER!!!!!!!!!
+        4. S'intenta respondre una enquesta existent que ja s'ha respos previament,
+        exemple valor 0. El sistema mostra per pantalla una pregunta, l'usuari respon qualsevol cosa i el sistema mostra:
+        L'usuari ja ha respost la pregunta. Per avançar en l'enquesta s'ha de premer enter sense posar cap resposta.
+        Aixi amb totes les preguntes i finalment mostrara les respostes que s'havien
+        respos la primera vegada que es va respondre l'enquesta en aquesta sessio.
+        5.S'intenta respondre una resposta existent amb preguntes no obligatories, exemple valor 1. Es va imprimint per
+        pantalla cada pregunta i l'usuari prem enter sense escriure res a la resposta. No es creara cap resposta i la sortida
+        sera:
+        Id enquesta:1
+        nom: TOT noOBLIGATORI
+        desc: aquesta enquesta te totes les preguntes noobligatories
+        idPregunta = 9 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
+        idPregunta = 10 pregunta: On vius? (pregunta no obligatoria) obligatoria: false
+        idPregunta = 11 pregunta: Que et sembla l'enquesta (pregunta no obligatoria) obligatoria: false opcions: Molt be Be Neutre Malament
+        idPregunta = 12 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
+        idPregunta = 13 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
+        6.S'intenta respondre una enquesta existent amb preguntes obligatories i no obligatories. El sistema va mostrant
+        les preguntes i l'usuari nomes respon les obligatories i les no obligatories les deixa buides. Nomes es creara
+        resposta per les preguntes que s'han respos. Quan s'acabi de respondre l'enquesta el sistema mostrara:
+        Id enquesta:2
+        nom: Intercalat
+        desc: aquesta enquesta te totes les preguntes noobligatories
+        idPregunta = 14 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
+        idPregunta = 15 pregunta: Quin és el teu nom obligatoria: true la resposta es Arnau
+        idPregunta = 16 pregunta: Que et sembla l'enquesta obligatoria: true opcions: Molt be Be Neutre Malament la resposta es Molt be
+        idPregunta = 17 pregunta: Color preferit (pregunta no obligatoria) obligatoria: false opcions: Vermell Blau Groc
+        idPregunta = 18 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
+        7. S'intenta respondre una enquesta existent amb preguntes obligatories i no obligatories, que ja s'ha respos abans
+        i nomes s'han respos les preguntes obligatories. Exemple entrada 2. S'anira imprimint cada pregunta per pantalla
+        i el sistema nomes deixara respondre aquelles que no s'han respos abans. Finalment el sistema mostrara la resposta
+        a l'enquesta, que seren les respostes del primer cop que es va respondre i la resposta que hem pogut respondre ara
+        perque anteriorment no es van respondre.
+
     5.Modificar enquesta
         1. S'intenta modificar una enquesta que no existeix, exemple 5, el sistema informa: No has seleccionat una enquesta existent.
         2. S'intenta modificar una enquesta existent, per exemple l'enquesta 2. Es modifica el titol (introduim: enquestaModificada)

@@ -43,7 +43,56 @@ public class DriverAnalitzaEnquesta {
         System.out.println("-------------------------------");
 
         ctrlDomini.crearUsuari("admin", "adminpass");
+        ctrlDomini.crearUsuari("pepe", "123");
+        ctrlDomini.crearUsuari("paco", "123");
+        ctrlDomini.crearUsuari("jose", "123");
+        ctrlDomini.crearUsuari("maria", "123");
+        ctrlDomini.crearUsuari("laura", "123");
+        ctrlDomini.crearUsuari("julia", "123");
+        ctrlDomini.crearUsuari("gerard", "123");
+        ctrlDomini.crearUsuari("david", "123");
+        ctrlDomini.crearUsuari("alex", "123");
         ctrlDomini.iniciarSessio("admin", "adminpass");
+        ArrayList<String> opcord =  new ArrayList<>();
+        ArrayList<String> opbuit =  new ArrayList<>();
+        ArrayList<String> opnoord =  new ArrayList<>();
+        opcord.add("Molt be");
+        opcord.add("Be");
+        opcord.add("Neutre");
+        opcord.add("Malament");
+        opnoord.add("Vermell");
+        opnoord.add("Blau");
+        opnoord.add("Groc");
+        Enquesta enq1 = ctrlDomini.crearEnquestaBuida("TOT OBLIGATORI", "aquesta enquesta te totes les preguntes");
+        PreguntaNumeric pn1 = ctrlDomini.crearPreguntaNumeric("Quants anys tens", true);
+        PreguntaText pt1 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaOrdenada po1 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
+        PreguntaNoOrdenadaUnica pnou1 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit", true, opnoord );
+        PreguntaNoOrdenadaMultiple pnom1 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
+
+        Enquesta enq2 = ctrlDomini.crearEnquestaBuida("TOT noOBLIGATORI", "aquesta enquesta te totes les preguntes noobligatories");
+        PreguntaNumeric pn2 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
+        PreguntaText pt2 = ctrlDomini.crearPreguntaText("On vius? (pregunta no obligatoria)", false);
+        PreguntaOrdenada po2 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta (pregunta no obligatoria)",false,opcord);
+        PreguntaNoOrdenadaUnica pnou2 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria",false,opnoord);
+        PreguntaNoOrdenadaMultiple pnom2 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color preferit (pregunta no obligatoria",false,opnoord);
+
+        Enquesta enq3 = ctrlDomini.crearEnquestaBuida("Intercalat", "aquesta enquesta te totes les preguntes noobligatories");
+        PreguntaNumeric pn3 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
+        PreguntaText pt3 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaOrdenada po3 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
+        PreguntaNoOrdenadaUnica pnou3 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria)",false,opnoord);
+        PreguntaNoOrdenadaMultiple pnom3 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
+        d.donar_permisos(enq1,enq2,enq3);
+        ctrlDomini.tancarSessio();
+
+        d.contestar_pepe(enq1,enq2,enq3);
+        d.contestar_paco(enq1,enq2,enq3);
+        d.contestar_jose(enq1,enq2,enq3);
+        ctrlDomini.iniciarSessio("admin", "adminpass");
+
+        //ctrlDomini.respondrePregunta();
+       // System.out.println("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA : " + enq1.getPreguntes().getFirst().getIdPregunta());
 
         ctrlDomini.crearEnquestaBuida("Enquesta de la població", "Enquesta per analitzar la població");
         Enquesta actual = ctrlDomini.getEnquestaActual();
@@ -172,6 +221,165 @@ public class DriverAnalitzaEnquesta {
             }
         }
 
+    }
+    public void donar_permisos(Enquesta enq1, Enquesta enq2, Enquesta enq3) {
+        EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador(),ctrlDomini.PreguntaDTOConverter(enq1.getPreguntes()));
+        ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("maria",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("laura",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("julia",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("gerard",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("david",tipusRol.RESPONENT,enqdto1);
+        ctrlDomini.assignarRol("alex",tipusRol.RESPONENT,enqdto1);
+        EnquestaDTO enqdto2 = new EnquestaDTO(enq2.getId(),enq2.getNom(), enq2.getDesc(), enq2.getCreador(),ctrlDomini.PreguntaDTOConverter(enq2.getPreguntes()));
+        ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("maria",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("laura",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("julia",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("gerard",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("david",tipusRol.RESPONENT,enqdto2);
+        ctrlDomini.assignarRol("alex",tipusRol.RESPONENT,enqdto2);
+        EnquestaDTO enqdto3 = new EnquestaDTO(enq3.getId(),enq3.getNom(), enq3.getDesc(), enq3.getCreador(),ctrlDomini.PreguntaDTOConverter(enq3.getPreguntes()));
+        ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("maria",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("laura",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("julia",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("gerard",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("david",tipusRol.RESPONENT,enqdto3);
+        ctrlDomini.assignarRol("alex",tipusRol.RESPONENT,enqdto3);
+    }
+    public void contestar_pepe (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
+        ctrlDomini.iniciarSessio("pepe","123");
+        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "59" );
+        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "pepe" );
+        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+        ctrlDomini.seleccionarEnquesta(enq1.getId());
+        ctrlDomini.respondrePregunta(rdto1);
+        ctrlDomini.respondrePregunta(rdto2);
+        ctrlDomini.respondrePregunta(rdto3);
+        ctrlDomini.respondrePregunta(rdto4);
+        ctrlDomini.respondrePregunta(rdto5);
+        ctrlDomini.seleccionarEnquesta(enq2.getId());
+        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "59" );
+        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "pepe" );
+        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
+        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+        ctrlDomini.respondrePregunta(rdto6);
+        ctrlDomini.respondrePregunta(rdto7);
+        ctrlDomini.respondrePregunta(rdto8);
+        ctrlDomini.respondrePregunta(rdto9);
+        ctrlDomini.respondrePregunta(rdto10);
+
+        ctrlDomini.seleccionarEnquesta(enq3.getId());
+        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "59" );
+        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "pepe" );
+        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
+        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+
+        ctrlDomini.respondrePregunta(rdto11);
+        ctrlDomini.respondrePregunta(rdto12);
+        ctrlDomini.respondrePregunta(rdto13);
+        ctrlDomini.respondrePregunta(rdto14);
+        ctrlDomini.respondrePregunta(rdto15);
+        ctrlDomini.tancarSessio();
+    }
+
+    public void contestar_paco (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
+        ctrlDomini.iniciarSessio("paco","123");
+        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "12" );
+        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "paco" );
+        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
+        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+        ctrlDomini.seleccionarEnquesta(enq1.getId());
+        ctrlDomini.respondrePregunta(rdto1);
+        ctrlDomini.respondrePregunta(rdto2);
+        ctrlDomini.respondrePregunta(rdto3);
+        ctrlDomini.respondrePregunta(rdto4);
+        ctrlDomini.respondrePregunta(rdto5);
+        ctrlDomini.seleccionarEnquesta(enq2.getId());
+        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "12" );
+        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "paco" );
+        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "3" );
+        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+        ctrlDomini.respondrePregunta(rdto6);
+        ctrlDomini.respondrePregunta(rdto7);
+        ctrlDomini.respondrePregunta(rdto8);
+        ctrlDomini.respondrePregunta(rdto9);
+        ctrlDomini.respondrePregunta(rdto10);
+
+        ctrlDomini.seleccionarEnquesta(enq3.getId());
+        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "12" );
+        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "paco" );
+        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
+        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+
+        ctrlDomini.respondrePregunta(rdto11);
+        ctrlDomini.respondrePregunta(rdto12);
+        ctrlDomini.respondrePregunta(rdto13);
+        ctrlDomini.respondrePregunta(rdto14);
+        ctrlDomini.respondrePregunta(rdto15);
+        ctrlDomini.tancarSessio();
+    }
+    public void contestar_jose (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
+        ctrlDomini.iniciarSessio("jose","123");
+        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "55" );
+        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "jose" );
+        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+        ctrlDomini.seleccionarEnquesta(enq1.getId());
+        ctrlDomini.respondrePregunta(rdto1);
+        ctrlDomini.respondrePregunta(rdto2);
+        ctrlDomini.respondrePregunta(rdto3);
+        ctrlDomini.respondrePregunta(rdto4);
+        ctrlDomini.respondrePregunta(rdto5);
+        ctrlDomini.seleccionarEnquesta(enq2.getId());
+        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "55" );
+        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "jose" );
+        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
+        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+        ctrlDomini.respondrePregunta(rdto6);
+        ctrlDomini.respondrePregunta(rdto7);
+        ctrlDomini.respondrePregunta(rdto8);
+        ctrlDomini.respondrePregunta(rdto9);
+        ctrlDomini.respondrePregunta(rdto10);
+
+        ctrlDomini.seleccionarEnquesta(enq3.getId());
+        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "55" );
+        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "jose" );
+        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
+        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
+
+        ctrlDomini.respondrePregunta(rdto11);
+        ctrlDomini.respondrePregunta(rdto12);
+        ctrlDomini.respondrePregunta(rdto13);
+        ctrlDomini.respondrePregunta(rdto14);
+        ctrlDomini.respondrePregunta(rdto15);
+        ctrlDomini.tancarSessio();
     }
 
     public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{

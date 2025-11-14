@@ -221,16 +221,16 @@ public class DriverEnquesta {
 
                                 //falta comprovar si realment ha escrit una opcio correcte.
                                 try{
-                                    if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("NOORDENADAMULTIPLE")){
-                                        String[] respostes = respostaUsuari1.split(", ");
-                                        respostaUsuari1 = "";
-                                        List<String> opcions2 = p1.getOpcions();
-                                        for(int i = 0; i < respostes.length; ++i){
-                                            if(i == 0)respostaUsuari1 += opcions2.get(Integer.parseInt(respostes[i])-1);
-                                            else respostaUsuari1 += "&" + opcions2.get(Integer.parseInt(respostes[i])-1);
-                                        }
-                                    }
                                     if (!respostaUsuari1.isBlank()) {
+                                        if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("NOORDENADAMULTIPLE")){
+                                            String[] respostes = respostaUsuari1.split(", ");
+                                            respostaUsuari1 = "";
+                                            List<String> opcions2 = p1.getOpcions();
+                                            for(int i = 0; i < respostes.length; ++i){
+                                                if(i == 0)respostaUsuari1 += opcions2.get(Integer.parseInt(respostes[i])-1);
+                                                else respostaUsuari1 += "&" + opcions2.get(Integer.parseInt(respostes[i])-1);
+                                            }
+                                        }
                                         System.out.println("\n-----------------------------------");
                                         // Creem un DTO per enviar la resposta
                                         RespostaDTO respostaDTO1 = new RespostaDTO(
