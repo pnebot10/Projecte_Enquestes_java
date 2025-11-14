@@ -5,7 +5,7 @@ import domini.*;
 import persistencia.CtrlPersistencia;
 
 import java.util.ArrayList;
-import java.util.Set;
+
 /**
  * Controlador de la lògica de preguntes en el sistema d'enquestes.
 
@@ -81,33 +81,36 @@ public class CtrlPregunta {
     /**
      * Crea una nova pregunta de tipus "No Ordenada Multiple" i la guarda en el sistema de persistència.
      *
-     * @param pregunta El text de la pregunta que es vol crear.
+     * @param pregunta      El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
-     * @param e L'enquesta a la qual es vol afegir la nova pregunta.
-     * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @param e             L'enquesta a la qual es vol afegir la nova pregunta.
+     * @param op            Llistat de les opcions de resposta per a la pregunta.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
-     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws PreguntaJaExisteix       si la pregunta ja existeix en l'enquesta.
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
+    public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
         Pregunta novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
+        return (PreguntaNoOrdenadaMultiple) novaPregunta;
     }
 
     /**
      * Crea una nova pregunta de tipus "No Ordenada Unica" i la guarda en el sistema de persistència.
      *
-     * @param pregunta El text de la pregunta que es vol crear.
+     * @param pregunta      El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
-     * @param e L'enquesta a la qual es vol afegir la nova pregunta.
-     * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @param e             L'enquesta a la qual es vol afegir la nova pregunta.
+     * @param op            Llistat de les opcions de resposta per a la pregunta.
+     * @return
      * @throws IllegalArgumentException si els paràmetres són invàlids.
-     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws PreguntaJaExisteix       si la pregunta ja existeix en l'enquesta.
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
+        return (PreguntaNoOrdenadaUnica) novaPregunta;
     }
     /**
      * Crea una nova pregunta de tipus "Ordenada" i la guarda en el sistema de persistència.
@@ -118,10 +121,11 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
+        return (PreguntaOrdenada) novaPregunta;
     }
 
     /**
@@ -133,10 +137,11 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
+        return (PreguntaNumeric) novaPregunta;
     }
 
     /**
@@ -148,9 +153,10 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public void crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e)throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e)throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaText(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
         ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
+        return (PreguntaText) novaPregunta;
     }
 }

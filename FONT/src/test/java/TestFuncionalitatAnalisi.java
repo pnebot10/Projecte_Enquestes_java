@@ -73,24 +73,24 @@ public class TestFuncionalitatAnalisi {
         pEdat.crearResposta(15, u5);
         pEdat.crearResposta(70, u6);
         //Pregunta 2: Dia
-        pDia.crearResposta("1", u1); //Dilluns -> 1
-        pDia.crearResposta("2", u2); //Dimarts -> 2
-        pDia.crearResposta("1", u3); //Dilluns -> 1
-        pDia.crearResposta("3", u4); //Dimecres -> 3
-        pDia.crearResposta("1", u5); //Dilluns -> 1
-        pDia.crearResposta("6", u6); //Dissabte -> 6
+        pDia.crearResposta("Dilluns", u1);
+        pDia.crearResposta("Dimarts", u2);
+        pDia.crearResposta("Dilluns", u3);
+        pDia.crearResposta("Dimecres", u4);
+        pDia.crearResposta("Dilluns", u5);
+        pDia.crearResposta("Dissabte", u6);
         //Pregunta 3: Colors
-        String resColorsU1 = "1, 2"; //Vermell, Blau
+        String resColorsU1 = "Vermell&Blau";
         pColors.crearResposta(resColorsU1, u1);
-        String resColorsU2 = "5, 6"; //Negre, Blanc
+        String resColorsU2 = "Negre&Blanc";
         pColors.crearResposta(resColorsU2, u2);
-        String resColorsU3 = "1, 4"; //Vermell, Groc
+        String resColorsU3 = "Vermell&Groc";
         pColors.crearResposta(resColorsU3, u3);
-        String resColorsU4 = "5, 6"; //Negre, Blanc
+        String resColorsU4 = "Negre&Blanc";
         pColors.crearResposta(resColorsU4, u4);
-        String resColorsU5 = "1, 2"; //Vermell, Blau
+        String resColorsU5 = "Vermell&Blau";
         pColors.crearResposta(resColorsU5, u5);
-        String resColorsU6 = "4"; //Groc
+        String resColorsU6 = "Groc";
         pColors.crearResposta(resColorsU6, u6);
         //Pregunta 4: Nom
         pNom.crearResposta("Alice", u1);
@@ -102,7 +102,7 @@ public class TestFuncionalitatAnalisi {
         //Pregunta 5: Valoracio
         //Molt insatisfet, Insatisfet, Neutral, Satisfet, Molt satisfet
         //0, 1, 2, 3, 4
-        pValoracio.crearResposta(0, u1);
+        pValoracio.crearResposta(1, u1);
         pValoracio.crearResposta(3, u2);
         pValoracio.crearResposta(1, u3);
         pValoracio.crearResposta(4, u4);

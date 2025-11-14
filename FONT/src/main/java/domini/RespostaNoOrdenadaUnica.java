@@ -91,15 +91,15 @@ public class RespostaNoOrdenadaUnica extends Resposta<String> {
 
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
-                Objects.equals(getUsuari(), rN.getUsuari()) &&
-                Objects.equals(this.pregunta, rN.getPreguntaNoOrdenadaUnica());
+                //Objects.equals(getUsuari(), rN.getUsuari()) &&
+                Objects.equals(this.pregunta.getIdPregunta(), rN.getPreguntaNoOrdenadaUnica().getIdPregunta());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.
      * @return Valor del hash calculat.
      */
     public int hashCode() {
-        return Objects.hash(answer, getUsuari(), pregunta);
+        return Objects.hash(answer/*, getUsuari()*/, pregunta);
     }
 
 }

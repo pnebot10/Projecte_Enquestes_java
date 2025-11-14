@@ -147,11 +147,10 @@ public class PreguntaText extends Pregunta {
 
         // Unir les paraules en un sol string
         String centroidText = String.join(" ", centroidWords);
-        RespostaText r = new RespostaText();
-        r.setAnswer(centroidText);
+
 
         //Cost total O(m*p)
-        return r;
+        return new RespostaText(centroidText, this, null);
     }
 
     /**
@@ -206,6 +205,25 @@ public class PreguntaText extends Pregunta {
         String ob = String.valueOf(getObligatori());
         info.append(aux).append("PreguntaText").append(aux).append(getQuestion()).append(aux).append(ob);
         return info.toString();
+    }
+
+    /**
+     * Permet obtenir la informació de la pregunta en format string.
+     * @param mostrarResposta boolea q ens indica si volem imprimir les respostes
+     * @param username string que ens indica l'username de l'usuari del que volem imprimir la resposta
+     * @return la informació de la pregunta en format String.
+     */
+    public String preguntaToString(boolean mostrarResposta, String username){
+        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori();
+        if(mostrarResposta){
+            for (Resposta r : respostesText) {
+                if (r.getUsuari().getUsername().equals(username)) {
+                    res += " la resposta es ";
+                    res += r.answerToString();
+                }
+            }
+        }
+        return res;
     }
 
 }

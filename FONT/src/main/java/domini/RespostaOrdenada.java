@@ -6,7 +6,7 @@ import java.util.Objects;
  * Representa una resposta associada a una pregunta de tipus {@link PreguntaOrdenada}.
  *
  * <p>El valor de la resposta és un {@code Integer} que indica la posició de l'opció
- * seleccionada dins la llista d’opcions de la pregunta, començant per 0 fins a n−1.</p>
+ * seleccionada dins la llista d’opcions de la pregunta, començant per 1 fins a n.</p>
  *
  * <p>Aquesta classe concreta implementa els mètodes definits a {@link Resposta},
  * adaptats a preguntes d’elecció ordenada. També gestiona la relació entre la resposta,
@@ -73,7 +73,7 @@ public class RespostaOrdenada extends Resposta<Integer> {
      * 4314 Sent aixo un String.
      */
     public String answerToString() {
-        return answer.toString();
+        return pregunta.getOpcions().get(answer - 1);
     }
     /**
      * Compara si dues respostes múltiples són iguals.
@@ -89,14 +89,14 @@ public class RespostaOrdenada extends Resposta<Integer> {
 
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
-                Objects.equals(getUsuari(), rN.getUsuari()) &&
-                Objects.equals(this.pregunta, rN.getPreguntaOrdenada());
+             //   Objects.equals(getUsuari(), rN.getUsuari()) &&
+                Objects.equals(this.pregunta.getIdPregunta(), rN.getPreguntaOrdenada().getIdPregunta());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.
      * @return Valor del hash calculat.
      */
     public int hashCode() {
-        return Objects.hash(answer, getUsuari(), pregunta);
+        return Objects.hash(answer/*, getUsuari()*/, pregunta);
     }
 }

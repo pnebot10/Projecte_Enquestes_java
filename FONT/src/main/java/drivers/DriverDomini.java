@@ -70,7 +70,6 @@ public class DriverDomini {
                         try {
                             Pair<String, String> credencials = d.introduirCredencials();
                             ctrlDomini.iniciarSessio(credencials.getFirst(), credencials.getSecond());
-                            ctrlDomini.iniciarPlantilles();
                             System.out.println("Sessio iniciada correctament amb: " + credencials.getFirst() + "\n");
                             sessioIniciada = true;
                         }
@@ -206,7 +205,6 @@ public class DriverDomini {
                         }catch(PreguntaIncompleta e){
                             System.out.println(e.getMessage());
                         }
-
                         break;
 
                     case 6:
@@ -599,7 +597,7 @@ public class DriverDomini {
                                     break;
                             }
                         } catch (Exception en) {
-                            System.out.println("Seleccio d'enquesta no valida.");
+                            System.out.println(en.getMessage());
                         }
                         break;
                     case 14:
@@ -765,6 +763,7 @@ public class DriverDomini {
         }
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
+
     /**
      * Permet seleccionar una pregunta d’entre les preguntes de l’enquesta actual.
      *
@@ -788,9 +787,7 @@ public class DriverDomini {
                 else{
                     System.out.println("Resposta actual: " +p.getRespostaUsuari());
                 }
-
             }
-
         }
 
         int preguntaSelect = Integer.parseInt(s.nextLine().trim());
@@ -996,6 +993,8 @@ public class DriverDomini {
             return -1;
         }
     }
+
+
 
 
 

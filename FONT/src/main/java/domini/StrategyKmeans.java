@@ -89,10 +89,10 @@ public class StrategyKmeans implements IntClustering {
         //Cost O(n*m)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         //inicialitzem la k per trobar el numero de clusters optim
-        //Cost
+        //Cost O(n*m*l^2)
         int kOptima = elbowMethod(preguntes, respostes);
         //retornem l'analisi amb k optima i l'algorisme kmeans + kmeans++
-        //Cost
+        //Cost O(n*m*l^2) -> Cost total O(n*m*l^2)
         return kmeansStrat(preguntes, respostes, kOptima);
     }
 
@@ -127,22 +127,32 @@ public class StrategyKmeans implements IntClustering {
         final int maxIteracions = 300;
         boolean hasFinished = false;
         //Cost O(n*m)
-        List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids(respostes, k);
+        //Eliminem repetits de respostes per inicialitzar centroids
+        Set<ArrayList<Resposta<?>>> senseRepetits = new HashSet<>(respostes.values());
+        List<ArrayList<Resposta<?>>> senseRepetitsLlista = new ArrayList<>(senseRepetits);
+        //Inicialitzem centroids amb kmeans++
+
+        //Cost O(n*m*l^2)
+        List<ArrayList<Resposta<?>>> centroids = inicialitzaCentroids(senseRepetitsLlista, k);
 
         //Llista de clusters inicials que es retornaran
         List<Cluster> clusters = new ArrayList<>();
-
+        //Sabent que n es el num preguntes, m el num usuaris, p el numero de paraules en una resposta textual i l la longitud de les respostes textuals
         for (int i = 0; i < maxIteracions && !hasFinished; i++) {
-            //Assigna cada persona al centroid més proper
+            //Assigna cada persona al centroid més proper -> Cost O(n*m*l^2)
             clusters = assignarCentroids(centroids, respostes);
-            //Calcula nous centroids per si han canviat
+            //Calcula nous centroids per si han canviat -> Cost O(n*m*p)
             List<ArrayList<Resposta<?>>> nousCentroids = calculaNousCentroids(clusters, respostes, preguntes);
-            //Comprova si els centroids han canviat
+            //Comprova si els centroids han canviat -> Cost O(n * nopc * long). Sent n el num preg. nopc el num d'opcions d'una pregunta i long la longitud de les opcions.
             hasFinished = centroids.equals(nousCentroids);
-            //Actualitza els centroids
+            //Actualitza els centroids -> Cost O(1)
             centroids = nousCentroids;
         }
+
+        //Cost O(n*m*l^2)
         calculaRepresentantsClusters(clusters, respostes);
+
+        //Cost total O(n*m*l^2)
         return clusters;
     }
     /**
@@ -160,7 +170,7 @@ public class StrategyKmeans implements IntClustering {
         //Cost O(n*m)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         //Retornem la qualitat dels clusters segons la formula silhouette
-        //Cost O(m^2) * max(O(l1*l2), O(k), O(t))
+        //Cost O(m^2) * O(n*l^2) -> O(n*m^2*l^2)
         return silhouette(clusters, respostes);
     }
 
@@ -184,10 +194,10 @@ public class StrategyKmeans implements IntClustering {
         //Si nomes hi ha un cluster, no es pot calcular la silhouette
         if (clusters.size() <= 1) return 0.0;
         /*
-        On m es el numero d'usuaris, l1 i l2 el tamany dels strings de les respostes de text
+        On m es el numero d'usuaris, l el tamany d'una resposta textual,
         k es el numero d'opcions en una pregunta no ordenada multiple i t la longitud
         maxima d'una opcio d'una resposta d'una pregunta no ordenada multiple.
-        Cost O(m^2) * max(O(l1*l2), O(k), O(t))
+        Cost O(m^2) * O(n*l^2) -> O(n*m^2*l^2)
         */
         for (Cluster c : clusters) {
             //No podem calcular la silhouette per un cluster amb 0 o 1 membres
@@ -202,12 +212,12 @@ public class StrategyKmeans implements IntClustering {
                     double bAux = 0;
                     for (Usuari membreB : cb.getMembres()) {
                         double dist = distancia.calcularDistancia(respostes.get(membre), respostes.get(membreB));
-                        if (c.equals(cb)) {
-                            if (!membre.equals(membreB)) a += dist;
+                        if (c==cb) {
+                            if (membre != membreB) a += dist;
                         } else bAux += dist;
                     }
                     //Si el cluster es diferent, calculem la distancia mitjana al cluster
-                    if (!c.equals(cb)) {
+                    if (c != cb) {
                         //No tenim problemes ja que el cluster no es buit
                         bAux = bAux/(cb.getMembres()).size();
                         b = Math.min(bAux, b);
@@ -220,7 +230,7 @@ public class StrategyKmeans implements IntClustering {
             }
         }
         if (nIndividus == 0) return 0.0;
-        //Complexitat total O(m^2) * max(O(l1*l2), O(k), O(t))
+        //Complexitat total O(n*m^2*l^2)
         return s/(double) nIndividus;
     }
 
@@ -228,58 +238,66 @@ public class StrategyKmeans implements IntClustering {
     /**
      * Mètode que inicialitza els centroids per l'algorisme Kmeans.
      * Basat en l'algorisme Kmeans++.
-     * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
+     * @param respostesNoRepetides Mapa de respostes dels usuaris a les preguntes de l'enquesta.
      * @param k Nombre de centroids a inicialitzar.
-     * @return Llista de centroids inicials.
+     * @return Llista de centroids inicials sense repeticions.
      */
-    private List<ArrayList<Resposta<?>>> inicialitzaCentroids(Map<Usuari, ArrayList<Resposta<?>>> respostes, int k) {
+    private List<ArrayList<Resposta<?>>> inicialitzaCentroids(List<ArrayList<Resposta<?>>> respostesNoRepetides, int k) {
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
         //Si no hi ha respostes -> retornem centroids buids. Si hi ha menys respostes que k, retornem totes les respostes com a centroids
-        if (respostes == null || respostes.isEmpty()) return centroids;
-        else if (respostes.size() <= k) {
+        if (respostesNoRepetides == null || respostesNoRepetides.isEmpty()) return centroids;
+        else if (respostesNoRepetides.size() <= k) {
             //Afegim totes les respostes com a centroids
-            centroids.addAll(respostes.values());
+            //Cost O(1) ja que si K >= .size i k <= 10 -> O(1)
+            centroids.addAll(respostesNoRepetides);
             return centroids;
         }
 
-        //Ho passem a llista per accedir mes facilment
-        List<ArrayList<Resposta<?>>> respostesUsuari = new ArrayList<>(respostes.values());
+        //Escollim el primer centroid aleatoriament
+        int rand = (int) (Math.random() * respostesNoRepetides.size());
+        //O(1)
+        centroids.add(new ArrayList<>(respostesNoRepetides.get(rand)));
+        //O(1) -> fem intercanvi de primer i ultim per evitar O(m)
+        ArrayList<Resposta<?>> ultimElement = respostesNoRepetides.getLast();
+        respostesNoRepetides.set(rand, ultimElement);
+        respostesNoRepetides.removeLast();
 
-        //1. Escollim el primer centroid aleatoriament
-        int rand = (int) (Math.random() * respostesUsuari.size());
-        centroids.add(new ArrayList<>(respostesUsuari.get(rand)));
-
-        respostesUsuari.remove(rand);
-
-        // 2. Seleccionem el seguent centroid segons la distancia minima al centroid ja escollit
+        // Seleccionem el seguent centroid segons la distancia minima al centroid ja escollit
         // Tot i aixo, els centroids restants s'escullen segons probabilitat, i a mes distancia mes probabilitat
         while (centroids.size() < k) {
             ArrayList<Double> distancies = new ArrayList<>();
             double suma = 0;
 
-            for (int i = 0; i < respostesUsuari.size(); i++) {
+            //Cost O(n * m * l^2) on m es el numero de usuaris i l la longitud de les respostes de text
+            for (int i = 0; i < respostesNoRepetides.size(); i++) {
                 double minDist = Double.MAX_VALUE;
                 for (ArrayList<Resposta<?>> centroid : centroids) {
-                    double dist = distancia.calcularDistancia(respostesUsuari.get(i), centroid);
+                    double dist = distancia.calcularDistancia(respostesNoRepetides.get(i), centroid);
                     if (dist < minDist) minDist = dist;
                 }
                 distancies.add(minDist * minDist);
                 suma += minDist * minDist;
             }
 
+            //Agafem seguent centroid segons probabilitat
             double r = Math.random() * suma;
             double acumulat = 0;
 
-            for (int i = 0; i < respostesUsuari.size(); i++) {
+            //Cost O(m)
+            for (int i = 0; i < respostesNoRepetides.size(); i++) {
                 acumulat += distancies.get(i);
                 if (acumulat >= r) {
-                    centroids.add(new ArrayList<>(respostesUsuari.get(i)));
-                    respostesUsuari.remove(i);
+                    centroids.add(new ArrayList<>(respostesNoRepetides.get(i)));
+                    ultimElement = respostesNoRepetides.getLast();
+                    respostesNoRepetides.set(i, ultimElement);
+                    respostesNoRepetides.removeLast();
+
                     break;
                 }
             }
         }
 
+        //Cost O(n * m * l^2)
         return centroids;
     }
 
@@ -298,6 +316,7 @@ public class StrategyKmeans implements IntClustering {
         List<ArrayList<Resposta<?>>> centroids = new ArrayList<>();
         int nCols = preguntes.size();
 
+        //Maxim hi haura 10 clusters -> O(1).
         for (Cluster c : clusters) {
             //Son els membres que pertanyen al cluster c (aquells que s'apropen mes al seu centroide)
             ArrayList<Usuari> membresCluster = c.getMembres();
@@ -308,11 +327,13 @@ public class StrategyKmeans implements IntClustering {
             Es a dir, per cada pregunta, tenir una llista amb les respostes de tots els usuaris que pertanyen al cluster
              */
 
+            //O(n)
             ArrayList<ArrayList<Resposta<?>>> respostesCluster = new ArrayList<>();
             for (int i = 0; i < nCols; ++i) {
                 respostesCluster.add(new ArrayList<>());
             }
 
+            //Cost O(n*m/c) on n es el numero de preguntes, c els clusters i m el numero de membres del cluster
             //Per cada usuari membre del cluster, afegim les seves respostes a les llistes corresponents
             for (Usuari membre : membresCluster) {
                 //Les respostes del usuari membre
@@ -326,14 +347,17 @@ public class StrategyKmeans implements IntClustering {
 
             ArrayList<Resposta<?>>  nouCentroid = new ArrayList<>();
 
+            //Cost O(n * m * p) on n es el numero de preguntes, m el numero de membres i p numero de paraules en una resposta textual
             //Calculem el nou centroid per cada pregunta
             for (int i = 0; i < nCols; ++i) {
+                //Cost O(m * p) on m es el numero de membres i p numero de paraules en una resposta textual
                 Resposta<?> r = preguntes.get(i).calculaCentroid(respostesCluster.get(i));
                 nouCentroid.add(r);
             }
             centroids.add(nouCentroid);
         }
 
+        //Cost total O(n*m*p)
         return centroids;
     }
 
@@ -356,7 +380,7 @@ public class StrategyKmeans implements IntClustering {
 
         //Per cada resposta a una enquesta d'un usuari, calcula la distancia a cada centroid i l'assigna al cluster més proper
         //Cost O(m*k) -> com K <= 10 -> O(m). m = numero d'usuaris que han respost a l'enquesta
-        //O(m) * O(distancia) =
+        //O(n * m * l^2) on l es la longitud de les respostes de text
         for (Map.Entry<Usuari, ArrayList<Resposta<?>>> resposta : respostes.entrySet()) {
             double minDistancia = Double.MAX_VALUE;
             int clusterMesProper = -1;
@@ -373,6 +397,7 @@ public class StrategyKmeans implements IntClustering {
             //Inserim l'usuari/Resposta al cluster
             if (clusterMesProper != -1) clusters.get(clusterMesProper).afegirMembre(resposta.getKey());
         }
+        //Cost O(n * m * l^2)
         return clusters;
     }
 
@@ -384,10 +409,18 @@ public class StrategyKmeans implements IntClustering {
      * @param respostes Mapa de respostes dels usuaris a les preguntes de l'enquesta.
      */
     public void calculaRepresentantsClusters(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
+        //Maxim hi haura 10 clusters -> O(1)
+        //Per cada cluster, busquem el membre més proper al centroid, aquest sera el representant del cluster
         for (Cluster c : clusters) {
             double minDistancia = Double.MAX_VALUE;
             Usuari representant = null;
 
+
+            /*
+            Fem m/k iteracions on m es el numero de membres del cluster i k els clusters
+            Cost O(m/k) -> com K <= 10 -> O(m). Si el cost de distancia es O(n*l^2) on l es la longitud de les respostes de text
+            Aleshores el cost total es O(n * m * l^2)
+            */
             for (int i = 0; i < c.getMembres().size(); ++i) {
                 Usuari u = c.getMembres().get(i);
                 double dist = distancia.calcularDistancia(respostes.get(u), c.getCentroid());
@@ -399,6 +432,7 @@ public class StrategyKmeans implements IntClustering {
 
             c.setRepresentant(representant);
         }
+        //Cost total O(n * m * l^2)
     }
     /**
      * Calcula el valor WCSS (Within-Cluster Sum of Squares), que mesura la suma total de distàncies quadrades
@@ -413,18 +447,19 @@ public class StrategyKmeans implements IntClustering {
     private double calcularWCSS(List<Cluster> clusters, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
         double wcss = 0.0;
 
+        //El cost d'aquest bucle es O(n * m * l^2) on m es el numero d'usuaris i l la longitud de les respostes de text
         for (Cluster c : clusters) {
             // Obtenim el centroide d'aquest clúster
             ArrayList<Resposta<?>> centroid = c.getCentroid();
-
             // Sumem les distàncies al quadrat de cada membre al seu centroide
             for (Usuari membre : c.getMembres()) {
                 double dist = distancia.calcularDistancia(respostes.get(membre), centroid);
-
-                // Important: És la suma dels QUADRATS
                 wcss += dist*dist;
             }
         }
+        //Cost O(n * m * l^2)
+        //Això ens retorna la distancia entre els membres d'un cluster i el seu centroide.
+        //Que correspon a la distancia interior del cluster.
         return wcss;
     }
 
@@ -438,33 +473,35 @@ public class StrategyKmeans implements IntClustering {
      * @return Valor òptim de k determinat pel mètode del colze.
      */
     private int elbowMethod(ArrayList<Pregunta> preguntes, Map<Usuari, ArrayList<Resposta<?>>> respostes) {
-
         int maxK = Math.min(respostes.size() - 1, 10);
-
-        // Si tenim poques dades, no podem fer-ho
+        // Si tenim poques dades, no podem fer-ho.
         if (maxK < 2) return 1;
+        if (maxK < 3) return 2;
 
         // Guardarem el WCSS per a cada K
-        Map<Integer, Double> wcssPerK = new HashMap<>();
+        ArrayList<Double> wcssPerK = new ArrayList<>();
 
-        // Calcul wcss x K
+        // Calcul wcss x K. Amb cost O(m*l^2) on m es el numero d'usuaris i l es la longitud dels strings de les respostes de text
         for (int k = 1; k <= maxK; k++) {
+            //O(n*m*l^2)
             List<Cluster> clusters = kmeansStrat(preguntes, respostes, k);
+            //O(n*m*l^2)
             double wcss = calcularWCSS(clusters, respostes);
-            wcssPerK.put(k, wcss);
+            wcssPerK.add(wcss);
         }
 
-        //si maxK < 3 retornarem sempre k = 2
-        if (maxK < 3) return 2; // Per defecte, 2
 
+        //El que volem calcular es el punt on la caiguda del WCSS es frena mes
+        //Aixo es tradueix a trobar el punt on la "segona derivada" es maxima
+        //Com no calculem la segona derivada, la intentem simular
         double canviMaxim = -1.0;
         int kOptima = 2; // Comencem assumint K=2
 
         // Estem fent elbow method en base a la "segona derivada"
         for (int k = 2; k < maxK; k++) {
-            double wcssLastK = wcssPerK.get(k - 1);
-            double wcssK = wcssPerK.get(k);
-            double wcssNextK = wcssPerK.get(k + 1);
+            double wcssLastK = wcssPerK.get(k - 2);
+            double wcssK = wcssPerK.get(k-1);
+            double wcssNextK = wcssPerK.get(k);
 
             double pendent1 = wcssLastK - wcssK;
             double pendent2 = wcssK - wcssNextK;
@@ -479,15 +516,7 @@ public class StrategyKmeans implements IntClustering {
             }
         }
 
-        // Comprovació especial per a l'últim punt (maxK)
-        // Compara l'últim revolt (a maxK-1) amb el revolt a maxK
-        double lastDrop = wcssPerK.get(maxK - 1) - wcssPerK.get(maxK);
-        double secondLastDrop = wcssPerK.get(maxK - 2) - wcssPerK.get(maxK - 1);
-
-        if ((secondLastDrop - lastDrop) > canviMaxim) {
-            kOptima = maxK;
-        }
-
+        //O(n*m*l^2)
         return kOptima;
     }
 }

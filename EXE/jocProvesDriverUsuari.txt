@@ -1,0 +1,58 @@
+Joc de proves del driver d'usuari.
+
+Aquest joc de proves està dissenyat per verificar el correcte funcionament de les funcionalitats de l'usuari en diferents situacions.
+A continuació es detallen les proves que es realitzaran:
+
+   Objecte de la prova:
+    Es proven diversos casos d'us d'usuari, a traves de l'executable interactiu.
+    0. Tancar Sessio
+    1. Creació d'Usuari
+    2. Iniciar Sessio
+
+   Altres elements integrats a la prova:
+    En el driver s’utilitzen altres classes i components:
+    - Classe Usuari: gestiona les dades i operacions relacionades amb l'usuari.
+    - Classe CtrlDomini: gestiona la lògica de domini de l'aplicació.
+
+   Valors estudiats:
+    En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa negra) i alguns errors típics:
+    1. Creació d'Usuari
+        1. S'intenta crear un usuari amb nom buit i contrasenya "vàlida" per exemple
+        "password123". S'espera que el sistema informi que l'usuari o la contrasenya no poden ser buits.
+        2. S'intenta crear un usuari amb nom "usuari1" i contrasenya buida. S'espera que el sistema informi que
+        l'usuari o la contrasenya no poden ser buits.
+        3. S'intenta crear un usuari amb nom "usuari1" i contrasenya "password123". S'espera que l'usuari es
+        creï correctament.
+        4. S'intenta crear un usuari amb nom "usuari1" (ja existent) i contrasenya "password456". S'espera que
+        el sistema informi que l'usuari ja existeix.
+        5. S'intenta crear un usuari amb nom "usuari2" i contrasenya "password456". S'espera que l'usuari es
+        creï correctament.
+    2. Iniciar Sessio
+        1. S'intenta iniciar sessió amb nom d'usuari buit i contrasenya "password123". S'espera que el sistema
+        informi que l'usuari o la contrasenya no poden ser buits.
+        2. S'intenta iniciar sessió amb nom d'usuari "usuari3" (no existent) i contrasenya "password123". S'espera
+        que el sistema informi que l'usuari no existeix.
+        3. S'intenta iniciar sessió amb nom d'usuari "usuari1" i contrasenya buida. S'espera que el sistema informi que
+        l'usuari o la contrasenya no poden ser buits.
+        4. S'intenta iniciar sessió amb nom d'usuari "admin" i contrasenya incorrecta "123". S'espera que el sistema
+        informi que la contrasenya és incorrecta.
+        4. S'intenta iniciar sessió amb nom d'usuari "admin" i contrasenya correcta "admin". S'espera que el sistema
+        inici sessió i informi el nom de l'usuari que ha iniciat sessio.
+
+
+   Efectes estudiats:
+   A més de les dades, es comproven els següents efectes sobre el flux de l’aplicatiu a través de la navegació pel menus:
+
+    Menu Principal:
+   0: Sortir de l’aplicació.
+   1: Crear usuari.
+   2: Iniciar sessió.
+
+   Menu una vegada iniciada la sessió:
+    0: Tancar sessió.
+
+   Operativa:
+    - En executar el driver d'usuari, es presenta un menú amb les opcions disponibles.
+    - L'usuari selecciona una opció (relacionada amb un cas d'ús) introduint el número corresponent.
+    - Segons l'opció seleccionada, es demanen les dades necessàries i es realitza l'operació corresponent.
+    - Després de completar l'operació, es torna al menú principal fins que l'usuari decideixi sortir de l'aplicació.

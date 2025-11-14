@@ -29,17 +29,19 @@ public class DistanciaEuclidea implements Distancia {
         int size = Persona1.size();
         double distancia = 0;
 
-        //Recorrem totes les respostes a les preguntes
-        //Cost O(n) *
+        //Recorrem totes les respostes a les preguntes.
+        //Cost O(n*l^2) on n es el nombre de preguntes i l la mida maxima d'una resposta
         for (int i = 0; i < size; i++) {
             if (Persona1.get(i) == null && Persona2.get(i) == null)  distancia += 0;
             else if (Persona1.get(i) == null || Persona2.get(i) == null) distancia += 1;
             else {
+                //Cost O(l^2) on l es la mida maxima d'una resposta
                 double dLocal = Persona1.get(i).getPregunta().distance(Persona1.get(i), Persona2.get(i));
                 distancia += (dLocal * dLocal);
             }
         }
 
+        //Cost O(n*l^2)
         //Suma de les distancies locals dividit pel nombre de preguntes
         return Math.sqrt(distancia)/size;
     }

@@ -98,23 +98,23 @@ public class PreguntaOrdenadaTest {
         ArrayList<Resposta<?>> respostes = new ArrayList<>();
         Resposta<?> centroid = pregunta.calculaCentroid(respostes);
         assertEquals(RespostaOrdenada.class, centroid.getClass());
-        assertEquals(0 ,centroid.getAnswer());
+        assertEquals(1 ,centroid.getAnswer());
         respostes.add(r1);
         when(r1.getAnswer()).thenReturn(null);
         centroid = pregunta.calculaCentroid(respostes);
         assertEquals(RespostaOrdenada.class, centroid.getClass());
-        assertEquals(0 ,centroid.getAnswer());
+        assertEquals(1 ,centroid.getAnswer());
     }
 
     @Test
     public void testCalculaCentroid() {
         ArrayList<Resposta<?>> respostes = new ArrayList<>();
 
-        when(r1.getAnswer()).thenReturn(0);
+        when(r1.getAnswer()).thenReturn(1);
         when(r2.getAnswer()).thenReturn(2);
-        when(r3.getAnswer()).thenReturn(0);
+        when(r3.getAnswer()).thenReturn(1);
         when(r4.getAnswer()).thenReturn(2);
-        when(r5.getAnswer()).thenReturn(0);
+        when(r5.getAnswer()).thenReturn(1);
 
         respostes.add(r1);
         respostes.add(r2);
@@ -125,7 +125,7 @@ public class PreguntaOrdenadaTest {
         Resposta<?> centroid = pregunta.calculaCentroid(respostes);
         assertNotNull(centroid);
         assertTrue(centroid instanceof RespostaOrdenada);
-        assertEquals(Integer.valueOf(0), ((RespostaOrdenada) centroid).getAnswer());
+        assertEquals(Integer.valueOf(1), ((RespostaOrdenada) centroid).getAnswer());
     }
 
     @Test

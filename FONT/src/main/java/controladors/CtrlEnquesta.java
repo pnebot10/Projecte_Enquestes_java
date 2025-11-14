@@ -42,8 +42,9 @@ public class CtrlEnquesta {
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
      * @param preguntes Les preguntes provinents de la plantilla que volem que tingui l'enquesta
+     * @return retorna l'enquesta nova creada.
      */
-    public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) {
+    public Enquesta crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) {
         Enquesta novaenq = new Enquesta(desc, titol);
         ArrayList<Pregunta> pr = preguntes;
         novaenq.setPreguntes(pr);
@@ -54,6 +55,7 @@ public class CtrlEnquesta {
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+        return novaenq;
     }
     /**
      *Crear una nova enquesta buida
@@ -62,6 +64,7 @@ public class CtrlEnquesta {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
+     * @return retorna l'enquesta nova creada.
      * @throws  IllegalArgumentException el titol de l'enquesta no pot ser null.
      */
     public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException {

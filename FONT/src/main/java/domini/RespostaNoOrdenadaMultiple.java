@@ -57,6 +57,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
         return answer;
     }
 
+
     /**
      * Setter de la resposta
      * @param answer ArrayList&lt;String&gt; amb les respostes
@@ -111,15 +112,15 @@ public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
 
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
-                Objects.equals(getUsuari(), rN.getUsuari()) &&
-                Objects.equals(this.pregunta, rN.getPreguntaNoOrdenadaMultiple());
+              //  Objects.equals(getUsuari(), rN.getUsuari()) &&
+                Objects.equals(this.pregunta.getIdPregunta(), rN.getPreguntaNoOrdenadaMultiple().getIdPregunta());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.
      * @return Valor del hash calculat.
      */
     public int hashCode() {
-        return Objects.hash(answer, getUsuari(), pregunta);
+        return Objects.hash(answer/*, getUsuari()*/, pregunta);
     }
 
 }

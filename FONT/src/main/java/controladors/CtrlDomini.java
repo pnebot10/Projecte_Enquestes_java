@@ -119,6 +119,7 @@ public class CtrlDomini {
         if (u != null) {
             usuariActual = u;
         }
+        iniciarPlantilles();
     }
     /**
      * Se li assigna a un usuari un rol determinat dins d'una enquesta
@@ -272,12 +273,14 @@ public class CtrlDomini {
      *
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @return retorna l'enquesta creada.
      * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
-    public void crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
+    public Enquesta crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
         plantillaActual = usuariActual.getPlantilla(seleccio);
         if (plantillaActual == null) throw new PlantillaNoExistent(seleccio);
-        enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
+        enquestaActual = enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
+        return enquestaActual;
     }
 
     /**
@@ -287,10 +290,12 @@ public class CtrlDomini {
      *
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
+     * @return retorna l'enquesta creada.
      * @throws IllegalArgumentException Si el titol de l'enquesta és null o invàlid
      */
-    public void crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
+    public Enquesta crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
         enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
+        return enquestaActual;
         //ha de retornar l'enquesta per posar-la com a enquesta actual?
     }
 
@@ -314,8 +319,9 @@ public class CtrlDomini {
     /**
      *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
      * @param respostaDTO Resposta en formatDTO, conté també l'entrada de l'usuari
+     *
      */
-    public void respondrePregunta(RespostaDTO respostaDTO) {
+    public void respondrePregunta(RespostaDTO respostaDTO) throws UsuariJaHaRespostPregunta {
         if (usuariActual == null || enquestaActual == null) {
             throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
         }
@@ -342,6 +348,7 @@ public class CtrlDomini {
 
         //p.associarResposta(respostaCreada);
         usuariActual.associarRespostes(respostaCreada);
+
 
         ctrlPersistencia.guardarResposta(
                 usuariActual.getUsername(),
@@ -397,7 +404,7 @@ public class CtrlDomini {
      * @throws PreguntaIncompleta Si falta informació de la pregunta.
      * @throws PreguntaJaExisteix Si la pregunta ja existeix.
      */
-    public void importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix {
+    public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix {
         String[] parts = infoEnquesta.split("/_/");
         if(parts.length >= 2) {
             crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
@@ -429,6 +436,9 @@ public class CtrlDomini {
                             boolean obligO = (parts[i+2]).equals("true");
                             Integer numOp = Integer.parseInt(parts[i+3]);
                             ArrayList<String> opcions = new ArrayList<>();
+                            if (numOp <= 0) {
+                                throw new IllegalArgumentException("Numop no pot ser menor que 1");
+                            }
                             for(int j = 0; j < numOp; j++) {
                                 if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
                                 opcions.add(parts[i+4+j]);
@@ -474,6 +484,7 @@ public class CtrlDomini {
             }
 
         }
+        return enquestaActual;
     }
     /**
      * Es crea un fitxer amb la informació de l'enquesta
@@ -495,11 +506,12 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @return Retorna la nova instància de pregunta ordenada
      * @throws  IllegalArgumentException Si algun paràmetre és invàlid.
      * @throws  PreguntaJaExisteix Si la pregunta ja existeix.
      */
-    public void crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
-        preguntaController.crearPreguntaOrdenada(pregunta,esObligatoria, enquestaActual, op);
+    public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+        return preguntaController.crearPreguntaOrdenada(pregunta,esObligatoria, enquestaActual, op);
     }
 
     /**
@@ -508,11 +520,12 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @return Nova instància de pregunta no ordenada unica
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public void crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
-        preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
+    public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+        return preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
     }
 
     /**
@@ -521,12 +534,13 @@ public class CtrlDomini {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @return Nova instància de pregunta no ordenada múltiple
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      *
      */
-    public void crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
-        preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
+    public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+        return preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
     }
 
     /**
@@ -537,8 +551,8 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public void crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
-        preguntaController.crearPreguntaNumeric(pregunta, esObligatoria, enquestaActual);
+    public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
+        return preguntaController.crearPreguntaNumeric(pregunta, esObligatoria, enquestaActual);
     }
 
     /**
@@ -549,8 +563,8 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public void crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
-        preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
+    public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix{
+        return preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
     }
 
     /**
@@ -866,8 +880,9 @@ public class CtrlDomini {
      *
      *
      * @param idEnquesta id de l'enquesta que volem com a enquestaActual
+     * @return retorna l'enquesta actual que s'ha seleccionat.
      */
-    public void seleccionarEnquesta(int idEnquesta) {
+    public Enquesta seleccionarEnquesta(int idEnquesta) {
         if (usuariActual == null) {
             throw new IllegalStateException("Cap sessio iniciada.");
         }
@@ -876,7 +891,7 @@ public class CtrlDomini {
         for (Rol r : usuariActual.getRols()) {
             if (r.getEnquesta().getId() == idEnquesta) {
                 enquestaActual = r.getEnquesta();
-                return;
+                return enquestaActual;
             }
         }
         //no hauria de saltar mai l'excepcio

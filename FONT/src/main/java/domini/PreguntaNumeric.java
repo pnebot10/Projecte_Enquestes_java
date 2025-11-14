@@ -126,7 +126,7 @@ public class PreguntaNumeric extends Pregunta {
      * Si no hi ha respostes, o totes són null, el centroid serà una RespostaNumeric amb valor null.
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
-        RespostaNumeric result = new RespostaNumeric();
+        RespostaNumeric result = new RespostaNumeric(0.0, this, null);
         double N = respostes.size();
 
         double suma = 0;
@@ -229,5 +229,26 @@ public class PreguntaNumeric extends Pregunta {
         String ob = String.valueOf(getObligatori());
         info.append(aux).append("PreguntaNumeric").append(aux).append(getQuestion()).append(aux).append(ob);
         return info.toString();
+    }
+
+    /**
+     * Permet obtenir la informació de la pregunta en format string.
+     * @param mostrarResposta boolea q ens indica si volem imprimir les respostes
+     * @param username string que ens indica l'username de l'usuari del que volem imprimir la resposta
+     * @return la informació de la pregunta en format String.
+     */
+    public String preguntaToString(boolean mostrarResposta, String username){
+        String res = "idPregunta = " + getIdPregunta() + " pregunta: " + getQuestion() + " obligatoria: " + getObligatori();
+
+        if(mostrarResposta){
+            for (Resposta r : respostesNumeric) {
+
+                if (r.getUsuari().getUsername().equals(username)) {
+                    res += " la resposta es ";
+                    res += " " + r.answerToString();
+                }
+            }
+        }
+        return res;
     }
 }

@@ -114,4 +114,6 @@ public abstract class Resposta<T> {
      * @return El valor hash de la resposta.
      */
     public abstract int hashCode();
+
+
 }
