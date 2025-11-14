@@ -40,3 +40,47 @@ dependencies {
     testImplementation('junit:junit:4.13.1')
     testImplementation('org.mockito:mockito-core:5.11.0')
 }
+
+// ===============================
+//   GENERACIÓ DE JARS PER DRIVERS
+// ===============================
+
+// Carpeta de sortida dels jars de drivers
+def driversOutputDir = file("$buildDir/drivers")
+
+// Llista de drivers i les seves classes main
+def driverClasses = [
+        DriverUsuari           : "drivers.DriverUsuari",
+        DriverEnquesta         : "drivers.DriverEnquesta",
+        DriverDomini           : "drivers.DriverDomini",
+        DriverRol              : "drivers.DriverRol",
+        DriverAnalitzaEnquesta : "drivers.DriverAnalitzaEnquesta"
+]
+
+// Crear una tasca Jar per cada driver
+driverClasses.each { driverName, mainClass ->
+    tasks.register("jar${driverName}", Jar) {
+        group = "drivers"
+        description = "Genera el jar executble per ${driverName}"
+
+        destinationDirectory = driversOutputDir
+        archiveFileName = "${driverName}.jar"
+
+        from sourceSets.main.output
+
+        manifest {
+            attributes(
+                    "Main-Class": mainClass
+            )
+        }
+
+        dependsOn classes
+    }
+}
+
+// Tasca agregada per generar tots els drivers
+tasks.register("buildDrivers") {
+    group = "drivers"
+    description = "Genera tots els jars dels drivers"
+    dependsOn driverClasses.collect { "jar${it.key}" }
+}

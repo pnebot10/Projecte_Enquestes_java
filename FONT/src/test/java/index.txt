@@ -1,0 +1,21 @@
+En aquest directori trobem els seguents fitxers:
+ > AnalisiEnquestaTest
+ > Cluster Tests
+ > DistanciaEuclideaTest
+ > DistanciaManhattanTest
+ > PreguntaNoOrdenadaMultipleTest
+ > PreguntaNoOrdenadaUnicaTest
+ > PreguntaNumericTest
+ > PreguntaOrdenadaTest
+ > PreguntaTextTest
+ > RespostaNoOrdenadaMultipleTest
+ > RespostaNoOrdenadaUnicaTest
+ > RespostaNumericTest
+ > RespostaOrdenadaTest
+ > RespostaTextTest
+ > StrategyKmeansTest
+ > TestEnqeusta
+ > TestFuncionalitatAnalisi
+ > TestPlantilla
+ > TestRol
+ > TestUsuari
