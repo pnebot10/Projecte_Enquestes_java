@@ -271,7 +271,7 @@ public class StrategyKmeans implements IntClustering {
         if (respostesNoRepetides == null || respostesNoRepetides.isEmpty()) return centroids;
         else if (respostesNoRepetides.size() <= k) {
             //Afegim totes les respostes com a centroids
-            //Cost O(c)
+            //Cost O(m)
             centroids.addAll(respostesNoRepetides);
             return centroids;
         }
@@ -488,7 +488,7 @@ public class StrategyKmeans implements IntClustering {
      * Determina el valor òptim de k (nombre de clústers) segons el mètode del colze,
      * analitzant la corba WCSS en funció de k.
      * Es calcula WCSS per diversos valors de k i es busca el punt on la disminució de WCSS s’alenteix de manera significativa ("colze"),
-     * que indica una bona agrupació sense sobresegmentació. En cas de molt poques dades, retorna 2 per defecte.
+     * que indica una bona agrupació. En cas de molt poques dades, retorna 2 per defecte.
      * @param preguntes Llista de preguntes de l'enquesta.
      * @param respostes Mapa de respostes dels usuaris.
      * @return Valor òptim de k determinat pel mètode del colze.

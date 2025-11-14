@@ -69,6 +69,12 @@ public class PreguntaNoOrdenadaMultipleTest {
         when(r1.getAnswer()).thenReturn(new LinkedHashSet<>());
         when(r2.getAnswer()).thenReturn(new LinkedHashSet<>());
         assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
+
+        assertEquals(1.0, pregunta.distance(r1, null), 0.0001);
+        assertEquals(1.0, pregunta.distance(null, r1), 0.0001);
+        assertEquals(0.0, pregunta.distance(null, null), 0.0001);
+
+
         Set<String> ans1 = new LinkedHashSet<>();
         Set<String> ans2 = new LinkedHashSet<>();
         ans1.add("1");
@@ -77,6 +83,13 @@ public class PreguntaNoOrdenadaMultipleTest {
         when(r1.getAnswer()).thenReturn(ans1);
         when(r2.getAnswer()).thenReturn(ans2);
         assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
+        assertEquals(1.0 , pregunta.distance(null, r1), 0.0001);
+        assertEquals(1.0 , pregunta.distance(r1, null), 0.0001);
+
+        Set<String> s = new LinkedHashSet<>();
+        when(r1.getAnswer()).thenReturn(ans1);
+        when(r2.getAnswer()).thenReturn(s);
+        assertEquals(1.0 , pregunta.distance(r2, r1), 0.0001);
 
         ans1.clear();
         ans2.clear();
@@ -99,6 +112,20 @@ public class PreguntaNoOrdenadaMultipleTest {
         when(r2.getAnswer()).thenReturn(ans2);
         // Intersecció = {X, Y}, Unió = {X, Y} => Jaccard = 2/2 => Distance = 1 - 1 = 0
         assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
+
+        ans1.clear();
+        ans2.clear();
+        ans1.add("");
+        ans2.add("");
+        ans2.add("hola");
+        when(r1.getAnswer()).thenReturn(ans1);
+        when(r2.getAnswer()).thenReturn(ans2);
+        assertEquals(0.5, pregunta.distance(r1, r2), 0.0001);
+
+        assertEquals(1.0, pregunta.distance(r1, null), 0.0001);
+        assertEquals(1.0, pregunta.distance(null, r1), 0.0001);
+
+
     }
 
     @Test
@@ -121,7 +148,19 @@ public class PreguntaNoOrdenadaMultipleTest {
 
         Resposta<?> centroid = pregunta.calculaCentroid(respostes);
         assertTrue(centroid instanceof RespostaNoOrdenadaMultiple);
-        assertTrue(((RespostaNoOrdenadaMultiple) centroid).getAnswer().isEmpty());
+        assertNull(((RespostaNoOrdenadaMultiple) centroid).getAnswer());
+
+        ans5.add("Hola");
+        centroid = pregunta.calculaCentroid(respostes);
+        assertTrue(centroid instanceof RespostaNoOrdenadaMultiple);
+        Set<String> r = new LinkedHashSet<>();
+        r.add("Hola");
+        assertEquals(r , ((RespostaNoOrdenadaMultiple) centroid).getAnswer());
+
+        //Amb el cjt de respostes null
+        centroid = pregunta.calculaCentroid(null);
+        assertEquals(RespostaNoOrdenadaMultiple.class, centroid.getClass());
+        assertNull(centroid.getAnswer());
     }
 
     @Test
@@ -159,12 +198,10 @@ public class PreguntaNoOrdenadaMultipleTest {
         respostes.add(r4);
         respostes.add(r5);
 
-        Resposta<?> centroid = pregunta.calculaCentroid(respostes);
+        RespostaNoOrdenadaMultiple centroid = (RespostaNoOrdenadaMultiple) pregunta.calculaCentroid(respostes);
         assertNotNull(centroid);
-        assertTrue(centroid instanceof RespostaNoOrdenadaMultiple);
 
-        @SuppressWarnings("unchecked")
-        Set<String> centroidAns = (Set<String>) centroid.getAnswer();
+        Set<String> centroidAns = centroid.getAnswer();
         // Les opcions A, B i C apareixen 2 vegades cadascuna, per tant totes haurien d'estar al centroid
         assertTrue(centroidAns.contains("A"));
         assertTrue(centroidAns.contains("B"));

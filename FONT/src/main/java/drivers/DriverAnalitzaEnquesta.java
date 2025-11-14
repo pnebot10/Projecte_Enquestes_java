@@ -80,8 +80,8 @@ public class DriverAnalitzaEnquesta {
         PreguntaNumeric pn2 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
         PreguntaText pt2 = ctrlDomini.crearPreguntaText("On vius? (pregunta no obligatoria)", false);
         PreguntaOrdenada po2 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta (pregunta no obligatoria)",false,opcord);
-        PreguntaNoOrdenadaUnica pnou2 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria",false,opnoord);
-        PreguntaNoOrdenadaMultiple pnom2 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color preferit (pregunta no obligatoria",false,opnoord);
+        PreguntaNoOrdenadaUnica pnou2 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria)",false,opnoord);
+        PreguntaNoOrdenadaMultiple pnom2 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin",false,opnoord);
 
         Enquesta enq3 = ctrlDomini.crearEnquestaBuida("Intercalat", "aquesta enquesta te totes les preguntes noobligatories");
         PreguntaNumeric pn3 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);

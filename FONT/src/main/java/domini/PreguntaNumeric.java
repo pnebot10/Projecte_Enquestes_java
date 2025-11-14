@@ -126,14 +126,15 @@ public class PreguntaNumeric extends Pregunta {
      * Si no hi ha respostes, o totes són null, el centroid serà una RespostaNumeric amb valor null.
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
-        RespostaNumeric result = new RespostaNumeric(0.0, this, null);
+        RespostaNumeric result = new RespostaNumeric(null, this, null);
+        if (respostes == null || respostes.isEmpty()) return result;
         double N = respostes.size();
 
         double suma = 0;
         //Cost O(m) on m es el nombre de usuaris -> num. max de respostes.
         for (Resposta<?> r : respostes) {
             RespostaNumeric r1 = (RespostaNumeric) r;
-            if (r1.getAnswer() == null) {
+            if (r1 == null || r1.getAnswer() == null) {
                 N -= 1;
             } else suma += r1.getAnswer();
         }

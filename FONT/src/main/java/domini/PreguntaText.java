@@ -57,6 +57,8 @@ public class PreguntaText extends Pregunta {
 
         int length1 = r1.getAnswer().length();
         int length2 = r2.getAnswer().length();
+        if (length1 == 0 && length2 == 0) return 0;
+        else if (length1 == 0 || length2 == 0) return 1;
 
         ArrayList<ArrayList<Integer>> helper = new ArrayList<>();
         //Inicialitza una matriu auxiliar per a l'algorisme de Lev, i aixi evitar recalculs
@@ -113,7 +115,8 @@ public class PreguntaText extends Pregunta {
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         Map<String, Integer> freq = new HashMap<>();
-
+        RespostaText res = new RespostaText(null, this, null);
+        if (respostes == null || respostes.isEmpty()) return res;
         //Per cada resposta comptem la frequencia de cada paraula
         //Cost O(m*p) on m es el nombre de respostes i p el numero de paraules diferents
         for (Resposta<?> r : respostes) {
@@ -144,13 +147,15 @@ public class PreguntaText extends Pregunta {
                 centroidWords.add(entry.getKey());
             }
         }
+        if (centroidWords.isEmpty()) return res;
 
         // Unir les paraules en un sol string
         String centroidText = String.join(" ", centroidWords);
 
 
         //Cost total O(m*p)
-        return new RespostaText(centroidText, this, null);
+        res.setAnswer(centroidText);
+        return res;
     }
 
     /**

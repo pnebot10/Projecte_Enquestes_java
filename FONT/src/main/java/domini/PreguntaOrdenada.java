@@ -104,7 +104,7 @@ public class PreguntaOrdenada extends Pregunta {
         //numero max es n
         double max = opcions.size();
         //Cost O(1)
-        return Math.abs(r1.getAnswer() - r2.getAnswer()) / (max);
+        return Math.abs(r1.getAnswer() - r2.getAnswer()) / (max-1);
     }
 
     /**
@@ -117,6 +117,8 @@ public class PreguntaOrdenada extends Pregunta {
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         //Guardem comptadors per saber la moda
         ArrayList<Integer> res = new ArrayList<>();
+        RespostaOrdenada r1 = new RespostaOrdenada(null, this, null);
+        if (respostes == null || respostes.isEmpty()) return r1;
 
         //Inicialitzem el vector a 0
         //Cost O(k) sent k el nombre d'opcions
@@ -130,9 +132,9 @@ public class PreguntaOrdenada extends Pregunta {
         Cost O(m) sent m el nombre d'usuaris que han respost -> num. respostes
         */
         for (int i = 0; i < respostes.size(); ++i) {
-            RespostaOrdenada r1 = (RespostaOrdenada) respostes.get(i);
-            if (r1.getAnswer() == null) continue;
-            res.set(r1.getAnswer()-1, res.get(r1.getAnswer()-1) + 1);
+            RespostaOrdenada r2 = (RespostaOrdenada) respostes.get(i);
+            if (r2.getAnswer() == null) continue;
+            res.set(r2.getAnswer()-1, res.get(r2.getAnswer()-1) + 1);
         }
 
         int max = 0;
@@ -146,8 +148,7 @@ public class PreguntaOrdenada extends Pregunta {
             }
         }
 
-        RespostaOrdenada r1 = new RespostaOrdenada(idx+1, this, null);
-        if (idx == -1) r1.setAnswer(1);
+        if (idx != -1) r1.setAnswer(idx+1);
         //Cost total O(m + k)
         return r1;
     }

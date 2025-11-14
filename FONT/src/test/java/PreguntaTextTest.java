@@ -71,25 +71,87 @@ public class PreguntaTextTest {
     }
 
     @Test
-    public void testDistanceComplet() {
+    public void testDistanciaComplet() {
         when(r1.getAnswer()).thenReturn("hola");
         when(r2.getAnswer()).thenReturn("holo");
+        assertEquals(0.25, pregunta.distance(r1, r2), 0.01);
 
-        double dist = pregunta.distance(r1, r2);
-        assertTrue(dist >= 0 && dist <= 1);
+        when(r1.getAnswer()).thenReturn("ha estat un bon dia i el test m'ha anat be");
+        when(r2.getAnswer()).thenReturn("");
+        assertEquals(1, pregunta.distance(r1, r2), 0.0);
+
+        when(r2.getAnswer()).thenReturn("ha estat un bon dia i el test m'ha anat be");
+        when(r1.getAnswer()).thenReturn("");
+        assertEquals(1, pregunta.distance(r1, r2), 0.0);
+
+        //Si son iguals retorna 0, si no 1
+        when(r2.getAnswer()).thenReturn("");
+        when(r1.getAnswer()).thenReturn("");
+        assertEquals(0, pregunta.distance(r1, r2), 0.0);
+        assertEquals(0, pregunta.distance(null, null), 0.0);
+        assertEquals(1, pregunta.distance(r1, null), 0.0);
+        assertEquals(1, pregunta.distance(null, r2), 0.0);
+
+        //Si son iguals retorna 0, si no 1
+        when(r2.getAnswer()).thenReturn("a");
+        when(r1.getAnswer()).thenReturn("a");
+        assertEquals(0, pregunta.distance(r1, r2), 0.0);
+        assertEquals(0, pregunta.distance(null, null), 0.0);
+        assertEquals(1, pregunta.distance(r1, null), 0.0);
+        assertEquals(1, pregunta.distance(null, r2), 0.0);
+
+        //Canvien 4 lletres de 16
+        when(r2.getAnswer()).thenReturn("Hola em dic Marc");
+        when(r1.getAnswer()).thenReturn("Hola em dic Joan");
+        assertEquals(0.25, pregunta.distance(r1, r2), 0.0);
+
+        //Canvien 5 lletres de 5
+        when(r2.getAnswer()).thenReturn("Pilota");
+        when(r1.getAnswer()).thenReturn("Futbol");
+        assertEquals(1, pregunta.distance(r1, r2), 0.0);
+
+        //Canvien 0 lletres
+        when(r2.getAnswer()).thenReturn("Gos");
+        when(r1.getAnswer()).thenReturn("Gos");
+        assertEquals(0, pregunta.distance(r1, r2), 0.0);
+
+        //Diferent longitud
+        when(r1.getAnswer()).thenReturn("Test1");
+        when(r2.getAnswer()).thenReturn("ha estat un bon dia i el test m'ha anat be");
+        assertEquals(0.4, pregunta.distance(r1, r2), 0.0);
     }
 
     @Test
     public void testCalculaCentroidBuit() {
+        //Sense respostes
         ArrayList<Resposta<?>> respostes = new ArrayList<>();
         Resposta<?> centroid = pregunta.calculaCentroid(respostes);
         assertEquals(RespostaText.class, centroid.getClass());
-        assertEquals("" ,centroid.getAnswer());
+        assertNull(centroid.getAnswer());
+
+        //Amb una resposta null
         respostes.add(r1);
         when(r1.getAnswer()).thenReturn(null);
         centroid = pregunta.calculaCentroid(respostes);
         assertEquals(RespostaText.class, centroid.getClass());
-        assertEquals("" ,centroid.getAnswer());
+        assertNull(centroid.getAnswer());
+
+        //Amb diverses respostes null i respostes normals
+        respostes.add(r2);
+        respostes.add(r3);
+        respostes.add(r4);
+        when(r1.getAnswer()).thenReturn("hola");
+        when(r2.getAnswer()).thenReturn("");
+        when(r3.getAnswer()).thenReturn(null);
+        when(r4.getAnswer()).thenReturn("adeu");
+        centroid = pregunta.calculaCentroid(respostes);
+        assertEquals(RespostaText.class, centroid.getClass());
+        assertEquals("hola adeu", centroid.getAnswer());
+
+        //Amb el cjt de respostes null
+        centroid = pregunta.calculaCentroid(null);
+        assertEquals(RespostaText.class, centroid.getClass());
+        assertNull(centroid.getAnswer());
     }
 
     @Test
@@ -120,14 +182,16 @@ public class PreguntaTextTest {
         RespostaText respostaCentroid = (RespostaText) centroid;
         String s = respostaCentroid.getAnswer();
         List<String> paraulesResultat = Arrays.asList(s.split("\\s+"));
-        // 2. Comprovem que hi ha el nombre correcte de paraules
+        // Comprovem que hi ha el nombre correcte de paraules
         assertEquals(4, paraulesResultat.size());
 
-        // 3. Comprovem que conté TOTES les paraules esperades (independentment de l'ordre)
+        //Comprovem que conté TOTES les paraules esperades (independentment de l'ordre)
         assertTrue(paraulesResultat.contains("ha"));
         assertTrue(paraulesResultat.contains("passat"));
         assertTrue(paraulesResultat.contains("el"));
         assertTrue(paraulesResultat.contains("test"));
+
+
     }
 
     @Test

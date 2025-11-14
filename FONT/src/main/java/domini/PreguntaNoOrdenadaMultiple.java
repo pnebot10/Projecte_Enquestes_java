@@ -65,7 +65,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         int sizeS2 = r2.getAnswer().size();
 
         //Si ambdós conjunts estan buits, la distància és 0 i aixi evitem també divisió per zero
-        if (sizeS1 == 0 || sizeS2 == 0) return 0.0;
+        if (sizeS1 == 0 && sizeS2 == 0) return 0.0;
 
         // Convertir a sets de strings
         //Cost O(k) sent k el nombre maxim d'opcions seleccionades en una resposta
@@ -87,6 +87,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      * Si hi ha múltiples opcions amb la mateixa freqüència màxima, totes es retornen.
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
+        RespostaNoOrdenadaMultiple r = new RespostaNoOrdenadaMultiple(null, this, null);
+        if (respostes == null || respostes.isEmpty()) return r;
         Map<String, Integer> res = new HashMap<>();
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
@@ -113,9 +115,10 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
                 cjtRespostesComunes.add(entry.getKey());
             }
         }
-
+        if (cjtRespostesComunes.isEmpty()) return r;
+        r.setAnswer(cjtRespostesComunes);
         //Cost total O(m*k)
-        return new RespostaNoOrdenadaMultiple(cjtRespostesComunes, this, null);
+        return r;
     }
 
     @Override

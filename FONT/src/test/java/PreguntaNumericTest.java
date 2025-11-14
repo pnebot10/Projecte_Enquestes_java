@@ -73,50 +73,91 @@ public class PreguntaNumericTest {
 
     @Test
     public void testDistanceComplet() {
+        //Provant null-null, null-valor, valor-null, valor-valor
         when(r1.getAnswer()).thenReturn(null);
         when(r2.getAnswer()).thenReturn(null);
         pregunta.setvMin(null);
         pregunta.setvMax(null);
         assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
+
         when(r1.getAnswer()).thenReturn(null);
         when(r2.getAnswer()).thenReturn(50.0);
         pregunta.setvMin(50.0);
         pregunta.setvMax(50.0);
         assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
+
         when(r1.getAnswer()).thenReturn(50.0);
         when(r2.getAnswer()).thenReturn(null);
         assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
-        when(r1.getAnswer()).thenReturn(30.0);
-        when(r2.getAnswer()).thenReturn(30.0);
-        pregunta.setvMin(30.0);
-        pregunta.setvMax(30.0);
+
+        when(r2.getAnswer()).thenReturn(50.0);
         assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
+
         when(r1.getAnswer()).thenReturn(20.0);
         when(r2.getAnswer()).thenReturn(80.0);
         pregunta.setvMin(20.0);
         pregunta.setvMax(80.0);
         assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
-        when(r1.getAnswer()).thenReturn(20.0);
-        when(r2.getAnswer()).thenReturn(80.0);
+
         //posem que el vMax i vMin son mes amplis que les respostes, en algun moment
         //algu ha respost amb aquests valors
+        when(r1.getAnswer()).thenReturn(20.0);
+        when(r2.getAnswer()).thenReturn(80.0);
         pregunta.setvMin(5.0);
         pregunta.setvMax(195.0);
         assertEquals(6.0/19.0, pregunta.distance(r1, r2), 0.0001);
 
+        assertEquals(0.0, pregunta.distance(null, null), 0.0001);
+        assertEquals(1.0, pregunta.distance(r1, null), 0.0001);
+        assertEquals(1.0, pregunta.distance(null, r1), 0.0001);
+
+        when(r1.getAnswer()).thenReturn(0.0);
+        when(r2.getAnswer()).thenReturn(195.0);
+        pregunta.setvMin(0.0);
+        pregunta.setvMax(195.0);
+        assertEquals(1.0, pregunta.distance(r1, r2), 0.0001);
+    }
+
+    @Test
+    public void testDistanciaZero() {
+        when(r1.getAnswer()).thenReturn(0.0);
+        when(r2.getAnswer()).thenReturn(0.0);
+        pregunta.setvMin(0.0);
+        pregunta.setvMax(0.0);
+        assertEquals(0.0, pregunta.distance(r1, r2), 0.0001);
     }
 
     @Test
     public void testCalculaCentroidBuit() {
+        //Sense respostes
         ArrayList<Resposta<?>> respostesBuides = new ArrayList<>();
         Resposta<?> centroidBuit = pregunta.calculaCentroid(respostesBuides);
         assertEquals(RespostaNumeric.class, centroidBuit.getClass());
-        assertEquals(0.0,centroidBuit.getAnswer());
+        assertNull(null,centroidBuit.getAnswer());
+
+        //Amb una resposta null
         respostesBuides.add(r1);
         when(r1.getAnswer()).thenReturn(null);
         centroidBuit = pregunta.calculaCentroid(respostesBuides);
         assertEquals(RespostaNumeric.class, centroidBuit.getClass());
-        assertEquals(0.0, centroidBuit.getAnswer());
+        assertNull(centroidBuit.getAnswer());
+
+        //Amb diverses respostes null i respostes normals
+        respostesBuides.add(r2);
+        respostesBuides.add(r3);
+        respostesBuides.add(r4);
+        when(r1.getAnswer()).thenReturn(1.0);
+        when(r2.getAnswer()).thenReturn(null);
+        when(r3.getAnswer()).thenReturn(null);
+        when(r4.getAnswer()).thenReturn(7.0);
+        centroidBuit = pregunta.calculaCentroid(respostesBuides);
+        assertEquals(RespostaNumeric.class, centroidBuit.getClass());
+        assertEquals(4.0, centroidBuit.getAnswer());
+
+        //Amb el cjt de respostes null
+        centroidBuit = pregunta.calculaCentroid(null);
+        assertEquals(RespostaNumeric.class, centroidBuit.getClass());
+        assertNull(centroidBuit.getAnswer());
     }
 
     @Test
