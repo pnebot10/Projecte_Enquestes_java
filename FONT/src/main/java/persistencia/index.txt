@@ -1,2 +1,3 @@
 En aquest directori es troba el codi del CtrlPersistencia.java que es l'encarregat de gestionar la capa de
 persistencia de l’aplicacio d’enquestes.
+També conté el package-info.java que és un fitxer generat automàticament que conté informació del paquet.

@@ -19,3 +19,4 @@ En aquest directori es troben els seguents codis d'excepcions:
 > UsuariJaHaRespostPregunta
 > UsuariNoExisteix
 > UsuariNoTePermis
+> package-info.java: Fitxer generat automàticament que conté informació del paquet.

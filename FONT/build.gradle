@@ -84,3 +84,8 @@ tasks.register("buildDrivers") {
     description = "Genera tots els jars dels drivers"
     dependsOn driverClasses.collect { "jar${it.key}" }
 }
+
+tasks.javadoc {
+    options.windowTitle = "Documentació del Projecte PROP"
+    options.docTitle = "Documentació del Projecte PROP - Analisi Enquestes - 2025/26"
+}
