@@ -1,0 +1,84 @@
+Enquesta0:
+Titol = TOT OBLIGATORI
+Descripcio = aquesta enquesta te totes les preguntes obligatoris
+Preguntes:
+  Pregunta1:
+      Tipus = PreguntaNumeric
+      Text = Quin es el teu numero de telefon? (pregunta obligatoria)
+       Obligatoria = true
+  Pregunta2:
+    Tipus = PreguntaText
+    Text = On vius? (pregunta obligatoria)
+    Obligatoria = true
+  Pregunta3:
+    Tipus = PreguntaOrdenada
+    Text = Satisfeccio amb el servei rebut? (pregunta obligatoria)
+    Obligatoria = true
+    Opcions: dolent, bo, molt bo
+   Pregunta4:
+    Tipus = PreguntaNoOrdenadaUnica
+    Text = Quin es el teu color preferit? (pregunta obligatoria)
+    Obligatoria = true
+    Opcions: blau, vermell, verd
+   Pregunta5:
+    Tipus = PreguntaNoOrdenadaMultiple
+    Text = Quin es el teu animal preferit? (pregunta obligatoria)
+    Obligatoria = true
+    Opcions: gos, gat, ocell
+
+Enquesta1:
+Titol = TOT noOBLIGATORI
+Descripcio = aquesta enquesta te totes les preguntes noobligatories
+Preguntes:
+  Pregunta1:
+      Tipus = PreguntaNumeric
+      Text = Quin any vas neixer (pregunta no obligatoria)
+       Obligatoria = false
+  Pregunta2:
+    Tipus = PreguntaText
+    Text = On vius? (pregunta no obligatoria)
+    Obligatoria = false
+  Pregunta3:
+    Tipus = PreguntaOrdenada
+    Text = Que et sembla l'enquesta (pregunta no obligatoria)
+    Obligatoria = false
+    Opcions: Molt be, Be, Neutre, Malament
+  Pregunta4:
+    Tipus = PreguntaNoOrdenadaUnica
+    Text = Color preferit (pregunta no obligatoria)
+    Obligatoria = false
+    Opcions: Vermell, Blau, Groc
+  Pregunta5:
+    Tipus = PreguntaNoOrdenadaMultiple
+    Text = Color preferit (pregunta no obligatoria)
+    Obligatoria = false
+    Opcions: Vermell, Blau, Groc
+
+
+Enquesta2:
+Titol = Mixta
+Descripcio = aquesta enquesta te preguntes obligatoris i noobligatories
+Preguntes:
+  Pregunta1:
+      Tipus = PreguntaNumeric
+      Text = Quin es el teu numero de telefon? (pregunta obligatoria)
+       Obligatoria = true
+  Pregunta2:
+    Tipus = PreguntaText
+    Text = On vius? (pregunta no obligatoria)
+    Obligatoria = false
+  Pregunta3:
+    Tipus = PreguntaOrdenada
+    Text = Satisfeccio amb el servei rebut? (pregunta obligatoria)
+    Obligatoria = true
+    Opcions: dolent, bo, molt bo
+  Pregunta4:
+    Tipus = PreguntaNoOrdenadaUnica
+    Text = Quin es el teu color preferit? (pregunta no obligatoria)
+    Obligatoria = false
+    Opcions: blau, vermell, verd
+  Pregunta5:
+    Tipus = PreguntaNoOrdenadaMultiple
+    Text = Quin es el teu animal preferit? (pregunta obligatoria)
+    Obligatoria = true
+    Opcions: gos, gat, ocell

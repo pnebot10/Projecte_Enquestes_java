@@ -198,4 +198,18 @@ public class Usuari {
     public int hashCode() {
         return Objects.hashCode(username);
     }
+
+    /**
+     * Retorna una representació en format cadena dels rols associats a l'usuari.
+     *
+     * @return Una cadena amb la informació dels rols de l'usuari.
+     */
+    public String rolsUsuariToString(){
+        String res = "Rols de l'usuari " + this.username + ":\n";
+        for( Rol r : rols){
+            res += r.rolsAmbEnquestaToString();
+        }
+        if(rols.isEmpty()) res += "L'usuari no té cap rol assignat.\n";
+        return res;
+    }
 }

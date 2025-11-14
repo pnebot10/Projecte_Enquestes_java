@@ -15,7 +15,7 @@ A continuació es detallen les proves que es realitzaran:
     - Classe CtrlDomini: gestiona la lògica de domini de l'aplicació.
 
    Valors estudiats:
-    En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa negra) i alguns errors típics:
+    En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa gris) i alguns errors típics:
     1. Creació d'Usuari
         1. S'intenta crear un usuari amb nom buit i contrasenya "vàlida" per exemple
         "password123". S'espera que el sistema informi que l'usuari o la contrasenya no poden ser buits.
@@ -41,18 +41,18 @@ A continuació es detallen les proves que es realitzaran:
 
 
    Efectes estudiats:
-   A més de les dades, es comproven els següents efectes sobre el flux de l’aplicatiu a través de la navegació pel menus:
+   A mes de les dades, es comproven els següents efectes sobre el flux de l’aplicacio a traves de la navegacio pel menus:
 
     Menu Principal:
-   0: Sortir de l’aplicació.
+   0: Sortir de l’aplicacio.
    1: Crear usuari.
-   2: Iniciar sessió.
+   2: Iniciar sessio.
 
-   Menu una vegada iniciada la sessió:
-    0: Tancar sessió.
+   Menu una vegada iniciada la sessio:
+    0: Tancar sessio.
 
    Operativa:
-    - En executar el driver d'usuari, es presenta un menú amb les opcions disponibles.
-    - L'usuari selecciona una opció (relacionada amb un cas d'ús) introduint el número corresponent.
-    - Segons l'opció seleccionada, es demanen les dades necessàries i es realitza l'operació corresponent.
-    - Després de completar l'operació, es torna al menú principal fins que l'usuari decideixi sortir de l'aplicació.
+    - En executar el driver d'usuari, es presenta un menu amb les opcions disponibles.
+    - L'usuari selecciona una opcio (relacionada amb un cas d'us) introduint el numero corresponent.
+    - Segons l'opcio seleccionada, es demanen les dades necessaries i es realitza l'operacio corresponent.
+    - Despres de completar l'operacio, es torna al menu principal fins que l'usuari decideixi sortir de l'aplicacio.

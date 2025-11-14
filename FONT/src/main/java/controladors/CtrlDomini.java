@@ -154,7 +154,6 @@ public class CtrlDomini {
             }
         }
 
-
         Usuari u = ctrlPersistencia.getUsuariPerRol (usrol,rolSeleccionat,enquestaact.getId());
         Rol rolasignat = new Rol (rolSeleccionat, u, enquestaact);
         rolasignat.setUsuari(u);

@@ -1,0 +1,7 @@
+En aquest directori hi ha el joc de proves del driver d'enquesta amb tots els fitxer i executables necessaris:
+
+ > jocProvesDriverEnquesta.txt: Descripció del joc de proves del driver d'enquesta.
+ > enquesta_1.txt: Fitxer de dades del resultat d'una enquesta exportada.
+ > infoEnquestes.txt: Fitxer amb la informació de les enquestes creades prèviament per satisfer les precondicions dels casos d'ús.
+ > input_importar_enquesta.txt: Fitxer amb les dades d'una enquesta per provar la funcionalitat d'importar enquesta.
+ > provaEnquestaNova2.txt: Fitxer amb les dades per crear una enquesta nova amb preguntes.

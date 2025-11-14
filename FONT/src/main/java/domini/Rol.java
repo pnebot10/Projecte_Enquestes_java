@@ -98,4 +98,12 @@ public class Rol {
         this.usuari = null;
         this.enquesta = null;
     }
+
+    /**
+     * Retorna una representació en format cadena del rol i l'enquesta associada.
+     * @return Una cadena amb la informació del rol i l'enquesta.
+     */
+    public String rolsAmbEnquestaToString(){
+        return "Rol: " + tRol + " Nom enquesta: " + enquesta.getNom() + " ID enquesta: " + enquesta.getId() + "\n";
+    }
 }

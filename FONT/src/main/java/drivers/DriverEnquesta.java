@@ -52,7 +52,7 @@ public class DriverEnquesta {
         PreguntaNumeric pn3 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
         PreguntaText pt3 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
         PreguntaOrdenada po3 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
-        PreguntaNoOrdenadaUnica pnou3 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria",false,opnoord);
+        PreguntaNoOrdenadaUnica pnou3 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria)",false,opnoord);
         PreguntaNoOrdenadaMultiple pnom3 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
 
         System.out.println("Driver enquesta");
@@ -184,7 +184,7 @@ public class DriverEnquesta {
                         if(enDTO == null)break;
                         //part 0 id, part1 nom
                         // Assignem l'enquesta com a actual
-                         Enquesta enq = ctrlDomini.seleccionarEnquesta(enDTO.getId());
+                        Enquesta enq = ctrlDomini.seleccionarEnquesta(enDTO.getId());
                         System.out.println("Has seleccionat: " + enDTO.getNom());
 
                         // --- Ara demanem les preguntes ---
@@ -241,14 +241,10 @@ public class DriverEnquesta {
 
                                 }
                                 else correcte = true;
-
                             }
-
                         }
-
                         System.out.println("\n Has respost totes les preguntes de l'enquesta.");
                         System.out.println(enq.enquestaToString(true,ctrlDomini.getUsuariActual().getUsername()));
-
                     }catch (NoTePreguntes e) {
                         System.out.println(e.getMessage());
                     }catch (Exception e){
@@ -260,23 +256,30 @@ public class DriverEnquesta {
                     //modificar enquesta
                     try {
                         EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-                        System.out.println("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :" + e2.getNom());
+                        System.out.println("Modificant enquesta amb nom :" + e2.getNom());
                         if(e2 == null)break;
                         d.modificarEnquesta(e2);
                         Enquesta e = ctrlDomini.getEnquestaActual();
                         System.out.println(e.enquestaToString(false, ""));
-                    }catch(NoTeCapEnquesta e2){
+                    }catch(NoTeCapEnquesta | IllegalArgumentException e2){
                         System.out.println(e2.getMessage());
-                    }catch(IllegalArgumentException e){
-                        System.out.println(e.getMessage());
-                    }catch(PreguntaNoExisteix e){
+                    }catch(PreguntaNoExisteix | NoTePreguntes e){
                         System.out.println(e.getMessage());
                     }
-                    catch (NoTePreguntes e3) {
-                        System.out.println(e3.getMessage());
-                    }
-
-
+                    break;
+                    case 6:
+                        //esborrar enquesta
+                        try{
+                            EnquestaDTO e = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            if(e == null) break;
+                            ctrlDomini.esborrarEnquesta(e.getId()+"."+e.getNom());
+                        }catch(NoTeCapEnquesta | IllegalArgumentException e){
+                            System.out.println(e.getMessage());
+                        }
+                        break;
+                default:
+                    System.out.println("Has d'introduir un nombre enter que correspongui a una opcio correcte");
+                    break;
             }
         }
 
@@ -293,6 +296,7 @@ public class DriverEnquesta {
         System.out.println("3. Importar enquesta");
         System.out.println("4. Respondre enquesta");
         System.out.println("5. Modificar enquesta");
+        System.out.println("6. Esborrar enquesta");
         String line = s.nextLine();
         try {
             return Integer.parseInt(line.trim());
@@ -541,5 +545,4 @@ public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,Pre
             return -1;
         }
     }
-
 }
