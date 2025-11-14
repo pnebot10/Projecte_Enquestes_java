@@ -111,12 +111,12 @@ public class PreguntaNumericTest {
         ArrayList<Resposta<?>> respostesBuides = new ArrayList<>();
         Resposta<?> centroidBuit = pregunta.calculaCentroid(respostesBuides);
         assertEquals(RespostaNumeric.class, centroidBuit.getClass());
-        assertNull(centroidBuit.getAnswer());
+        assertEquals(0.0,centroidBuit.getAnswer());
         respostesBuides.add(r1);
         when(r1.getAnswer()).thenReturn(null);
         centroidBuit = pregunta.calculaCentroid(respostesBuides);
         assertEquals(RespostaNumeric.class, centroidBuit.getClass());
-        assertNull(centroidBuit.getAnswer());
+        assertEquals(0.0, centroidBuit.getAnswer());
     }
 
     @Test

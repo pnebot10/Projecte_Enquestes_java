@@ -5,6 +5,8 @@ import static org.mockito.Mockito.*;
 import static org.junit.Assert.*;
 import domini.*;
 
+import java.util.ArrayList;
+
 public class RespostaOrdenadaTest {
 
     private Usuari usuari;
@@ -16,6 +18,13 @@ public class RespostaOrdenadaTest {
         // Creem mocks per usuari i pregunta
         usuari = mock(Usuari.class);
         pregunta = mock(PreguntaOrdenada.class);
+        ArrayList<String> opcions = new ArrayList<>();
+        opcions.add("1");
+        opcions.add("2");
+        opcions.add("3");
+        opcions.add("4");
+        opcions.add("5");
+        when(pregunta.getOpcions()).thenReturn(opcions);
     }
 
     /**
