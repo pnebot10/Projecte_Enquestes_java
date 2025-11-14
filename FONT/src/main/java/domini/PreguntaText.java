@@ -147,11 +147,10 @@ public class PreguntaText extends Pregunta {
 
         // Unir les paraules en un sol string
         String centroidText = String.join(" ", centroidWords);
-        RespostaText r = new RespostaText();
-        r.setAnswer(centroidText);
+
 
         //Cost total O(m*p)
-        return r;
+        return new RespostaText(centroidText, this, null);
     }
 
     /**

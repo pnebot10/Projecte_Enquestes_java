@@ -92,8 +92,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
         //Guardem comptadors per saber la moda
         Map<String, Integer> res = new HashMap<>();
-        RespostaNoOrdenadaUnica res1 = new RespostaNoOrdenadaUnica();
-        res1.setAnswer("");
+        RespostaNoOrdenadaUnica res1 = new RespostaNoOrdenadaUnica("", this, null);
 
         //Per cada resposta agafem el numero anterior i li sumem 1 (calcul moda)
         //Cost O(m) on m es el numero de usuaris -> num. max de respostes
@@ -105,7 +104,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         //Recorrem les respostes per a saber quin es el que mes es repeteix
         if (respostes.isEmpty()) return res1;
         //Treiem el
-        int max = -1;
+        int max = 0;
         String valMax = ((RespostaNoOrdenadaUnica) respostes.getFirst()).getAnswer();
 
         //Cost O(k) on k es el numero d'opcions diferents.

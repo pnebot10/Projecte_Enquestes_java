@@ -126,7 +126,7 @@ public class PreguntaNumeric extends Pregunta {
      * Si no hi ha respostes, o totes són null, el centroid serà una RespostaNumeric amb valor null.
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
-        RespostaNumeric result = new RespostaNumeric();
+        RespostaNumeric result = new RespostaNumeric(0.0, this, null);
         double N = respostes.size();
 
         double suma = 0;

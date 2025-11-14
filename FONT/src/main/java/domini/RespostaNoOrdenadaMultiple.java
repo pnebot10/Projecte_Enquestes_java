@@ -113,7 +113,7 @@ public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
               //  Objects.equals(getUsuari(), rN.getUsuari()) &&
-                Objects.equals(this.pregunta, rN.getPreguntaNoOrdenadaMultiple());
+                Objects.equals(this.pregunta.getIdPregunta(), rN.getPreguntaNoOrdenadaMultiple().getIdPregunta());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.
