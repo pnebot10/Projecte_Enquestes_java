@@ -44,6 +44,11 @@ public class DriverRol {
         PreguntaNoOrdenadaUnica pnou1 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit", true, opnoord );
         PreguntaNoOrdenadaMultiple pnom1 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
 
+        //assignem un rol a us1 perque es pugui testejar el dessassignar rol
+        EnquestaDTO enq = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador());
+        System.out.println(ctrlDomini.getUsuariActual().getUsername());
+        ctrlDomini.assignarRol("us1", tipusRol.RESPONENT, enq);
+
         int eleccioRol = 0;
         EnquestaDTO modrol = new EnquestaDTO();
         while(true) {
