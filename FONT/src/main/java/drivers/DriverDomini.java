@@ -597,7 +597,7 @@ public class DriverDomini {
                                     break;
                             }
                         } catch (Exception en) {
-                            System.out.println("Seleccio d'enquesta no valida.");
+                            System.out.println(en.getMessage());
                         }
                         break;
                     case 14:

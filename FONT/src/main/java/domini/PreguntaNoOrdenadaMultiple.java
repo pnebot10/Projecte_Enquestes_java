@@ -99,7 +99,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
             }
         }
 
-        Integer max = Integer.MIN_VALUE;
+        Integer max = 0;
         Set<String> cjtRespostesComunes = new LinkedHashSet<>();
 
         //Agafa el valor maxim
@@ -114,10 +114,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
             }
         }
 
-        RespostaNoOrdenadaMultiple res1 = new RespostaNoOrdenadaMultiple();
-        res1.setAnswer(cjtRespostesComunes);
         //Cost total O(m*k)
-        return res1;
+        return new RespostaNoOrdenadaMultiple(cjtRespostesComunes, this, null);
     }
 
     @Override

@@ -132,10 +132,10 @@ public class PreguntaOrdenada extends Pregunta {
         for (int i = 0; i < respostes.size(); ++i) {
             RespostaOrdenada r1 = (RespostaOrdenada) respostes.get(i);
             if (r1.getAnswer() == null) continue;
-            res.set(r1.getAnswer(), res.get(r1.getAnswer()) + 1);
+            res.set(r1.getAnswer()-1, res.get(r1.getAnswer()-1) + 1);
         }
 
-        int max = -1;
+        int max = 0;
         int idx = -1;
         //Busquem la posicio amb mes respostes
         //Cost O(k) sent k el nombre d'opcions
@@ -146,8 +146,7 @@ public class PreguntaOrdenada extends Pregunta {
             }
         }
 
-        RespostaOrdenada r1 = new RespostaOrdenada();
-        r1.setAnswer(idx);
+        RespostaOrdenada r1 = new RespostaOrdenada(idx+1, this, null);
         if (idx == -1) r1.setAnswer(1);
         //Cost total O(m + k)
         return r1;

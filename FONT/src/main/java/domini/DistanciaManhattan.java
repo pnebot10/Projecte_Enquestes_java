@@ -31,14 +31,17 @@ public class DistanciaManhattan implements Distancia {
         double distancia = 0;
 
         //Recorrem totes les respostes a les preguntes
+        //Cost O(n*l^2) on n es el nombre de preguntes i l la longitud maxima d'una resposta de text
         for (int i = 0; i < size; i++) {
             if (Persona1.get(i) == null && Persona2.get(i) == null)  distancia += 0;
             else if (Persona1.get(i) == null || Persona2.get(i) == null) distancia += 1.0/(size);
             else {
+                //Cost O(l1*l2) -> O(l^2)
                 distancia += Persona1.get(i).getPregunta().distance(Persona1.get(i), Persona2.get(i))/size;
             }
         }
 
+        //Cost (O(n*l^2))
         //Suma de les distancies locals dividit pel nombre de preguntes
         return distancia;
     }

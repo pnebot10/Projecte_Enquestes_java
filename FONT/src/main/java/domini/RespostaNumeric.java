@@ -92,7 +92,7 @@ public class RespostaNumeric extends Resposta<Double> {
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
                // Objects.equals(getUsuari(), rN.getUsuari()) &&
-                Objects.equals(this.pregunta, rN.getPreguntaNumeric());
+                Objects.equals(this.pregunta.getIdPregunta(), rN.getPreguntaNumeric().getIdPregunta());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.

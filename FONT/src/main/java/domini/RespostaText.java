@@ -97,7 +97,7 @@ public class RespostaText extends Resposta<String> {
         // Objects.equals gestiona els nulls de manera segura
         return Objects.equals(this.answer, rN.getAnswer()) &&
         //        Objects.equals(getUsuari(), rN.getUsuari()) &&
-                Objects.equals(this.pregunta, rN.getPreguntaText());
+                Objects.equals(this.pregunta.getIdPregunta(), rN.getPreguntaText().getIdPregunta());
     }
     /**
      * Retorna el valor hash de la resposta múltiple.
