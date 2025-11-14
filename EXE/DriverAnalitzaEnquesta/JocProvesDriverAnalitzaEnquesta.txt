@@ -1,0 +1,226 @@
+Joc de proves del driver AnalitzaEnquesta.
+
+Aquest joc de proves està dissenyat per verificar el correcte funcionament de les funcionalitats d’anàlisi d’enquestes
+ (computació de l'analisi estadistic i visualitzacio de resultats per clusters, etc.) en diferents situacions.
+
+A continuació es detallen les proves que es realitzaran:
+
+    Es proven diversos casos d'us, a traves de l'executable interactiu.
+    0.Sortir.
+    1.Analitza una enquesta.
+    2. Mostrar analisi anterior d'una enquesta.
+
+    Per satisfer les precondicions dels casos d'us que es volen provar:
+    Abans d'entrar al menu, el main creara una serie d'usuaris, 15 responents i 1 admin (el que executara el driver
+    i podra realitzar els testos). Tambe 3 enquestes, que les respondran els usuaris responents automaticament,
+    generant aixi les seves respostes sobre las que es realitzen els analisi.
+
+Altres elements integrats a la prova:
+    En el driver s’utilitzen altres classes i components ja verificats:
+    - Classe Enquesta: gestiona les dades i operacions relacionades amb les enquestes.
+    - Classe Usuari: gestiona les dades i operacions relacionades amb els usuaris.
+    - Classe Pregunta: gestiona les dades i operacions relacionades amb les preguntes.
+
+ Valors estudiats:
+    En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa gris) i alguns errors típics:
+    0. Sortir
+        1.S'intenta sortir del driver i el programa imprimeix: "Tancant driver..." I es tancara el driver.
+    1. Analitza una enquesta.
+        1.S'intenta generar un analisi d'enquesta. El sistema imprimeix un llista d'opcions de les enquestes que te
+        acces l'usuari, a mes d'una opcio per anar enrere. En aquest cas, es tria l'opcio -1 i el programa torna a la pantalla
+        de inici.
+        2. S'intenta generar un analisi d'enquesta. El sistema imprimeix una llista d'opcions de les enquestes que te
+            acces l'usuari, a mes d'una opcio per anar enrere. L'usuari tria una enquesta no existent i el sistema imprimeix
+            "Enquesta no existent", i deixa a l'usuari tornar a repetir la seleccio.
+        3. S'intenta generar un analisi d'enquesta. A la tria d'enquesta, se selecciona una enquesta existent, per exemple
+            0. El driver mostra els possibles metodes de calcul de distancia:
+                1. L'usuari tria un numero diferent a 2, s'aplica la distancia per defecte (Euclidiana)
+                2. L'usuari tria el 2, s'aplica la distancia manhattan.
+
+            Ara el driver mostra com vols que es faci el clustering:
+            Per tal de començar l'analisi has d'escollir com vols que s'analitzi.
+                1. L'usuari tria una opcio diferent a 1 i 2. El sistema imprimeix: Has de triar una opcio de les anteriors i
+                torna a mostrar la seleccio d'opcions.
+                2. L'usuari tria la opcio 1. LLavors mostra: Introdueix el nombre de clusters K:
+                I pots ficar el numero de clusters en els que estaran distribuides les respostes.
+                Per a simplificar els seguents passos, ficarem que faci 3 clusters que seria el numero de clusters ideal.
+                3. Es calcula el numero de clusters mes adequats amb les respostes existents.
+            I per ultim tenim una pantalla que permet escollir quina informacio sobre l'analisi vols que imprimeixi:
+
+                1. Introduim qualsevol altre numero i tornem al menu inicial
+                2. Introduim el numero 1 i ens mostra l'analisi complert de l'enquesta:
+                Mostrant analisi complet...
+                Cluster 1:
+                Membres: jose, dani, pepe
+                Perfil: 49.0, jose dani pepe, Molt be, Blau, Blau&Vermell
+                Representant: jose
+
+                Cluster 2:
+                Membres: raul, gerard
+                Perfil: 59.0, raul gerard, Molt be, Blau, Blau
+                Representant: gerard
+
+                Cluster 3:
+                Membres: laura, julia, nuria, paco, maria, david
+                Perfil: 15.833333333333334, laura julia nuria paco maria david, Neutre, Groc, Groc
+                Representant: laura
+
+                Qualitat del clustering: 0.21132053533976078
+
+                3. Introduim el numero dos i ens mostra nomes els membres de cada cluster:
+                Mostrant membres dels clusters...
+                Cluster 1:
+                Membres: raul, jose, gerard, pepe
+
+                Cluster 2:
+                Membres: laura, nuria, paco, david
+
+                Cluster 3:
+                Membres: julia, dani, maria
+
+                4. Introduim el numero 3 i el sistema mostra els usuaris representatius de cada cluster:
+                Mostrant usuaris representatius de cada cluster...
+                Cluster 1:
+                Representant: gerard
+
+                Cluster 2:
+                Representant: laura
+
+                Cluster 3:
+                Representant: dani
+
+                5. Triem la opcio 4 i el sistema mostra els perfils de cada cluster:
+                Mostrant perfils de cada cluster...
+                Cluster 1:
+                Perfil: 58.0, raul jose gerard pepe, Molt be, Blau, Blau
+
+                Cluster 2:
+                Perfil: 7.25, laura nuria paco david, Neutre, Groc, Groc
+
+                Cluster 3:
+                Perfil: 33.0, julia dani maria, Be, Vermell, Vermell&Blau&Groc
+
+                6. Introduim la opcio 5 i el sistema mostra la qualitat del clustering:
+                    Mostrant qualitat del clustering...
+                    Qualitat del clustering: 0.3578481295621503
+
+    2.Mostrar analisi anterior d'una enquesta:
+    Permet visualitzar un analisi fet previament.
+        0. S'intenta visualitzar un analisi. El sistema imprimeix les enquestes amb acces de l'usuari. Nosaltres introduim
+        el -1 i el sistema ens torna al menu del començament.
+        1. S'intenta visualitzar un analisi. El sistema mostra les enquestes i introduim una enquesta inexistent.
+        El sistema mostra "opcio no valida" i ens retorna al menu d'inici.
+        2. S'intenta visualitzar un analisi. El sistema mostra les enquestes i triem una enquesta existent.
+        Per exemple el 0. El sistema mostra:
+        Analisi de l'enquesta:
+        	-id:	0
+        	-nom:	TOT OBLIGATORI
+        1. Mostrar analisi complet.
+        2. Mostrar membres de cada cluster.
+        3. Mostrar usuaris representatius de cada cluster.
+        4. Mostrar perfils de cada cluster.
+        5. Mostrar qualitat del clustering.
+        Prem qualsevol altre numero per sortir.
+
+            1. Si es prem un numero diferent al de les opcions, torna al menu inicial.
+            2. Si es tria el 1 el sistema mostra:
+                Mostrant analisi complet...
+                Cluster 1:
+                Membres: julia, dani, maria
+                Perfil: 33.0, julia dani maria, Be, Vermell, Vermell&Blau&Groc
+                Representant: dani
+
+                Cluster 2:
+                Membres: raul, jose, gerard, pepe
+                Perfil: 58.0, raul jose gerard pepe, Molt be, Blau, Blau
+                Representant: gerard
+
+                Cluster 3:
+                Membres: laura, nuria, paco, david
+                Perfil: 7.25, laura nuria paco david, Neutre, Groc, Groc
+                Representant: laura
+
+            3. Si es tria el 2 el sistema mostra
+                Mostrant membres dels clusters...
+                Cluster 1:
+                Membres: julia, dani, maria
+
+                Cluster 2:
+                Membres: raul, jose, gerard, pepe
+
+                Cluster 3:
+                Membres: laura, nuria, paco, david
+
+            4. Si es tria el 3 el sistema mostra:
+                Mostrant usuaris representatius de cada cluster...
+                Cluster 1:
+                Representant: dani
+
+                Cluster 2:
+                Representant: gerard
+
+                Cluster 3:
+                Representant: laura
+
+            5. Si es tria el 4 el sistema mostra:
+                Mostrant perfils de cada cluster...
+                Cluster 1:
+                Perfil: 33.0, julia dani maria, Be, Vermell, Vermell&Blau&Groc
+
+                Cluster 2:
+                Perfil: 58.0, raul jose gerard pepe, Molt be, Blau, Blau
+
+                Cluster 3:
+                Perfil: 7.25, laura nuria paco david, Neutre, Groc, Groc
+
+            6. Si es tria el 5 el sistema mostra:
+            Mostrant qualitat del clustering...
+            Qualitat del clustering: 0.3578481295621503
+
+ Efectes estudiats:
+ A mes de les dades, es comproven els següents efectes sobre el flux de l’aplicacio a traves de la navegacio pel menus:
+    Menu inicial:
+    Escull una opcio:
+    0. Sortir.
+    1. Analitza una enquesta.
+    2. Mostrar analisi anterior d'una enquesta.
+
+    Menu per triar enquesta a analitzar o per veure analisi anterior d'una enquesta:
+    Selecciona el numero de l'enquesta:
+    -1. Surt del cas d'us.
+    0. TOT OBLIGATORI
+    1. TOT noOBLIGATORI
+    2. Intercalat
+
+    Menu quan has seleccionat l'enquesta a analitzar dins del cas analitzar enquesta:
+    Escull com vols que es calculi la distancia entre respostes:
+    Selecciona una opcio:
+    0. Distancia per defecte (Euclidiana).
+    1. Distancia Euclidiana.
+    2. Distancia de Manhattan.
+
+    Menu quan has seleccionat metode de calcul de distancia:
+
+    Per tal de començar l'analisi has d'escollir com vols que s'analitzi.
+    Selecciona una opcio:
+    1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.
+    2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.
+
+    Menu quan has seleccionat com vols que s'analitzi:
+
+    Analisi completada amb exit!
+    1. Mostrar analisi complet.
+    2. Mostrar membres de cada cluster.
+    3. Mostrar usuaris representatius de cada cluster.
+    4. Mostrar perfils de cada cluster.
+    5. Mostrar qualitat del clustering.
+    Prem qualsevol altre numero per sortir.
+
+  Operativa:
+     - En executar el driver d'usuari, es presenta un menu amb les opcions disponibles.
+     - L'usuari selecciona una opcio (relacionada amb un cas d'us) introduint el numero corresponent.
+     - Segons l'opcio seleccionada, es demanen les dades necessaries i es realitza l'operacio corresponent.
+     - Despres de completar l'operacio, es torna al menu principal fins que l'usuari decideixi sortir de l'aplicacio.
+
+
+

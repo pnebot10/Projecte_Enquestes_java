@@ -41,23 +41,8 @@ public class DriverAnalitzaEnquesta {
         boolean sortir = false;
         System.out.println("BENVINGUT A ANALITZA ENQUESTES");
         System.out.println("-------------------------------");
+        d.creaciousers();
 
-        ctrlDomini.crearUsuari("admin", "adminpass");
-        ctrlDomini.crearUsuari("pepe", "123");
-        ctrlDomini.crearUsuari("paco", "123");
-        ctrlDomini.crearUsuari("jose", "123");
-        ctrlDomini.crearUsuari("maria", "123");
-        ctrlDomini.crearUsuari("laura", "123");
-        ctrlDomini.crearUsuari("julia", "123");
-        ctrlDomini.crearUsuari("gerard", "123");
-        ctrlDomini.crearUsuari("david", "123");
-        ctrlDomini.crearUsuari("alex", "123");
-        ctrlDomini.crearUsuari("raul", "123");
-        ctrlDomini.crearUsuari("dani", "123");
-        ctrlDomini.crearUsuari("nuria", "123");
-        ctrlDomini.crearUsuari("judit", "123");
-        ctrlDomini.crearUsuari("pere", "123");
-        ctrlDomini.crearUsuari("pau", "123");
         ctrlDomini.iniciarSessio("admin", "adminpass");
         ArrayList<String> opcord =  new ArrayList<>();
         ArrayList<String> opbuit =  new ArrayList<>();
@@ -103,22 +88,22 @@ public class DriverAnalitzaEnquesta {
         d.contestar_raul(enq1,enq2,enq3);
         d.contestar_dani(enq1,enq2,enq3);
         d.contestar_nuria(enq1,enq2,enq3);
-        d.contestar_judit(enq1,enq2,enq3);
-        d.contestar_pere(enq1,enq2,enq3);
-        d.contestar_pau(enq1,enq2,enq3);
+        //d.contestar_judit(enq1,enq2,enq3);
+        //d.contestar_pere(enq1,enq2,enq3);
+       // d.contestar_pau(enq1,enq2,enq3);
         ctrlDomini.iniciarSessio("admin", "adminpass");
-
+        d.crearanalisipre();
         //ctrlDomini.respondrePregunta();
        // System.out.println("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA : " + enq1.getPreguntes().getFirst().getIdPregunta());
 
-        ctrlDomini.crearEnquestaBuida("Enquesta de la població", "Enquesta per analitzar la població");
+        /*ctrlDomini.crearEnquestaBuida("Enquesta de la població", "Enquesta per analitzar la població");
         Enquesta actual = ctrlDomini.getEnquestaActual();
         Pregunta edat = new PreguntaNumeric("Quina edat tens?", true);
         //PreguntaText p1 = new PreguntaText("Com et dius?", true);
        // ArrayList<String> opcions = new ArrayList<>(Arrays.asList("Molt insatisfet", "Insatisfet", "Neutral", "Satisfet", "Molt satisfet"));
         //Pregunta ordenada = new PreguntaOrdenada("Com valores la teva satisfacció amb la vida?", true, opcions);
         //ArrayList<String> opcions2 =
-        actual.afegirPregunta(edat);
+        actual.afegirPregunta(edat);*/
 
         while (!sortir) {
             try {
@@ -127,23 +112,32 @@ public class DriverAnalitzaEnquesta {
                     System.out.println("Escull una opcio:");
                     System.out.println("0. Sortir.");
                     System.out.println("1. Analitza una enquesta.");
-                    System.out.println("2. Mostrar analisi enterior d'una enquesta.");
+                    System.out.println("2. Mostrar analisi anterior d'una enquesta.");
                     try {
                         opcio = Integer.parseInt(d.s.nextLine().trim());
                     } catch (NumberFormatException nfe) {
                         System.out.println("Selecciona una de les opcions vàlides.");
                     }
                 }
-                EnquestaDTO escollida3 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-
-                if (escollida3 != null)
 
                 switch (opcio) {
                     case 0:
+                        System.out.println("Tancant driver...");
                         sortir = true;
-                        continue;
+                        break;
                     case 1:
-                        System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
+                        try {
+                            EnquestaDTO escollida3 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+
+                            if (escollida3 != null)
+                            System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
+
+                        ctrlDomini.seleccionarEnquesta(escollida3.getId());
+                        }
+                        catch (IllegalArgumentException e) {
+                            System.out.println("Enquesta no existent");
+                            break;
+                        }
 
                         System.out.println("Escull com vols que es calculi la distancia entre respostes:");
                         System.out.println("Selecciona una opcio: ");
@@ -174,7 +168,6 @@ public class DriverAnalitzaEnquesta {
 
 
                         //canviar el assignada
-                        ctrlDomini.seleccionarEnquesta(escollida3.getId());
 
                         int tipusAnalisi = -1;
                         while (tipusAnalisi == -1) {
@@ -184,6 +177,10 @@ public class DriverAnalitzaEnquesta {
                                 System.out.println("1. Amb un nombre de clusters K, que representa el numero de grups que vols obtenir, especificat per tu.");
                                 System.out.println("2. Amb un nombre optim de clusters. Sera el sistema qui decideixi quin es el millor nombre de grups per a l'enquesta.");
                                 tipusAnalisi = Integer.parseInt(d.s.nextLine().trim());
+                                if (tipusAnalisi > 2 | tipusAnalisi < 1) {
+                                    System.out.println("Has de triar una opcio de les anteriors");
+                                    tipusAnalisi = -1;
+                                }
                             } catch (NumberFormatException nfe) {
                                 System.out.println("Selecciona una de les opcions vàlides.");
                             }
@@ -222,8 +219,18 @@ public class DriverAnalitzaEnquesta {
                         d.mostraDadesAnalisiEnquesta();
                         break;
                     case 2:
-                        System.out.println("Analisi de l'enquesta:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
-                        d.mostraDadesAnalisiEnquesta();
+                        try {
+                            EnquestaDTO escollida4 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+
+                            if (escollida4 != null)
+                            System.out.println("Analisi de l'enquesta:\n\t-id:\t" + escollida4.getId() + "\n\t-nom:\t" + escollida4.getNom());
+                            d.mostraDadesAnalisiEnquesta();
+
+                        }
+                        catch (IllegalArgumentException iae) {
+                            System.out.println("Enquesta inexistent.");
+                            break;
+                        }
                         break;
                     default:
                         System.out.println("Opcio no valida.");
@@ -233,11 +240,38 @@ public class DriverAnalitzaEnquesta {
             //No te cap enquesta no pot saltar ja que les tenim com a pre
             } catch (KNoValida | NoHiHaRespostesSuficients | NoTeCapEnquesta | NoTePreguntes | IllegalStateException en) {
                 System.out.println(en.getMessage());
-            } catch (NumberFormatException en1) {
+            } catch (NumberFormatException  en1) {
                 System.out.println("Seleccio d'enquesta no valida.");
+
             }
         }
 
+    }
+    public void creaciousers() {
+        ctrlDomini.crearUsuari("admin", "adminpass");
+        ctrlDomini.crearUsuari("pepe", "123");
+        ctrlDomini.crearUsuari("paco", "123");
+        ctrlDomini.crearUsuari("jose", "123");
+        ctrlDomini.crearUsuari("maria", "123");
+        ctrlDomini.crearUsuari("laura", "123");
+        ctrlDomini.crearUsuari("julia", "123");
+        ctrlDomini.crearUsuari("gerard", "123");
+        ctrlDomini.crearUsuari("david", "123");
+        ctrlDomini.crearUsuari("alex", "123");
+        ctrlDomini.crearUsuari("raul", "123");
+        ctrlDomini.crearUsuari("dani", "123");
+        ctrlDomini.crearUsuari("nuria", "123");
+        ctrlDomini.crearUsuari("judit", "123");
+        ctrlDomini.crearUsuari("pere", "123");
+        ctrlDomini.crearUsuari("pau", "123");
+    }
+    public void crearanalisipre() {
+        ctrlDomini.seleccionarEnquesta(0);
+        ctrlDomini.analitzaEnquesta();
+        ctrlDomini.seleccionarEnquesta(1);
+        ctrlDomini.analitzaEnquesta();
+        ctrlDomini.seleccionarEnquesta(2);
+        ctrlDomini.analitzaEnquesta();
     }
     public void donar_permisos(Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador(),ctrlDomini.PreguntaDTOConverter(enq1.getPreguntes()));
@@ -908,7 +942,6 @@ public class DriverAnalitzaEnquesta {
                 System.out.println("Has d'introduir un numero.");
             }
         }
-
         for(EnquestaDTO enDTO : e) {
             if(enDTO.getId() == idEnq){
                 ctrlDomini.seleccionarEnquesta(idEnq);

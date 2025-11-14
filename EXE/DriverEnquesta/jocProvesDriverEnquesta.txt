@@ -32,6 +32,7 @@ A continuació es detallen les proves que es realitzaran:
     En el driver s’utilitzen altres classes i components ja verificats:
     - Classe Enquesta: gestiona les dades i operacions relacionades amb l'enquesta.
     - Classe Usuari: gestiona les dades i operacions relacionades amb l'usuari.
+    - Classe Pregunta: gestiona les dades i operacions relacionades amb les preguntes.
 
  Valors estudiats:
     En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa gris) i alguns errors típics:
