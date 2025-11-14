@@ -402,6 +402,16 @@ public class DriverDomini {
                             // Esperem la resposta de l'usuari
                             String respostaUsuari = d.s.nextLine();
 
+                            if(p.getTipus().equals("NOORDENADAUNICA") || p.getTipus().equals("NOORDENADAMULTIPLE")){
+                                String[] respostes = respostaUsuari.split(", ");
+                                respostaUsuari = "";
+                                List<String> opcions2 = p.getOpcions();
+                                for(int i = 0; i < respostes.length; ++i){
+                                    if(i == 0)respostaUsuari += opcions2.get(Integer.parseInt(respostes[i])-1);
+                                    else respostaUsuari += "&" + opcions2.get(Integer.parseInt(respostes[i])-1);
+                                }
+                            }
+
                             // Creem un DTO per enviar la resposta
                             RespostaDTO respostaDTO = new RespostaDTO(
                                     p.getIdPregunta(),

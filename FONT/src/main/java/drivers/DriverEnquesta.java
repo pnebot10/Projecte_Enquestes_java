@@ -217,30 +217,46 @@ public class DriverEnquesta {
 
                                 // Esperem la resposta de l'usuari
                                 String respostaUsuari1 = d.s.nextLine();
+
+
                                 //falta comprovar si realment ha escrit una opcio correcte.
-                                if (!respostaUsuari1.isBlank()) {
-                                    System.out.println("\n-----------------------------------");
-                                    // Creem un DTO per enviar la resposta
-                                    RespostaDTO respostaDTO1 = new RespostaDTO(
-                                            p1.getIdPregunta(),
-                                            p1.getTipus(),
-                                            respostaUsuari1,
-                                            ctrlDomini.getUsuariActual().getUsername()
-                                            //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
-                                    );
-                                    // Enviem la resposta al domini
-                                    try {
+                                try{
+                                    if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("NOORDENADAMULTIPLE")){
+                                        String[] respostes = respostaUsuari1.split(", ");
+                                        respostaUsuari1 = "";
+                                        List<String> opcions2 = p1.getOpcions();
+                                        for(int i = 0; i < respostes.length; ++i){
+                                            if(i == 0)respostaUsuari1 += opcions2.get(Integer.parseInt(respostes[i])-1);
+                                            else respostaUsuari1 += "&" + opcions2.get(Integer.parseInt(respostes[i])-1);
+                                        }
+                                    }
+                                    if (!respostaUsuari1.isBlank()) {
+                                        System.out.println("\n-----------------------------------");
+                                        // Creem un DTO per enviar la resposta
+                                        RespostaDTO respostaDTO1 = new RespostaDTO(
+                                                p1.getIdPregunta(),
+                                                p1.getTipus(),
+                                                respostaUsuari1,
+                                                ctrlDomini.getUsuariActual().getUsername()
+                                                //no estic segur de si es pot comunicar aixi, de moment ho deixo i si cal faig un altre dto de usuari
+                                        );
+                                        // Enviem la resposta al domini
+
                                         ctrlDomini.respondrePregunta(respostaDTO1);
                                         correcte = true;
-                                    } catch (IllegalStateException | IllegalArgumentException | UsuariJaHaRespostPregunta e) {
-                                        System.out.println(e.getMessage());
-                                        break;
+
+                                    } else if (p1.isObligatoria()) {
+                                        System.out.println("\n La pregunta es obligatoria a respondre");
+
                                     }
-                                } else if (p1.isObligatoria()) {
-                                    System.out.println("\n La pregunta es obligatoria a respondre");
+                                    else correcte = true;
+                                }
+                                catch (Exception e) {
+                                    System.out.println(e.getMessage());
+                                    System.out.println("Format resposta incorrecte.");
+                                    correcte = false;
 
                                 }
-                                else correcte = true;
                             }
                         }
                         System.out.println("\n Has respost totes les preguntes de l'enquesta.");
@@ -248,6 +264,7 @@ public class DriverEnquesta {
                     }catch (NoTePreguntes e) {
                         System.out.println(e.getMessage());
                     }catch (Exception e){
+
                         System.out.println(e.getMessage());
                     }
                     break;

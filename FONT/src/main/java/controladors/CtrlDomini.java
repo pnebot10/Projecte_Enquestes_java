@@ -295,7 +295,6 @@ public class CtrlDomini {
     public Enquesta crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
         enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
         return enquestaActual;
-        //ha de retornar l'enquesta per posar-la com a enquesta actual?
     }
 
     public void gestionarEnquesta() {
@@ -320,7 +319,7 @@ public class CtrlDomini {
      * @param respostaDTO Resposta en formatDTO, conté també l'entrada de l'usuari
      *
      */
-    public void respondrePregunta(RespostaDTO respostaDTO) throws UsuariJaHaRespostPregunta {
+    public void respondrePregunta(RespostaDTO respostaDTO) throws NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta {
         if (usuariActual == null || enquestaActual == null) {
             throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
         }
@@ -343,6 +342,7 @@ public class CtrlDomini {
             }
         }
 
+        p.isRespostaValida(respostaDTO.getResposta());
         Resposta<?> respostaCreada = p.crearResposta(respostaDTO.getResposta(), usuariActual);
 
         //p.associarResposta(respostaCreada);
@@ -672,14 +672,8 @@ public class CtrlDomini {
      * @param respostaDTO Resposta ja modificada en format dto
 
      */
-    public void modificarResposta(RespostaDTO respostaDTO) {
-        if (usuariActual == null || enquestaActual == null) {
-            throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
-        }
+    public void modificarResposta(RespostaDTO respostaDTO) throws  NumberFormatException, FormatRespostaIncorrecte {
 
-        if(preguntaActual.getIdPregunta() != respostaDTO.getIdPregunta()) {
-            throw new IllegalArgumentException("La pregunta actual no coincideix amb la de la resposta a modificar.");
-        }
 
         if(respostaController.existeixResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId())) {
 
@@ -688,6 +682,7 @@ public class CtrlDomini {
             preguntaActual.desassociarResposta(respostaExistent);
         }
 
+        preguntaActual.isRespostaValida(respostaDTO.getResposta());
         Resposta<?> respostaModificada = preguntaActual.crearResposta(respostaDTO.getResposta(), usuariActual);
         preguntaActual.associarResposta(respostaModificada);
         usuariActual.associarRespostes(respostaModificada);
