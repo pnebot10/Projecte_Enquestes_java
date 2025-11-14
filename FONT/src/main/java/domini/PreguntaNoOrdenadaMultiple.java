@@ -231,6 +231,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         if(mostrarResposta){
             for (Resposta r : respostes) {
                 if (r.getUsuari().getUsername().equals(username)) {
+                    res += "la resposta es ";
                     res += r.answerToString();
                 }
             }

@@ -217,6 +217,7 @@ public class DriverEnquesta {
 
                                 // Esperem la resposta de l'usuari
                                 String respostaUsuari1 = d.s.nextLine();
+                                //falta comprovar si realment ha escrit una opcio correcte.
                                 if (!respostaUsuari1.isBlank()) {
                                     System.out.println("\n-----------------------------------");
                                     // Creem un DTO per enviar la resposta
@@ -262,6 +263,8 @@ public class DriverEnquesta {
                         System.out.println("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :" + e2.getNom());
                         if(e2 == null)break;
                         d.modificarEnquesta(e2);
+                        Enquesta e = ctrlDomini.getEnquestaActual();
+                        System.out.println(e.enquestaToString(false, ""));
                     }catch(NoTeCapEnquesta e2){
                         System.out.println(e2.getMessage());
                     }catch(IllegalArgumentException e){
@@ -469,11 +472,12 @@ public class DriverEnquesta {
  * @param e Enquesta que es vol modificar, en format EnquestaDTO.
  * @throws IllegalArgumentException Si s’introdueixen opcions incorrectes o dades invàlides.
  * @throws PreguntaNoExisteix Si s’intenta eliminar una pregunta que no existeix.
+ * @throws NoTePreguntes si intenta esborrar vol esborrar pregunta i no exiteix cap pregunta a l'enquesta.
  */
 public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,PreguntaNoExisteix, NoTePreguntes{
-    int op;
-    while((op = opcio_modificar()) != 0){
-        switch(op){
+        switch(opcio_modificar()){
+            case 0:
+                break;
             case 1:
                 //Esborrar pregunta
                 System.out.println("Selecciona el nombre de la pregunta que vulguis esborrar:");
@@ -494,6 +498,7 @@ public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,Pre
                 }
                 break;
             case 2:
+                //crear preguntes
                 crearPreguntes();
                 break;
             case 3:
@@ -514,15 +519,8 @@ public void modificarEnquesta(EnquestaDTO e) throws IllegalArgumentException,Pre
                 break;
 
             default:
-                //excepcio ha triat una opció que no existeix
+                throw new IllegalArgumentException("Has de triar una opcio correcte");
         }
-    }
-
-    /**
-     * Mostra el menú de modificació d’una enquesta.
-     *
-     * @return Un enter que indica l’opció escollida per l’usuari:
-     */
 }
     /**
      * Mostra el menú de modificació d’una enquesta.

@@ -763,6 +763,7 @@ public class DriverDomini {
         }
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
+
     /**
      * Permet seleccionar una pregunta d’entre les preguntes de l’enquesta actual.
      *
@@ -786,9 +787,7 @@ public class DriverDomini {
                 else{
                     System.out.println("Resposta actual: " +p.getRespostaUsuari());
                 }
-
             }
-
         }
 
         int preguntaSelect = Integer.parseInt(s.nextLine().trim());
