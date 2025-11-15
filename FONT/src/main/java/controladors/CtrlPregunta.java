@@ -15,9 +15,15 @@ import java.util.ArrayList;
 
  */
 public class CtrlPregunta {
-
+    /**
+     * Instància única del controlador de pregunta (patró Singleton).
+     */
     private static CtrlPregunta singletonObject;
-    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance(); //PREGUNTAR
+
+    /**
+     * Instància del controlador de persistència encarregat de guardar dades.
+     */
+    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
 
     private CtrlPregunta() {};
     /**
@@ -42,7 +48,6 @@ public class CtrlPregunta {
 
     public Pregunta getPregunta(int idPregunta, int idEnquesta) //throws PreguntaNoExisteix
     {
-
         return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
 
@@ -81,12 +86,13 @@ public class CtrlPregunta {
     /**
      * Crea una nova pregunta de tipus "No Ordenada Multiple" i la guarda en el sistema de persistència.
      *
-     * @param pregunta      El text de la pregunta que es vol crear.
+     * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
-     * @param e             L'enquesta a la qual es vol afegir la nova pregunta.
-     * @param op            Llistat de les opcions de resposta per a la pregunta.
+     * @param e L'enquesta a la qual es vol afegir la nova pregunta.
+     * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @return La nova pregunta creada de tipus {@link PreguntaNoOrdenadaMultiple}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
-     * @throws PreguntaJaExisteix       si la pregunta ja existeix en l'enquesta.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
         Pregunta novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
@@ -98,13 +104,13 @@ public class CtrlPregunta {
     /**
      * Crea una nova pregunta de tipus "No Ordenada Unica" i la guarda en el sistema de persistència.
      *
-     * @param pregunta      El text de la pregunta que es vol crear.
+     * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
-     * @param e             L'enquesta a la qual es vol afegir la nova pregunta.
-     * @param op            Llistat de les opcions de resposta per a la pregunta.
-     * @return
+     * @param e L'enquesta a la qual es vol afegir la nova pregunta.
+     * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @return La nova pregunta creada de tipus {@link PreguntaNoOrdenadaUnica}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
-     * @throws PreguntaJaExisteix       si la pregunta ja existeix en l'enquesta.
+     * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
         Pregunta novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
@@ -118,6 +124,7 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @return La nova pregunta creada de tipus {@link PreguntaOrdenada}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
@@ -134,6 +141,7 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
+     * @return La nova pregunta creada de tipus {@link PreguntaNumeric}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
@@ -150,6 +158,7 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
+     * @return La nova pregunta creada de tipus {@link PreguntaText}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */

@@ -7,13 +7,20 @@ import persistencia.CtrlPersistencia;
  * Controlador de la lògica de respostes en el sistema d'enquestes.
  */
 public class CtrlResposta {
-
+    /**
+     * Instància única del controlador resposta (patró Singleton).
+     */
     private static CtrlResposta singletonObject;
+
+    /**
+     * Instància del controlador de persistència encarregat de guardar dades.
+     */
     CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance(); //PREGUNTAR
 
-    //HashMap<String, Resposta<?>> respostes;
 
-
+    /**
+     * Constructor per defecte privat per evitar la creació externa d'instàncies.
+     */
     private CtrlResposta() {};
 
     /**

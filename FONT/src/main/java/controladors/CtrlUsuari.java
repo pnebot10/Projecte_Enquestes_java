@@ -9,8 +9,13 @@ import persistencia.*;
  * Controlador central de la lògica d'usuaris en el sistema d'enquestes.
  */
 public class CtrlUsuari {
-
+    /**
+     * Instància única del controlador usuari (patró Singleton).
+     */
     private static CtrlUsuari singletonObject;
+    /**
+     * Instància del controlador de persistència encarregat de guardar dades.
+     */
     private static CtrlPersistencia ctrlPersistencia;
 
     /**
@@ -41,17 +46,6 @@ public class CtrlUsuari {
      */
     public void crearUsuari(String username, String password) throws UsuariJaExisteix,IllegalArgumentException {
         ctrlPersistencia.crearUsuari(username, password);
-    }
-
-    //de moment no es fa servir
-    /**
-     * Comprova si un usuari existeix al sistema (no emprat actualment).
-     *
-     * @param username Nom d'usuari a consultar.
-     * @return true si existeix, false altrament.
-     */
-    public boolean existeixUsuari(String username){
-        return ctrlPersistencia.existeixUsuari(username);
     }
 
     /**

@@ -10,14 +10,27 @@ import java.util.ArrayList;
  */
 public class CtrlEnquesta {
 
+    /**
+     * Instància única del controlador de domini (patró Singleton).
+     */
     private static CtrlEnquesta singletonObject;
+    /**
+     * Instància del controlador de persistència encarregat de guardar dades.
+     */
     private CtrlPersistencia ctrlPersistencia;
+    /**
+     * Estratègia de clustering utilitzada per l'anàlisi d'enquestes.
+     */
     private IntClustering clusteringStrategy;
 
+    /**
+     * Constructora per defecte de CtrlEnquesta. S'encarrega d'inicialitzar els atributs.
+     */
     private CtrlEnquesta() {
         ctrlPersistencia = CtrlPersistencia.getInstance();
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
     }
+
     /**
      * Retorna la instància única del controlador d'enquestes.
      * Si la instància no existeix, la crea mitjançant el constructor privat de la classe.
@@ -118,15 +131,6 @@ public class CtrlEnquesta {
         ctrlPersistencia.setDescripcio(id, desc);
     }
 
-    /*ANALISI ENQUESTA
-    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    Te tota la pinta d'una factoria abstracta
-    Si voleu, podem fer aqui la factoria abstracta. Tenim StratKmeans+DEuclidea, StratKmeans+DManhattan, i si es posessin més doncs més combinacions (literalment el que hem fet a AS)
-    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-    He suposat que cridar a analitzaEnquesta fa l'analisi de l'enquesta, pero que no et retorna res, nomes l'assigna a l'enquesta.
-    En cas de voler els resultats, s'han de demanar un per un (com la qualitat del cluster)
-    */
     /**
      * Assigna l'estratègia de clustering basat en K-means i la distància euclidiana.
      */

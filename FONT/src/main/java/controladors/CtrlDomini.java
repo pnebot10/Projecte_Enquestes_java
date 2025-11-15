@@ -22,19 +22,55 @@ import java.io.IOException;
  * </p>
  */
 public class CtrlDomini {
+    /**
+     * Controlador encarregat de la gestió dels usuaris.
+     */
     private CtrlUsuari usuariController;
+    /**
+     * Controlador encarregat de la gestió de les enquestes.
+     */
     private CtrlEnquesta enquestaController;
+    /**
+     * Controlador responsable de la gestió de les respostes.
+     */
     private CtrlResposta respostaController;
+    /**
+     * Controlador responsable de la gestió de les respostes.
+     */
     private CtrlPregunta preguntaController;
+    /**
+     * Instància única del controlador de domini (patró Singleton).
+     */
     private static CtrlDomini singletonObject;
-    private Usuari usuariActual; //indica quina persona ha fet login.
-    private Enquesta enquestaActual; //indica quina enquesta s'està gestionant.
-    private Pregunta preguntaActual; //indica quina pregunta s'està gestionant.
-    private Plantilla plantillaActual; //indica quina plantilla s'està gestionant
+    /**
+     * Instància de l'usuari que ha iniciat sessió actualment al sistema.
+     */
+    private Usuari usuariActual;
+    /**
+     * Instància de l'enquesta que s’està gestionant en aquest moment.
+     */
+    private Enquesta enquestaActual;
+    /**
+     * Instància de la pregunta que s’està creant, borrant o editant actualment dins de l’enquesta.
+     */
+    private Pregunta preguntaActual;
+    /**
+     * Instància de la plantilla que l’usuari està utilitzant o modificant actualment.
+     */
+    private Plantilla plantillaActual;
+    /**
+     * Resposta seleccionada o gestionada en el context actual.
+     */
     private Resposta<?> respostaActual;
+
+    /**
+     * Instància del controlador de persistència encarregat de guardar dades.
+     */
     private static CtrlPersistencia ctrlPersistencia;
 
-
+    /**
+     * Constructora per defecte de CtrlDomini. S'encarrega d'inicialitzar els atributs.
+     */
     private CtrlDomini() {
         inicialitzar();
     }
@@ -264,9 +300,9 @@ public class CtrlDomini {
      */
     public void setDescripcio(String descripcio){
         enquestaActual.setDesc(descripcio);
-        //persistencia
         enquestaController.setDescripcio(enquestaActual.getId(), descripcio);
     }
+
     /**
      *Crear una nova enquesta amb les preguntes d'una plantilla
      * Deleguem al controlador d'enquesta
@@ -297,10 +333,6 @@ public class CtrlDomini {
     public Enquesta crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException {
         enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
         return enquestaActual;
-    }
-
-    public void gestionarEnquesta() {
-
     }
 
     /**
@@ -776,8 +808,6 @@ public class CtrlDomini {
 
 
     //ANALISI D'ENQUESTA
-
-    //les dues funcions han de canviar el listcluster a un string molt llarg.
 
     /**
      * Es realitza l'anàlisi de l'enquestaActual
