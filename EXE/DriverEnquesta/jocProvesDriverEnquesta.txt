@@ -15,9 +15,10 @@ A continuació es detallen les proves que es realitzaran:
     6.Esborrar enquesta
 
     Per satisfer les precondicions dels casos d'us que es volen provar:
-    Abans d’entrar al menu, el main del driver crea un usuari "nomUsuari" amb contrasenya "contrasenya" i inicia la sessio
-    amb aquestes credencials, ja que pel tots els casos d'us que es volen provar es necessita provar es necessita previament
-    un usuari autenticat.
+    Abans d’entrar al menu, el main del driver crea un "nomUsuari1" amb contrasenya "contrasenya1", inicia la sessio, crea una enquesta sense cap
+    pregunta i assigna el rol de modificador a "nomUsuari" per aquesta enquesta. Despres tanca sessio.
+    A continuacio crea un usuari "nomUsuari" amb contrasenya "contrasenya" i inicia la sessio amb aquestes credencials,
+    ja que pel tots els casos d'us que es volen provar es necessita provar es necessita previament un usuari autenticat.
     Tambe es creen tres enquestes de prova, ja que per comprovar la funcionalitat d'exportar, respondre, modificar i
     esborrar enquestes es imprescindible tenir enquestes ja creades per a l'usuari autenticat. La informacio de les
     enquestes creades es troba al fitxer infoEnquestes.txt.
@@ -44,11 +45,11 @@ A continuació es detallen les proves que es realitzaran:
         un titol (introduim: novaEnquesta) i una descripció (introduim: novaDescripcio). S'espera que el sistema crei l'enquesta
         correctament i mostri un missatge amb tota la informació de l'enquesta creada.
         Resultat esperat:
-        Id enquesta:3
+        Id enquesta:4
         nom: novaEnquesta
         desc: novaDescripcio
-        idPregunta = 2 pregunta: On vius? obligatoria: true
-        idPregunta = 3 pregunta: Dona'm el num de la teva targeta de credit obligatoria: true
+        idPregunta = 6 pregunta: On vius? obligatoria: true
+        idPregunta = 7 pregunta: Dona'm el num de la teva targeta de credit obligatoria: true
 
         3. S'intenta crear una enquesta a partir d'una plantilla existent, exemple valor 1. El sistema demana
         un titol (deixem el camp buit) i una descripció (deixem el camp buit). S'espera que el sistema mostri el missatge
@@ -69,14 +70,14 @@ A continuació es detallen les proves que es realitzaran:
         3. S'executa el programa direccionant com a input el fitxer provaEnquestaNova2.txt
         S'espera que el sistema crei l'enquesta correctament i mostri un missatge:
             INFORMACIO ENQUESTA
-            Id enquesta:3
+            Id enquesta:4
             nom: enquestaNova2
             desc: descripcioEnquestaNova2
-            idPregunta = 19 pregunta: Quin es el teu numero de telefon? obligatoria: true
-            idPregunta = 20 pregunta: On vius? obligatoria: false
-            idPregunta = 21 pregunta: Satisfeccio amb el servei rebut? obligatoria: true opcions: dolent bo molt bo
-            idPregunta = 22 pregunta: Quin es el teu color preferit? obligatoria: true opcions: blau vermell
-            idPregunta = 23 pregunta: Quin es el teu animal preferit? obligatoria: false opcions: gos gat
+            idPregunta = 23 pregunta: Quin es el teu numero de telefon? obligatoria: true
+            idPregunta = 24 pregunta: On vius? obligatoria: false
+            idPregunta = 25 pregunta: Satisfeccio amb el servei rebut? obligatoria: true opcions: dolent bo molt bo
+            idPregunta = 26 pregunta: Quin es el teu color preferit? obligatoria: true opcions: blau vermell
+            idPregunta = 27 pregunta: Quin es el teu animal preferit? obligatoria: false opcions: gos gat
 
         4. S'intenta crear una enquesta nova. El sistema demana un titol (introduim: enquestaNova) i una descripció
         (introduim: descripcioEnquestaNova). Volem afegir una pregunta, opcio 1. El sistema demana el tipus de pregunta (introduim: 1),
@@ -96,11 +97,11 @@ A continuació es detallen les proves que es realitzaran:
              Id enquesta:3
              nom: TOT noOBLIGATORI
              desc: aquesta enquesta te totes les preguntes noobligatories
-             idPregunta = 19 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
-             idPregunta = 20 pregunta: On vius? (pregunta no obligatoria) obligatoria: false
-             idPregunta = 21 pregunta: Que et sembla l'enquesta (pregunta no obligatoria) obligatoria: false opcions: Molt be Be Neutre Malament
-             idPregunta = 22 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
-             idPregunta = 23 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
+             idPregunta = 23 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
+             idPregunta = 24 pregunta: On vius? (pregunta no obligatoria) obligatoria: false
+             idPregunta = 25 pregunta: Que et sembla l'enquesta (pregunta no obligatoria) obligatoria: false opcions: Molt be Be Neutre Malament
+             idPregunta = 26 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
+             idPregunta = 27 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
 
     4.Respondre enquesta
         1. S'intenta respondre una enquesta que no existeix, exemple de valor 5, el sistema informa: No has seleccionat una enquesta existent
@@ -111,11 +112,11 @@ A continuació es detallen les proves que es realitzaran:
         Id enquesta:0
         nom: TOT OBLIGATORI
         desc: aquesta enquesta te totes les preguntes
-        idPregunta = 4 pregunta: Quants anys tens obligatoria: true la resposta es  20.0
-        idPregunta = 5 pregunta: Quin és el teu nom obligatoria: true la resposta es Arnau
-        idPregunta = 6 pregunta: Que et sembla l'enquesta obligatoria: true opcions: Molt be Be Neutre Malament la resposta es Molt be
-        idPregunta = 7 pregunta: Color preferit obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
-        idPregunta = 8 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Vermell&Blau&Groc
+        idPregunta = 8 pregunta: Quants anys tens obligatoria: true la resposta es  20.0
+        idPregunta = 9 pregunta: Quin és el teu nom obligatoria: true la resposta es Arnau
+        idPregunta = 10 pregunta: Que et sembla l'enquesta obligatoria: true opcions: Molt be Be Neutre Malament la resposta es Molt be
+        idPregunta = 11 pregunta: Color preferit obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
+        idPregunta = 12 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Vermell&Blau&Groc
 
         3. S'intenta respondre una enquesta existent, exemple de valor 0. El sistema imprimeix per pantalla una pregunta
         obligatoria, i l'usuari la respon amb un format incorrecte. El sistema informa ::: HACER!!!!!!!!!
@@ -130,22 +131,22 @@ A continuació es detallen les proves que es realitzaran:
         Id enquesta:1
         nom: TOT noOBLIGATORI
         desc: aquesta enquesta te totes les preguntes noobligatories
-        idPregunta = 9 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
-        idPregunta = 10 pregunta: On vius? (pregunta no obligatoria) obligatoria: false
-        idPregunta = 11 pregunta: Que et sembla l'enquesta (pregunta no obligatoria) obligatoria: false opcions: Molt be Be Neutre Malament
-        idPregunta = 12 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
-        idPregunta = 13 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
+        idPregunta = 13 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
+        idPregunta = 14 pregunta: On vius? (pregunta no obligatoria) obligatoria: false
+        idPregunta = 15 pregunta: Que et sembla l'enquesta (pregunta no obligatoria) obligatoria: false opcions: Molt be Be Neutre Malament
+        idPregunta = 16 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
+        idPregunta = 17 pregunta: Color preferit (pregunta no obligatoria obligatoria: false opcions: Vermell Blau Groc
         6.S'intenta respondre una enquesta existent amb preguntes obligatories i no obligatories. El sistema va mostrant
         les preguntes i l'usuari nomes respon les obligatories i les no obligatories les deixa buides. Nomes es creara
         resposta per les preguntes que s'han respos. Quan s'acabi de respondre l'enquesta el sistema mostrara:
         Id enquesta:2
         nom: Intercalat
         desc: aquesta enquesta te totes les preguntes noobligatories
-        idPregunta = 14 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
-        idPregunta = 15 pregunta: Quin és el teu nom obligatoria: true la resposta es Arnau
-        idPregunta = 16 pregunta: Que et sembla l'enquesta obligatoria: true opcions: Molt be Be Neutre Malament la resposta es Molt be
-        idPregunta = 17 pregunta: Color preferit (pregunta no obligatoria) obligatoria: false opcions: Vermell Blau Groc
-        idPregunta = 18 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
+        idPregunta = 18 pregunta: Quin any vas neixer (pregunta no obligatoria) obligatoria: false
+        idPregunta = 19 pregunta: Quin és el teu nom obligatoria: true la resposta es Arnau
+        idPregunta = 20 pregunta: Que et sembla l'enquesta obligatoria: true opcions: Molt be Be Neutre Malament la resposta es Molt be
+        idPregunta = 21 pregunta: Color preferit (pregunta no obligatoria) obligatoria: false opcions: Vermell Blau Groc
+        idPregunta = 22 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
         7. S'intenta respondre una enquesta existent amb preguntes obligatories i no obligatories, que ja s'ha respos abans
         i nomes s'han respos les preguntes obligatories. Exemple entrada 2. S'anira imprimint cada pregunta per pantalla
         i el sistema nomes deixara respondre aquelles que no s'han respos abans. Finalment el sistema mostrara la resposta
@@ -169,6 +170,8 @@ A continuació es detallen les proves que es realitzaran:
         7. S'intenta modificar una enquesta existent, per exemple l'enquesta 2. Es vol afegir una pregunta (opcio 2).
         Es crea una pregunta de tipus text amb la pregunta: Quina es la teva ciutat preferida? i obligatoria: yes.
         Un cop afegida la pregunta, el sistema mostra la informació de l'enquesta amb la nova pregunta afegida.
+        8. S'intenta modificar una enquesta existent, per exemple l'enquesta 0 (enquesta de la qual nomes tenim el rol de modificador).
+        Es vol canviar el titol (opcio 3). El sistema imprimeix per pantalla la informació actualitzada de l'enquesta.
 
     6.Esborrar enquesta
         1. S'intenta esborrar una enquesta que no existeix, exemple 5, el sistema informa: No has seleccionat una enquesta existent.

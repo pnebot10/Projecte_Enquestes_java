@@ -11,6 +11,7 @@ import domini.*;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
+import persistencia.CtrlPersistencia;
 
 
 /**
@@ -23,6 +24,7 @@ import dto.RespostaDTO;
 
 public class DriverDomini {
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    private static CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
     private Scanner s = new Scanner(System.in);
 
     /**
@@ -235,7 +237,7 @@ public class DriverDomini {
                     case 7:
                         //modificar enquesta
                         try {
-                            EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.MODIFICADOR);
                             if(e2 == null)break;
                             d.modificarEnquesta(e2);
                         }catch(NoTeCapEnquesta e2){
@@ -628,23 +630,12 @@ public class DriverDomini {
                         switch (eleccioRol) {
                             case 1:
                                 try {
-                                    System.out.print("Introdueix l'usuari que vols assignar-li un rol:");
+                                    System.out.print("Introdueix l'usuari que vols assignar-li un rol:\n");
                                     String usuariObjectiu = d.s.nextLine().trim();
-                                    System.out.println("Escull quin rol vols assignar:");
-                                    System.out.println("1. RESPONENT");
-                                    System.out.println("2. CREADOR");
-                                    int tipus = Integer.parseInt(d.s.nextLine().trim());
-                                    tipusRol rolSeleccionat = tipusRol.RESPONENT;
-                                    switch (tipus) {
-                                        case 1:
-                                            rolSeleccionat = tipusRol.RESPONENT;
-                                            break;
-                                        case 2:
-                                            rolSeleccionat = tipusRol.CREADOR;
-                                            break;
-                                        default:
-                                            throw new IllegalArgumentException("Numero indicat no valid, ha de ser un numero del 1 al 2");
-                                    }
+                                    tipusRol rolSeleccionat = d.seleccioRol();
+                                    ctrlDomini.assignarRol(usuariObjectiu, rolSeleccionat, modrol);
+                                    String infoRols = ctrlPersistencia.getUsuari(usuariObjectiu).rolsUsuariToString();
+                                    System.out.println(infoRols);
                                     ctrlDomini.assignarRol(usuariObjectiu, rolSeleccionat, modrol);
                                 } catch (Exception e) {
                                     System.out.println(e.getMessage());
@@ -654,7 +645,8 @@ public class DriverDomini {
                                 try {
                                     System.out.print("Introdueix l'usuari que vols desassignar-li el rol de responent");
                                     String usuaridesassig = d.s.nextLine().trim();
-                                    ctrlDomini.desassignarRol(usuaridesassig, modrol);
+                                    tipusRol rolSeleccionat = d.seleccioRol();
+                                    ctrlDomini.desassignarRol(usuaridesassig,rolSeleccionat, modrol);
                                 }catch (Exception e) {
                                     System.out.println(e.getMessage());
                                 }
@@ -1077,6 +1069,30 @@ public class DriverDomini {
             default:
                 break;
         }
+    }
+
+    /**
+     * Permet a l'usuari seleccionar un tipus de rol que vol assignar o desassignar.
+     * @return El tipus de rol seleccionat (RESPONENT o MODIFICADOR).
+     * @throws IllegalArgumentException Si s'introdueix una opció invàlida.
+     */
+    public tipusRol seleccioRol() throws IllegalArgumentException{
+        System.out.println("Escull quin rol vols assignar:");
+        System.out.println("1. RESPONENT");
+        System.out.println("2. MODIFICADOR");
+        int tipus = Integer.parseInt(s.nextLine().trim());
+        tipusRol rolSeleccionat = tipusRol.RESPONENT;
+        switch (tipus) {
+            case 1:
+                rolSeleccionat = tipusRol.RESPONENT;
+                break;
+            case 2:
+                rolSeleccionat = tipusRol.MODIFICADOR;
+                break;
+            default:
+                throw new IllegalArgumentException("Numero indicat no valid, ha de ser un numero del 1 al 2");
+        }
+        return rolSeleccionat;
     }
 
 

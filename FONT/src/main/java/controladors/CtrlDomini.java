@@ -159,19 +159,21 @@ public class CtrlDomini {
         rolasignat.setUsuari(u);
         u.afegirRol(rolasignat);
         enquestaact.addRol(rolasignat);
+        rolasignat.setEnquesta(enquestaact);
     }
 
     /**
-     * Es desassigna el rol de responent a un usuari dins d'una enquesta.
+     * Es desassigna el rol de responent d'un usuari dins d'una enquesta.
      *
      *
      * @param usrol El nom d'usuari al que se li desassigna el rol.
+     * @param rolSeleccionat rol que es vol desassignar a l'usuari usrol i enquesta enq.
      * @param enq Enquesta en la que se li desassigna el rol a l'usuari usrol.
      * @throws EnquestaNoExisteix L'enquesta enq no existeix.
      * @throws UsuariNoTePermis El permis que vols desassociar no existeix.
      * @throws UsuariNoExisteix quan l'usuari que es vol desassignar no existeix.
      */
-    public void desassignarRol (String usrol, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix {
+    public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix {
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
         for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
@@ -187,7 +189,7 @@ public class CtrlDomini {
         if (!ctrlPersistencia.existeixUsuari(usrol)) throw new UsuariNoExisteix(usrol);
         Usuari u = null;
         for (Rol r : rolasignat) {
-            if (r.getUsuari().getUsername().equals(usrol) && r.gettRol() == tipusRol.RESPONENT) {
+            if (r.getUsuari().getUsername().equals(usrol) && r.gettRol() == rolSeleccionat) {
                 u = r.getUsuari();
                 u.desassociarRol(r);
                 enquestaact.desassociarRol(r);
@@ -195,7 +197,7 @@ public class CtrlDomini {
             }
         }
         if (u == null) {
-            throw new UsuariNoTePermis("");
+            throw new UsuariNoTePermis(rolSeleccionat.toString());
         }
         ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), u, enquestaact);
 

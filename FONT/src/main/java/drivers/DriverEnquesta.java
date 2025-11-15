@@ -22,7 +22,15 @@ public class DriverEnquesta {
     public static void main(String[] args) {
         DriverEnquesta d = new DriverEnquesta();
         //crear un usuari
+
+        ctrlDomini.crearUsuari("nomUsuari1", "contrasenya1");
         ctrlDomini.crearUsuari("nomUsuari", "contrasenya");
+        ctrlDomini.iniciarSessio("nomUsuari1", "contrasenya1");
+        Enquesta enqM = ctrlDomini.crearEnquestaBuida("EnquestaProvarRols", "aquesta enquesta es buida");
+        ctrlDomini.assignarRol("nomUsuari", tipusRol.MODIFICADOR, new EnquestaDTO(enqM.getId(), enqM.getNom(), enqM.getDesc(), enqM.getCreador()));
+        ctrlDomini.tancarSessio();
+
+
         ctrlDomini.iniciarSessio("nomUsuari", "contrasenya");
         ArrayList<String> opcord =  new ArrayList<>();
         ArrayList<String> opbuit =  new ArrayList<>();
@@ -272,7 +280,7 @@ public class DriverEnquesta {
                 case 5:
                     //modificar enquesta
                     try {
-                        EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                        EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.MODIFICADOR);
                         System.out.println("Modificant enquesta amb nom :" + e2.getNom());
                         if(e2 == null)break;
                         d.modificarEnquesta(e2);

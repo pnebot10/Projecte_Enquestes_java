@@ -28,22 +28,26 @@ Altres elements integrats a la prova:
 Valors estudiats:
     En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa gris) i alguns errors típics:
     1. Donar un rol a un usuari
-        1. S'intenta donar el rol de respondent a l'usuari "us3" (no existent) per l'enquesta "TOT OBLIGATORI".
+        1. S'intenta donar el rol de responent a l'usuari "us3" (no existent) per l'enquesta "TOT OBLIGATORI".
            S'espera que el sistema informi que l'usuari no existeix.
-        2. S'intenta donar el rol de respondent a l'usuari "us1" per l'enquesta "TOT OBLIGATORI".
-           El sistema informa que l'usuari ja te aquest rol.
-        3. S'intenta donar el rol de respondent a l'usuari "us2" per l'enquesta "TOT OBLIGATORI".
+        2. S'intenta donar el rol de responent a l'usuari "us1" per l'enquesta "TOT OBLIGATORI".
+           El sistema informa que l'usuari i l'enquesta ja estan associats amb aquest rol.
+        3. S'intenta donar el rol de responent a l'usuari "us2" per l'enquesta "TOT OBLIGATORI".
            S'assigna correctament el rol a l'usuari. I s'informa dels rols actuals de l'usuari.
-        4. S'intenta donar el rol de respondent a l'usuari "admin" per l'enquesta "TOT OBLIGATORI".
+        4. S'intenta donar el rol de responent a l'usuari "admin" per l'enquesta "TOT OBLIGATORI".
           El sistema informa que l'usuari ja te aquest rol.
+        5. S'intenta donar el rol de modificador a l'usuari "us2" per l'enquesta "TOT OBLIGATORI".
+           S'assigna correctament el rol a l'usuari. I s'informa dels rols actuals de l'usuari.
 
     2. Treure un rol a un usuari
-        1. S'intenta treure el rol de respondent a l'usuari "us3" (no existent) per l'enquesta "TOT OBLIGATORI".
+        1. S'intenta treure el rol de responent a l'usuari "us3" (no existent) per l'enquesta "TOT OBLIGATORI".
            S'espera que el sistema informi que l'usuari no existeix.
-        2. S'intenta treure el rol de respondent a l'usuari "us1" per l'enquesta "TOT OBLIGATORI".
+        2. S'intenta treure el rol de responent a l'usuari "us1" per l'enquesta "TOT OBLIGATORI".
            Es treu el rol de respondent a l'usuari. I s'informa dels rols actuals de l'usuari.
-        3. S'intenta treure el rol de respondent a l'usuari "us2" (no te el rol) per l'enquesta "TOT OBLIGATORI".
-           S'espera que el sistema informi que l'usuari no te aquest rol.
+        3. S'intenta treure el rol de responent a l'usuari "us2" (no te el rol) per l'enquesta "TOT OBLIGATORI".
+           S'espera que el sistema informi que l'usuari no te el rol de RESPONENT en aquesta enquesta.
+        4. S'intenta treure el rol de modificador a l'usuari "us2" per l'enquesta "TOT OBLIGATORI".
+           S'espera que el sistema informi que l'usuari no te el rol de MODIFICADOR en aquesta enquesta.
 
 Efectes estudiats:
 A mes de les dades, es comproven els següents efectes sobre el flux de l’aplicacio a traves de la navegacio pel menus:
@@ -55,6 +59,10 @@ A mes de les dades, es comproven els següents efectes sobre el flux de l’apli
     Menu Rols:
         1. Donar un rol a un usuari.
         2. Treure un rol a un usuari.
+
+    Menu triar rol:
+        1. RESPONENT
+        2. MODIFICADOR
 
 Operativa:
     - En executar el driver d'usuari, es presenta un menu amb les opcions disponibles.
