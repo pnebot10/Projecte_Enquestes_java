@@ -17,6 +17,17 @@ public class StrategyKmeans implements IntClustering {
 
     private Distancia distancia;
 
+    // Conjunt de paraules a eliminar en la neteja de textos
+    private static final Set<String> neteja = new HashSet<>(Arrays.asList(
+            "a", "amb", "de", "des", "en", "per", "sense", "sobre", "cap", "contra",
+            "entre", "fins", "segons", "sota", "davant", "darrere", "lluny", "prop",
+            "el", "la", "els", "les", "un", "una", "uns", "unes", "i", "o", "u", "però",
+            "si", "que", "què", "com", "on", "quan", "qui", "perquè", "encara", "tot",
+            "molt", "gens", "res", "també", "ja", "sempre", "mai", "ara", "després",
+            "ha", "va", "meu", "teu", "seu", "nostre", "vostre", "als", "dels", "pels", "es",
+            "se", "em", "et", "ens", "us", "pero", "al"
+    ));
+
     /**
      * Creadora per defecte amb Distancia Euclidea, maxIteracions=100
      */
@@ -33,7 +44,7 @@ public class StrategyKmeans implements IntClustering {
     }
 
     /**
-     * Mètode que inicialitza els atributs Preguntes i Respostes de la classe per tal de preparar-los per l'algorisme Kmeans.
+     * Metode que inicialitza els atributs Preguntes i Respostes de la classe per tal de preparar-los per l'algorisme Kmeans.
      * @param preguntes Conjunt de preguntes de l'enquesta a analitzar.
      * @return Retorna un mapa amb les respostes dels usuaris a les preguntes de l'enquesta. Cada fila correspon a un usuari
      * i cada columna a una pregunta. Quan un usuari no ha respost a una pregunta, la posició corresponponent és null.
@@ -65,19 +76,62 @@ public class StrategyKmeans implements IntClustering {
 
         /*
         Ara omplim la matriu amb les respostes reals dels usuaris a les preguntes
-        Cost de recórrer totes les preguntes i totes les respostes d'aquestes: O(n*m)
+        Si alguna resposta es de tipus text, la netegem abans d'afegir-la a la matriu
+        Cost de recórrer totes les preguntes i totes les respostes d'aquestes: O(n*m*l)
          */
         for (int i = 0; i < nCols; i++) {
             Pregunta p_i = preguntes.get(i);
             //Per cada pregunta rebem les respostes, NOMES aquelles que no son null
             for (Resposta<?> r : p_i.getRespostes()) {
-                //Agafem l'array de les respostes i el canviem
-                ArrayList<Resposta<?>> rAux = respostes.get(r.getUsuari());
-                rAux.set(i, r);
+
+                if (r instanceof RespostaText && r.getAnswer() != null) {
+                    RespostaText res = (RespostaText) r;
+                    RespostaText copia = new RespostaText(null, res.getPreguntaText(), res.getUsuari());
+                    //Cost O(l) on l es la longitud de la resposta textual
+                    String netejat = netejarText(res.getAnswer());
+                    copia.setAnswer(netejat);
+                    ArrayList<Resposta<?>> rAux = respostes.get(r.getUsuari());
+                    rAux.set(i, copia);
+                } else {
+                    //Agafem l'array de les respostes i el canviem
+                    ArrayList<Resposta<?>> rAux = respostes.get(r.getUsuari());
+                    rAux.set(i, r);
+                }
+
+
             }
         }
-        //Cost total O(2*n*m) = O(n*m)
+        //Cost total O(2*n*m*l) = O(n*m*l)
         return respostes;
+    }
+
+    /**
+     * Metode que neteja el text d'una resposta de text.
+     * Elimina paraules buides i caracters de puntuacio innecessaris.
+     * @param answer Text original de la resposta.
+     * @return Text netejat amb paraules rellevants.
+     */
+    private String netejarText(String answer) {
+        if (answer == null ||answer.isEmpty()) return "";
+
+        //ho convertim tot a minuscula
+        String res = answer.toLowerCase();
+        //eliminem tot tipus de puntuacio (excepte accents i alguns caracters especials)
+        //[^a-z0-9\sàáèéíòóúçñ·] -> nomes deixem lletres minuscules, numeros, espais i alguns caracters especials
+        res = res.replaceAll("[^a-z0-9\\sàáèéíòóúçñ·]", ""); // Elimina puntuacio
+        //Ho separem en paraules segons els espais (encara que hi hagi mes d'un espai seguit "+")
+        String[] paraules = res.split("\\s+");
+
+        //Filtrem totes les paraules que no volem que estan a "neteja"
+        StringBuilder sb = new StringBuilder();
+        for (String paraula : paraules) {
+            // Nomes afegim la paraula si no esta a la llista de paraules a netejar
+            if (!paraula.isEmpty() && !neteja.contains(paraula)) {
+                sb.append(paraula).append(" ");
+            }
+        }
+        //Cost O(l) on l es la longitud del text original
+        return sb.toString().trim(); //trim -> per treure l'ultim espai
     }
 
 
@@ -93,7 +147,7 @@ public class StrategyKmeans implements IntClustering {
     public List<Cluster> analitzaMaximaQualitat(ArrayList<Pregunta> preguntes) throws NoTePreguntes, NoHiHaRespostesSuficients {
         if (preguntes.isEmpty()) throw new NoTePreguntes();
         //inicialitzem les respostes dels usuaris
-        //Cost O(n*m)
+        //Cost O(n*m*l)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         if (respostes.isEmpty()) throw new NoHiHaRespostesSuficients("No hi ha respostes suficients per executar l'algorisme.");
         //inicialitzem la k per trobar el numero de clusters optim
@@ -153,7 +207,7 @@ public class StrategyKmeans implements IntClustering {
     public List<Cluster> analitzaOptim(ArrayList<Pregunta> preguntes) throws NoTePreguntes, NoHiHaRespostesSuficients {
         if (preguntes.isEmpty()) throw new NoTePreguntes();
         //inicialitzem les respostes dels usuaris
-        //Cost O(n*m)
+        //Cost O(n*m*l)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         if (respostes.isEmpty()) throw new NoHiHaRespostesSuficients("No hi ha respostes suficients per executar l'algorisme.");
         //inicialitzem la k per trobar el numero de clusters optim
@@ -184,7 +238,7 @@ public class StrategyKmeans implements IntClustering {
     public List<Cluster> analitzaEnKGrups(ArrayList<Pregunta> preguntes, int k) throws NoTePreguntes, KNoValida, NoHiHaRespostesSuficients {
         if (preguntes.isEmpty()) throw new NoTePreguntes();
         //inicialitzem les respostes dels usuaris
-        //Cost O(n*m)
+        //Cost O(n*m*l)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         if (respostes.isEmpty()) throw new NoHiHaRespostesSuficients("No hi ha respostes suficients per determinar executar l'algorisme.");
         //Cost O(c^2*n*m*l^2)
@@ -250,7 +304,7 @@ public class StrategyKmeans implements IntClustering {
      */
     public double avaluaQualitatCluster(List<Cluster> clusters, ArrayList<Pregunta> preguntes) {
         //Inicialitzar respostes
-        //Cost O(n*m)
+        //Cost O(n*m*l)
         Map<Usuari, ArrayList<Resposta<?>>> respostes = inicialitzaRespostes(preguntes);
         //Retornem la qualitat dels clusters segons la formula silhouette
         //Cost O(m^2) * O(n*l^2) -> O(n*m^2*l^2)

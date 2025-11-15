@@ -101,7 +101,7 @@ public class TestFuncionalitatAnalisi {
         pNom.crearResposta("Frank", u6);
         //Pregunta 5: Valoracio
         //Molt insatisfet, Insatisfet, Neutral, Satisfet, Molt satisfet
-        //0, 1, 2, 3, 4
+        //1, 2, 3, 4, 5
         pValoracio.crearResposta(1, u1);
         pValoracio.crearResposta(3, u2);
         pValoracio.crearResposta(1, u3);
