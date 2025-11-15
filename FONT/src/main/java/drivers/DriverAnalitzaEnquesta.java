@@ -88,22 +88,12 @@ public class DriverAnalitzaEnquesta {
         d.contestar_raul(enq1,enq2,enq3);
         d.contestar_dani(enq1,enq2,enq3);
         d.contestar_nuria(enq1,enq2,enq3);
-        //d.contestar_judit(enq1,enq2,enq3);
-        //d.contestar_pere(enq1,enq2,enq3);
-       // d.contestar_pau(enq1,enq2,enq3);
+        d.contestar_judit(enq1,enq2,enq3);
+        d.contestar_pere(enq1,enq2,enq3);
+        d.contestar_pau(enq1,enq2,enq3);
+
         ctrlDomini.iniciarSessio("admin", "adminpass");
         d.crearanalisipre();
-        //ctrlDomini.respondrePregunta();
-       // System.out.println("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA : " + enq1.getPreguntes().getFirst().getIdPregunta());
-
-        /*ctrlDomini.crearEnquestaBuida("Enquesta de la població", "Enquesta per analitzar la població");
-        Enquesta actual = ctrlDomini.getEnquestaActual();
-        Pregunta edat = new PreguntaNumeric("Quina edat tens?", true);
-        //PreguntaText p1 = new PreguntaText("Com et dius?", true);
-       // ArrayList<String> opcions = new ArrayList<>(Arrays.asList("Molt insatisfet", "Insatisfet", "Neutral", "Satisfet", "Molt satisfet"));
-        //Pregunta ordenada = new PreguntaOrdenada("Com valores la teva satisfacció amb la vida?", true, opcions);
-        //ArrayList<String> opcions2 =
-        actual.afegirPregunta(edat);*/
 
         System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
         System.out.println("-------------------------------");
@@ -338,7 +328,6 @@ public class DriverAnalitzaEnquesta {
         RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
         RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
         RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Vermell" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -351,7 +340,6 @@ public class DriverAnalitzaEnquesta {
         RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
         RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Blau" );
         RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Vermell" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -794,31 +782,15 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto3);
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
-        /*ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
-        ctrlDomini.respondrePregunta(rdto6);
-        ctrlDomini.respondrePregunta(rdto7);
-        ctrlDomini.respondrePregunta(rdto8);
-        ctrlDomini.respondrePregunta(rdto9);
-        ctrlDomini.respondrePregunta(rdto10);*/
+
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        //RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "" );
         RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "judit" );
         RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
-       // RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "" );
         RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
 
-      //  ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
         ctrlDomini.respondrePregunta(rdto13);
-      //  ctrlDomini.respondrePregunta(rdto14);
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
@@ -830,7 +802,6 @@ public class DriverAnalitzaEnquesta {
         RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "2" );
         RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Vermell" );
         RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Vermell&Blau" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -838,30 +809,15 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-       /* RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
-        ctrlDomini.respondrePregunta(rdto6);
-        ctrlDomini.respondrePregunta(rdto7);
-        ctrlDomini.respondrePregunta(rdto8);
-        ctrlDomini.respondrePregunta(rdto9);
-        ctrlDomini.respondrePregunta(rdto10);*/
+
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        //RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "" );
         RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "pere" );
         RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "2" );
-       // RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "" );
         RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Vermell&Blau" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
 
-       // ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
         ctrlDomini.respondrePregunta(rdto13);
-       // ctrlDomini.respondrePregunta(rdto14);
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
@@ -872,38 +828,20 @@ public class DriverAnalitzaEnquesta {
         RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
         RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
         RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc&Blau" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
         ctrlDomini.respondrePregunta(rdto3);
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
-        /*ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
-        ctrlDomini.respondrePregunta(rdto6);
-        ctrlDomini.respondrePregunta(rdto7);
-        ctrlDomini.respondrePregunta(rdto8);
-        ctrlDomini.respondrePregunta(rdto9);
-        ctrlDomini.respondrePregunta(rdto10);*/
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        //RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "" );
         RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "pau" );
         RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
-        //RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "" );
         RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc&Blau" );
-        //System.out.println("aaaaaaaaaaaaa " + pnou1.getIdPregunta());
 
-        //ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
         ctrlDomini.respondrePregunta(rdto13);
-        //ctrlDomini.respondrePregunta(rdto14);
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
