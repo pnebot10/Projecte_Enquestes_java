@@ -817,7 +817,6 @@ public class CtrlDomini {
      * @return double que defineix la qualitat de l'anàlisi
      */
     public double qualitatClustering() {
-        //S?HA DE POSAR EXCEPCIO SI NO EXISTEIX ANALISI ENQUESTA
         return enquestaController.qualitatCluster(enquestaActual);
     }
     /**

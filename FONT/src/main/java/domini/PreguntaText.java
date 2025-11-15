@@ -171,7 +171,7 @@ public class PreguntaText extends Pregunta {
         return rt;
     }
 
-    @Override
+
     /**
      * Associa una resposta existent a aquesta pregunta.
      * @param r Resposta que es vol associar, si és de tipus RespostaText.
@@ -180,7 +180,7 @@ public class PreguntaText extends Pregunta {
         if (r instanceof RespostaText) respostesText.add((RespostaText) r);
     }
 
-    @Override
+
     /**
      * Retorna totes les respostes associades a aquesta pregunta.
      * @return Una llista amb totes les respostes de tipus RespostaText.
@@ -189,7 +189,6 @@ public class PreguntaText extends Pregunta {
         return new ArrayList<Resposta<?>>(respostesText);
     }
 
-    @Override
     /**
      * Desassocia una resposta d'aquesta pregunta.
      * @param r Resposta que es vol desassociar de la pregunta.
