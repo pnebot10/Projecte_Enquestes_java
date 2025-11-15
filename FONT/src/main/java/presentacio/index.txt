@@ -1,3 +1,0 @@
-En aquest directori es troba el codi del CtrlPresentacio.java que s'encarrega de gestionar la interacció entre la interfície d'usuari
-(vista o consola) i la lògica del CtrlDomini.
-També conté el package-info.java que és un fitxer generat automàticament que conté informació del paquet.

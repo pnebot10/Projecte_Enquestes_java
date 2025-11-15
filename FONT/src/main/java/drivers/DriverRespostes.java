@@ -19,7 +19,7 @@ public class DriverRespostes {
     public static void main(String[] args) {
         DriverRespostes d = new DriverRespostes();
         boolean sortir = false;
-
+        boolean b = false;
         // Creem un usuari i iniciem sessio, i creem enquestes varies i les responem
         d.precondicionsDriver();
 
@@ -34,10 +34,16 @@ public class DriverRespostes {
                 case 1:
                     System.out.println("Funcionalitat d'esborrar resposta");
 
-                        boolean b = false;
+                        b = false;
                         PreguntaDTO preguntaEscollida = null;
+                        EnquestaDTO escollida1 = null;
                         while(!b){
-                            EnquestaDTO escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            try{
+                                escollida1 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            }catch (Exception e){
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
 
                             if(escollida1 == null)break;//Cas que l'usuari vulgui sortir del cas d'us
 
@@ -95,9 +101,18 @@ public class DriverRespostes {
                     break;
                 case 2:
 
-                    System.out.println("Funcionalitat d'importar resposta");
-                    EnquestaDTO enquestaImportar = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                    b = false;
+                    EnquestaDTO enquestaImportar = null;
+                    while(!b){
+                        try{
+                            System.out.println("Funcionalitat d'importar resposta");
+                            enquestaImportar = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            b = true;
+                        }catch (Exception e){
+                            System.out.println(e.getMessage());
 
+                        }
+                    }
                     if(enquestaImportar == null)break;//Cas que l'usuari vulgui sortir del cas d'us
 
 
@@ -136,10 +151,17 @@ public class DriverRespostes {
 
                     break;
                 case 3:
-                    System.out.println("Funcionalitat d'exportar resposta");
-
+                    b = false;
                     try{
-                        EnquestaDTO enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                        EnquestaDTO enquestaExportarDTO = null;
+                        while(!b){
+                            try{
+                                System.out.println("Funcionalitat d'exportar resposta");
+                                enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            }catch (Exception e){
+                                System.out.println(e.getMessage());
+                            }
+                        }
 
                         if(enquestaExportarDTO == null)break; //Cas que l'usuari vulgui sortir del cas d'us
                         // Assignem l'enquesta com a actual
@@ -163,11 +185,18 @@ public class DriverRespostes {
                     System.out.println("Funcionalitat de modificar resposta");
 
 
-                        boolean b1 = false;
+                        b = false;
                         PreguntaDTO p = null;
-                        while(!b1){
-                            System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
-                            EnquestaDTO escollida2 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                        EnquestaDTO escollida2 = null;
+                        while(!b){
+
+                            try {
+                                System.out.println("Selecciona el numero de l'enquesta que vols modificar alguna resposta:");
+                                escollida2 = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                            }catch (Exception e){
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
 
                             if(escollida2 == null)break;//Surt del cas d'us
 
@@ -239,7 +268,7 @@ public class DriverRespostes {
                                                     );
                                                     // Enviem la nova resposta al domini
                                                     ctrlDomini.modificarResposta(respostaDTO);
-                                                    b1 = true;
+                                                    b = true;
                                                     b3 = true;
                                                     b4 = true;
 
@@ -250,7 +279,7 @@ public class DriverRespostes {
                                                     System.out.println("----------------------------------------");
                                                 }
                                                 else{
-                                                    b1 = true;
+                                                    b = true;
                                                     b3 = true;
                                                     b4 = true;
                                                 }

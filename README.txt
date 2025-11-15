@@ -37,23 +37,25 @@
     Aixi dons, el format es el seguent:
         idPregunta1/_/resposta1/_/idPregunta2/_/resposta2.../_/idPreguntaN/_/respostaN
     On: el tipus de resposta pot ser(respectivament als tipus de preguntes esmentades anteriorment):
-        - PreguntaText
-        - PreguntaNumeric
-        - PreguntaNoOrdenadaMultiple
-        - PreguntaNoOrdenadaUnica
-        - PreguntaOrdenada
-    Donades les tres darreres preguntes, com que tenen opcions ens es necessari un nombre que ens indiqui el numero de opcions i tots les opcions que te.
+        - RespostaText
+        - RespostaNumeric
+        - RespostaNoOrdenadaMultiple
+        - RespostaNoOrdenadaUnica
+        - RespostaOrdenada
     Aixi doncs, el format per aquestes preguntes es el seguent:
-        - PreguntaNoOrdenadaMultiple:
-            PreguntaNoOrdenadaMultiple/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
-        - PreguntaNoOrdenadaUnica:
-            PreguntaNoOrdenadaUnica/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
-        - PreguntaOrdenada:
-            PreguntaOrdenada/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
-        - PreguntaText:
-            PreguntaText/_/Pregunta
-        - PreguntaNumeric:
-            PreguntaNumeric/_/Pregunta
+        En el cas de les respostes Ordenades i NoOrdenades, s'ha de posar opcions valides de la pregunta idPregunta corresponent
+        - RespostaNoOrdenadaMultiple:
+            En aquest cas les respostes, com que poden ser mes d'una opcio les separem amb el char '&'
+            idPreguntaNoOrdenadaMultiple/_/Opcio1&Opcio2
+        - RespostaNoOrdenadaUnica:
+            idPreguntaNoOrdenadaUnica/_/Opcio1
+        - RespostaOrdenada:
+            idPreguntaOrdenada/_/Opcio1
+        - RespostaText:
+            PreguntaText/_/Text(Qualsevol cosa que valgui com a String)
+        - RespostaNumeric:
+            S'ha de respondre amb un valor numeric, pot ser decimal
+            PreguntaNumeric/_/Double
 ---- ANOTACIONS I DESCISONS PRESES RELLEVANTS ----
 
  - Un usuari que te el rol de CREADOR d'una enquesta pot modificar-la i eliminar-la, es com si tingués assignats per defecte el rol RESPONENT i MODIFICADOR.
