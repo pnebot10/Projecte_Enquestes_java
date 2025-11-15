@@ -46,7 +46,7 @@ public class Pair<K, V> {
     }
 
 
-    @Override
+
     /**
      * Retorna el contingut del parell en format string.
      * @return el parell en format string, de la forma (first,second).
@@ -60,7 +60,6 @@ public class Pair<K, V> {
      * @param obj objecte amb el que comparar el pair.
      * @return boleà indicant si els dos pairs tenen el mateix valor.
      */
-    @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
@@ -74,7 +73,6 @@ public class Pair<K, V> {
      * Calcula el hash del parell.
      * @return valor hash del parell.
      */
-    @Override
     public int hashCode() {
         int result = (first != null ? first.hashCode() : 0);
         result = 31 * result + (second != null ? second.hashCode() : 0);

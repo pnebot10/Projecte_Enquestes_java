@@ -60,6 +60,11 @@ public class Plantilla {
     public int getIdPlantilla() {
         return idPlantilla;
     }
+
+    /**
+     * Retorna el nom de la plantilla.
+     * @return El nom de la plantilla.
+     */
     public String getNomPlantilla() {
         return nomPlantilla;
     }
