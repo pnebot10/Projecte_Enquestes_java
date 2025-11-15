@@ -56,8 +56,7 @@ public class CtrlEnquesta {
      */
     public Enquesta crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) {
         Enquesta novaenq = new Enquesta(desc, titol);
-        ArrayList<Pregunta> pr = preguntes;
-        novaenq.setPreguntes(pr);
+        novaenq.setPreguntes(preguntes);
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
         Rol rolcreador = new Rol(tipusRol.CREADOR, UsuariActual,novaenq );
         //afegim el rol a la enquesta creada
@@ -88,17 +87,6 @@ public class CtrlEnquesta {
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
         return novaenq;
-    }
-
-    /**
-     *Ens dona l'enquesta amb el id que li passem
-     * @param idEnquesta id que identifica l'enquesta que volem obtenir
-     * @return Retorna l'enquesta amb idEnquesta
-     */
-    public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
-    {
-
-        return ctrlPersistencia.getEnquesta(idEnquesta);
     }
 
 
@@ -186,12 +174,14 @@ public class CtrlEnquesta {
      *
      */
     public double qualitatCluster(Enquesta enquestaActual) {
-        AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
-        if (analisi != null) {
-            return analisi.getQualitatCluster();
+        if (enquestaActual == null) {
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
         }
-        //AQUI HAURIA DE SALTAR UNA EXCEPCIO
-        return -1; // O alguna altra indicació que no hi ha anàlisi disponible
+
+        AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
+        return analisi.getQualitatCluster();
     }
 
 }

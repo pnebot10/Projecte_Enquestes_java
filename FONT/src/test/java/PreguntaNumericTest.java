@@ -11,28 +11,24 @@ public class PreguntaNumericTest {
 
     private PreguntaNumeric pregunta;
 
-    // Stubs de Resposta i Pregunta
     private RespostaNumeric r1;
     private RespostaNumeric r2;
     private RespostaNumeric r3;
     private RespostaNumeric r4;
     private  RespostaNumeric r5;
 
-    // enquesta no s'utilitza en aquests tests
 
     @Before
     public void setUp() {
         // Inicialitzem
         pregunta = new PreguntaNumeric();
 
-        // Creem mocks per les respostes i preguntes
         r1 = mock(RespostaNumeric.class);
         r2 = mock(RespostaNumeric.class);
         r3 = mock(RespostaNumeric.class);
         r4 = mock(RespostaNumeric.class);
         r5 = mock(RespostaNumeric.class);
 
-        // enquesta no s'utilitza
     }
 
     @Test

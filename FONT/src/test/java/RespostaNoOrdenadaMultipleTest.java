@@ -5,8 +5,6 @@ import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 import domini.*;
 
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -18,7 +16,6 @@ public class RespostaNoOrdenadaMultipleTest {
     @Before
     public void setUp() {
 
-        // Creem mocks per usuari i pregunta
         usuari = mock(Usuari.class);
         pregunta = mock(PreguntaNoOrdenadaMultiple.class);
     }

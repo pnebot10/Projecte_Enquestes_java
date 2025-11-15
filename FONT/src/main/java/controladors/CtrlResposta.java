@@ -15,7 +15,7 @@ public class CtrlResposta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance(); //PREGUNTAR
+    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
 
 
     /**

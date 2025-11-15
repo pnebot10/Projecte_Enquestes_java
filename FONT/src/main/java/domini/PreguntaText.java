@@ -1,6 +1,6 @@
 package domini;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 /**
  * Representa una pregunta de tipus text dins d'una enquesta.
@@ -114,7 +114,7 @@ public class PreguntaText extends Pregunta {
      * @return RespostaText amb les paraules més freqüents separades per espais com si fos un text normal.
      */
     public Resposta<?> calculaCentroid(ArrayList<Resposta<?>> respostes) {
-        Map<String, Integer> freq = new HashMap<>();
+        Map<String, Integer> freq = new LinkedHashMap<>();
         RespostaText res = new RespostaText(null, this, null);
         if (respostes == null || respostes.isEmpty()) return res;
         //Per cada resposta comptem la frequencia de cada paraula

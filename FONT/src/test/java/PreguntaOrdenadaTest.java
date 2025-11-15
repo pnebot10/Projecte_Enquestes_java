@@ -8,24 +8,15 @@ import domini.*;
 import java.util.ArrayList;
 
 public class PreguntaOrdenadaTest {
-    /*
-    !!
-    !!
-    !!!!
-    !!
-    FALTA ACABAR
-     */
 
     private PreguntaOrdenada pregunta;
 
-    // Stubs de Resposta i Pregunta
     private RespostaOrdenada r1;
     private RespostaOrdenada r2;
     private RespostaOrdenada r3;
     private RespostaOrdenada r4;
     private RespostaOrdenada r5;
 
-    // enquesta no s'utilitza en els tests d'aquesta classe
 
     @Before
     public void setUp() {

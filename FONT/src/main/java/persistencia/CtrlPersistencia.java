@@ -20,9 +20,6 @@ import java.nio.file.*;
  */
 public class CtrlPersistencia {
     private static CtrlPersistencia singletonObject;
-    /*
-     Aixo s'haura de canviar mes endavant per la persistencia en si. (JSON)
-     */
 
     //clau: username
     Map<String, Usuari> usuaris;
@@ -199,16 +196,6 @@ public class CtrlPersistencia {
     //ENQUESTA
 
     /**
-     * Comprovar si l'enquesta amb l'id passat per paràmetre
-     * existeix a persistència
-     *
-     * @return booleà que indica si l'enquesta amb l'id passat per paràmetre existeix.
-     */
-    public boolean existeixEnquesta(int id){
-        return enquestes.containsKey(id);
-    }
-
-    /**
      * Actualitza el nom d'una enquesta especificada pel seu identificador.
      * Si l'enquesta no existeix, no fa res.
      *
@@ -304,25 +291,8 @@ public class CtrlPersistencia {
                 StandardOpenOption.WRITE);
 
         System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
-        /*
-        try {
-            String nomFitxer = "dades.txt";
-            Path carpeta = Paths.get("exportacions");
-            Files.createDirectories(carpeta); // crea la carpeta si no existeix
-            Path ruta = carpeta.resolve(nomFitxer); //tenir el path complet
-            Files.writeString(ruta, info, StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }*/
-    }
-    /**
-     * Retorna una enquesta pel seu identificador.
-     * @param idEnquesta Identificador únic.
-     * @return Instància d’{@link Enquesta}.
-     */
-    public Enquesta getEnquesta(int idEnquesta)//throws EnquestaNoExisteix
-    {return enquestes.get(idEnquesta);}
 
+    }
 
     //RESPOSTA
     /**
@@ -452,12 +422,4 @@ public class CtrlPersistencia {
         }
     }
 
-    //AQUI ENCARA NO USAT
-/*
-    public algo getAllEnquestes() {return enquestes;}
-
-    public bool existeixEnquesta(int idEnquesta) {return enquestes.containsKey(idEnquesta);}
-
-    public void eliminaEnquesta(int idEnquesta) {enquestes.remove(idEnquesta);}
-*/
 }

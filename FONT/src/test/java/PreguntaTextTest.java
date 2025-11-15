@@ -13,7 +13,6 @@ public class PreguntaTextTest {
 
     private PreguntaText pregunta;
 
-    // Stubs de Resposta i Pregunta
     private RespostaText r1;
     private RespostaText r2;
     private RespostaText r3;
@@ -23,14 +22,12 @@ public class PreguntaTextTest {
     private RespostaText r7;
     private RespostaText r8;
 
-    // (enquesta no s'utilitza en aquests tests)
 
     @Before
     public void setUp() {
         // Inicialitzem
         pregunta = new PreguntaText();
 
-        // Creem mocks per les respostes i preguntes
         r1 = mock(RespostaText.class);
         r2 = mock(RespostaText.class);
         r3 = mock(RespostaText.class);
@@ -40,7 +37,6 @@ public class PreguntaTextTest {
         r7 = mock(RespostaText.class);
         r8 = mock(RespostaText.class);
 
-        // enquesta no s'utilitza
     }
 
     @Test

@@ -13,7 +13,6 @@ public class PreguntaNoOrdenadaMultipleTest {
 
     private PreguntaNoOrdenadaMultiple pregunta;
 
-    // Stubs de Resposta i Pregunta
     private RespostaNoOrdenadaMultiple r1;
     private RespostaNoOrdenadaMultiple r2;
     private RespostaNoOrdenadaMultiple r3;
@@ -27,14 +26,12 @@ public class PreguntaNoOrdenadaMultipleTest {
         // Inicialitzem
         pregunta = new PreguntaNoOrdenadaMultiple();
 
-        // Creem mocks per les respostes i preguntes
         r1 = mock(RespostaNoOrdenadaMultiple.class);
         r2 = mock(RespostaNoOrdenadaMultiple.class);
         r3 = mock(RespostaNoOrdenadaMultiple.class);
         r4 = mock(RespostaNoOrdenadaMultiple.class);
         r5 = mock(RespostaNoOrdenadaMultiple.class);
 
-        // enquesta no s'utilitza
     }
 
     @Test

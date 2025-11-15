@@ -1,14 +1,3 @@
-/*
- * Classe que representa la resposta d'una de les preguntes.
- * S'utilitza un Template (T) que dependrà del subtipus de pregunta.
- * P. ex. Text guardarà un conjunt de respostes de string, és a dir,
- * type<Resposta<String>> respostes.
- *
- * Falta importar les classes que s'utilitzen:
- *   - Pregunta
- *   - Usuari
- * */
-
 package domini;
 
 

@@ -36,35 +36,28 @@ public class DistanciaManhattanTest {
 
         //Configurar el que volem que retornin
 
-        // 1. Diem als stubs de Resposta quina Pregunta han de tornar
-        // si es crida a u1q1.getPregunta(), ha de tornar Q1
+
         when(ansU1Q1.getPregunta()).thenReturn(Q1);
         when(ansU2Q1.getPregunta()).thenReturn(Q1);
 
         when(ansU1Q2.getPregunta()).thenReturn(Q2);
         when(ansU2Q2.getPregunta()).thenReturn(Q2);
 
-        // 2. Diem als stubs de Pregunta quina distància han de tornar
-        // si es crida a Q1.distance(u1q1, u2q1), ha de tornar 5.0
+
         when(Q1.distance(ansU1Q1, ansU2Q1)).thenReturn(0.5);
 
-        // "QUAN algú cridi a distance() a pregunta2, LLAVORS torna 8.0"
         when(Q2.distance(ansU1Q2, ansU2Q2)).thenReturn(0.8);
     }
 
     @Test
-    //mes tard s'hauria de posar una excepcio
     public void testMidesDiferentsHaDeRetornarU() {
-        // Arrange
         ArrayList<Resposta<?>> persona1 = new ArrayList<>();
         persona1.add(ansU1Q1); // Mida 1
 
         ArrayList<Resposta<?>> persona2 = new ArrayList<>(); // Mida 0
 
-        // Act
         double dist = distanciaManhattanTest.calcularDistancia(persona1, persona2);
 
-        // Assert
         assertEquals(1.0, dist, 0.0001);
     }
 
@@ -105,7 +98,6 @@ public class DistanciaManhattanTest {
 
         int size = persona1.size(); // 5
 
-        // Act
         double dist = distanciaManhattanTest.calcularDistancia(persona1, persona2);
 
         double resultatEsperat = (0.5 + 0.8 + 1 + 1 + 0) / size; // 3.3 / 5 = 0.66

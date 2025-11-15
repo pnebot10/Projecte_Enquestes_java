@@ -1,10 +1,8 @@
 package dto;
 
-import domini.tipusRol;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 /**
  * Data Transfer Object per a la classe Enquesta.

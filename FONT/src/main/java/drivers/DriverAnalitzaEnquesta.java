@@ -2,20 +2,13 @@ package drivers;
 import Excepcions.*;
 import controladors.*;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.nio.file.Path;
+
 import java.util.*;
 import domini.*;
 import dto.EnquestaDTO;
-import dto.PreguntaDTO;
+
 import dto.RespostaDTO;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 
 /**
  * Aquest Driver serveix per poder provar el sistema general utilitzant la terminal,

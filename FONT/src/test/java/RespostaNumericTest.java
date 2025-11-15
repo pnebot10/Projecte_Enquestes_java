@@ -13,7 +13,6 @@ public class RespostaNumericTest {
     @Before
     public void setUp() {
 
-        // Creem mocks per usuari i pregunta
         usuari = mock(Usuari.class);
         pregunta = mock(PreguntaNumeric.class);
     }

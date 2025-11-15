@@ -23,7 +23,6 @@ public class TestEnquesta {
 
     @Before
     public void setup() {
-        //resetIdMax(); no se si es necessari
         usuariCreador = mock(Usuari.class);
         usuariResponent = mock(Usuari.class);
         rolCreador = mock(Rol.class);
@@ -47,7 +46,6 @@ public class TestEnquesta {
         assertNotNull(enquesta);
 
         assertEquals(0, enquesta.getPreguntes().size());
-        //assertEquals(0, enquesta.getRespostes().size());
     }
 
     @Test
@@ -58,7 +56,6 @@ public class TestEnquesta {
         enquesta.afegirPregunta(prN);
         enquesta.afegirPregunta(prO);
         enquesta.afegirPregunta(prT);
-        //enquesta.afegirPregunta(prT); // Afegim una pregunta duplicada per veure si es comptabilitza
 
         assertEquals(5, enquesta.getPreguntes().size());
         assertTrue(enquesta.getPreguntes().contains(prNOm));
@@ -87,13 +84,6 @@ public class TestEnquesta {
         assertFalse(enquesta.getPreguntes().contains(prNOm));
         assertFalse(enquesta.getPreguntes().contains(prNOu));
         assertFalse(enquesta.getPreguntes().contains(prN));
-        //ACABAR DE FER AIXO QUAN FEM EXCEPCIONS
-        /*
-        try {
-            enquesta.eliminarPregunta(prNOm);
-            enquesta.eliminarPregunta(null); // Prova d'eliminar una pregunta null
-        }catch(Exception e) { }
-        */
 
     }
 
@@ -116,7 +106,6 @@ public class TestEnquesta {
         enquesta.addRol(rolResponent);
         assertEquals(2, enquesta.getRols().size());
 
-        //ENTENC QUE SI DESASOCIES EL ROL DE CREADOR S'HAURIA DE BORRAR L'ENQUESTA??
         enquesta.desassociarRol(rolResponent);
         assertEquals(1, enquesta.getRols().size());
         assertFalse(enquesta.getRols().contains(rolResponent));

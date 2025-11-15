@@ -14,7 +14,6 @@ public class RespostaNoOrdenadaUnicaTest {
     @Before
     public void setUp() {
 
-        // Creem mocks per usuari i pregunta
         usuari = mock(Usuari.class);
         pregunta = mock(PreguntaNoOrdenadaUnica.class);
     }

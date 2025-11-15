@@ -3,7 +3,6 @@ package domini;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 import Excepcions.*;
 /**
  * Representa una pregunta de tipus noOrdenada dins d'una enquesta.

@@ -6,10 +6,14 @@ import static org.junit.Assert.*;
 import domini.*;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
+/**
+ * Classe de test per a la funcionalitat d'anàlisi amb K-means.
+ * No es un test unitari, ja que prova tota la funcionalitat d'analisi
+ * en conjunt. S'ha fet amb l'objectiu de verificar que totes les parts
+ * funcionen correctament.
+ */
 public class TestFuncionalitatAnalisi {
     private StrategyKmeans strategyKmeansTest;
     private ArrayList<Pregunta> preguntes;
@@ -22,7 +26,6 @@ public class TestFuncionalitatAnalisi {
         Distancia distanciaEuclidea = new DistanciaEuclidea();
         strategyKmeansTest = new StrategyKmeans(distanciaEuclidea);
 
-        // 2. Creem objectes REALS
         u1 = new Usuari("u1", "u1");
         u2 = new Usuari("u2", "u2");
         u3 = new Usuari("u3", "u3");
@@ -30,8 +33,6 @@ public class TestFuncionalitatAnalisi {
         u5 = new Usuari("u5", "u5");
         u6 = new Usuari("u6", "u6");
 
-        // 3. Creem Preguntes REALS
-        // (Assumeixo que les teves classes tenen constructors i mètodes)
         PreguntaNumeric pEdat = new PreguntaNumeric("Edat", false);
         ArrayList<String> opsDia = new ArrayList<>();
         opsDia.add("Dilluns");

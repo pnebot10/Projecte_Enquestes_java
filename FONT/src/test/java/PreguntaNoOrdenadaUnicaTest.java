@@ -7,13 +7,11 @@ import domini.*;
 
 import java.util.ArrayList;
 
-import java.util.Set;
 
 public class PreguntaNoOrdenadaUnicaTest {
 
     private PreguntaNoOrdenadaUnica pregunta;
 
-    // Stubs de Resposta i Pregunta
     private RespostaNoOrdenadaUnica r1;
     private RespostaNoOrdenadaUnica r2;
     private RespostaNoOrdenadaUnica r3;

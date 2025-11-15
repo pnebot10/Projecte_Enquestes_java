@@ -33,7 +33,6 @@ public class ClusterTest {
     }
 
     @Test
-    //mes tard s'hauria de posar una excepcio
     public void testCreadoraClusterBuit() {
         clusterTest = new Cluster();
         assertEquals(0, clusterTest.getCentroid().size());
