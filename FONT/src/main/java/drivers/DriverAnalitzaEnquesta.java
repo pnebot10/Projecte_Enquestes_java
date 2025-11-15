@@ -245,6 +245,10 @@ public class DriverAnalitzaEnquesta {
         }
 
     }
+
+    /**
+     * Crea els usuaris necessaris per crear totes les respostes
+     */
     public void creaciousers() {
         ctrlDomini.crearUsuari("admin", "adminpass");
         ctrlDomini.crearUsuari("pepe", "123");
@@ -263,6 +267,10 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.crearUsuari("pere", "123");
         ctrlDomini.crearUsuari("pau", "123");
     }
+
+    /**
+     * Crea els analisi inicials per poder provar el veure analisi anteriors
+     */
     public void crearanalisipre() {
         ctrlDomini.seleccionarEnquesta(0);
         ctrlDomini.analitzaEnquesta();
@@ -271,6 +279,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.seleccionarEnquesta(2);
         ctrlDomini.analitzaEnquesta();
     }
+
+    /**
+     * Dona els permissos necessaris per a que els usuaris puguin respondre les enquestes
+     * @param enq1 enquesta que podran respondre els usuaris
+     * @param enq2 enquesta que podran respondre els usuaris
+     * @param enq3 enquesta que podran respondre els usuaris
+     */
     public void donar_permisos(Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador(),ctrlDomini.PreguntaDTOConverter(enq1.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto1);
@@ -321,6 +336,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.assignarRol("pere",tipusRol.RESPONENT,enqdto3);
         ctrlDomini.assignarRol("pau",tipusRol.RESPONENT,enqdto3);
     }
+
+    /**
+     * Genera totes les respostes de l'usuari creat pepe
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_pepe (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("pepe","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "59" );
@@ -361,6 +383,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat paco
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_paco (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("paco","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "12" );
@@ -400,6 +428,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
+
+    /**
+     * Genera totes les respostes de l'usuari creat jose
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_jose (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("jose","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "55" );
@@ -439,6 +474,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
+
+    /**
+     * Genera totes les respostes de l'usuari creat maria
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_maria (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("maria","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "35" );
@@ -479,6 +521,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat laura
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_laura (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("laura","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "9" );
@@ -519,6 +567,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat julia
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_julia (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("julia","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "31" );
@@ -558,6 +612,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
+
+    /**
+     * Genera totes les respostes de l'usuari creat gerard
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_gerard (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("gerard","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "60" );
@@ -600,6 +661,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat david
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_david (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("david","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "6" );
@@ -642,6 +709,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat raul
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_raul (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("raul","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "58" );
@@ -685,6 +758,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat dani
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_dani (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("dani","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "33" );
@@ -727,6 +806,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat nuria
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_nuria (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("nuria","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "2" );
@@ -768,6 +853,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
+
+    /**
+     * Genera totes les respostes de l'usuari creat judit
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_judit (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("judit","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "58" );
@@ -795,6 +887,12 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.tancarSessio();
     }
 
+    /**
+     * Genera totes les respostes de l'usuari creat pere
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_pere (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("pere","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "33" );
@@ -821,6 +919,13 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
+
+    /**
+     * Genera totes les respostes de l'usuari creat pau
+     * @param enq1 enquesta que es respon
+     * @param enq2 enquesta que es respon
+     * @param enq3 enquesta que es respon
+     */
     public void contestar_pau (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("pau","123");
         RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "11" );
@@ -845,6 +950,14 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto15);
         ctrlDomini.tancarSessio();
     }
+
+    /**
+     * Es selecciona una enquesta que l'usuari pot accedir amb el rol passat
+     * @param trol rol que te l'usuari sobre l'enquesta
+     * @return enquesta triada per l'usuari
+     * @throws NoTeCapEnquesta si l'usuari no te enquesta
+     * @throws IllegalArgumentException si la entrada no es valida
+     */
     public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);
         if(e.isEmpty()) {
@@ -877,6 +990,10 @@ public class DriverAnalitzaEnquesta {
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
 
+    /**
+     * Dona les opcions per a mostrar dades d'un analisi, permet a l'usuari escollir una opcio i
+     * ho mostra
+     */
     public void mostraDadesAnalisiEnquesta() {
         System.out.println("1. Mostrar analisi complet.");
         System.out.println("2. Mostrar membres de cada cluster.");

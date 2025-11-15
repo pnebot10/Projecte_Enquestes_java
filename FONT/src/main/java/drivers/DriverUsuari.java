@@ -26,9 +26,10 @@ public class DriverUsuari {
         System.out.println("-------------------------------");
 
         while (!sortir){
-            while (!sessioIniciada) {
+            while (!sessioIniciada && !sortir) {
                 switch (d.TriaUsuari()){
                     case 0:
+                        System.out.println("TANCANT");
                         sortir = true;
                         break;
                     case 1:
@@ -69,14 +70,18 @@ public class DriverUsuari {
             while (sessioIniciada) {
                 System.out.println("Has iniciat sessio correctament amb l'usuari " + ctrlDomini.getNomusuariActual());
                 if (d.TancaSessio() == 0) {
-                        sessioIniciada = false;
+                    sessioIniciada = false;
                 }
                 else System.out.println("Has d'introduir un nombre enter que correspongui a una opcio correcte");
             }
 
         }
     }
+    /**
+     Mostra el menu inicial i retorna la seleccio de l'usuari
 
+     @return integer amb la opcio triada per l'usuari
+     */
     private int TriaUsuari() {
         System.out.println("Tria una opcio:");
         System.out.println("0. Sortir");
@@ -90,6 +95,10 @@ public class DriverUsuari {
         }
     }
 
+    /**
+     * Tanca la sessio
+     * @return retorna -1 quan s'ha tancat la sessio
+     */
     private int TancaSessio() {
         System.out.println("0. Sortir");
 
@@ -100,7 +109,13 @@ public class DriverUsuari {
             return -1;
         }
     }
-    private Pair<String, String> introduirCredencials() {
+
+    /**
+     * Agrupa les credencials per iniciar sessio o crear usuari
+     * @return pair de strings amb el username i la contrasenya introduida
+     * @throws IllegalArgumentException si s'introdueix una entrada invalida
+     */
+    private Pair<String, String> introduirCredencials() throws IllegalArgumentException {
         System.out.println("Introdueix el teu nom d'usuari:");
         String usuari = s.nextLine().trim();
         System.out.println("Introdueix la teva contrasenya:");

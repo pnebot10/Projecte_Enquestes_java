@@ -310,6 +310,10 @@ public class DriverRespostes {
 
     }
 
+    /**
+     * Mostra les opcions a realitzar i permet seleccionar 1
+     * @return integer amb la opcio seleccionada
+     */
     private int funcionalitatsRespostes() {
         System.out.println("Tria una opcio:");
         System.out.println("0. Sortir del driver");
@@ -331,6 +335,7 @@ public class DriverRespostes {
      * @return L’objecte PreguntaDTO corresponent a la pregunta seleccionada.
      * @throws IndexOutOfBoundsException quan l'usuari selecciona una pregunta que no està oferta dins les opcions.
      * @throws NoTePreguntes quan l'enquesta no té cap pregunta per seleccionar.
+     * @throws NumberFormatException Si el format es incorrecte
      */
     public PreguntaDTO usuariSeleccionaPregunta() throws IndexOutOfBoundsException, NoTePreguntes, NumberFormatException{
         List<PreguntaDTO> preguntes = ctrlDomini.getPreguntesDeEnquestaActual();
@@ -393,6 +398,10 @@ public class DriverRespostes {
         }
         throw new IllegalArgumentException("No has seleccionat una enquesta existent");
     }
+
+    /**
+     * Genera totes les instancies necessaries per a les precondicions del driver
+     */
 
     public void precondicionsDriver(){
         ctrlDomini.crearUsuari("nomUsuari", "contrasenya");

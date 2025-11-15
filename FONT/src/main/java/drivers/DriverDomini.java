@@ -17,7 +17,6 @@ import persistencia.CtrlPersistencia;
 /**
  * Aquest Driver serveix per poder provar el sistema general utilitzant la terminal,
  * ja que permet executar els diferents mètodes de la capa de domini.
- *
  * Per poder exectuar els metodes del domini, cal crear el CtrlDomini(conjuntament
  * amb altres controladors relacionats), .....
  */

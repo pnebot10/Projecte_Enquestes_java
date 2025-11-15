@@ -464,6 +464,7 @@ public class DriverEnquesta {
      * @return L’objecte EnquestaDTO corresponent a l’enquesta seleccionada.
      * @throws NoTeCapEnquesta Si l’usuari no té cap enquesta amb el rol especificat.
      * @throws IllegalArgumentException Si s’introdueix un identificador invàlid.
+     * @throws NoTeCapEnquesta Si l'usuari no te acces a cap enquesta amb aquest rol
      */
     public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);

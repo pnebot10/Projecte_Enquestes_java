@@ -7,22 +7,22 @@ group = 'edu.upc.prop.clusterxx'
 version = '1.0-SNAPSHOT'
 
 ext {
+    // Definició de la classe principal per al JAR de l'aplicació principal
     javaMainClass = 'domini.Main'
 }
 
 application {
     mainClassName = javaMainClass
-
-
 }
 
 jar {
+    // Configuració per al JAR principal (generat per la tasca 'jar' o 'build')
     manifest {
         attributes 'Main-Class': javaMainClass
     }
 }
 
-// Apply a specific Java toolchain to ease working on different environments.
+// Configuració de la toolchain de Java
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
@@ -35,8 +35,10 @@ repositories {
 }
 
 dependencies {
-    // this is just an example of importing an external library, you do not need to use it in your project
+    // Dependències de implementació
     implementation 'com.google.code.gson:gson:2.8.9'
+
+    // Dependències per a proves
     testImplementation('junit:junit:4.13.1')
     testImplementation('org.mockito:mockito-core:5.11.0')
 }
@@ -45,10 +47,10 @@ dependencies {
 //   GENERACIÓ DE JARS PER DRIVERS
 // ===============================
 
-// Carpeta de sortida dels jars de drivers
-def driversOutputDir = file("$buildDir/drivers")
+// RUTA CLAU CORREGIDA: Utilitza projectDir per pujar un nivell i assegurar-se que la ruta a EXE és correcta.
+def driversBaseDir = projectDir.getParentFile().toPath().resolve("EXE").toFile()
 
-// Llista de drivers i les seves classes main
+// Llista de drivers i les seves classes main (ruta completa del package)
 def driverClasses = [
         DriverUsuari           : "drivers.DriverUsuari",
         DriverEnquesta         : "drivers.DriverEnquesta",
@@ -59,17 +61,23 @@ def driverClasses = [
 
 // Crear una tasca Jar per cada driver
 driverClasses.each { driverName, mainClass ->
+    // Registra una nova tasca Jar (ex: jarDriverUsuari)
     tasks.register("jar${driverName}", Jar) {
         group = "drivers"
-        description = "Genera el jar executble per ${driverName}"
+        description = "Genera el jar executble per ${driverName} a la seva subcarpeta dins de EXE"
 
-        destinationDirectory = driversOutputDir
+        // El directori de destí serà '../EXE/DriverUsuari', etc.
+        destinationDirectory = file("$driversBaseDir/$driverName")
+
+        // El nom de l'arxiu JAR dins de la carpeta serà el nom del driver (ex: DriverUsuari.jar)
         archiveFileName = "${driverName}.jar"
 
+        // Inclou les classes compilades
         from sourceSets.main.output
 
         manifest {
             attributes(
+                    // Defineix la classe principal per a l'execució
                     "Main-Class": mainClass
             )
         }
@@ -78,14 +86,36 @@ driverClasses.each { driverName, mainClass ->
     }
 }
 
-// Tasca agregada per generar tots els drivers
+// Tasca agregada per generar tots els jars dels drivers amb un sol comando
 tasks.register("buildDrivers") {
     group = "drivers"
-    description = "Genera tots els jars dels drivers"
+    description = "Genera tots els jars dels drivers a la carpeta EXE amb la seva estructura"
+    // Dependències: crida a totes les tasques individuals jarXxx
     dependsOn driverClasses.collect { "jar${it.key}" }
 }
 
 tasks.javadoc {
     options.windowTitle = "Documentació del Projecte PROP"
     options.docTitle = "Documentació del Projecte PROP - Analisi Enquestes - 2025/26"
+}
+
+// ===============================
+//   NETEJA PERSONALITZADA
+// ===============================
+
+// 1. Tarea per netejar específicament els arxius dels drivers a la carpeta EXE
+tasks.register('cleanDrivers', Delete) {
+    group = 'cleaning'
+    description = 'Elimina SÓLS els arxius JAR generats a les subcarpetes de EXE.'
+
+    // Utilitzem 'delete' per indicar els arxius a esborrar
+    driverClasses.each { driverName, mainClass ->
+        // Construïm la ruta a l'arxiu .jar específic a esborrar
+        delete file("$driversBaseDir/$driverName/${driverName}.jar")
+    }
+}
+
+// 2. Fa que la tasca 'clean' estàndard de Gradle també executi 'cleanDrivers'
+tasks.named('clean').configure {
+    dependsOn cleanDrivers
 }
