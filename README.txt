@@ -5,10 +5,10 @@
 
 
 ----- FORMAT D'IMPORTAR I EXPORTAR ENQUESTES -----
-    En el moment de importar i exportar una enquesta té el mateix format que es descriu a continuació:
-    Es un text pla (.txt) amb un text sense cap salt de linia. Aquest text separa els diferents camps amb la convinacio de caracters
-    "/_/" ja que creiem que és una combinació que no s'utilitzara entre els atributs per crear una enquesta.
-    Així dons, el format es el seguent:
+    En el moment de importar i exportar una enquesta te el mateix format que es descriu a continuacio:
+    Es un text pla (.txt) amb un text sense cap salt de linia. Aquest text separa els diferents camps amb la combinacio de caracters
+    "/_/" ja que creiem que no s'utilitzara entre els atributs per crear una enquesta.
+    Aixi dons, el format es el seguent:
         NomEnquesta/_/DescripcioEnquesta/_/TipusPregunta1/_/Pregunta1/_/TipusPregunta2/_/Pregunta2/_/.../_/TipusPreguntaN/_/PreguntaN
     On: el tipus de pregunta pot ser:
         - PreguntaText
@@ -17,7 +17,7 @@
         - PreguntaNoOrdenadaUnica
         - PreguntaOrdenada
     Donades les tres darreres preguntes, com que tenen opcions ens es necessari un nombre que ens indiqui el numero de opcions i tots les opcions que te.
-    Així doncs, el format per aquestes preguntes es el seguent:
+    Aixi doncs, el format per aquestes preguntes es el seguent:
         - PreguntaNoOrdenadaMultiple:
             PreguntaNoOrdenadaMultiple/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
         - PreguntaNoOrdenadaUnica:
@@ -30,7 +30,30 @@
             PreguntaNumeric/_/Pregunta
 
 ----- FORMAT D'IMPORTAR I EXPORTAR RESPOSTES -----
-
+    En el moment de importar i exportar una resposta a una enquesta te el mateix format que es descriu a continuacio:
+    Es un text pla (.txt) amb un text sense cap salt de linia, que sera una unica resposta a una enquesta,
+    per a l'usuari que estigui fent l'accio en aquell moment. Aquest text separa els diferents camps amb la combinacio de caracters
+    "/_/" ja que creiem que no s'utilitzara entre els atributs per respondre una enquesta i volem seguir la mateixa linia d'importar.
+    Aixi dons, el format es el seguent:
+        idPregunta1/_/resposta1/_/idPregunta2/_/resposta2.../_/idPreguntaN/_/respostaN
+    On: el tipus de resposta pot ser(respectivament als tipus de preguntes esmentades anteriorment):
+        - PreguntaText
+        - PreguntaNumeric
+        - PreguntaNoOrdenadaMultiple
+        - PreguntaNoOrdenadaUnica
+        - PreguntaOrdenada
+    Donades les tres darreres preguntes, com que tenen opcions ens es necessari un nombre que ens indiqui el numero de opcions i tots les opcions que te.
+    Aixi doncs, el format per aquestes preguntes es el seguent:
+        - PreguntaNoOrdenadaMultiple:
+            PreguntaNoOrdenadaMultiple/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
+        - PreguntaNoOrdenadaUnica:
+            PreguntaNoOrdenadaUnica/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
+        - PreguntaOrdenada:
+            PreguntaOrdenada/_/Pregunta/_/NumOpcions/_/Opcio1/_/Opcio2/_/.../_/OpcioN
+        - PreguntaText:
+            PreguntaText/_/Pregunta
+        - PreguntaNumeric:
+            PreguntaNumeric/_/Pregunta
 ---- ANOTACIONS I DESCISONS PRESES RELLEVANTS ----
 
  - Un usuari que te el rol de CREADOR d'una enquesta pot modificar-la i eliminar-la, es com si tingués assignats per defecte el rol RESPONENT i MODIFICADOR.

@@ -714,6 +714,12 @@ public class CtrlDomini {
                 throw new FormatRespostaIncorrecte ("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
             }
             Pregunta p = preguntaController.getPregunta(idPregunta, idEnquesta);
+            if(p instanceof PreguntaOrdenada){
+                ArrayList<String> opt = ((PreguntaOrdenada) p).getOpcions();
+                int answ = opt.indexOf(parts[i+1]);
+                parts[i+1] = String.valueOf(answ+1);
+
+            }
             if(p.isRespostaValida(parts[i+1])){
                 preguntesEnquesta.add(p);
             }
