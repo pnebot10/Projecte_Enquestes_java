@@ -23,12 +23,7 @@ public class DriverRespostes {
         // Creem un usuari i iniciem sessio, i creem enquestes varies i les responem
         d.precondicionsDriver();
 
-
-
-
-
-
-        System.out.println("BENVINGUT A GESTIONAR RESPOSTES D'ENQUESTES");
+        System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
         System.out.println("-------------------------------");
 
         while(!sortir){

@@ -122,7 +122,7 @@ public class DriverEnquesta {
                         if (titol.isBlank()) {
                             throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
                         }
-                        System.out.println("Introdueix la descripció de l'enquesta:");
+                        System.out.println("Introdueix la descripcio de l'enquesta:");
                         String desc = d.s.nextLine();
                         Enquesta enq = ctrlDomini.crearEnquestaBuida(titol, desc);
                         d.crearPreguntes();
@@ -401,7 +401,7 @@ public class DriverEnquesta {
      */
     public int codiPregunta(int nOpc){
         System.out.println("Quin tipus de pregunta vols afegir a l'enquesta?");
-        System.out.println("0. No vull afegir més preguntes");
+        System.out.println("0. No vull afegir mes preguntes");
         System.out.println("1. Pregunta Numerica");
         System.out.println("2. Pregunta Text");
         System.out.println("3. Pregunta Ordenada");
