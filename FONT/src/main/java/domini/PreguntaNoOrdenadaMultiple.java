@@ -10,7 +10,7 @@ import Excepcions.*;
  * multiples opcions que pot escollir l'usuari.</p>
  */
 public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
-
+    /**Llista de respostes associades a aquesta pregunta.*/
     private ArrayList<RespostaNoOrdenadaMultiple> respostes;
     /**
      * Constructor per defecte.

@@ -12,8 +12,9 @@ import java.util.Objects;
 
  */
 public class RespostaNoOrdenadaUnica extends Resposta<String> {
-
+    /** Contingut textual de la resposta proporcionada per l’usuari.*/
     private String answer;
+    /** Pregunta de tipus {@link PreguntaNoOrdenadaUnica} a la qual pertany aquesta resposta.*/
     private PreguntaNoOrdenadaUnica pregunta;
 
     /**

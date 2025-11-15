@@ -13,9 +13,9 @@ import java.util.Objects;
 
  */
 public class RespostaText extends Resposta<String> {
-
+    /** Contingut textual de la resposta. */
     private String answer;
-    // Referència específica a la pregunta
+    /** Pregunta de tipus text associada a aquesta resposta. */
     private PreguntaText pregunta;
 
     /**

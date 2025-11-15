@@ -12,9 +12,13 @@ import Excepcions.*;
  *
  */
 public abstract class Pregunta {
+    /** Identificador màxim utilitzat per assignar IDs únics a les preguntes. */
     private static int idMax = 0;
+    /** Identificador únic de la pregunta. */
     private int idPregunta;
+    /** Contingut textual de la pregunta. */
     private String question;
+    /** Indica si la pregunta és obligatòria o opcional. */
     private boolean obligatori;
 
     /**
@@ -105,7 +109,7 @@ public abstract class Pregunta {
      */
     public abstract String getInfoExportar();
 
-    // Les subclasses han d'implementar aquest getter
+
     /**
      * Retorna totes les respostes associades a aquesta pregunta.
      *

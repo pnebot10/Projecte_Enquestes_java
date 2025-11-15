@@ -18,11 +18,22 @@ import java.util.List;
  */
 
 public class AnalisiEnquesta {
-
+    /**
+     * Llista de clusters obtinguts en l'anàlisi de l'enquesta.
+     */
     private List<Cluster> clusters;
+    /**
+     * Atribut numeric que representa la qualitat dels clusters obtinguts en l'anàlisi de l'enquesta.
+     */
     private double qualitatCluster;
 
+    /**
+     * Enquesta que es vol analitzar.
+     */
     private Enquesta enquesta;
+    /**
+     * Metode d'avaluacio de clustering que s'utilitza per analitzar l'enquesta.
+     */
     private IntClustering intClustering;
 
     /**

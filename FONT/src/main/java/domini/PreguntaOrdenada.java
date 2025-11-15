@@ -10,8 +10,9 @@ import Excepcions.*;
  * entre un llistat d'opcions de grau de satisfacció</p>
  */
 public class PreguntaOrdenada extends Pregunta {
-    //Opcions disponibles per a la pregunta ordenada
+    /**Llistat d'opcions disponibles per a la pregunta ordenada.*/
     private ArrayList<String> opcions;
+    /**Llistat de respostes ordenades associades a aquesta pregunta.*/
     private ArrayList<RespostaOrdenada> respostesOrdenades;
 
     /**

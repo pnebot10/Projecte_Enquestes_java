@@ -14,10 +14,10 @@ import Excepcions.NoTePreguntes;
  * càlcul de representants i determinació de la k òptima mitjançant el mètode del colze.
  */
 public class StrategyKmeans implements IntClustering {
-
+    /** Estratègia de càlcul de distància utilitzada per comparar perfils de respostes.*/
     private Distancia distancia;
 
-    // Conjunt de paraules a eliminar en la neteja de textos
+    /** Conjunt de paraules a eliminar en la neteja de textos. Son paraules que es consideren irrellevants per a l'anàlisi de text. */
     private static final Set<String> neteja = new HashSet<>(Arrays.asList(
             "a", "amb", "de", "des", "en", "per", "sense", "sobre", "cap", "contra",
             "entre", "fins", "segons", "sota", "davant", "darrere", "lluny", "prop",

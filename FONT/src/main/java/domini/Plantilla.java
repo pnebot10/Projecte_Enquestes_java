@@ -12,10 +12,12 @@ import java.util.ArrayList;
 
 public class Plantilla {
     //Primary key
+    /** Identificador únic de la plantilla.*/
     private int idPlantilla;
+    /** Nom de la plantilla.*/
     private String nomPlantilla;
 
-    //Navigability
+    /** Llista de preguntes associades a la plantilla.*/
     private ArrayList<Pregunta> preguntes;
 
     //Creadores

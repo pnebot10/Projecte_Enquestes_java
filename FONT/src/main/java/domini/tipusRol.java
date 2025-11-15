@@ -4,6 +4,7 @@ package domini;
  * Els valors disponibles són:
  *   CREADOR: Usuari que ha creat l'enquesta i té permisos de gestió.
  *   RESPONENT: Usuari convidat a respondre les preguntes de l'enquesta.
+ *   MODIFICADOR: Usuari amb permisos per modificar l'enquesta i les seves preguntes.
  * Aquesta enumeració permet controlar les accions permeses i els drets de cada usuari en el sistema d'enquestes.
 
  */

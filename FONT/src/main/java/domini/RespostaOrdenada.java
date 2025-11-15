@@ -15,8 +15,12 @@ import java.util.Objects;
  */
 public class RespostaOrdenada extends Resposta<Integer> {
 
-    //ANSWER GUARDA LA POSICIO DE L'OPCIO ESCOLLIDA COMENÇANT PER 0 FINS A N-1
+    /** Valor de la resposta, representant la posició de l'opció seleccionada.
+     * Aquest valor és un Integer que va des de 0 fins a n-1, on n és el nombre d’opcions
+     * disponibles a la pregunta associada.
+     */
     private Integer answer;
+    /** Pregunta de tipus ordenada a la qual està associada aquesta resposta. */
     private PreguntaOrdenada pregunta;
 
     /**

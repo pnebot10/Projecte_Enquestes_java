@@ -10,7 +10,7 @@ import java.util.Map;
  * de text lliure introduïda per l’usuari.</p>
  */
 public class PreguntaText extends Pregunta {
-
+    /**Llista de respostes de tipus text associades a aquesta pregunta.*/
     private ArrayList<RespostaText> respostesText;
 
     /**

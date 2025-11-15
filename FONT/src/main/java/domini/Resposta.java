@@ -16,9 +16,8 @@ package domini;
  */
 public abstract class Resposta<T> {
 
-    //Primary key && Navigability
+    /**L'usuari que ha proporcionat aquesta resposta.*/
     private Usuari usuari;
-
 
     //Creadores
     /**

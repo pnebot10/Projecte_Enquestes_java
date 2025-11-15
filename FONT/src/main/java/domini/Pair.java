@@ -6,12 +6,13 @@ package domini;
  * @param <V> tipus del segon element (valor)
  */
 public class Pair<K, V> {
-
+    /** Primer element del parell */
     private K first;
+    /** Segon element del parell */
     private V second;
 
     /**
-     * Crea un nou par amb els valors donats.
+     * Crea un nou parell amb els valors donats.
      * @param first primer element.
      * @param second segon element.
      */

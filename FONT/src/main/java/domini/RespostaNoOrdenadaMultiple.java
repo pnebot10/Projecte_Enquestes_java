@@ -16,7 +16,9 @@ import java.util.Set;
 public class RespostaNoOrdenadaMultiple extends Resposta<Set<String>> {
 
     //ANSWER GUARDA LES RESPOSTES, NO EL INDEX DE LES RESPOSTES
+    /** Conjunt de respostes seleccionades per l’usuari.*/
     private Set<String> answer;
+    /** Pregunta de tipus {@link PreguntaNoOrdenadaMultiple} a la qual pertany aquesta resposta.*/
     private PreguntaNoOrdenadaMultiple pregunta;
 
     /**

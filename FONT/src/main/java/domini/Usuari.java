@@ -14,10 +14,15 @@ import Excepcions.*;
  *
  */
 public class Usuari {
+    /**Nom d'usuari que identifica de manera única a l'usuari dins del sistema.*/
     private String username;
+    /**Contrasenya associada a l'usuari per a l'autenticació dins del sistema.*/
     private String password;
+    /**Llista de rols que l'usuari té en diferents enquestes.*/
     private ArrayList<Rol> rols;
+    /**Llista de respostes proporcionades per l'usuari a diferents preguntes d'enquestes.*/
     private ArrayList<Resposta<?>> respostes;
+    /**Llista de plantilles utilitzades per l'usuari.*/
     private ArrayList<Plantilla> plantilles;
 
     //constructora
@@ -154,11 +159,9 @@ public class Usuari {
                 return r;
             }
         }
-        return new Rol(); //CANVIAR
-        //Excepcio no exixteix el rol de creador
+        return new Rol();
     }
-    //si volem borrar una enquesta totalment, aquesta enquesta s'anira desassociant de  tot, per tant serà
-    //ella qui cridi al desassociar de l'usuari.
+
     /**
      * Desassocia el rol passat per paràmetre de l'usuari actual.
      * @param rol El rol que es vol desassociar de l'usuari.

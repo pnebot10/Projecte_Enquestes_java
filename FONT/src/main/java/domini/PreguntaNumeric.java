@@ -10,8 +10,11 @@ import Excepcions.*;
  */
 public class PreguntaNumeric extends Pregunta {
     //pq puguem posar al principi aquestes variables a null ha de ser Double i no double
+    /**Valor màxim de totes les respostes a aquesta pregunta.*/
     Double vMax;
+    /**Valor mínim de totes les respostes a aquesta pregunta.*/
     Double vMin;
+    /**Llista de respostes numèriques associades a aquesta pregunta.*/
     private ArrayList<RespostaNumeric> respostesNumeric;
 
     /**

@@ -16,14 +16,20 @@ public class Enquesta {
     /*
     Cada vegada que iniciem el projecte es posara a 0.
      */
+    /** Identificador màxim utilitzat per assignar nous IDs d'enquesta. */
     private static int idMax = 0;
-
+    /** Identificador únic de l'enquesta. */
     private int id;
+    /** Descripció de l'enquesta. */
     private String desc;
+    /** Nom de l'enquesta. */
     private String nom;
 
+    /** Llista de rols associats a l'enquesta. */
     private ArrayList<Rol> rols;
+    /** Llista de preguntes associades a l'enquesta. */
     private ArrayList<Pregunta> preguntes;
+    /** Objecte d'anàlisi associat a l'enquesta. */
     private AnalisiEnquesta analisiEnquesta;
 
     /**

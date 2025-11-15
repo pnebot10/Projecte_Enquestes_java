@@ -9,7 +9,7 @@ import Excepcions.*;
  * el comportament comú per als dos tipus de preguntes NoOrdenades</p>
  */
 public abstract class PreguntaNoOrdenada extends Pregunta {
-
+    /**Conjunt d'opcions de resposta disponibles per a aquesta pregunta.*/
     private ArrayList<String> opcions;
 
     /**

@@ -9,6 +9,9 @@ import java.util.ArrayList;
  */
 public class DistanciaEuclidea implements Distancia {
 
+    /**
+     * Creadora per defecte de la classe DistanciaEuclidea.
+     */
     public DistanciaEuclidea() {}
 
 

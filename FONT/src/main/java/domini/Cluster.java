@@ -10,13 +10,18 @@ import java.util.ArrayList;
 
  */
 public class Cluster {
-
+    /**
+     * L'usuari que representa el clúster.
+     */
     private Usuari representant;
-
-    //Un centroide es la llista de respostes que representa el centre del cluster
+    /**
+     * Centroid del clúster. Llista de respostes que representa el centre del cluster.
+     */
     private ArrayList<Resposta<?>> centroid;
 
-    //Els membres son els usuaris que estan mes aprop d'aquest centroid
+    /**
+     * Llista d'usuaris que estan mes aprop d'aquest centroid
+     */
     private ArrayList<Usuari> membres;
 
     /**

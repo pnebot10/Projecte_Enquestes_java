@@ -11,6 +11,9 @@ import java.util.ArrayList;
  */
 public class DistanciaManhattan implements Distancia {
 
+    /**
+     * Creadora per defecte de la classe DistanciaManhattan.
+     */
     public DistanciaManhattan() {}
 
     /**

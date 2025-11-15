@@ -12,7 +12,7 @@ import Excepcions.*;
  * multiples opcions que pot escollir l'usuari.</p>
  */
 public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
-
+    /**Llista de respostes associades a aquesta pregunta.*/
     private ArrayList<RespostaNoOrdenadaUnica> respostesUnica;
 
     /**

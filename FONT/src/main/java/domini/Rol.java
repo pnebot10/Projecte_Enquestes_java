@@ -11,8 +11,11 @@ package domini;
  * l'usuari al qual se'ls hi assigna el rol.
  */
 public class Rol {
+    /** Tipus de rol assignat a l'usuari per a l'enquesta. */
     tipusRol tRol;
+    /** Usuari associat al rol. */
     Usuari usuari;
+    /** Enquesta associada al rol. */
     Enquesta enquesta;
 
     /**

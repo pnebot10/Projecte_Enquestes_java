@@ -9,8 +9,9 @@ import java.util.Objects;
  * adaptats a preguntes de tipus numèric.</p>
  */
 public class RespostaNumeric extends Resposta<Double> {
-
+    /** Valor numèric de la resposta. */
     private Double answer;
+    /** Pregunta de tipus numèric associada a aquesta resposta. */
     private PreguntaNumeric pregunta;
 
     /**
