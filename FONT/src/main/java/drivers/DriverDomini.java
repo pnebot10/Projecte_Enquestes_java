@@ -39,7 +39,9 @@ public class DriverDomini {
         boolean sortir = false;
         boolean sessioIniciada = false;
         int estat = 0;
-        System.out.println("BENVINGUT A GESTIONAR ENQUESTES");
+
+
+        System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
         System.out.println("-------------------------------");
 
         while (!sortir) {

@@ -39,7 +39,7 @@ public class DriverRol {
         opnoord.add("Groc");
         Enquesta enq1 = ctrlDomini.crearEnquestaBuida("TOT OBLIGATORI", "aquesta enquesta te totes les preguntes");
         PreguntaNumeric pn1 = ctrlDomini.crearPreguntaNumeric("Quants anys tens", true);
-        PreguntaText pt1 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaText pt1 = ctrlDomini.crearPreguntaText("Quin es el teu nom", true);
         PreguntaOrdenada po1 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
         PreguntaNoOrdenadaUnica pnou1 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit", true, opnoord );
         PreguntaNoOrdenadaMultiple pnom1 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
@@ -47,6 +47,9 @@ public class DriverRol {
         //assignem un rol a us1 perque es pugui testejar el dessassignar rol
         EnquestaDTO enq = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador());
         ctrlDomini.assignarRol("us1", tipusRol.RESPONENT, enq);
+
+        System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
+        System.out.println("-------------------------------");
 
         int eleccioRol = 0;
         EnquestaDTO modrol = new EnquestaDTO();
@@ -85,7 +88,7 @@ public class DriverRol {
                         }
                         break;
                     default:
-                        System.out.println("Seleccio d'analisi no vàlid.");
+                        System.out.println("Seleccio d'analisi no valid.");
                         break;
                 }
             } catch (NoTeCapEnquesta en) {

@@ -220,7 +220,7 @@ public class CtrlDomini {
         Plantilla plantilla = new Plantilla(0,preguntes,"Predeterminat");
         preguntes.clear();
         preguntes.add(new PreguntaText("On vius?",true));
-        preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de crèdit", true));
+        preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de credit", true));
         Plantilla plantilla2 = new Plantilla(1,preguntes,"EnquestaEstafa");
         usuariActual.associarplantillesusades(plantilla);
         usuariActual.associarplantillesusades(plantilla2);
@@ -323,7 +323,7 @@ public class CtrlDomini {
      */
     public void respondrePregunta(RespostaDTO respostaDTO) throws NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta {
         if (usuariActual == null || enquestaActual == null) {
-            throw new IllegalStateException("Sessió o enquesta no inicialitzada.");
+            throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
         }
 
         Pregunta p = null;
@@ -359,15 +359,6 @@ public class CtrlDomini {
         );
 
     }
-
-    /**
-     * !!!!!!!!!!!!!!!!!!!!!!!!!!!!
-     * Canviar a un trol p ex
-     * @return
-     */
-    /*public ArrayList<String> getEnquestesCreador(){
-        return usuariActual.getEnquestesCreador();
-    }*/
 
 
     /**
@@ -571,26 +562,19 @@ public class CtrlDomini {
     /**
      * S'esborra una pregunta d'una enquesta
      *
-     *
      * @param question Enunciat de la pregunta que volem esborrar
      * @param id_question Id de la pregunta que volem esborrar
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
-     * @throws PreguntaJaExisteix Si la pregunta ja existeix
-
+     * @throws PreguntaNoExisteix Si la pregunta ja existeix
      */
     public void esborrarPregunta(String question, int id_question) throws IllegalArgumentException,PreguntaNoExisteix{
         preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }
-    /*
-    public void modificarPregunta(String question, int id_question){
-        preguntaActual = enquestaActual.getPregunta(question, id_question);
-        preguntaActual.esborrarPregunta(); //esborro totes les respostes de la pregunta
-    }*/
+
 
     /**
      * Fem que una pregunta sigui la preguntaActual
-     *
      *
      * @param idPregunta id de la pregunta que volem seleccionar
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
@@ -713,8 +697,7 @@ public class CtrlDomini {
         String[] parts = infoRespostes.split("/_/");
 
         if(parts.length < 2){
-            throw new FormatRespostaIncorrecte("Insuficientes dades per importar respostes.");
-
+            throw new FormatRespostaIncorrecte("Insuficients dades per importar respostes.");
         }
 
         int idEnquesta = enquestaActual.getId();
@@ -778,7 +761,7 @@ public class CtrlDomini {
             }
         }
             if(info.isEmpty()){
-                throw new IOException("L'usuari no té respostes a l'enquesta seleccionada.");
+                throw new IOException("L'usuari no te respostes a l'enquesta seleccionada.");
             }
             info = info.substring(0, info.length() - 3); //ELIMINEM L'ULTIM /_/
 
@@ -829,13 +812,10 @@ public class CtrlDomini {
      */
     public List<List<String>> obtenirMembresXCluster() {
         if (enquestaActual == null) {
-            // EXCEPCIO JA QUE NO TENIM ENQUESTA
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            // EXCEPCIO JA QUE NO TENIM ANALISI ENQUESTA
-            throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
+            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
         }
-
         return (enquestaActual.getAnalisiEnquesta()).getMembresPerCluster();
     }
 
@@ -847,13 +827,10 @@ public class CtrlDomini {
      */
     public List<List<String>> obtenirPerfilsXCluster() {
         if (enquestaActual == null) {
-            // EXCEPCIO JA QUE NO TENIM ENQUESTA
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            // EXCEPCIO JA QUE NO TENIM ANALISI ENQUESTA
-            throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
+            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
         }
-
 
         return (enquestaActual.getAnalisiEnquesta()).getPerfilsPerCluster();
     }
@@ -861,16 +838,13 @@ public class CtrlDomini {
     /**
      * Retorna el representant de cada cluster (usuari mes proper al centroid del seu cluster)
      *
-     *
      * @return Per cada cluster d'un anàlisi, el username de l'usuari més proper al centroid del seu cluster
      */
     public List<String> representantsXCluster() {
         if (enquestaActual == null) {
-            // EXCEPCIO JA QUE NO TENIM ENQUESTA
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            // EXCEPCIO JA QUE NO TENIM ANALISI ENQUESTA
-            throw new IllegalStateException("No s'ha realitzat l'anàlisi de l'enquesta.");
+            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
         }
         return (enquestaActual.getAnalisiEnquesta()).getRepresentantsCluster();
     }
@@ -883,10 +857,9 @@ public class CtrlDomini {
         enquestaController.setKMeansDistanciaManhattan();
     }
 
-    //DTO
+
     /**
      * S'assigna com a enquestaActual una enquesta seleccionada per l'usuari
-     *
      *
      * @param idEnquesta id de l'enquesta que volem com a enquestaActual
      * @return retorna l'enquesta actual que s'ha seleccionat.
@@ -953,11 +926,5 @@ public class CtrlDomini {
 
         return preguntesDTO;
     }
-    /*
-    Falta assignar l'enquestaActual, preguntaActual i respostaActual.
-    La cosa es que si s'utilitza una terminal (capa de presentacio) i nomes comuniquem estructures
-    de dades basiques aleshores, les funcions declarades aqui que es cridaran per la capa de presentacio
-    han de rebre parametres d'estructures de dades basiques (int, String, ArrayList, etc) i no objectes de domini.
-     */
 
 }

@@ -44,7 +44,7 @@ public class DriverEnquesta {
         opnoord.add("Groc");
         Enquesta enq1 = ctrlDomini.crearEnquestaBuida("TOT OBLIGATORI", "aquesta enquesta te totes les preguntes");
         PreguntaNumeric pn1 = ctrlDomini.crearPreguntaNumeric("Quants anys tens", true);
-        PreguntaText pt1 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaText pt1 = ctrlDomini.crearPreguntaText("Quin es el teu nom", true);
         PreguntaOrdenada po1 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
         PreguntaNoOrdenadaUnica pnou1 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit", true, opnoord );
         PreguntaNoOrdenadaMultiple pnom1 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
@@ -58,12 +58,14 @@ public class DriverEnquesta {
 
         Enquesta enq3 = ctrlDomini.crearEnquestaBuida("Intercalat", "aquesta enquesta te totes les preguntes noobligatories");
         PreguntaNumeric pn3 = ctrlDomini.crearPreguntaNumeric("Quin any vas neixer (pregunta no obligatoria)", false);
-        PreguntaText pt3 = ctrlDomini.crearPreguntaText("Quin és el teu nom", true);
+        PreguntaText pt3 = ctrlDomini.crearPreguntaText("Quin es el teu nom", true);
         PreguntaOrdenada po3 = ctrlDomini.crearPreguntaOrdenada("Que et sembla l'enquesta", true,opcord);
         PreguntaNoOrdenadaUnica pnou3 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria)",false,opnoord);
         PreguntaNoOrdenadaMultiple pnom3 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
 
-        System.out.println("Driver enquesta");
+        System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
+        System.out.println("-------------------------------");
+
         while(true) {
             switch (d.triaOpcioEnquesta()) {
                 case 0:
@@ -93,9 +95,9 @@ public class DriverEnquesta {
                         if (escollida == null) throw new PlantillaNoExistent(seleccio);
 
                         System.out.println("Creant enquesta amb preguntes de plantilla...");
-                        System.out.println("Introdueix el títol de l'enquesta:");
+                        System.out.println("Introdueix el titol de l'enquesta:");
                         String titolenq = d.s.nextLine().trim();
-                        System.out.println("Introdueix la descripció de l'enquesta:");
+                        System.out.println("Introdueix la descripcio de l'enquesta:");
                         String descenq = d.s.nextLine();
                         if (titolenq.isBlank())
                             throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
@@ -216,7 +218,7 @@ public class DriverEnquesta {
                                     }
                                 }
                                 if(p1.getTipus().equals("NOORDENADAMULTIPLE")){
-                                    System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el següent format(separats per una coma i espai): 1, 2.");
+                                    System.out.println("Selecciona els enters que corresponguin a la resposta que vols seleccionar. En el seguent format(separats per una coma i espai): 1, 2");
                                 }
                                 else if(p1.getTipus().equals("NOORDENADAUNICA") || p1.getTipus().equals("ORDENADA")){
                                     System.out.println("Selecciona un unic enter que correspongui a la resposta que vols seleccionar.");

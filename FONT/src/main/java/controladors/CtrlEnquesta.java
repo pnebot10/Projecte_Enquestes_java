@@ -1,12 +1,9 @@
 package controladors;
 
-import Excepcions.PlantillaNoExistent;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Vector;
 /**
  * Classe de control del domini encarregada de gestionar la creació, modificació,
  * accés i anàlisi de les enquestes.

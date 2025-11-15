@@ -1,0 +1,9 @@
+En aquest directori es troben els fitxers següents:
+ > README.txt: Conté informació rellevant sobre el programa.
+ > EQUIP.txt: Conté els noms i el correu dels membres de l'equip.
+
+ També es troben els següents subdirectoris:
+ > EXE: Conté l'executable del programa i la descripco dels testos dels drivers.
+ > DOC: Conté la documentació del projecte.
+ > FONT: Conté el codi font del projecte.
+ > DATA:

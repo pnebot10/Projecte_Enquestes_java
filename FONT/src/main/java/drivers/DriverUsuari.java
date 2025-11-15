@@ -21,7 +21,10 @@ public class DriverUsuari {
         ctrlDomini.crearUsuari("admin","admin");
         DriverUsuari d = new DriverUsuari();
         boolean sessioIniciada = false;
-        System.out.println("Driver Usuari");
+
+        System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
+        System.out.println("-------------------------------");
+
         while (!sortir){
             while (!sessioIniciada) {
                 switch (d.TriaUsuari()){
@@ -34,7 +37,7 @@ public class DriverUsuari {
                         try {
                             Pair<String, String> c = d.introduirCredencials();
                             ctrlDomini.crearUsuari(c.getFirst(), c.getSecond());
-                        }catch (UsuariJaExisteix e) {
+                        }catch(UsuariJaExisteix e) {
                             System.out.println(e.getMessage());
                         }catch(IllegalArgumentException e) {
                             System.out.println(e.getMessage());
@@ -51,15 +54,10 @@ public class DriverUsuari {
                             System.out.println("Sessio iniciada correctament amb: " + credencials.getFirst() + "\n");
                             sessioIniciada = true;
                         }
-                        catch (ContrasenyaIncorrecte e) {
+                        catch (ContrasenyaIncorrecte | IllegalArgumentException e) {
                             System.out.println(e.getMessage());
                         }
-                        catch (IllegalArgumentException e){
-                            System.out.println(e.getMessage());
-                        }
-                        catch(UsuariJaExisteix e) {
-                            System.out.println(e.getMessage());
-                        }catch(UsuariNoExisteix e) {
+                        catch(UsuariJaExisteix | UsuariNoExisteix e) {
                             System.out.println(e.getMessage());
                         }
                         break;
@@ -69,7 +67,7 @@ public class DriverUsuari {
 
             }
             while (sessioIniciada) {
-                System.out.println("Has iniciat sessió correctament amb l'usuari " + ctrlDomini.getNomusuariActual());
+                System.out.println("Has iniciat sessio correctament amb l'usuari " + ctrlDomini.getNomusuariActual());
                 if (d.TancaSessio() == 0) {
                         sessioIniciada = false;
                 }
