@@ -54,7 +54,7 @@ def driversBaseDir = projectDir.getParentFile().toPath().resolve("EXE").toFile()
 def driverClasses = [
         DriverUsuari           : "drivers.DriverUsuari",
         DriverEnquesta         : "drivers.DriverEnquesta",
-        DriverDomini           : "drivers.DriverDomini",
+        DriverRespostes          : "drivers.DriverRespostes",
         DriverRol              : "drivers.DriverRol",
         DriverAnalitzaEnquesta : "drivers.DriverAnalitzaEnquesta"
 ]
