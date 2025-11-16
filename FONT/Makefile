@@ -1,45 +1,39 @@
-# Directori on Gradle compila les classes
-BUILD_DIR = build/classes/java/main
-CP = $(BUILD_DIR)
+# ====================================================================
+# Makefile para el proyecto PROP (Gradle Wrapper)
+# Este archivo simplifica la ejecución de las tareas de Gradle.
+# Asume que los scripts 'gradlew' (Linux/macOS) o 'gradlew.bat' (Windows)
+# existen en la misma carpeta FONT.
+# ====================================================================
 
-# ---------- Targets generals ----------
+# Variable que define el comando de Gradle Wrapper, adaptándose al sistema operativo.
+# Se usa 'gradlew' en Linux/macOS y 'gradlew.bat' en Windows.
+# La condición comprueba si el sistema es Windows.
+ifeq ($(OS),Windows_NT)
+    GRADLE_CMD = gradlew.bat
+else
+    GRADLE_CMD = ./gradlew
+endif
 
-# Per defecte: compila
-default: classes
+# La tarea 'all' es la tarea por defecto (se ejecuta con solo 'make').
+# Llama a la tarea de construcción principal de la aplicación y a la de drivers.
+all: build buildDrivers
 
-# Compilar les classes (més ràpid que build perquè no fa tests ni jar)
-classes:
-	./gradlew classes
-
-# Si vols fer build complet (tests, jar, etc.)
+# Tarea para compilar el código y generar el JAR principal (en build/libs/).
 build:
-	./gradlew build
+	@echo "--- Ejecutando compilación principal (build) ---"
+	$(GRADLE_CMD) build
 
+# Tarea para generar los JARs de los drivers.
+# Esto genera los archivos *.jar en la estructura ../EXE/DriverXxx/.
+buildDrivers:
+	@echo "--- Generando los JARs de los Drivers en ../EXE/ ---"
+	$(GRADLE_CMD) buildDrivers
+
+# Tarea para limpiar todos los archivos generados.
+# Llama a la tarea 'clean' de Gradle, que incluye la limpieza de build/ y la de drivers en ../EXE/.
 clean:
-	./gradlew clean
+	@echo "--- Limpiando archivos generados (build/ y .jar en ../EXE/) ---"
+	$(GRADLE_CMD) clean
 
-# ---------- Drivers ----------
-
-# DriverUsuari
-run-driver-usuari: classes
-	java -cp $(CP) drivers.DriverUsuari
-
-# DriverEnquesta
-run-driver-enquesta: classes
-	java -cp $(CP) drivers.DriverEnquesta
-
-# DriverDomini
-run-driver-domini: classes
-	java -cp $(CP) drivers.DriverDomini
-
-# DriverRol
-run-driver-rol: classes
-	java -cp $(CP) drivers.DriverRol
-
-# DriverAnalitzaEnquesta
-run-driver-analitza-enquesta: classes
-	java -cp $(CP) drivers.DriverAnalitzaEnquesta
-
-.PHONY: default classes build clean \
-        run-driver-usuari run-driver-enquesta \
-        run-driver-domini run-driver-rol run-driver-analitza-enquesta
+# Tarea 'PHONY' para asegurar que estas tareas se ejecutan incluso si existen archivos con el mismo nombre.
+.PHONY: all build buildDrivers clean
