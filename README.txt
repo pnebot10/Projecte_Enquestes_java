@@ -2,6 +2,38 @@
 
 
 ----- COM COMPILAR I EXECUTAR EL PROGRAMA -----
+    Desde la carpeta FONT, on tenim els gradlew.bat i gradlew.sh, podem executar les seguents comandes per compilar,
+    netejar...
+    A windows:
+    gradlew.bat build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio.
+
+    gradlew.bat buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
+    del directori EXE.
+
+    gradlew.bat test: executa tots els tests.
+
+    gradlew.bat clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
+    a la carpeta EXE).
+
+
+    A linux:
+    ./gradlew build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio
+
+    ./gradlew buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
+    del directori EXE.
+
+    ./gradlew test: executa tots els tests
+
+    ./gradlew clean:  Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
+    a la carpeta EXE).
+
+    Per executar:
+
+    java -jar driverEnquesta.jar
+
+    I si el volem executar amb una entrada a un fitxer de test
+
+    java -jar driverEnquesta.jar < provaEnquestaNova2.txt
 
 
 ----- FORMAT D'IMPORTAR I EXPORTAR ENQUESTES -----
