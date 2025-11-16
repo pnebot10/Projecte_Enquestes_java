@@ -222,6 +222,7 @@ Altres elements integrats a la prova:
      - L'usuari selecciona una opcio (relacionada amb un cas d'us) introduint el numero corresponent.
      - Segons l'opcio seleccionada, es demanen les dades necessaries i es realitza l'operacio corresponent.
      - Despres de completar l'operacio, es torna al menu principal fins que l'usuari decideixi sortir de l'aplicacio.
+     - Els resultats poden ser diferents per una mateixa enquesta, ja que un dels algorismes utilitzats es basa en l'aleatorietat.
 
 
 
