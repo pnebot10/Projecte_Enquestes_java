@@ -84,7 +84,7 @@ public class DriverRespostes {
                                         try{
                                             ctrlDomini.eliminarRespostaActual();
                                             System.out.println("----------------------------");
-                                            System.out.println("Resposta" +preguntaEscollida.getRespostaUsuari()+ "esborrada amb exit!");
+                                            System.out.println("Resposta " +preguntaEscollida.getRespostaUsuari()+ " esborrada amb exit!");
                                             System.out.println("----------------------------");
                                             b = true;
                                             b2 = true;
@@ -130,7 +130,7 @@ public class DriverRespostes {
                     System.out.println("Format contingut del fitxer importat en .txt: //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...");
                     System.out.println("Format resposta NO ordenada multiple: resposta1&resposta2&... (separades per '&' sense espais)");
 
-                    System.out.print("Introdueix PATH del fitxer a importar: ");
+                    System.out.print("Introdueix PATH del fitxer a importar(amb el fitxer .txt inclos): ");
                     String rutaFitxerRes = d.s.nextLine();
                     StringBuilder respostesImportades =  new StringBuilder();
 
@@ -148,6 +148,20 @@ public class DriverRespostes {
 
                     try{
                         ctrlDomini.importarRespostes(infoRespostes);
+
+                        List<PreguntaDTO> preguntes2 = ctrlDomini.getPreguntesDeEnquestaActual();
+                        for(int i = 0; i < preguntes2.size(); i++) {
+                            PreguntaDTO p = preguntes2.get(i);
+                            System.out.println("\n"+(i + 1) + ". " + p.getQuestion());
+                            if(p.estaResposta())
+                            {
+
+                                System.out.println("Resposta actual: " +p.getRespostaUsuari());
+
+                            }
+
+                        }
+                        System.out.println("");
                     }
                     catch (Exception e){
                         System.out.println(e.getMessage());
