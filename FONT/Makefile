@@ -9,7 +9,7 @@
 # Se usa 'gradlew' en Linux/macOS y 'gradlew.bat' en Windows.
 # La condición comprueba si el sistema es Windows.
 ifeq ($(OS),Windows_NT)
-    GRADLE_CMD = gradlew.bat
+    GRADLE_CMD = ./gradlew.bat
 else
     GRADLE_CMD = ./gradlew
 endif
