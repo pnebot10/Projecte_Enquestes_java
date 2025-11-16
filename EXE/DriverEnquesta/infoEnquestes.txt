@@ -56,7 +56,7 @@ Preguntes:
 
 
 Enquesta2:
-Titol = Mixta
+Titol = Intercalat
 Descripcio = aquesta enquesta te preguntes obligatoris i noobligatories
 Preguntes:
   Pregunta1:
