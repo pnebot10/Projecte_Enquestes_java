@@ -33,19 +33,20 @@ Altres elements integrats a la prova:
             acces l'usuari, a mes d'una opcio per anar enrere. L'usuari tria una enquesta no existent i el sistema imprimeix
             "Enquesta no existent", i deixa a l'usuari tornar a repetir la seleccio.
         3. S'intenta generar un analisi d'enquesta. A la tria d'enquesta, se selecciona una enquesta existent, per exemple
-            0. El driver mostra els possibles metodes de calcul de distancia:
+            0. El driver mostra els possibles metodes de calcul de distancia i hi ha 2 possibles casos:
                 1. L'usuari tria un numero diferent a 2, s'aplica la distancia per defecte (Euclidiana)
                 2. L'usuari tria el 2, s'aplica la distancia manhattan.
 
             Ara el driver mostra com vols que es faci el clustering:
-            Per tal de començar l'analisi has d'escollir com vols que s'analitzi.
+            Per tal de començar l'analisi has d'escollir com vols que s'analitzi, tenim els diferents casos:
                 1. L'usuari tria una opcio diferent a 1, 2 i 3. El sistema imprimeix: Has de triar una opcio de les anteriors i
                 torna a mostrar la seleccio d'opcions.
                 2. L'usuari tria la opcio 1. LLavors mostra: Introdueix el nombre de clusters K:
                 I pots ficar el numero de clusters en els que estaran distribuides les respostes.
                 Per a simplificar els seguents passos, ficarem que faci 3 clusters que seria el numero de clusters ideal.
                 3. Es calcula el numero de clusters mes adequats amb les respostes existents.
-            I per ultim tenim una pantalla que permet escollir quina informacio sobre l'analisi vols que imprimeixi:
+            I per ultim tenim una pantalla que permet escollir quina informacio sobre l'analisi vols que imprimeixi,
+            i cada cas seria:
 
                 1. Introduim qualsevol altre numero i tornem al menu inicial
                 2. Introduim el numero 1 i ens mostra l'analisi complert de l'enquesta:
@@ -111,16 +112,8 @@ Altres elements integrats a la prova:
         1. S'intenta visualitzar un analisi. El sistema mostra les enquestes i introduim una enquesta inexistent.
         El sistema mostra "opcio no valida" i ens retorna al menu d'inici.
         2. S'intenta visualitzar un analisi. El sistema mostra les enquestes i triem una enquesta existent.
-        Per exemple el 0. El sistema mostra:
-        Analisi de l'enquesta:
-        	-id:	0
-        	-nom:	TOT OBLIGATORI
-        1. Mostrar analisi complet.
-        2. Mostrar membres de cada cluster.
-        3. Mostrar usuaris representatius de cada cluster.
-        4. Mostrar perfils de cada cluster.
-        5. Mostrar qualitat del clustering.
-        Prem qualsevol altre numero per sortir.
+        Per exemple el 0. El sistema mostra les possibles opcions que pot mostrar sobre l'analisi de l'enquesta triada.
+        Les possibles interaccions son:
 
             1. Si es prem un numero diferent al de les opcions, torna al menu inicial.
             2. Si es tria el 1 el sistema mostra:

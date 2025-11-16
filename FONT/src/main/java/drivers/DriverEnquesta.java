@@ -69,6 +69,8 @@ public class DriverEnquesta {
         PreguntaNoOrdenadaUnica pnou3 = ctrlDomini.crearPreguntaNoOrdenadaUnica("Color preferit (pregunta no obligatoria)",false,opnoord);
         PreguntaNoOrdenadaMultiple pnom3 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
 
+
+        Enquesta enq4 = ctrlDomini.crearEnquestaBuida("BUIDA", "no te cap pregunta");
         System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
         System.out.println("-------------------------------");
 

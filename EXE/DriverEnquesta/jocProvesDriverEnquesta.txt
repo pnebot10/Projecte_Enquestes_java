@@ -118,14 +118,16 @@ A continuació es detallen les proves que es realitzaran:
         idPregunta = 11 pregunta: Color preferit obligatoria: true opcions: Vermell Blau Groc la resposta es Blau
         idPregunta = 12 pregunta: Color que t'agradin obligatoria: true opcions: Vermell Blau Groc la resposta es Vermell&Blau&Groc
 
-        3. S'intenta respondre una enquesta existent, exemple de valor 0. El sistema imprimeix per pantalla una pregunta
-        obligatoria, i l'usuari la respon amb un format incorrecte. El sistema informa ::: HACER!!!!!!!!!
+        3. S'intenta respondre una enquesta existent, exemple de valor 1. El sistema imprimeix per pantalla una pregunta
+        obligatoria, i l'usuari la respon amb un format incorrecte.
+        El sistema informa: For input string: "gola"
+                            Format resposta incorrecte.
         4. S'intenta respondre una enquesta existent que ja s'ha respos previament,
-        exemple valor 0. El sistema mostra per pantalla una pregunta, l'usuari respon qualsevol cosa i el sistema mostra:
+        exemple valor 1. El sistema mostra per pantalla una pregunta, l'usuari respon qualsevol cosa i el sistema mostra:
         L'usuari ja ha respost la pregunta. Per avançar en l'enquesta s'ha de premer enter sense posar cap resposta.
         Aixi amb totes les preguntes i finalment mostrara les respostes que s'havien
         respos la primera vegada que es va respondre l'enquesta en aquesta sessio.
-        5.S'intenta respondre una resposta existent amb preguntes no obligatories, exemple valor 1. Es va imprimint per
+        5.S'intenta respondre una resposta existent amb preguntes no obligatories, exemple valor 2. Es va imprimint per
         pantalla cada pregunta i l'usuari prem enter sense escriure res a la resposta. No es creara cap resposta i la sortida
         sera:
         Id enquesta:1
@@ -152,6 +154,8 @@ A continuació es detallen les proves que es realitzaran:
         i el sistema nomes deixara respondre aquelles que no s'han respos abans. Finalment el sistema mostrara la resposta
         a l'enquesta, que seren les respostes del primer cop que es va respondre i la resposta que hem pogut respondre ara
         perque anteriorment no es van respondre.
+        8.S'intenta respondre una enquesta existent sense cap pregunta, exemple valor 4.
+         El sistema mostra : "L'enquesta no té cap pregunta" i torna al menu inicial.
 
     5.Modificar enquesta
         1. S'intenta modificar una enquesta que no existeix, exemple 5, el sistema informa: No has seleccionat una enquesta existent.
