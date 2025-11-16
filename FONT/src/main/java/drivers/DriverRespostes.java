@@ -79,7 +79,7 @@ public class DriverRespostes {
                                         try{
                                             ctrlDomini.eliminarRespostaActual();
                                             System.out.println("----------------------------");
-                                            System.out.println("Resposta esborrada amb exit!");
+                                            System.out.println("Resposta" +preguntaEscollida.getRespostaUsuari()+ "esborrada amb exit!");
                                             System.out.println("----------------------------");
                                             b = true;
                                             b2 = true;
@@ -158,6 +158,7 @@ public class DriverRespostes {
                             try{
                                 System.out.println("Funcionalitat d'exportar resposta");
                                 enquestaExportarDTO = usuariSeleccionaEnquesta(tipusRol.RESPONENT);
+                                b = true;
                             }catch (Exception e){
                                 System.out.println(e.getMessage());
                             }
@@ -529,13 +530,6 @@ public class DriverRespostes {
                 po3.getIdPregunta(),
                 "ORDENADA",
                 "2",
-                ctrlDomini.getUsuariActual().getUsername()
-        );
-        ctrlDomini.respondrePregunta(respostaDTO1);
-        respostaDTO1 = new RespostaDTO(
-                pnou3.getIdPregunta(),
-                "NOORDENADAUNICA",
-                "Blau",
                 ctrlDomini.getUsuariActual().getUsername()
         );
         ctrlDomini.respondrePregunta(respostaDTO1);
