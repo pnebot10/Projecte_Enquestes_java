@@ -2,7 +2,7 @@
 enquetaNova2
 descripcioEnquestaNova2
 1
-Quin es el teu número de telefon?
+Quin es el teu numero de telefon?
 yes
 2
 On vius?

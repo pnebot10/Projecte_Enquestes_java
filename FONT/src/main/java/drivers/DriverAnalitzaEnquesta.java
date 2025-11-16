@@ -11,15 +11,14 @@ import dto.RespostaDTO;
 
 
 /**
- * Aquest Driver serveix per poder provar el sistema general utilitzant la terminal,
+ * Aquest Driver serveix per poder provar les funcionalitats d'analitzar enquesta utilitzant la terminal,
  * ja que permet executar els diferents mètodes de la capa de domini.
- *
- * Per poder exectuar els metodes del domini, cal crear el CtrlDomini(conjuntament
- * amb altres controladors relacionats), .....
  */
 
 public class DriverAnalitzaEnquesta {
+    /** Instància del controlador de domini */
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    /** Scanner per llegir l'entrada de l'usuari */
     private Scanner s = new Scanner(System.in);
 
     /**

@@ -8,9 +8,15 @@ import domini.Pair;
 
 import java.util.Scanner;
 
+/**
+ * Aquest Driver serveix per poder provar les funcionalitats d'iniciar sessio i crear usuaris utilitzant la terminal,
+ * ja que permet executar els diferents mètodes de la capa de domini.
+ */
 
 public class DriverUsuari {
+    /**Instància del controlador de domini, per poder cridar els metodes*/
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    /**Scanner per llegir les entrades de la terminal*/
     private Scanner s = new Scanner(System.in);
 
 

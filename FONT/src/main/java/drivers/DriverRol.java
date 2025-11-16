@@ -10,11 +10,17 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import domini.*;
 import persistencia.CtrlPersistencia;
+/**
+ * Aquest Driver serveix per poder provar les funcionalitats d'assignar i desassignar Rols utilitzant la terminal,
+ * ja que permet executar els diferents mètodes de la capa de domini.
+ */
 
 public class DriverRol {
+    /**Instància del controlador de domini, per poder cridar els metodes*/
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    /**Instància del controlador de persistència, per poder cridar els metodes*/
     private static CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
-
+    /**Scanner per llegir les entrades de la terminal*/
     private Scanner s = new Scanner(System.in);
 
     public static void main(String[] args) {

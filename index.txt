@@ -3,7 +3,6 @@ En aquest directori es troben els fitxers següents:
  > EQUIP.txt: Conte els noms i el correu dels membres de l'equip.
 
  Tambe es troben els següents subdirectoris:
- > EXE: Conte l'executable del programa i la descripco dels testos dels drivers.
+ > EXE: Conte l'executable del programa i la descripcio dels testos dels drivers.
  > DOC: Conte la documentacio del projecte.
  > FONT: Conte el codi font del projecte.
- > DATA:

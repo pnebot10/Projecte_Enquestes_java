@@ -55,7 +55,8 @@
             PreguntaText/_/Text(Qualsevol cosa que valgui com a String)
         - RespostaNumeric:
             S'ha de respondre amb un valor numeric, pot ser decimal
-            PreguntaNumeric/_/Double
+            PreguntaNumeric/_/
+
 ---- ANOTACIONS I DESCISONS PRESES RELLEVANTS ----
 
  - Un usuari que te el rol de CREADOR d'una enquesta pot modificar-la i eliminar-la, es com si tingués assignats per defecte el rol RESPONENT i MODIFICADOR.

@@ -15,14 +15,20 @@ import domini.*;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
 
+/**
+ * Aquest Driver serveix per poder provar les funcionalitats d'enquesta (crear, modificar, respondre, esborrar,
+ * importar i exportar) utilitzant la terminal, ja que permet executar els diferents mètodes de la capa de domini.
+ */
+
 public class DriverEnquesta {
+    /** Instància del controlador de domini per poder cirdar els metodes de les operacions relacionades amb les enquestes. */
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    /** Scanner per llegir les entrades de l'usuari des de la terminal. */
     private Scanner s = new Scanner(System.in);
 
     public static void main(String[] args) {
         DriverEnquesta d = new DriverEnquesta();
         //crear un usuari
-
         ctrlDomini.crearUsuari("nomUsuari1", "contrasenya1");
         ctrlDomini.crearUsuari("nomUsuari", "contrasenya");
         ctrlDomini.iniciarSessio("nomUsuari1", "contrasenya1");

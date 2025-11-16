@@ -11,9 +11,14 @@ import domini.*;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
-
+/**
+ * Aquest Driver serveix per poder provar les funcionalitats de respostes d'enquestes (modificar, esborrar,
+ * importar i exportar) utilitzant la terminal, ja que permet executar els diferents mètodes de la capa de domini.
+ */
 public class DriverRespostes {
+    /**Instància del controlador de domini*/
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    /**Scanner per llegir per terminal*/
     private Scanner s = new Scanner(System.in);
 
     public static void main(String[] args) {
