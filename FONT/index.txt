@@ -1,0 +1,11 @@
+Directori que conte els directoris amb el codi font del projecte i el sistema de compilacio basat en Gradle.
+
+ > src: Directori que conte el codi font java del projecte.
+ > gradle: Directori intern de gradle que guarda la configuracio de l'eina.
+ > build: Directori generat per gradle amb la compilacio del codi.
+ > build.gradle: Arxiu de configuracio del projecte que defineix les dependencies, tasques de compilacio...
+ > settings.gradle: Defineix el nom del projecte, necessari per gradle
+ > gradlew.sh: Wrapper de gradle per unix,linux,macos...
+ > gradlew.bat: Wrapper de gradle per cmd.
+ > readme.txt: Instruccions per usar comandes del gradle.
+ > GradlePOC-1.0-SNAPSHOT: Arxiu generat pel proces de compilacio de l'aplicacio principal.

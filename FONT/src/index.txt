@@ -1,0 +1,4 @@
+Directori amb el codi del programa i els testos que ho comproven
+
+ > main: Directori amb el codi (classes, controladors...).
+ > test: Testos que comproven les funcionalitats de les classes.

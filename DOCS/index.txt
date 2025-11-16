@@ -1,0 +1,7 @@
+Directori amb els diagrames, la documentacio del codi i descripcio d'algoritmes, dades, casos d'us...
+
+ > javadoc: Directori amb tots els arxius necessaris per poder veure index.html on hi ha tota la documentacio del codi.
+ > EstructuresDeDadesIAlgorismes_grup11.2.pdf: Document on s'expliquen les estructures de dades i algorismes necessaris.
+ > DiaframaUML.pdf: Diagrama UML.
+ > DiagramaCasosDus.pdf: Diagrama dels casos d'us.
+ > DescripcioCasosUs_grup11.2.pdf: Descripcio de tots els casos d'us, amb comportament, possibles errors....
