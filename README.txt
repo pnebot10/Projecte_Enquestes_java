@@ -4,7 +4,7 @@
 ----- COM COMPILAR I EXECUTAR EL PROGRAMA -----
     Desde la carpeta FONT, on tenim els gradlew.bat i gradlew.sh, podem executar les seguents comandes per compilar,
     netejar...
-    A windows:
+    A windows (powershell):
     ./gradlew.bat build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio.
 
     ./gradlew.bat buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
@@ -35,7 +35,17 @@
 
     java -jar driverEnquesta.jar < provaEnquestaNova2.txt
 
-
+Us del makefile:
+    make exe_DriverAnalitzaEnquesta: per executar el driver AnalitzaEnquesta
+    make exe_DriverEnquesta: per executar el driver Enquesta
+    make exe_DriverRespostes: per executar el driver Respostes
+    make exe_DriverRol: per executar el driver Rol
+    make exe_DriverUsuari: per executar el driver Usuari
+    make build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio
+    make buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
+    del directori EXE.
+    make clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
+    a la carpeta EXE).
 ----- FORMAT D'IMPORTAR I EXPORTAR ENQUESTES -----
     En el moment de importar i exportar una enquesta te el mateix format que es descriu a continuacio:
     Es un text pla (.txt) amb un text sense cap salt de linia. Aquest text separa els diferents camps amb la combinacio de caracters

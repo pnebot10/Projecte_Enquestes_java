@@ -9,3 +9,4 @@ Directori que conte els directoris amb el codi font del projecte i el sistema de
  > gradlew.bat: Wrapper de gradle per cmd.
  > readme.txt: Instruccions per usar comandes del gradle.
  > GradlePOC-1.0-SNAPSHOT: Arxiu generat pel proces de compilacio de l'aplicacio principal.
+ > Makefile: Arxiu per compilar i executar els drivers.
