@@ -282,7 +282,6 @@ public class DriverEnquesta {
                     }catch (NoTePreguntes e) {
                         System.out.println(e.getMessage());
                     }catch (Exception e){
-
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -291,8 +290,8 @@ public class DriverEnquesta {
                     //modificar enquesta
                     try {
                         EnquestaDTO e2 = usuariSeleccionaEnquesta(tipusRol.MODIFICADOR);
-                        System.out.println("Modificant enquesta amb nom :" + e2.getNom());
                         if(e2 == null)break;
+                        System.out.println("Modificant enquesta amb nom :" + e2.getNom());
                         d.modificarEnquesta(e2);
                         Enquesta e = ctrlDomini.getEnquestaActual();
                         System.out.println(e.enquestaToString(false, ""));

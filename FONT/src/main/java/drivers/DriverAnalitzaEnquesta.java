@@ -114,16 +114,18 @@ public class DriverAnalitzaEnquesta {
                         try {
                             EnquestaDTO escollida3 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
 
-                            if (escollida3 != null)
-                            System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
+                            if (escollida3 != null){
+                                System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
+                                ctrlDomini.seleccionarEnquesta(escollida3.getId());
+                            }else{
+                                break;
+                            }
 
-                        ctrlDomini.seleccionarEnquesta(escollida3.getId());
                         }
                         catch (IllegalArgumentException e) {
                             System.out.println("Enquesta no existent");
                             break;
                         }
-
                         System.out.println("Escull com vols que es calculi la distancia entre respostes:");
                         System.out.println("Selecciona una opcio: ");
                         System.out.println("0. Distancia per defecte (Euclidiana).");
@@ -135,8 +137,6 @@ public class DriverAnalitzaEnquesta {
                         } catch (NumberFormatException nfe) {
                             tipusDistancia = 0; // Assignem la distancia per defecte si l'entrada no és un número vàlid
                         }
-
-
                         switch (tipusDistancia) {
                             case 1:
                                 ctrlDomini.setKMeansDistanciaEuclidea();
@@ -150,8 +150,6 @@ public class DriverAnalitzaEnquesta {
                                 System.out.println("Metode per defecte seleccionat: Euclidiana.");
                                 break;
                         }
-
-
                         //canviar el assignada
 
                         int tipusAnalisi = -1;
@@ -186,7 +184,6 @@ public class DriverAnalitzaEnquesta {
                                     } catch (NumberFormatException nfe) {
                                         System.out.println("Introdueix un numero enter valid per K.");
                                     }
-
                                 }
                                 System.out.println("Analitzant enquesta amb " + k + " clusters...");
                                 ctrlDomini.analitzaEnquestaAmbKClusters(k);
@@ -204,18 +201,16 @@ public class DriverAnalitzaEnquesta {
                                 System.out.println("Selecció d'analisi no valid.");
                                 break;
                         }
-
                         System.out.println("Analisi completada amb exit!");
                         d.mostraDadesAnalisiEnquesta();
                         break;
                     case 2:
                         try {
                             EnquestaDTO escollida4 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
-
-                            if (escollida4 != null)
-                            System.out.println("Analisi de l'enquesta:\n\t-id:\t" + escollida4.getId() + "\n\t-nom:\t" + escollida4.getNom());
-                            d.mostraDadesAnalisiEnquesta();
-
+                            if (escollida4 != null){
+                                System.out.println("Analisi de l'enquesta:\n\t-id:\t" + escollida4.getId() + "\n\t-nom:\t" + escollida4.getNom());
+                                d.mostraDadesAnalisiEnquesta();
+                            }else break;
                         }
                         catch (IllegalArgumentException iae) {
                             System.out.println("Enquesta inexistent.");
@@ -225,17 +220,13 @@ public class DriverAnalitzaEnquesta {
                     default:
                         System.out.println("Opcio no valida.");
                 }
-
-
             //No te cap enquesta no pot saltar ja que les tenim com a pre
             } catch (KNoValida | NoHiHaRespostesSuficients | NoTeCapEnquesta | NoTePreguntes | IllegalStateException en) {
                 System.out.println(en.getMessage());
             } catch (NumberFormatException  en1) {
                 System.out.println("Seleccio d'enquesta no valida.");
-
             }
         }
-
     }
 
     /**

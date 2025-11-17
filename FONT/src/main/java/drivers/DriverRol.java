@@ -87,6 +87,7 @@ public class DriverRol {
                             String usuaridesassig = d.s.nextLine().trim();
                             tipusRol rolSeleccionat = d.seleccioRol();
                             ctrlDomini.desassignarRol(usuaridesassig,rolSeleccionat, modrol);
+                            System.out.print("S'ha desasignat correctament el rol\n");
                             String infoRols = ctrlPersistencia.getUsuari(usuaridesassig).rolsUsuariToString();
                             System.out.println(infoRols);
                         } catch (Exception e) {
@@ -153,7 +154,7 @@ public class DriverRol {
      * @throws IllegalArgumentException Si s'introdueix una opció invàlida.
      */
     public tipusRol seleccioRol() throws IllegalArgumentException{
-        System.out.println("Escull quin rol vols assignar:");
+        System.out.println("Escull quin rol vols modificar:");
         System.out.println("1. RESPONENT");
         System.out.println("2. MODIFICADOR");
         int tipus = Integer.parseInt(s.nextLine().trim());

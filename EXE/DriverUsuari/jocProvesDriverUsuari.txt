@@ -9,39 +9,40 @@ A continuació es detallen les proves que es realitzaran:
     1. Creació d'Usuari
     2. Iniciar Sessio
 
+    Per satisfer les precondicions dels cas d'us d'iniciar sessio:
+    Abans d’entrar al menu, el main del driver crea un "admin" amb contrasenya "admin".
+
    Altres elements integrats a la prova:
     En el driver s’utilitzen altres classes i components:
     - Classe Usuari: gestiona les dades i operacions relacionades amb l'usuari.
-    - Classe CtrlDomini: gestiona la lògica de domini de l'aplicació.
+    - Classe CtrlDomini: gestiona la logica de domini de l'aplicacio.
 
    Valors estudiats:
-    En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa gris) i alguns errors típics:
+    En el driver es proven diferents conjunts de valors per cobrir comportaments homogenis (caixa gris) i alguns errors tipics:
     1. Creació d'Usuari
-        1. S'intenta crear un usuari amb nom buit i contrasenya "vàlida" per exemple
+        1. S'intenta crear un usuari amb nom buit i contrasenya "valida" per exemple
         "password123". S'espera que el sistema informi que l'usuari o la contrasenya no poden ser buits.
         2. S'intenta crear un usuari amb nom "usuari1" i contrasenya buida. S'espera que el sistema informi que
         l'usuari o la contrasenya no poden ser buits.
         3. S'intenta crear un usuari amb nom "usuari1" i contrasenya "password123". S'espera que l'usuari es
-        creï correctament.
-        4. S'intenta crear un usuari amb nom "usuari1" (ja existent) i contrasenya "password456". S'espera que
-        el sistema informi que l'usuari ja existeix.
-        5. S'intenta crear un usuari amb nom "usuari2" i contrasenya "password456". S'espera que l'usuari es
-        creï correctament.
+        crei correctament.
+        4. S'intenta crear un usuari amb nom "admin" i constrasenya "hola". S'espera que el sistema informi que el nom d'usuari
+        ja existeix.
     2. Iniciar Sessio
-        1. S'intenta iniciar sessió amb nom d'usuari buit i contrasenya "password123". S'espera que el sistema
+        1. S'intenta iniciar sessio amb nom d'usuari buit i contrasenya "password123". S'espera que el sistema
         informi que l'usuari o la contrasenya no poden ser buits.
-        2. S'intenta iniciar sessió amb nom d'usuari "usuari3" (no existent) i contrasenya "password123". S'espera
+        2. S'intenta iniciar sessio amb nom d'usuari "usuari3" (no existent) i contrasenya "password123". S'espera
         que el sistema informi que l'usuari no existeix.
-        3. S'intenta iniciar sessió amb nom d'usuari "usuari1" i contrasenya buida. S'espera que el sistema informi que
+        3. S'intenta iniciar sessio amb nom d'usuari "usuari1" i contrasenya buida. S'espera que el sistema informi que
         l'usuari o la contrasenya no poden ser buits.
-        4. S'intenta iniciar sessió amb nom d'usuari "admin" i contrasenya incorrecta "123". S'espera que el sistema
-        informi que la contrasenya és incorrecta.
+        4. S'intenta iniciar sessio amb nom d'usuari "admin" i contrasenya incorrecta "123". S'espera que el sistema
+        informi que la contrasenya es incorrecta.
         4. S'intenta iniciar sessió amb nom d'usuari "admin" i contrasenya correcta "admin". S'espera que el sistema
-        inici sessió i informi el nom de l'usuari que ha iniciat sessio.
+        inici sessio i informi el nom de l'usuari que ha iniciat sessio.
 
 
    Efectes estudiats:
-   A mes de les dades, es comproven els següents efectes sobre el flux de l’aplicacio a traves de la navegacio pel menus:
+   A mes de les dades, es comproven els seguents efectes sobre el flux de l’aplicacio a traves de la navegacio pel menus:
 
     Menu Principal:
    0: Sortir de l’aplicacio.
