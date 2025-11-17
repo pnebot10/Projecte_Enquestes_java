@@ -307,7 +307,7 @@ public class DriverEnquesta {
                             EnquestaDTO e = usuariSeleccionaEnquesta(tipusRol.CREADOR);
                             if(e == null) break;
                             ctrlDomini.esborrarEnquesta(e.getId()+"."+e.getNom());
-                        }catch(NoTeCapEnquesta | IllegalArgumentException e){
+                        }catch(NoTeCapEnquesta | IllegalArgumentException | EnquestaNoExisteix e){
                             System.out.println(e.getMessage());
                         }
                         break;

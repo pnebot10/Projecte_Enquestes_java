@@ -3,6 +3,7 @@ package persistencia;
 import java.util.*;
 
 import Excepcions.ContrasenyaIncorrecte;
+import Excepcions.EnquestaNoExisteix;
 import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
 import domini.*;
@@ -239,8 +240,12 @@ public class CtrlPersistencia {
      * Elimina l'enquesta especificada i tots els elements associats a ella (preguntes, respostes i rol).
      *
      * @param idEnquesta L'identificador de l'enquesta que es vol eliminar.
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
      */
-    public void esborrarEnquesta(int idEnquesta) {
+    public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix {
+        if(!enquestes.containsKey(idEnquesta)) {
+            throw new EnquestaNoExisteix(""+idEnquesta);
+        }
         enquestes.remove(idEnquesta);
         //esborro les preguntes que tenen aquesta enquesta associada
         Iterator<Map.Entry<Pair<Integer, Integer>, Pregunta>> itPreguntes = preguntes.entrySet().iterator();
@@ -422,4 +427,21 @@ public class CtrlPersistencia {
         }
     }
 
+    /**
+     * Comprova si una enquesta amb l'identificador donat existeix al sistema.
+     * @param idEnquesta identificador de l'enquesta que es vol comprovar.
+     * @return true si l'enquesta existeix, false en cas contrari.
+     */
+    public boolean existeixEnquesta(int idEnquesta) {
+        return enquestes.containsKey(idEnquesta);
+    }
+
+    /**
+     * Retorna una enquesta amb l'identificador donat.
+     * @param idEnquesta identificador de l'enquesta que es vol retornar.
+     * @return la instància d'enquesta.
+     */
+    public Enquesta getEnquesta(int idEnquesta) {
+        return enquestes.get(idEnquesta);
+    }
 }

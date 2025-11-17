@@ -340,10 +340,12 @@ public class CtrlDomini {
      * Aquest mètode comprova la propietat de l'enquesta abans de procedir a l'esborrat.
      * Si l'usuari no és el creador, es llença una excepció.
      * @param idNom Nom de l'enquesta que volem esborrar
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
      */
-    public void esborrarEnquesta(String idNom) {
+    public void esborrarEnquesta(String idNom) throws EnquestaNoExisteix{
         //comprovar si l'usuari actual es el creador de l'enquesta
         enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
+        if(enquestaActual == null) throw new EnquestaNoExisteix(idNom);
         enquestaActual.eliminarEnquesta();
         enquestaController.esborrarEnquesta(enquestaActual.getId());
         enquestaActual = null; //hem esborrat l'enquesta actual

@@ -1,5 +1,6 @@
 package controladors;
 
+import Excepcions.EnquestaNoExisteix;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
@@ -43,6 +44,12 @@ public class CtrlEnquesta {
         }
         return singletonObject;
     }
+
+    /** Constructora de CtrlEnquesta per fer la prova unitaria.
+     *
+     * @param ctrlPersistencia el controlador de persistència a utilitzar.*/
+    public CtrlEnquesta(CtrlPersistencia ctrlPersistencia) {
+        this.ctrlPersistencia = ctrlPersistencia;}
 
     /**
      *Crear una nova enquesta amb les preguntes d'una plantilla
@@ -94,8 +101,9 @@ public class CtrlEnquesta {
      * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.
      *
      * @param idEnquesta L'identificador únic de l'enquesta que es vol eliminar.
+     *
      */
-    public void esborrarEnquesta(int idEnquesta){
+    public void esborrarEnquesta(int idEnquesta)throws EnquestaNoExisteix {
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
 
@@ -179,7 +187,6 @@ public class CtrlEnquesta {
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
         }
-
         AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
         return analisi.getQualitatCluster();
     }
