@@ -25,6 +25,13 @@ public class CtrlDomini {
     /**
      * Controlador encarregat de la gestió dels usuaris.
      */
+    /** Constructora de CtrlPregunta per fer la prova unitaria.
+     *
+
+     @param ctrlPersistencia el controlador de persistència a utilitzar.*/
+    public CtrlDomini(CtrlPersistencia ctrlPersistencia) {
+        this.ctrlPersistencia = ctrlPersistencia;}
+
     private CtrlUsuari usuariController;
     /**
      * Controlador encarregat de la gestió de les enquestes.
