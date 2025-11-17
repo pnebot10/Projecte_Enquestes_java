@@ -1,0 +1,9 @@
+En aquest directori es troben els seguents codis:
+
+> EnquestaDTO.java
+> PreguntaDTO.java
+> RespostaDTO.java
+> package-info.java: Fitxer generat automàticament que conté informació del paquet.
+
+Data Transfer Object per a la classe Enquesta, Pregunta i Resposta.
+ * Serveixen per transportar informació basica d'una enquesta entre la capa de domini i la capa de presentacio.

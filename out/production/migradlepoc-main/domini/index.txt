@@ -1,0 +1,30 @@
+En aquest directori es troben els seguents codis:
+
+>AnalisiEnquesta.java: Classe que implementa la lògica d'anàlisi de clusters sobre una enquesta.
+>Cluster.java: Classe que representa un clúster de la segmentació d'una enquesta.
+>Distancia: Interfície que defineix el contracte per calcular la distància entre dues persones en funció de les seves respostes.
+>DistanciaEuclidea.java: Implementació de l'estratègia de càlcul de distància Euclidea entre dues persones. Implementació de l'interficie Distancia.
+>DistanciaManhattan.java: Implementació de l'estratègia de càlcul de distància de Manhattan entre dos perfils de respostes. Implementació de l'interficie Distancia.
+>Enquesta.java: Representació d'una enquesta dins del sistema.
+>IntClustering: Interfície que defineix el contracte per implementar estratègies d'anàlisi de clustering sobre preguntes i respostes.
+>Pair.java: Classe genèrica que representa un parell de valors relacionats.
+>Plantilla.java: Representa una plantilla d’enquesta utilitzada com a base per crear noves enquestes.
+>Pregunta.java: Representa una pregunta genèrica dins d'una enquesta. És classe abstracte.
+>PreguntaNoOrdenadaMultiple.java: Representa una pregunta de tipus no ordenada multiple dins d'una enquesta.
+>PreguntaNoOrdenadaUnica.java: Representa una pregunta de tipus no ordenada unica dins d'una enquesta.
+>PreguntaNoOrdenada.java: Representa una pregunta no ordenada dins d'una enquesta. És classe abstracte.
+>PreguntaNumeric.java: Representa una pregunta numerica dins d'una enquesta.
+>PreguntaOrdenada.java: Representa una pregunta ordenada dins d'una enquesta.
+>PreguntaText.java: Representa una pregunta de tipus text dins d'una enquesta.
+>Resposta.java: Representa una resposta associada a una pregunta i a un usuari.
+>RespostaNoOrdenadaMultiple.java: Representa una resposta associada a una pregunta de tipus PreguntaNoOrdenadaMultiple.
+>RespostaNoOrdenadaUnica.java: Representa una resposta associada a una pregunta de tipus PreguntaNoOrdenadaUnica.
+>RespostaNumeric.java: Representa una resposta associada a una pregunta de tipus PreguntaNumeric.
+>RespostaOrdenada.java: Representa una resposta associada a una pregunta de tipus PreguntaOrdenada.
+>RespostaText.java: Representa una resposta textual associada a una pregunta de tipus PreguntaText.
+>Rol.java: Representa la relació entre un Usuari i una Enquesta mitjançant un tipus de rol.
+>StrategyKmens.java: Implementació de l'estratègia de clustering K-means i K-means++ per analitzar resultats d'enquestes. Implementa la interficie IntClustering.
+>Usuari.java: Classe que fa referència a les persones que utilitzaràn l'aplicació.
+>tipusRol.enumeration: Enumeracio que indica els tipus de rol.
+>package-info.java: Fitxer generat automàticament que conté informació del paquet.
+
