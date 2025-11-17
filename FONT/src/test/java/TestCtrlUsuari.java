@@ -43,20 +43,20 @@ public class TestCtrlUsuari {
 
     @Test (expected = UsuariJaExisteix.class)
     public void crearUsuariJaExistent(){
-        ctrlUsuari.crearUsuari("anna","anna");
-        ctrlUsuari.crearUsuari("anna","anna");
+        ctrlUsuari.crearUsuari("a","a");
+        ctrlUsuari.crearUsuari("a","a");
     }
 
     @Test
     public void crearUsuariCorrectament(){
-        ctrlUsuari.crearUsuari("anna","anna");
-        assertTrue(ctrlPersistencia.existeixUsuari("anna"));
-        u = ctrlPersistencia.getUsuari("anna","anna");
-        assertEquals("anna", u.getUsername());
-        assertEquals("anna", u.getPassword());
-        u = ctrlPersistencia.getUsuari("anna");
-        assertEquals("anna", u.getUsername());
-        assertEquals("anna", u.getPassword());
+        ctrlUsuari.crearUsuari("a","a");
+        assertTrue(ctrlPersistencia.existeixUsuari("a"));
+        u = ctrlPersistencia.getUsuari("a","a");
+        assertEquals("a", u.getUsername());
+        assertEquals("a", u.getPassword());
+        u = ctrlPersistencia.getUsuari("a");
+        assertEquals("a", u.getUsername());
+        assertEquals("a", u.getPassword());
     }
 
     // ------ iniciar sessio
@@ -68,18 +68,18 @@ public class TestCtrlUsuari {
 
     @Test (expected = ContrasenyaIncorrecte.class)
     public void iniciaSessio_usuariPWD(){
-        ctrlUsuari.iniciarSessio("anna","pwd");
+        ctrlUsuari.iniciarSessio("a","p");
     }
 
     @Test (expected = UsuariNoExisteix.class)
     public void iniciaSessio_usuariNOEXISTEIX(){
-        ctrlUsuari.iniciarSessio("marc","pwd");
+        ctrlUsuari.iniciarSessio("m","p");
     }
 
     @Test
     public void iniciaSessio_usuari(){
-        ctrlDomini.iniciarSessio("anna","anna");
-        u = ctrlPersistencia.getUsuari("anna","anna");
+        ctrlDomini.iniciarSessio("a","a");
+        u = ctrlPersistencia.getUsuari("a","a");
         assertEquals(ctrlDomini.getUsuariActual(),u);
     }
 

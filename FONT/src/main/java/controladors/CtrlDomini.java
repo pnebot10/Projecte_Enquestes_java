@@ -30,7 +30,8 @@ public class CtrlDomini {
 
      @param ctrlPersistencia el controlador de persistència a utilitzar.*/
     public CtrlDomini(CtrlPersistencia ctrlPersistencia) {
-        this.ctrlPersistencia = ctrlPersistencia;}
+        this.ctrlPersistencia = ctrlPersistencia;
+    }
 
     private CtrlUsuari usuariController;
     /**
@@ -73,7 +74,7 @@ public class CtrlDomini {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    private static CtrlPersistencia ctrlPersistencia;
+    private CtrlPersistencia ctrlPersistencia;
 
     /**
      * Constructora per defecte de CtrlDomini. S'encarrega d'inicialitzar els atributs.
@@ -102,7 +103,7 @@ public class CtrlDomini {
         enquestaController = CtrlEnquesta.getInstance();
         respostaController = CtrlResposta.getInstance();
         preguntaController = CtrlPregunta.getInstance();
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        if (ctrlPersistencia == null) ctrlPersistencia = CtrlPersistencia.getInstance();
         // Inicialitza altres atributs si cal
     }
 

@@ -1,5 +1,6 @@
 ----------------------------LLEGIR AQUEST FITXER ABANS D'USAR EL PROGRAMA---------------------------------
 
+El nostre projecte esta a la branca de master en el repositori de gitlab.
 
 ----- COM COMPILAR I EXECUTAR EL PROGRAMA -----
     Desde la carpeta FONT, on tenim els gradlew.bat i gradlew.sh, podem executar les seguents comandes per compilar,
