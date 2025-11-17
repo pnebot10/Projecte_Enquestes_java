@@ -15,7 +15,7 @@ public class CtrlResposta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
+    private CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
 
 
     /**
@@ -33,6 +33,14 @@ public class CtrlResposta {
             singletonObject = new CtrlResposta();
         }
         return singletonObject;
+    }
+
+    /**
+     * Mètode per a injecció de dependències en tests.
+     * @param persistencia la instancia de persistencia
+     */
+    public void setCtrlPersistenciaPerTest(CtrlPersistencia persistencia) {
+        this.ctrlPersistencia = persistencia;
     }
 
 
