@@ -6,7 +6,9 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class AnalisiEnquestaTest {
 
@@ -125,6 +127,19 @@ public class AnalisiEnquestaTest {
         when(ro2.answerToString()).thenReturn("ro2");
         when(rnum1.answerToString()).thenReturn("rnum1");
         when(rnum2.answerToString()).thenReturn("rnum2");
+
+        //Aquestes inicialitzacions son per evitar que .getAnswer() retorni null
+        Set<String> aux = new HashSet<>();
+        when(rnom1.getAnswer()).thenReturn(aux);
+        when(rnom2.getAnswer()).thenReturn(aux);
+        when(rnou1.getAnswer()).thenReturn("rnou1");
+        when(rnou2.getAnswer()).thenReturn("rnou2");
+        when(rt1.getAnswer()).thenReturn("rt1");
+        when(rt2.getAnswer()).thenReturn("rt2");
+        when(ro1.getAnswer()).thenReturn(1);
+        when(ro2.getAnswer()).thenReturn(1);
+        when(rnum1.getAnswer()).thenReturn(1.0);
+        when(rnum2.getAnswer()).thenReturn(1.0);
     }
 
     @Test
