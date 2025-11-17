@@ -25,7 +25,9 @@ public class CtrlPregunta {
      */
     CtrlPersistencia ctrlPersistencia;
 
-    private CtrlPregunta() {};
+    private CtrlPregunta() {
+        this.ctrlPersistencia = CtrlPersistencia.getInstance();
+    };
 
 
     /** Constructora de CtrlPregunta per fer la prova unitaria.
