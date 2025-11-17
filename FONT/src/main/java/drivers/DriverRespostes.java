@@ -66,6 +66,9 @@ public class DriverRespostes {
                                     System.out.println("----------------------------------------------------");
                                     continue;
 
+                                } catch (Exception e){
+                                    System.out.println(e.getMessage());
+                                    continue;
                                 }
 
                                 if(preguntaEscollida == null)b2 = true;//Quan == null, cas que l'usuari vulgui tornar a escollir enquesta
