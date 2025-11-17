@@ -78,7 +78,7 @@ public class TestCtrlUsuari {
 
     @Test
     public void iniciaSessio_usuari(){
-        ctrlUsuari.iniciarSessio("anna","anna");
+        ctrlDomini.iniciarSessio("anna","anna");
         u = ctrlPersistencia.getUsuari("anna","anna");
         assertEquals(ctrlDomini.getUsuariActual(),u);
     }
