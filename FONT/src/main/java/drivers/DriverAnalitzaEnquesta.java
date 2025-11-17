@@ -112,7 +112,7 @@ public class DriverAnalitzaEnquesta {
                         break;
                     case 1:
                         try {
-                            EnquestaDTO escollida3 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            EnquestaDTO escollida3 = d.usuariSeleccionaEnquesta(tipusRol.CREADOR);
 
                             if (escollida3 != null){
                                 System.out.println("Enquesta a analitzar:\n\t-id:\t" + escollida3.getId() + "\n\t-nom:\t" + escollida3.getNom());
@@ -206,7 +206,7 @@ public class DriverAnalitzaEnquesta {
                         break;
                     case 2:
                         try {
-                            EnquestaDTO escollida4 = usuariSeleccionaEnquesta(tipusRol.CREADOR);
+                            EnquestaDTO escollida4 = d.usuariSeleccionaEnquesta(tipusRol.CREADOR);
                             if (escollida4 != null){
                                 System.out.println("Analisi de l'enquesta:\n\t-id:\t" + escollida4.getId() + "\n\t-nom:\t" + escollida4.getNom());
                                 d.mostraDadesAnalisiEnquesta();
@@ -941,7 +941,7 @@ public class DriverAnalitzaEnquesta {
      * @throws NoTeCapEnquesta si l'usuari no te enquesta
      * @throws IllegalArgumentException si la entrada no es valida
      */
-    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
+    public EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);
         if(e.isEmpty()) {
             throw new NoTeCapEnquesta();
@@ -951,13 +951,11 @@ public class DriverAnalitzaEnquesta {
         for(EnquestaDTO enDTO : e) {
             System.out.println(enDTO.getId() + ". " + enDTO.getNom());
         }
-        Scanner s1 = new Scanner(System.in);
-
         int idEnq = -2;
 
         while (idEnq == -2) {
             try {
-                String num_enquesta = s1.nextLine();
+                String num_enquesta = s.nextLine();
                 idEnq = Integer.parseInt(num_enquesta);
                 if(idEnq == -1)return null;
             } catch (NumberFormatException n) {
