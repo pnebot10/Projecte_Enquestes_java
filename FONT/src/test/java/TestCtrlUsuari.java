@@ -82,6 +82,7 @@ public class TestCtrlUsuari {
         u = ctrlPersistencia.getUsuari("anna","anna");
         assertEquals(ctrlDomini.getUsuariActual(),u);
     }
+
     // ---- tancar sessió
     @Test
     public void tancarSessio(){

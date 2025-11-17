@@ -149,7 +149,7 @@ public class DriverEnquesta {
                         if(e1 == null) break;
                         System.out.println("Has seleccionat: " + e1.getNom());
 
-                        System.out.print("Selecciona el PATH on vols exportar l'enquesta: ");
+                        System.out.print("Selecciona el PATH de la carpeta on vols exportar l'enquesta: ");
                         String path = d.s.nextLine().trim();
 
                         System.out.print("Introdueix el nom del fitxer on vols exportar l'enquesta (sense extensio): ");
@@ -168,7 +168,7 @@ public class DriverEnquesta {
                 case 3:
                     //Importar enquesta
                     StringBuilder contingut = new StringBuilder();
-                    System.out.print("Selecciona el PATH on tens el fitxer amb l'enquesta que vols importar: ");
+                    System.out.print("Selecciona el PATH de la carpeta on tens el fitxer amb l'enquesta que vols importar: ");
                     String carpeta = d.s.nextLine().trim();
 
                     System.out.print("Introdueix el nom del fitxer de l'enquesta que vols importar (sense extensio): ");

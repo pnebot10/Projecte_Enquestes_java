@@ -439,10 +439,18 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Controlador principal de la capa de domini.</div>
 </dd>
+<dt><a href="controladors/CtrlDomini.html#%3Cinit%3E(persistencia.CtrlPersistencia)" class="member-name-link">CtrlDomini(CtrlPersistencia)</a> - Constructor for class controladors.<a href="controladors/CtrlDomini.html" title="class in controladors">CtrlDomini</a></dt>
+<dd>
+<div class="block">Constructora de CtrlPregunta per fer la prova unitaria.</div>
+</dd>
 <dt><a href="controladors/CtrlEnquesta.html" class="type-name-link" title="class in controladors">CtrlEnquesta</a> - Class in <a href="controladors/package-summary.html">controladors</a></dt>
 <dd>
 <div class="block">Classe de control del domini encarregada de gestionar la creació, modificació,
  accés i anàlisi de les enquestes.</div>
+</dd>
+<dt><a href="controladors/CtrlEnquesta.html#%3Cinit%3E(persistencia.CtrlPersistencia)" class="member-name-link">CtrlEnquesta(CtrlPersistencia)</a> - Constructor for class controladors.<a href="controladors/CtrlEnquesta.html" title="class in controladors">CtrlEnquesta</a></dt>
+<dd>
+<div class="block">Constructora de CtrlEnquesta per fer la prova unitaria.</div>
 </dd>
 <dt><a href="persistencia/CtrlPersistencia.html" class="type-name-link" title="class in persistencia">CtrlPersistencia</a> - Class in <a href="persistencia/package-summary.html">persistencia</a></dt>
 <dd>
@@ -451,6 +459,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="controladors/CtrlPregunta.html" class="type-name-link" title="class in controladors">CtrlPregunta</a> - Class in <a href="controladors/package-summary.html">controladors</a></dt>
 <dd>
 <div class="block">Controlador de la lògica de preguntes en el sistema d'enquestes.</div>
+</dd>
+<dt><a href="controladors/CtrlPregunta.html#%3Cinit%3E(persistencia.CtrlPersistencia)" class="member-name-link">CtrlPregunta(CtrlPersistencia)</a> - Constructor for class controladors.<a href="controladors/CtrlPregunta.html" title="class in controladors">CtrlPregunta</a></dt>
+<dd>
+<div class="block">Constructora de CtrlPregunta per fer la prova unitaria.</div>
 </dd>
 <dt><a href="controladors/CtrlResposta.html" class="type-name-link" title="class in controladors">CtrlResposta</a> - Class in <a href="controladors/package-summary.html">controladors</a></dt>
 <dd>
@@ -819,6 +831,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Metode que executa l'analisi de l'enquesta amb un nombre de clusters que dona la maxima qualitat.</div>
 </dd>
+<dt><a href="persistencia/CtrlPersistencia.html#existeixEnquesta(int)" class="member-name-link">existeixEnquesta(int)</a> - Method in class persistencia.<a href="persistencia/CtrlPersistencia.html" title="class in persistencia">CtrlPersistencia</a></dt>
+<dd>
+<div class="block">Comprova si una enquesta amb l'identificador donat existeix al sistema.</div>
+</dd>
 <dt><a href="controladors/CtrlPregunta.html#existeixPregunta(int,int)" class="member-name-link">existeixPregunta(int, int)</a> - Method in class controladors.<a href="controladors/CtrlPregunta.html" title="class in controladors">CtrlPregunta</a></dt>
 <dd>
 <div class="block">Comprova si una pregunta existeix en la capa de persistència.</div>
@@ -920,6 +936,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="domini/Rol.html#getEnquesta()" class="member-name-link">getEnquesta()</a> - Method in class domini.<a href="domini/Rol.html" title="class in domini">Rol</a></dt>
 <dd>
 <div class="block">Retorna l'enquesta associada a aquest rol.</div>
+</dd>
+<dt><a href="persistencia/CtrlPersistencia.html#getEnquesta(int)" class="member-name-link">getEnquesta(int)</a> - Method in class persistencia.<a href="persistencia/CtrlPersistencia.html" title="class in persistencia">CtrlPersistencia</a></dt>
+<dd>
+<div class="block">Retorna una enquesta amb l'identificador donat.</div>
 </dd>
 <dt><a href="controladors/CtrlDomini.html#getEnquestaActual()" class="member-name-link">getEnquestaActual()</a> - Method in class controladors.<a href="controladors/CtrlDomini.html" title="class in controladors">CtrlDomini</a></dt>
 <dd>
@@ -1832,6 +1852,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Assigna el nom del creador.</div>
 </dd>
+<dt><a href="controladors/CtrlResposta.html#setCtrlPersistenciaPerTest(persistencia.CtrlPersistencia)" class="member-name-link">setCtrlPersistenciaPerTest(CtrlPersistencia)</a> - Method in class controladors.<a href="controladors/CtrlResposta.html" title="class in controladors">CtrlResposta</a></dt>
+<dd>
+<div class="block">Mètode per a injecció de dependències en tests.</div>
+</dd>
 <dt><a href="domini/Enquesta.html#setDesc(java.lang.String)" class="member-name-link">setDesc(String)</a> - Method in class domini.<a href="domini/Enquesta.html" title="class in domini">Enquesta</a></dt>
 <dd>
 <div class="block">Estableix la descripció de l'enquesta amb el valor passat per paràmetre.</div>
@@ -2071,7 +2095,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="Excepcions/UsuariNoTePermis.html#%3Cinit%3E(java.lang.String)" class="member-name-link">UsuariNoTePermis(String)</a> - Constructor for exception class Excepcions.<a href="Excepcions/UsuariNoTePermis.html" title="class in Excepcions">UsuariNoTePermis</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="drivers/DriverAnalitzaEnquesta.html#usuariSeleccionaEnquesta(domini.tipusRol)" class="member-name-link">usuariSeleccionaEnquesta(tipusRol)</a> - Static method in class drivers.<a href="drivers/DriverAnalitzaEnquesta.html" title="class in drivers">DriverAnalitzaEnquesta</a></dt>
+<dt><a href="drivers/DriverAnalitzaEnquesta.html#usuariSeleccionaEnquesta(domini.tipusRol)" class="member-name-link">usuariSeleccionaEnquesta(tipusRol)</a> - Method in class drivers.<a href="drivers/DriverAnalitzaEnquesta.html" title="class in drivers">DriverAnalitzaEnquesta</a></dt>
 <dd>
 <div class="block">Es selecciona una enquesta que l'usuari pot accedir amb el rol passat</div>
 </dd>

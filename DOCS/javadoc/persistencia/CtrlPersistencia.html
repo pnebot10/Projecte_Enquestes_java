@@ -105,8 +105,8 @@ loadScripts(document, 'script');</script>
 <h2>Method Summary</h2>
 <div id="method-summary-table">
 <div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
-<div id="method-summary-table.tabpanel" role="tabpanel">
-<div class="summary-table three-column-summary" aria-labelledby="method-summary-table-tab0">
+<div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
+<div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
@@ -144,36 +144,46 @@ loadScripts(document, 'script');</script>
 <div class="block">Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixPregunta(int,int)" class="member-name-link">existeixPregunta</a><wbr>(int&nbsp;idPregunta,
- int&nbsp;idEnquesta)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixEnquesta(int)" class="member-name-link">existeixEnquesta</a><wbr>(int&nbsp;idEnquesta)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Comprova si una pregunta amb l'identificador donat existeix en una enquesta específica.</div>
+<div class="block">Comprova si una enquesta amb l'identificador donat existeix al sistema.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixResposta(java.lang.String,int,int)" class="member-name-link">existeixResposta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username,
- int&nbsp;idPregunta,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixPregunta(int,int)" class="member-name-link">existeixPregunta</a><wbr>(int&nbsp;idPregunta,
  int&nbsp;idEnquesta)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Comprova si existeix una resposta per a una pregunta específica d'una enquesta per un usuari donat.</div>
+<div class="block">Comprova si una pregunta amb l'identificador donat existeix en una enquesta específica.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixUsuari(java.lang.String)" class="member-name-link">existeixUsuari</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixResposta(java.lang.String,int,int)" class="member-name-link">existeixResposta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username,
+ int&nbsp;idPregunta,
+ int&nbsp;idEnquesta)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Comprova si existeix una resposta per a una pregunta específica d'una enquesta per un usuari donat.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#existeixUsuari(java.lang.String)" class="member-name-link">existeixUsuari</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Comprova si un usuari amb el nom d'usuari username existeix al sistema.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportarEnquesta(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">exportarEnquesta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;info,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportarEnquesta(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">exportarEnquesta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;info,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;nomFitxer)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Exporta una enquesta a un arxiu de text.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportarRespostes(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">exportarRespostes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportarRespostes(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">exportarRespostes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;nomFitxer,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;info)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Exporta les respostes a un arxiu de text especificat.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../domini/Enquesta.html" title="class in domini">Enquesta</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnquesta(int)" class="member-name-link">getEnquesta</a><wbr>(int&nbsp;idEnquesta)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Retorna una enquesta amb l'identificador donat.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CtrlPersistencia.html" title="class in persistencia">CtrlPersistencia</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getInstance()" class="member-name-link">getInstance</a>()</code></div>
@@ -449,11 +459,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="esborrarEnquesta(int)">
 <h3>esborrarEnquesta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">esborrarEnquesta</span><wbr><span class="parameters">(int&nbsp;idEnquesta)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">esborrarEnquesta</span><wbr><span class="parameters">(int&nbsp;idEnquesta)</span>
+                      throws <span class="exceptions"><a href="../Excepcions/EnquestaNoExisteix.html" title="class in Excepcions">EnquestaNoExisteix</a></span></div>
 <div class="block">Elimina l'enquesta especificada i tots els elements associats a ella (preguntes, respostes i rol).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>idEnquesta</code> - L'identificador de l'enquesta que es vol eliminar.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../Excepcions/EnquestaNoExisteix.html" title="class in Excepcions">EnquestaNoExisteix</a></code> - Si l'enquesta no existeix.</dd>
 </dl>
 </section>
 </li>
@@ -614,6 +627,32 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>idPregunta</code> - L'identificador de la pregunta que es vol eliminar.</dd>
 <dd><code>idEnquesta</code> - L'identificador de l'enquesta a la qual pertany la pregunta.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="existeixEnquesta(int)">
+<h3>existeixEnquesta</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">existeixEnquesta</span><wbr><span class="parameters">(int&nbsp;idEnquesta)</span></div>
+<div class="block">Comprova si una enquesta amb l'identificador donat existeix al sistema.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>idEnquesta</code> - identificador de l'enquesta que es vol comprovar.</dd>
+<dt>Returns:</dt>
+<dd>true si l'enquesta existeix, false en cas contrari.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getEnquesta(int)">
+<h3>getEnquesta</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../domini/Enquesta.html" title="class in domini">Enquesta</a></span>&nbsp;<span class="element-name">getEnquesta</span><wbr><span class="parameters">(int&nbsp;idEnquesta)</span></div>
+<div class="block">Retorna una enquesta amb l'identificador donat.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>idEnquesta</code> - identificador de l'enquesta que es vol retornar.</dd>
+<dt>Returns:</dt>
+<dd>la instància d'enquesta.</dd>
 </dl>
 </section>
 </li>
