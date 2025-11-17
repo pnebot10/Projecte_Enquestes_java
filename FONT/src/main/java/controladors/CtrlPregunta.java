@@ -23,9 +23,19 @@ public class CtrlPregunta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
+    CtrlPersistencia ctrlPersistencia;
 
     private CtrlPregunta() {};
+
+
+    /** Constructora de CtrlPregunta per fer la prova unitaria.
+     *
+     * @param ctrlPersistencia el controlador de persistència a utilitzar.
+     */
+    public CtrlPregunta(CtrlPersistencia ctrlPersistencia) {
+        this.ctrlPersistencia = ctrlPersistencia;
+    }
+
     /**
      * Retorna la instància única de CtrlPregunta i si no existeix la crea.
      *
@@ -46,7 +56,7 @@ public class CtrlPregunta {
      * @return l’objecte {@link Pregunta} associat als identificadors.
      */
 
-    public Pregunta getPregunta(int idPregunta, int idEnquesta) //throws PreguntaNoExisteix
+    public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix
     {
         return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
@@ -86,7 +96,7 @@ public class CtrlPregunta {
     /**
      * Crea una nova pregunta de tipus "No Ordenada Multiple" i la guarda en el sistema de persistència.
      *
-     * @param pregunta El text de la pregunta que es vol crear.
+     * @param pregunta El text de la pregunta que es vol crear  .
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.

@@ -722,9 +722,10 @@ public class CtrlDomini {
      * @param infoRespostes Contingut del fitxer del que generem la resposta en format string
      * @throws FormatRespostaIncorrecte si el format de la resposta es incorrecte
      * @throws NumberFormatException Si el format d'un idPregunta no és un nombre enter.
+     * @throws PreguntaNoExisteix Si alguna pregunta no existeix a l'enquesta que es vol importar.
      *
      */
-    public void importarRespostes(String infoRespostes) throws FormatRespostaIncorrecte, NumberFormatException{
+    public void importarRespostes(String infoRespostes) throws FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix{
 
         //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2/_/idPregunta3/_/resposta3...
 

@@ -4,6 +4,7 @@ import java.util.*;
 
 import Excepcions.ContrasenyaIncorrecte;
 import Excepcions.EnquestaNoExisteix;
+import Excepcions.PreguntaNoExisteix;
 import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
 import domini.*;
@@ -408,8 +409,11 @@ public class CtrlPersistencia {
      */
     public Pregunta getPregunta (int idPregunta, int idEnquesta)
     {
-        Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
-        return preguntes.get(p);
+        if (existeixPregunta(idPregunta, idEnquesta)) {
+            Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
+            return preguntes.get(p);
+        }
+        throw new PreguntaNoExisteix("¿?", idPregunta);
     }
     /**
      * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
