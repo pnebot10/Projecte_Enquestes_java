@@ -2,6 +2,7 @@ import Excepcions.ContrasenyaIncorrecte;
 import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
 import controladors.CtrlDomini;
+import controladors.CtrlUsuari;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -14,39 +15,41 @@ public class TestCtrlUsuari {
     private Usuari u;
     private static CtrlPersistencia ctrlPersistencia;
     private static CtrlDomini ctrlDomini;
+    private static CtrlUsuari ctrlUsuari;
 
     @Before
     public void setUp() {
-        ctrlDomini = CtrlDomini.getInstance();
         ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlUsuari = CtrlUsuari.getInstance();
+        ctrlDomini = CtrlDomini.getInstance();
     }
 
     // -------- crear usuari
 
     @Test (expected = IllegalArgumentException.class)
     public void crear_usuari_valors_NULL1(){
-        ctrlDomini.crearUsuari(null,null);
+        ctrlUsuari.crearUsuari(null,null);
     }
 
     @Test (expected = IllegalArgumentException.class)
     public void crear_usuari_valors_NULL2(){
-        ctrlDomini.crearUsuari(null,"contrasenya");
+        ctrlUsuari.crearUsuari(null,"contrasenya");
     }
 
     @Test (expected = IllegalArgumentException.class)
     public void crear_usuari_valors_NULL3(){
-        ctrlDomini.crearUsuari("nom_usuari",null);
+        ctrlUsuari.crearUsuari("nom_usuari",null);
     }
 
     @Test (expected = UsuariJaExisteix.class)
     public void crearUsuariJaExistent(){
-        ctrlDomini.crearUsuari("anna","anna");
-        ctrlDomini.crearUsuari("anna","anna");
+        ctrlUsuari.crearUsuari("anna","anna");
+        ctrlUsuari.crearUsuari("anna","anna");
     }
 
     @Test
     public void crearUsuariCorrectament(){
-        ctrlDomini.crearUsuari("anna","anna");
+        ctrlUsuari.crearUsuari("anna","anna");
         assertTrue(ctrlPersistencia.existeixUsuari("anna"));
         u = ctrlPersistencia.getUsuari("anna","anna");
         assertEquals("anna", u.getUsername());
@@ -60,22 +63,22 @@ public class TestCtrlUsuari {
 
     @Test (expected = IllegalArgumentException.class)
     public void iniciaSessio_usuariNULL(){
-        ctrlDomini.iniciarSessio(null,null);
+        ctrlUsuari.iniciarSessio(null,null);
     }
 
     @Test (expected = ContrasenyaIncorrecte.class)
     public void iniciaSessio_usuariPWD(){
-        ctrlDomini.iniciarSessio("anna","pwd");
+        ctrlUsuari.iniciarSessio("anna","pwd");
     }
 
     @Test (expected = UsuariNoExisteix.class)
     public void iniciaSessio_usuariNOEXISTEIX(){
-        ctrlDomini.iniciarSessio("marc","pwd");
+        ctrlUsuari.iniciarSessio("marc","pwd");
     }
 
     @Test
     public void iniciaSessio_usuari(){
-        ctrlDomini.iniciarSessio("anna","anna");
+        ctrlUsuari.iniciarSessio("anna","anna");
         u = ctrlPersistencia.getUsuari("anna","anna");
         assertEquals(ctrlDomini.getUsuariActual(),u);
     }

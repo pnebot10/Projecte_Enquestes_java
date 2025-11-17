@@ -19,3 +19,8 @@ En aquest directori trobem els seguents fitxers:
  > TestPlantilla
  > TestRol
  > TestUsuari
+ > TestCtrlDomini
+ > TestCtrlPregunta
+ > TestCtrlEnquesta
+ > TestCtrlRespostes
+ > TestCtrlUsuari
