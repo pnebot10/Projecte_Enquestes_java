@@ -75,6 +75,16 @@ driverClasses.each { driverName, mainClass ->
         // Inclou les classes compilades
         from sourceSets.main.output
 
+
+
+        //Inclou la llibreria gson dintre del codi
+        from {
+            configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+        }
+
+        //Evita errors si hi ha fitxers repetits a les llibreries
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
         manifest {
             attributes(
                     // Defineix la classe principal per a l'execució

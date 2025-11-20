@@ -1,5 +1,6 @@
 package persistencia;
 
+import java.io.File;
 import java.util.*;
 
 import Excepcions.ContrasenyaIncorrecte;
@@ -11,6 +12,9 @@ import domini.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+
+//alt enter
+import com.google.gson.Gson;
 
 /**
  * Controlador encarregat de gestionar la capa de persistència de l’aplicació d’enquestes.
@@ -83,7 +87,9 @@ public class CtrlPersistencia {
      * @return true si l'usuari existeix, false en cas contrari.
      */
     public boolean existeixUsuari(String username) {
-        return usuaris.containsKey(username);
+        File usuaris = new File("src/main/java/persistencia/dades/usuari");
+        File carpetaUsuari = new File(usuaris, username);
+        return (carpetaUsuari.exists() && carpetaUsuari.isDirectory());
     }
 
 
@@ -98,9 +104,28 @@ public class CtrlPersistencia {
         if(username == null || pwd == null){
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
-        if (!usuaris.containsKey(username)) {
+        if (!existeixUsuari(username)) {
+            File usuariNou = new File("src/main/java/persistencia/dades/usuari/" + username);
+            //excepcio
+            Path pathUsuari = Paths.get(usuariNou.getPath());
+            try {
+                Files.createDirectories(pathUsuari);
+
+            } catch (Exception e) {
+                //e.printStackTrace();
+            }
+            Path fitxerUsuari = pathUsuari.resolve(username+".json");
             Usuari nouUsuari = new Usuari(username, pwd);
-            usuaris.put(username, nouUsuari);
+            Gson gson = new Gson();
+            String usuarienJson = gson.toJson(nouUsuari);
+            try {
+                Files.writeString(fitxerUsuari, usuarienJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
+
+            } catch (Exception e) {
+                //e.printStackTrace();
+            }
+
+//usuaris.put(username, nouUsuari);
         }else{
             throw new UsuariJaExisteix(username);
         }
