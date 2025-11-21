@@ -49,6 +49,19 @@ public class Enquesta {
     }
 
     /**
+     * Creadora per defecte que crea una enquesta amb els valors passats per paràmetre.
+     * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
+     */
+    public Enquesta(Integer id, String nom, String desc){
+        this.id = id;
+        this.desc = desc;
+        this.nom = nom;
+        this.preguntes = new ArrayList<>();
+        this.rols = new ArrayList<>();
+
+    }
+
+    /**
      * Creadora per defecte que crea una enquesta sense cap valor associat.
      * Estableix un identificador únic per a l'enquesta.
      * Inicialitza les llistes de preguntes i rols associats a l'enquesta.

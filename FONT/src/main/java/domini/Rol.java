@@ -32,7 +32,7 @@ public class Rol {
     public Rol (tipusRol tRol, Usuari usuari, Enquesta enquesta) {
         this.tRol = tRol;
         this.usuari = usuari;
-        this.enquesta =enquesta;
+        this.enquesta = enquesta;
     }
     /**
      * Constructora alternativa de la classe Rol.
