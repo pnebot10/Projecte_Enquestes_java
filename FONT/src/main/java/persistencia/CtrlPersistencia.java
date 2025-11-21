@@ -396,14 +396,13 @@ public class CtrlPersistencia {
         }
         Path fitxerJson = carpetaEnquesta.resolve("info.json");
 
-        // 5. Convertim l’enquesta a JSON
-        //    Recomanat: un DTO senzill per evitar referències circulars
+        //Convertim l’enquesta a JSON
         Enquesta dto = new Enquesta(e.getId(), e.getNom(), e.getDesc());
 
         Gson gson = new Gson();
         String json = gson.toJson(dto);
 
-        // 6. Guardem el fitxer
+        //Guardem el fitxer
         try {
             Files.writeString(fitxerJson, json, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
@@ -432,7 +431,17 @@ public class CtrlPersistencia {
             }
         }
         //haig d'anar per cada usuari i mirar els rols que no siguin de l'enquesta, i borrar els rols
-
+        File baseUsuaris = new File("src/main/java/persistencia/dades/usuari");
+        File[] carpetesUsuaris = baseUsuaris.listFiles(File::isDirectory);
+        String sufix = idEnquesta + ".json"; // <-- exemple: "12.json"
+        if (carpetesUsuaris == null) return; // no hi ha usuaris
+        for (File carpetaUsuari : carpetesUsuaris) {
+            File[] fitxers = carpetaUsuari.listFiles((dir, name) -> name.endsWith(sufix));
+            if (fitxers == null) continue;
+            for (File rol : fitxers) {
+                rol.delete(); // esborrem l'arxiu
+            }
+        }
         /* EL QUE HI HAVIA ABANS
         if(!enquestes.containsKey(idEnquesta)) {
             throw new EnquestaNoExisteix(""+idEnquesta);
@@ -585,21 +594,13 @@ public class CtrlPersistencia {
      * @param pregunta L'objecte Pregunta que es vol guardar al sistema de persistència.
      */
     public void guardarPregunta(int idPregunta, int idEnquesta, Pregunta pregunta) {
-
-        // Ruta base de la encuesta
-        Path carpetaEnquesta = Paths.get(
-                "src/main/java/persistencia/dades/enquesta",
-                Integer.toString(idEnquesta)
-        );
-
+        Path carpetaEnquesta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
         if (!Files.exists(carpetaEnquesta)) {
             System.err.println("Error: L'enquesta " + idEnquesta + " no existeix.");
             return;
         }
-
         // Carpeta específica de la pregunta
         Path carpetaPregunta = carpetaEnquesta.resolve(String.valueOf(idPregunta));
-
         try {
             // Crear directorio de la pregunta si no existe
             Files.createDirectories(carpetaPregunta);
@@ -610,30 +611,11 @@ public class CtrlPersistencia {
             } else if (pregunta instanceof PreguntaOrdenada) {
                 opcions = ((PreguntaOrdenada) pregunta).getOpcions();
             }
-            // Construir DTO según tu clase
-            PreguntaDTO dto = new PreguntaDTO(
-                    idPregunta,
-                    pregunta.getQuestion(),            // enunciat
-                    pregunta.getObligatori(),      // obligatoriedad
-                    tipus,           // tipo ("TEXT", "NUMERIC", etc.)
-                    opcions
-            );
-
-            // Convertir DTO a JSON
+            PreguntaDTO dto = new PreguntaDTO(idPregunta, pregunta.getQuestion(),pregunta.getObligatori(),tipus,opcions);
             Gson gson = new Gson();
             String json = gson.toJson(dto);
-
-            // Escribir el archivo
             Path fitxer = carpetaPregunta.resolve("info.json");
-
-            Files.writeString(
-                    fitxer,
-                    json,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.TRUNCATE_EXISTING
-            );
-
+            Files.writeString(fitxer, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException e) {
             System.err.println("Error guardant la pregunta: " + e.getMessage());
         }
@@ -672,14 +654,26 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      */
     public void esborrarPregunta ( int idPregunta, int idEnquesta){
-        //esborro la pregunta del map
+        Path carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta", String.valueOf(idEnquesta)
+                , String.valueOf(idPregunta));
+        if (Files.exists(carpetaPregunta)) {
+            try {
+                borrarCarpeta(carpetaPregunta);
+            } catch (IOException e) {
+                System.out.println("Error esborrant la carpeta de la pregunta: " + e.getMessage());
+            }
+        }else {
+            //pregunta no existeix excepcio
+            System.out.println("NO EXISTEIX PREGUNTA");
+        }
+        /*
         preguntes.remove(new Pair<>(idPregunta, idEnquesta));
         //també esborro les respostes associades a aquesta pregunta
         for (Map.Entry<Pair<String, Pair<Integer, Integer>>, Resposta<?>> r : respostes.entrySet()) {
             if (r.getKey().getSecond().getFirst() == idPregunta) {
                 respostes.remove(r.getKey());
             }
-        }
+        }*/
     }
 
     /**
@@ -688,7 +682,9 @@ public class CtrlPersistencia {
      * @return true si l'enquesta existeix, false en cas contrari.
      */
     public boolean existeixEnquesta(int idEnquesta) {
-        return enquestes.containsKey(idEnquesta);
+        Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta", String.valueOf(idEnquesta));
+        return Files.exists(carpeta) && Files.isDirectory(carpeta);
+        //ABANS:return enquestes.containsKey(idEnquesta);
     }
 
     /**
@@ -697,6 +693,7 @@ public class CtrlPersistencia {
      * @return la instància d'enquesta.
      */
     public Enquesta getEnquesta(int idEnquesta) {
+        //Aqui hauria de retornar l'equesta amb els rols que te i les preguntes que te?
         return enquestes.get(idEnquesta);
     }
 }
