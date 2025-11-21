@@ -230,7 +230,7 @@ public class CtrlPersistencia {
         File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + usnm );
         if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
             String json = "";
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm + trol + encid + ".json");
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm+ "." + trol + "." + encid + ".json");
            if(Files.exists(fitxer)){
                //ja exiteix el rol
                throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
@@ -397,10 +397,10 @@ public class CtrlPersistencia {
         Path fitxerJson = carpetaEnquesta.resolve("info.json");
 
         //Convertim l’enquesta a JSON
-        Enquesta dto = new Enquesta(e.getId(), e.getNom(), e.getDesc());
+        EnquestaDTO dto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), "");
 
         Gson gson = new Gson();
-        String json = gson.toJson(dto);
+        String json = gson.toJson(dto, EnquestaDTO.class);
 
         //Guardem el fitxer
         try {
@@ -730,7 +730,73 @@ public class CtrlPersistencia {
      * @return la instància d'enquesta.
      */
     public Enquesta getEnquesta(int idEnquesta) {
+        File enquestaCarpeta = new File("src/main/java/persistencia/dades/enquesta/" + idEnquesta);
+        if (enquestaCarpeta.exists() && enquestaCarpeta.isDirectory()) {
+            String json = "";
+            try {
+                Path fitxer = Paths.get(enquestaCarpeta.getPath(), "info.json");
+                json = Files.readString(fitxer, StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                System.out.println("Exception at CtrlPersistencia getEnquesta: " + e);
+                return null;
+            }
+            Gson gson = new Gson();
+            System.out.println("Checkpoint at CtrlPersistencia getEnquesta. JSON: " + json);
+            EnquestaDTO eDTO = gson.fromJson(json, EnquestaDTO.class);
+            Enquesta result = new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
+
+            //Agafar totes les preguntes
+            File carpeta = new File("src/main/java/persistencia/dades/enquesta/" + idEnquesta);
+            File[] fitxers = carpeta.listFiles(File::isDirectory);
+
+
+            ArrayList<Pregunta> llistaPreguntes = new ArrayList<>();
+            if (fitxers != null) {
+                // Aixo elimina duplicats (cosa que no passara) i els ordena.
+                Set<File> preguntesOrdenades = new TreeSet<>(Arrays.asList(fitxers));
+
+                for (File p : preguntesOrdenades) {
+                    //Potser falten excepcions
+                    llistaPreguntes.add(getPregunta(Integer.parseInt(p.getName()),idEnquesta));
+                }
+            }
+
+
+            ArrayList<Rol> llistaRols = new ArrayList<>();
+            //Agafar tots els rols
+            File usuaris = new File("src/main/java/persistencia/dades/usuari");
+            File[] carpetesUsuaris = usuaris.listFiles(File::isDirectory);
+            if (carpetesUsuaris != null) {
+                for (File carpetaUsuari : carpetesUsuaris) {
+                    File[] fitxersRols = carpetaUsuari.listFiles();
+                    if (fitxersRols != null) {
+                        //Agafa els rols
+                        for (File rol : fitxersRols) {
+                            String[] parts = rol.getName().split(".");
+                            if (parts.length == 4 && parts[3].equals("json")) {
+                                //part 0: username, part 1: tipusRol, part 2: idEnquesta, part3: json
+                                int idEnq = Integer.parseInt(parts[2]);
+                                if (idEnq == idEnquesta) {
+                                    //no se si aquesta part esta be
+                                    Gson gson1 = new Gson();
+                                    Rol r = gson1.fromJson(rol.getPath(), Rol.class);
+                                    llistaRols.add(r);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            result.setRols(llistaRols);
+            result.setPreguntes(llistaPreguntes);
+            return result;
+        }else{
+            throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
+        }
+
+
         //Aqui hauria de retornar l'equesta amb els rols que te i les preguntes que te?
-        return enquestes.get(idEnquesta);
+        //return enquestes.get(idEnquesta); //l'antic
     }
 }

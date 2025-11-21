@@ -20,7 +20,7 @@ public class RolDTO {
     public RolDTO(Rol r) {
         this.tRol = r.gettRol();
         this.idUsuari = r.getUsuari().getUsername();
-        this.idEnquesta = getIdEnquesta();//r.getEnquesta().getId();
+        this.idEnquesta = r.getEnquesta().getId();
     }
 
 
