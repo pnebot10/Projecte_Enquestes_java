@@ -6,6 +6,7 @@ import Excepcions.UsuariNoExisteix;
 import controladors.CtrlDomini;
 import domini.Pair;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 /**

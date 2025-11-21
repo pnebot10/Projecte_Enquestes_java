@@ -5,6 +5,9 @@ import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
 import domini.*;
 import persistencia.*;
+
+import java.io.IOException;
+
 /**
  * Controlador central de la lògica d'usuaris en el sistema d'enquestes.
  */
@@ -55,7 +58,7 @@ public class CtrlUsuari {
      * @return Objecte {@link Usuari} associat al nom d'usuari.
      * @throws UsuariNoExisteix Si l'usuari no existeix en persistència.
      */
-    public Usuari getUsuari(String username) throws UsuariNoExisteix {
+    public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException {
         return ctrlPersistencia.getUsuari(username);
     }
 
@@ -69,7 +72,7 @@ public class CtrlUsuari {
      * @throws ContrasenyaIncorrecte Si la contrasenya no és correcta.
      * @throws UsuariNoExisteix Si l'usuari no existeix.
      */
-    public Usuari iniciarSessio(String username, String password) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
+    public Usuari iniciarSessio(String username, String password) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix{
         return ctrlPersistencia.getUsuari(username, password);
     }
 }

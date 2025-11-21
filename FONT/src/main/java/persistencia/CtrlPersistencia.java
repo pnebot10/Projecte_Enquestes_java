@@ -141,12 +141,22 @@ public class CtrlPersistencia {
      * @throws ContrasenyaIncorrecte Si la contrasenya no coincideix.
      * @throws UsuariNoExisteix Si l’usuari no existeix.
      */
-    public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
+    public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix{
         if (username == null || pwd == null){
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
-        if (usuaris.containsKey(username)) {
-            Usuari u = usuaris.get(username);
+        File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + username);
+        if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
+            String json = "";
+            try {
+                Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", username, username + ".json");
+                json = Files.readString(fitxer, StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+                return null;
+            }
+            Gson gson = new Gson();
+            Usuari u = gson.fromJson(json, Usuari.class);
             String pwd_aux = u.getPassword();
             if (pwd_aux != null && pwd_aux.equals(pwd)) {
                 return u;
@@ -165,12 +175,31 @@ public class CtrlPersistencia {
      * @throws UsuariNoExisteix Si no existeix cap usuari amb aquest nom.
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix {
+        File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + username);
+        if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
+            String json = "";
+            try {
+                Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", username, username + ".json");
+                json = Files.readString(fitxer, StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+                return null;
+            }
+            Gson gson = new Gson();
+            Usuari u = gson.fromJson(json, Usuari.class);
+            return u;
+        }else{
+            throw new UsuariNoExisteix(username);
+        }
+        /* EL QUE HI HAVIA ABANS
         if (usuaris.containsKey(username)) {
             Usuari u = usuaris.get(username);
             return u;
         }else{
             throw new UsuariNoExisteix(username);
         }
+        */
+
     }
 
     /**
@@ -187,6 +216,32 @@ public class CtrlPersistencia {
      * @throws UsuariNoExisteix Si l'usuari no existeix.
      */
     public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) throws IllegalArgumentException, UsuariNoExisteix {
+        Usuari u = getUsuari(usnm);
+        Enquesta e = getEnquesta(encid);
+        Rol r = new Rol(trol, u, e);
+
+        File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + usnm );
+        if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
+            String json = "";
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm + trol + encid + ".json");
+           if(Files.exists(fitxer)){
+               //ja exiteix el rol
+               throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
+           }else{
+               //no existeix el rol, el creo
+                Gson gson = new Gson();
+                String rolJson = gson.toJson(r);
+                try {
+                    Files.writeString(fitxer, rolJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
+                } catch (Exception ex) {
+                    System.out.println(ex.getMessage());
+                }
+           }
+           return u;
+        }else {
+            throw new UsuariNoExisteix(usnm);
+        }
+        /* EL QUE HI HAVIA ABANS
         Usuari u = usuaris.get(usnm);
         if (u == null) throw new UsuariNoExisteix(usnm);
         Pair<Integer,tipusRol> p1 = new Pair<>(encid,trol);
@@ -200,6 +255,7 @@ public class CtrlPersistencia {
         else {
             throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
         }
+        */
     }
 
     /**
@@ -208,15 +264,30 @@ public class CtrlPersistencia {
      *
      * @param usnm Nom d'usuari a qui desassignem el rol.
      * @param encid Identificador de l'enquesta.
-     * @param u Instància d'usuari actualitzada.
-     * @param e Instància d'enquesta actualitzada.
      */
-    public void desassignarRol(String usnm, int encid, Usuari u, Enquesta e) {
+    public void desassignarRol(String usnm, int encid, tipusRol trol) {
+        File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + usnm );
+        if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
+            String json = "";
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm + trol + encid + ".json");
+            if (Files.exists(fitxer)) {
+                //ja exiteix el rol l'elimino
+                try {
+                    Files.delete(fitxer); // llença excepció si no existeix
+                } catch (IOException e) {
+                    System.out.println("No s'ha pogut borrar el fitxer: " + e.getMessage());
+                }
+            } else {
+                    //no existeix el rol hauira de saltar alguna excepcio
+            }
+        }
+        /*
         Pair<Integer,tipusRol> p1 = new Pair<>(encid,tipusRol.RESPONENT);
         Pair<String,Pair<Integer,tipusRol>> p2 = new Pair<> (usnm,p1);
         rols.remove(p2);
         usuaris.put(usnm, u);
         enquestes.put(encid,e);
+        */
     }
 
 

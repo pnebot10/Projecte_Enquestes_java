@@ -243,8 +243,7 @@ public class CtrlDomini {
         if (u == null) {
             throw new UsuariNoTePermis(rolSeleccionat.toString());
         }
-        ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), u, enquestaact);
-
+        ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), rolSeleccionat);
     }
     /**
      * Es tanca la sessió que estava oberta actualment
