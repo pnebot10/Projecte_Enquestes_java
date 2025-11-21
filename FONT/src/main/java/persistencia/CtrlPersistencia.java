@@ -218,7 +218,12 @@ public class CtrlPersistencia {
     public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) throws IllegalArgumentException, UsuariNoExisteix {
         Usuari u = getUsuari(usnm);
         Enquesta e = getEnquesta(encid);
-        Rol r = new Rol(trol, u, e);
+
+        //PER FER EL DTO NO SE SI ES MILLOR PASSAR ELS ATRIBUTS:
+        //RolDTO rDTO = new RolDTO(trol.toString(), usnm, encid);
+        //O fer-ho aixi:
+        Rol r = new Rol(trol, u , e);
+        RolDTO rDTO = new RolDTO(r);
 
         File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + usnm );
         if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
@@ -230,7 +235,8 @@ public class CtrlPersistencia {
            }else{
                //no existeix el rol, el creo
                 Gson gson = new Gson();
-                String rolJson = gson.toJson(r);
+                //AQUI SERIALITZEM EL DTO EN LLOC DEL ROL DIRECTAMENT
+                String rolJson = gson.toJson(rDTO);
                 try {
                     Files.writeString(fitxer, rolJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
                 } catch (Exception ex) {
