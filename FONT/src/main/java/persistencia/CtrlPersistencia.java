@@ -16,6 +16,7 @@ import dto.EnquestaDTO;
 
 //alt enter
 import com.google.gson.Gson;
+import dto.PreguntaDTO;
 
 /**
  * Controlador encarregat de gestionar la capa de persistència de l’aplicació d’enquestes.
@@ -583,9 +584,61 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual s'associa la pregunta.
      * @param pregunta L'objecte Pregunta que es vol guardar al sistema de persistència.
      */
-    public void guardarPregunta (int idPregunta, int idEnquesta, Pregunta pregunta){
-        preguntes.put(new Pair<>(idPregunta, idEnquesta), pregunta);
+    public void guardarPregunta(int idPregunta, int idEnquesta, Pregunta pregunta) {
+
+        // Ruta base de la encuesta
+        Path carpetaEnquesta = Paths.get(
+                "src/main/java/persistencia/dades/enquesta",
+                Integer.toString(idEnquesta)
+        );
+
+        if (!Files.exists(carpetaEnquesta)) {
+            System.err.println("Error: L'enquesta " + idEnquesta + " no existeix.");
+            return;
+        }
+
+        // Carpeta específica de la pregunta
+        Path carpetaPregunta = carpetaEnquesta.resolve(String.valueOf(idPregunta));
+
+        try {
+            // Crear directorio de la pregunta si no existe
+            Files.createDirectories(carpetaPregunta);
+            String tipus = pregunta.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
+            List<String> opcions = null;
+            if (pregunta instanceof PreguntaNoOrdenada) {
+                opcions = ((PreguntaNoOrdenada) pregunta).getOpcions().stream().toList();
+            } else if (pregunta instanceof PreguntaOrdenada) {
+                opcions = ((PreguntaOrdenada) pregunta).getOpcions();
+            }
+            // Construir DTO según tu clase
+            PreguntaDTO dto = new PreguntaDTO(
+                    idPregunta,
+                    pregunta.getQuestion(),            // enunciat
+                    pregunta.getObligatori(),      // obligatoriedad
+                    tipus,           // tipo ("TEXT", "NUMERIC", etc.)
+                    opcions
+            );
+
+            // Convertir DTO a JSON
+            Gson gson = new Gson();
+            String json = gson.toJson(dto);
+
+            // Escribir el archivo
+            Path fitxer = carpetaPregunta.resolve("info.json");
+
+            Files.writeString(
+                    fitxer,
+                    json,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING
+            );
+
+        } catch (IOException e) {
+            System.err.println("Error guardant la pregunta: " + e.getMessage());
+        }
     }
+
 
     /**
      * Comprova si una pregunta amb l'identificador donat existeix en una enquesta específica.
