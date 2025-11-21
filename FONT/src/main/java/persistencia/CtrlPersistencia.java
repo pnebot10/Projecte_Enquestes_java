@@ -520,6 +520,38 @@ public class CtrlPersistencia {
         Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
         respostes.put(aux, r);
+        /*
+        try {
+            Path carpetaUsuari = Paths.get(
+                    "src/main/java/persistencia/dades/enquesta",
+                    String.valueOf(idEnquesta),
+                    String.valueOf(idPregunta),
+                    username
+            );
+
+            Files.createDirectories(carpetaUsuari);
+
+            Path fitxer = carpetaUsuari.resolve("info.json");
+
+            // Convertim a DTO (evita referències circulars)
+            RespostaDTO dto = new RespostaDTO(
+                    idPregunta,
+                    idEnquesta,
+                    username,
+                    r.getResposta() // molt important: NOMÉS el valor!
+            );
+
+            Gson gson = new Gson();
+            String json = gson.toJson(dto);
+
+            Files.writeString(fitxer, json, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING);
+
+        } catch (IOException e) {
+            System.err.println("Error guardant la resposta: " + e.getMessage());
+        }
+         */
     }
 
     /**
@@ -628,9 +660,14 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @return true si la pregunta existeix en l'enquesta, false en cas contrari.
      */
-    public boolean existeixPregunta ( int idPregunta, int idEnquesta){
-        Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
-        return preguntes.containsKey(p);
+    public boolean existeixPregunta(int idPregunta, int idEnquesta) {
+        Path carpetaPregunta = Paths.get(
+                "src/main/java/persistencia/dades/enquesta",
+                Integer.toString(idEnquesta),
+                Integer.toString(idPregunta)     // <-- directori = idPregunta
+        );
+
+        return Files.exists(carpetaPregunta) && Files.isDirectory(carpetaPregunta);
     }
 
 

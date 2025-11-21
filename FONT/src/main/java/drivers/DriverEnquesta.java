@@ -73,7 +73,6 @@ public class DriverEnquesta {
         Enquesta enq4 = ctrlDomini.crearEnquestaBuida("BUIDA", "no te cap pregunta");
         System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");
         System.out.println("-------------------------------");
-
         while(true) {
             switch (d.triaOpcioEnquesta()) {
                 case 0:
