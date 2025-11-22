@@ -19,6 +19,7 @@ import dto.EnquestaDTO;
 import com.google.gson.Gson;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
+import dto.RespostajsonDTO;
 
 /**
  * Controlador encarregat de gestionar la capa de persistència de l’aplicació d’enquestes.
@@ -532,10 +533,7 @@ public class CtrlPersistencia {
             Path fitxer = carpetaUsuari.resolve("info.json");
 
             // Convertim a DTO (evita referències circulars)
-            RespostaDTO dto = new RespostaDTO(
-                    idPregunta,
-                    String.valueOf(idEnquesta),
-                    username,
+            RespostajsonDTO dto = new RespostajsonDTO(
                     r.answerToString() // molt important: NOMÉS el valor!
             );
 
@@ -870,6 +868,8 @@ public class CtrlPersistencia {
                 throw new RuntimeException("Tipus de pregunta desconegut: " + tipus);
         }
     }
+
+
 
 
 }

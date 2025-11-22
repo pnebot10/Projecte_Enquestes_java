@@ -203,4 +203,5 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         return res;
     }
 
+
 }
