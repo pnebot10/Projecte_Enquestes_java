@@ -32,6 +32,12 @@ public class PreguntaOrdenada extends Pregunta {
         this.respostesOrdenades = new ArrayList<>();
     }
 
+    public PreguntaOrdenada(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
+        super(id, pregunta, obligatori);
+        this.opcions = op;
+        this.respostesOrdenades = new ArrayList<>();
+    }
+
     /**
      * Constructor amb parametres
      * @param opcions Opcions disponibles per a la pregunta ordenada

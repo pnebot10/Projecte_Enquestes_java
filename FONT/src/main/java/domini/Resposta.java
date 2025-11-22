@@ -103,5 +103,4 @@ public abstract class Resposta<T> {
      */
     public abstract int hashCode();
 
-
 }

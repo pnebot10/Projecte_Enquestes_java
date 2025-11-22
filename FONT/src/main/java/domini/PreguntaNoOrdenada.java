@@ -33,6 +33,11 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
         this.opcions = op;
     }
 
+    public PreguntaNoOrdenada(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
+        super(id,pregunta, obligatori);
+        this.opcions = op;
+    }
+
     /**
      * Retorna la informació de la pregunta en format exportable.
      *

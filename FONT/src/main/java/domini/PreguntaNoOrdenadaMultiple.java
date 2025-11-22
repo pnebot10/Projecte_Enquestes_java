@@ -31,6 +31,11 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         this.respostes = new ArrayList<>();
     }
 
+    public PreguntaNoOrdenadaMultiple(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
+        super(id, pregunta, obligatori, op);
+        this.respostes = new ArrayList<>();
+    }
+
     /**
      * Esborra totes les respostes associades a aquesta pregunta.
      * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.

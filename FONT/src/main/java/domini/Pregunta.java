@@ -39,6 +39,11 @@ public abstract class Pregunta {
         this.idPregunta = idMax++;
     }
 
+    public Pregunta(int id,String question,boolean obligatori){
+        this.idPregunta = id;
+        this.question = question;
+        this.obligatori = obligatori;
+    }
     //Setter
     /**
      * Assigna l'atribut obligatòri de la pregunta.

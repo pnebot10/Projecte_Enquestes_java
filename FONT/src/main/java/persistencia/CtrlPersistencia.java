@@ -1,6 +1,7 @@
 package persistencia;
 
 import java.io.File;
+import java.lang.reflect.Array;
 import java.util.*;
 
 import Excepcions.ContrasenyaIncorrecte;
@@ -17,6 +18,7 @@ import dto.EnquestaDTO;
 //alt enter
 import com.google.gson.Gson;
 import dto.PreguntaDTO;
+import dto.RespostaDTO;
 
 /**
  * Controlador encarregat de gestionar la capa de persistència de l’aplicació d’enquestes.
@@ -517,10 +519,6 @@ public class CtrlPersistencia {
      * @param r L'objecte Resposta que es vol guardar al sistema de persistència.
      */
     public void guardarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>r){
-        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-        respostes.put(aux, r);
-        /*
         try {
             Path carpetaUsuari = Paths.get(
                     "src/main/java/persistencia/dades/enquesta",
@@ -536,9 +534,9 @@ public class CtrlPersistencia {
             // Convertim a DTO (evita referències circulars)
             RespostaDTO dto = new RespostaDTO(
                     idPregunta,
-                    idEnquesta,
+                    String.valueOf(idEnquesta),
                     username,
-                    r.getResposta() // molt important: NOMÉS el valor!
+                    r.answerToString() // molt important: NOMÉS el valor!
             );
 
             Gson gson = new Gson();
@@ -551,7 +549,7 @@ public class CtrlPersistencia {
         } catch (IOException e) {
             System.err.println("Error guardant la resposta: " + e.getMessage());
         }
-         */
+
     }
 
     /**
@@ -677,13 +675,29 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @return la instancia de pregunta.
      */
-    public Pregunta getPregunta (int idPregunta, int idEnquesta)
-    {
-        if (existeixPregunta(idPregunta, idEnquesta)) {
-            Pair<Integer, Integer> p = new Pair<>(idPregunta, idEnquesta);
-            return preguntes.get(p);
+    public Pregunta getPregunta(int idPregunta, int idEnquesta) {
+        try {
+            Path fitxer = Paths.get(
+                    "src/main/java/persistencia/dades/enquesta",
+                    String.valueOf(idEnquesta),
+                    String.valueOf(idPregunta),
+                    "info.json"
+            );
+
+            if (!Files.exists(fitxer)) {
+                throw new PreguntaNoExisteix("No existeix info.json per la pregunta " + idPregunta, idPregunta);
+            }
+
+            String json = Files.readString(fitxer, StandardCharsets.UTF_8);
+
+            Gson gson = new Gson();
+            PreguntaDTO dto = gson.fromJson(json, PreguntaDTO.class);
+
+            return construirPreguntaDesdeDTO(dto);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error llegint info.json", e);
         }
-        throw new PreguntaNoExisteix("¿?", idPregunta);
     }
     /**
      * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
@@ -799,4 +813,63 @@ public class CtrlPersistencia {
         //Aqui hauria de retornar l'equesta amb els rols que te i les preguntes que te?
         //return enquestes.get(idEnquesta); //l'antic
     }
+    private Pregunta construirPreguntaDesdeDTO(PreguntaDTO dto) {
+
+        String tipus = dto.getTipus().toUpperCase();
+
+        // Opcions només si el tipus les necessita
+        ArrayList<String> opcions = null;
+        if (tipus.equals("ORDENADA")
+                || tipus.equals("NOORDENADA_UNICA")
+                || tipus.equals("NOORDENADA_MULTIPLE")) {
+
+            opcions = new ArrayList<>(dto.getOpcions());
+        }
+
+        switch (tipus) {
+
+            case "TEXT":
+                return new PreguntaText(
+                        dto.getIdPregunta(),
+                        dto.getQuestion(),
+                        dto.isObligatoria()
+                );
+
+            case "NUMERIC":
+                return new PreguntaNumeric(
+                        dto.getIdPregunta(),
+                        dto.getQuestion(),
+                        dto.isObligatoria()
+                );
+
+            case "ORDENADA":
+                return new PreguntaOrdenada(
+                        dto.getIdPregunta(),
+                        dto.getQuestion(),
+                        dto.isObligatoria(),
+                        opcions
+                );
+
+            case "NOORDENADA_UNICA":
+                return new PreguntaNoOrdenadaUnica(
+                        dto.getIdPregunta(),
+                        dto.getQuestion(),
+                        dto.isObligatoria(),
+                        opcions
+                );
+
+            case "NOORDENADA_MULTIPLE": // corregido para coincidir con el DTO
+                return new PreguntaNoOrdenadaMultiple(
+                        dto.getIdPregunta(),
+                        dto.getQuestion(),
+                        dto.isObligatoria(),
+                        opcions
+                );
+
+            default:
+                throw new RuntimeException("Tipus de pregunta desconegut: " + tipus);
+        }
+    }
+
+
 }

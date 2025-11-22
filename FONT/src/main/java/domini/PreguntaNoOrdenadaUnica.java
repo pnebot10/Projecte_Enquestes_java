@@ -33,6 +33,11 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         this.respostesUnica = new ArrayList<>();
     }
 
+    public PreguntaNoOrdenadaUnica(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
+        super(id,pregunta, obligatori, op);
+        this.respostesUnica = new ArrayList<>();
+    }
+
     /**
      * Esborra totes les respostes associades a aquesta pregunta.
      * També elimina la relació entre resposta i l'usuari que ha respost la pregunta.
