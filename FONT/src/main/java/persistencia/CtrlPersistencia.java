@@ -586,6 +586,62 @@ public class CtrlPersistencia {
         Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
         return respostes.get(aux);
+        /*
+        try {
+            Path fitxer = Paths.get(
+                    "src/main/java/persistencia/dades/enquesta",
+                    String.valueOf(idEnquesta),
+                    String.valueOf(idPregunta),
+                    username,
+                    "info.json"
+            );
+
+            if (!Files.exists(fitxer)) return null;
+
+            String json = Files.readString(fitxer, StandardCharsets.UTF_8);
+
+            Gson gson = new Gson();
+
+            // El JSON tiene forma {"resposta":"Vermell&Groc"}
+            JsonObject obj = gson.fromJson(json, JsonObject.class);
+            String valor = obj.get("resposta").getAsString();
+
+            // Recuperamos la pregunta original
+            Pregunta p = getPregunta(idPregunta, idEnquesta);
+
+            // ─────────────────────────
+            //   TIPUS DE PREGUNTA
+            // ─────────────────────────
+
+            if (p instanceof PreguntaText pt) {
+                return new RespostaText(valor, pt, null);
+            }
+
+            if (p instanceof PreguntaNumeric pn) {
+                Double num = Double.parseDouble(valor);
+                return new RespostaNumeric(num, pn, null);
+            }
+
+            if (p instanceof PreguntaOrdenada po) {
+                int num = Integer.parseInt(valor);
+                return new RespostaOrdenada(num, po, null);
+            }
+
+            if (p instanceof PreguntaNoOrdenadaUnica pu) {
+                return new RespostaNoOrdenadaUnica(valor, pu, null);
+            }
+
+            if (p instanceof PreguntaNoOrdenadaMultiple pm) {
+                Set<String> conjunt = new HashSet<>(Arrays.asList(valor.split("&")));
+                return new RespostaNoOrdenadaMultiple(conjunt, pm, null);
+            }
+
+            throw new RuntimeException("Tipus de pregunta desconegut");
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error llegint resposta JSON", e);
+        }*/
+
     }
 
     /**
@@ -867,6 +923,13 @@ public class CtrlPersistencia {
             default:
                 throw new RuntimeException("Tipus de pregunta desconegut: " + tipus);
         }
+    }
+    private Resposta<?> construirRespostaDesDeString(String valor, Pregunta p) {
+
+        public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) {
+
+        }
+
     }
 
 
