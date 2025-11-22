@@ -120,9 +120,11 @@ public class CtrlPersistencia {
                 //e.printStackTrace();
             }
             Path fitxerUsuari = pathUsuari.resolve(username+".json");
-            Usuari nouUsuari = new Usuari(username, pwd);
+
+            UsuariDTO nouUsuari = new UsuariDTO(username, pwd);
+
             Gson gson = new Gson();
-            String usuarienJson = gson.toJson(nouUsuari);
+            String usuarienJson = gson.toJson(nouUsuari, UsuariDTO.class);
             try {
                 Files.writeString(fitxerUsuari, usuarienJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
 
@@ -161,10 +163,89 @@ public class CtrlPersistencia {
                 return null;
             }
             Gson gson = new Gson();
-            Usuari u = gson.fromJson(json, Usuari.class);
+            UsuariDTO u = gson.fromJson(json, UsuariDTO.class);
             String pwd_aux = u.getPassword();
             if (pwd_aux != null && pwd_aux.equals(pwd)) {
-                return u;
+                Usuari user = new Usuari(u.getUsername(), u.getPassword());
+
+                //Agafem tots els arxius de la carpeta de l'usuari (rols)
+                File[] rols = usuarisCarpeta.listFiles();
+                if (rols != null) {
+                    for (File rol : rols) {
+                        //tots els fitxers - el del usuari
+                        if (rol.isFile() && !rol.getName().equals(username + ".json")) {
+                            //Llegim el fitxer
+                            String rolJson = "";
+                            try {
+                                rolJson = Files.readString(rol.toPath(), StandardCharsets.UTF_8);
+                            } catch (Exception e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
+                            RolDTO rDTO = gson.fromJson(rolJson, RolDTO.class);
+
+                            Enquesta e = getEnquesta(rDTO.getIdEnquesta());
+                            Rol r = new Rol(rDTO.gettRol(), user, e);
+                            user.afegirRol(r);
+                        }
+                    }
+                }
+
+                //Associar plantilles
+                File pathPlantilles = new File("src/main/java/persistencia/dades/plantilla");
+                File[] plantilles = pathPlantilles.listFiles();
+                if (plantilles != null) {
+                    for (File plantilla : plantilles) {
+                        //tots els fitxers - el del usuari
+                        if (plantilla.isFile()) {
+                            //Llegim el fitxer
+                            String plantillaJson = "";
+                            try {
+                                plantillaJson = Files.readString(plantilla.toPath(), StandardCharsets.UTF_8);
+                            } catch (Exception e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
+                            Plantilla p = gson.fromJson(plantillaJson, Plantilla.class);
+                            user.associarplantillesusades(p);
+                        }
+                    }
+                }
+
+                File pathEnquestes = new File("src/main/java/persistencia/dades/enquesta");
+                File[] enquestes = pathEnquestes.listFiles();
+                if (enquestes != null) {
+                    for (File enquesta : enquestes) {
+                        File[] preguntes = enquesta.listFiles();
+
+                        if (preguntes != null) {
+                            for (File pregunta : preguntes) {
+                                File[] respostes = pregunta.listFiles();
+                                if (respostes != null) {
+                                    for (File resposta : respostes) {
+
+                                        if (resposta.isFile() && resposta.getName().startsWith(user.getUsername() + ".")) {
+                                            //Llegim el fitxer
+                                            String respostaJson = "";
+                                            try {
+                                                respostaJson = Files.readString(resposta.toPath(), StandardCharsets.UTF_8);
+                                            } catch (Exception e) {
+                                                System.out.println(e.getMessage());
+                                                continue;
+                                            }
+                                            //falta acabar
+                                        }
+
+                                    }
+                                }
+
+                            }
+                        }
+
+
+                    }
+                }
+                return user;
             }else {
                 throw new ContrasenyaIncorrecte();
             }
@@ -583,9 +664,34 @@ public class CtrlPersistencia {
      * @return Resposta trobada, o null si no existeix.
      */
     public Resposta<?> getResposta (String username,int idPregunta, int idEnquesta){
-        Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
-        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-        return respostes.get(aux);
+        //Antic
+        //Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
+        //Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
+        //return respostes.get(aux);
+
+        //FALTA ACABAR
+
+        try {
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta), username,"info.json");
+
+            if (!Files.exists(fitxer)) {
+                throw new PreguntaNoExisteix("No existeix info.json per la pregunta " + idPregunta, idPregunta);
+            }
+
+            String json = Files.readString(fitxer, StandardCharsets.UTF_8);
+
+            Gson gson = new Gson();
+            RespostajsonDTO dto = gson.fromJson(json, RespostajsonDTO.class);
+
+            Pregunta p = getPregunta(idPregunta, idEnquesta);
+
+            return construirRespostaDesDeString(dto.getResposta(), p);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Error llegint info.json", e);
+        }
+
+
         /*
         try {
             Path fitxer = Paths.get(
@@ -924,12 +1030,32 @@ public class CtrlPersistencia {
                 throw new RuntimeException("Tipus de pregunta desconegut: " + tipus);
         }
     }
+
     private Resposta<?> construirRespostaDesDeString(String valor, Pregunta p) {
-
-        public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) {
-
+        if (p instanceof PreguntaText pt) {
+            return new RespostaText(valor, pt, null);
         }
 
+        if (p instanceof PreguntaNumeric pn) {
+            Double num = Double.parseDouble(valor);
+            return new RespostaNumeric(num, pn, null);
+        }
+
+        if (p instanceof PreguntaOrdenada po) {
+            int num = Integer.parseInt(valor);
+            return new RespostaOrdenada(num, po, null);
+        }
+
+        if (p instanceof PreguntaNoOrdenadaUnica pu) {
+            return new RespostaNoOrdenadaUnica(valor, pu, null);
+        }
+
+        if (p instanceof PreguntaNoOrdenadaMultiple pm) {
+            Set<String> conjunt = new HashSet<>(Arrays.asList(valor.split("&")));
+            return new RespostaNoOrdenadaMultiple(conjunt, pm, null);
+        }
+
+        throw new RuntimeException("Tipus de pregunta desconegut");
     }
 
 
