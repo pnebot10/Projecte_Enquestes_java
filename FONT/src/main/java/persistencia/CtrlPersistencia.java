@@ -215,11 +215,14 @@ public class CtrlPersistencia {
                 File pathEnquestes = new File("src/main/java/persistencia/dades/enquesta");
                 File[] enquestes = pathEnquestes.listFiles();
                 if (enquestes != null) {
+
                     for (File enquesta : enquestes) {
+                        int idEnquesta = Integer.parseInt(enquesta.getName());
                         File[] preguntes = enquesta.listFiles();
 
                         if (preguntes != null) {
                             for (File pregunta : preguntes) {
+                                int idPregunta = Integer.parseInt(pregunta.getName());
                                 File[] respostes = pregunta.listFiles();
                                 if (respostes != null) {
                                     for (File resposta : respostes) {
@@ -233,7 +236,41 @@ public class CtrlPersistencia {
                                                 System.out.println(e.getMessage());
                                                 continue;
                                             }
-                                            //falta acabar
+
+                                            //llegim resposta
+                                            RespostaDTO rDTO = gson.fromJson(respostaJson, RespostaDTO.class);
+                                            try {
+                                                // 2) Obtenim la pregunta de domini a la capa de persistencia
+                                                Pregunta p = getPregunta(idPregunta, idEnquesta);
+                                                if(p == null) System.out.println("ERROR EN OBTENIR PREGUNTA");
+                                                Resposta<?> rDomini = null;
+                                                //FALTA POSAR BÉ ELS ATRIBUTS no es pot passar la pregunta, ha der ser del tipus conret com ho faig?
+                                                switch (rDTO.getTipus()){
+                                                    case "TEXT":
+                                                        rDomini = new RespostaText(rDTO.getResposta(), (PreguntaText) p, user);
+                                                        break;
+                                                    case "NUMERIC":
+                                                        rDomini = new RespostaNumeric(Double.valueOf(rDTO.getResposta()), (PreguntaNumeric) p, user);
+                                                        break;
+                                                    case "ORDENADA":
+                                                        rDomini = new RespostaOrdenada(Integer.valueOf(rDTO.getResposta()), (PreguntaOrdenada) p, user);
+                                                        break;
+                                                    case "NOORDENADAMULTIPLE":
+                                                        //aqui haig de passar un set amb les opcions,esta a get respostes??
+                                                        rDomini = new RespostaNoOrdenadaMultiple(rDTO.getResposta(), (PreguntaNoOrdenadaMultiple) p, user);
+                                                        break;
+                                                    case "NOORDENADAUNICA":
+                                                        rDomini = new RespostaNoOrdenadaUnica(rDTO.getResposta(), (PreguntaNoOrdenadaUnica) p, user);
+                                                        break;
+                                                    default:
+                                                        System.out.println("ERROR EN OBTENIR PREGUNTA");
+                                                }
+                                                //Afegim la resposta a l’usuari
+                                                user.associarRespostes(rDomini);
+                                            } catch (Exception ex) {
+                                                System.out.println(ex.getMessage());
+                                            }
+
                                         }
 
                                     }
@@ -968,15 +1005,12 @@ public class CtrlPersistencia {
         }else{
             throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
         }
-
-
         //Aqui hauria de retornar l'equesta amb els rols que te i les preguntes que te?
         //return enquestes.get(idEnquesta); //l'antic
     }
     private Pregunta construirPreguntaDesdeDTO(PreguntaDTO dto) {
 
         String tipus = dto.getTipus().toUpperCase();
-
         // Opcions només si el tipus les necessita
         ArrayList<String> opcions = null;
         if (tipus.equals("ORDENADA")
