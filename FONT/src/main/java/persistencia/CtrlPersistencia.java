@@ -92,6 +92,7 @@ public class CtrlPersistencia {
      * @return true si l'usuari existeix, false en cas contrari.
      */
     public boolean existeixUsuari(String username) {
+        if (username == null ||username.isEmpty()) return false;
         Path carpetaUsuari = Paths.get(
                 "src/main/java/persistencia/dades/usuari",
                 username
@@ -108,7 +109,7 @@ public class CtrlPersistencia {
      * @throws IllegalArgumentException Si el nom d’usuari o la contrasenya són null.
      */
     public void crearUsuari(String username, String pwd) throws UsuariJaExisteix,IllegalArgumentException{
-        if(username == null || pwd == null){
+        if(username == null || pwd == null || username.isEmpty() || pwd.isEmpty()){
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
         if (!existeixUsuari(username)) {
@@ -149,7 +150,7 @@ public class CtrlPersistencia {
      * @throws UsuariNoExisteix Si l’usuari no existeix.
      */
     public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix{
-        if (username == null || pwd == null){
+        if (username == null || pwd == null || username.isEmpty() || pwd.isEmpty()) {
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
         File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + username);
@@ -159,8 +160,7 @@ public class CtrlPersistencia {
                 Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", username, username + ".json");
                 json = Files.readString(fitxer, StandardCharsets.UTF_8);
             } catch (Exception e) {
-                System.out.println(e.getMessage());
-                return null;
+                throw new UsuariNoExisteix(username);
             }
             Gson gson = new Gson();
             UsuariDTO u = gson.fromJson(json, UsuariDTO.class);
@@ -213,6 +213,7 @@ public class CtrlPersistencia {
                     }
                 }
 
+                //Hauriem de recorrer tots els rols i associar la mateixa instancia d'enquesta que la del rol
                 File pathEnquestes = new File("src/main/java/persistencia/dades/enquesta");
                 File[] enquestes = pathEnquestes.listFiles();
                 if (enquestes != null) {
@@ -296,6 +297,8 @@ public class CtrlPersistencia {
         }
     }
 
+
+    //FALTA PER FER (COPIARLO D'ADALT)!!!!!!!!!!!!!
     /**
      * Retorna l’usuari pel seu nom d’usuari.
      * @param username Nom d’usuari a buscar.
@@ -372,6 +375,8 @@ public class CtrlPersistencia {
                     System.out.println(ex.getMessage());
                 }
            }
+           u.afegirRol(r);
+           e.addRol(r);
            return u;
         }else {
             throw new UsuariNoExisteix(usnm);
@@ -504,6 +509,9 @@ public class CtrlPersistencia {
             e.setDesc(desc);
         }*/
     }
+
+
+    //FALTARA GUARDAR LES PREGUNTES DE L'ENQUETA (fer un altre DTO...)
     /**
      * Guarda una nova enquesta al sistema de persistència.
      *
