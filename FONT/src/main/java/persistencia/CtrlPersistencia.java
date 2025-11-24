@@ -187,6 +187,7 @@ public class CtrlPersistencia {
                             Enquesta e = getEnquesta(rDTO.getIdEnquesta());
                             Rol r = new Rol(rDTO.gettRol(), user, e);
                             user.afegirRol(r);
+                            e.addRol(r);
                         }
                     }
                 }
@@ -217,68 +218,70 @@ public class CtrlPersistencia {
                 if (enquestes != null) {
 
                     for (File enquesta : enquestes) {
-                        if (!enquesta.isDirectory()) continue;
-                        if (!enquesta.getName().matches("\\d+")) continue;
                         int idEnquesta = Integer.parseInt(enquesta.getName());
                         File[] preguntes = enquesta.listFiles();
 
                         if (preguntes != null) {
                             for (File pregunta : preguntes) {
-                                if (!pregunta.isDirectory()) continue;
-                                if (!pregunta.getName().matches("\\d+")) continue;
-                                int idPregunta = Integer.parseInt(pregunta.getName());
-                                File[] respostes = pregunta.listFiles();
-                                if (respostes != null) {
-                                    for (File resposta : respostes) {
+                                if (pregunta.isDirectory()) {
+                                    int idPregunta = Integer.parseInt(pregunta.getName());
+                                    File[] respostes = pregunta.listFiles();
+                                    if (respostes != null) {
+                                        for (File resposta : respostes) {
 
-                                        if (resposta.isFile() && resposta.getName().startsWith(user.getUsername() + ".")) {
-                                            //Llegim el fitxer
-                                            String respostaJson = "";
-                                            try {
-                                                respostaJson = Files.readString(resposta.toPath(), StandardCharsets.UTF_8);
-                                            } catch (Exception e) {
-                                                System.out.println(e.getMessage());
-                                            }
-
-                                            //llegim resposta
-                                            RespostaDTO rDTO = gson.fromJson(respostaJson, RespostaDTO.class);
-                                            try {
-                                                // 2) Obtenim la pregunta de domini a la capa de persistencia
-                                                Pregunta p = getPregunta(idPregunta, idEnquesta);
-                                                if(p == null) System.out.println("ERROR EN OBTENIR PREGUNTA");
-                                                Resposta<?> rDomini = null;
-                                                //FALTA POSAR BÉ ELS ATRIBUTS no es pot passar la pregunta, ha der ser del tipus conret com ho faig?
-                                                switch (rDTO.getTipus()){
-                                                    case "TEXT":
-                                                        rDomini = new RespostaText(rDTO.getResposta(), (PreguntaText) p, user);
-                                                        break;
-                                                    case "NUMERIC":
-                                                        rDomini = new RespostaNumeric(Double.valueOf(rDTO.getResposta()), (PreguntaNumeric) p, user);
-                                                        break;
-                                                    case "ORDENADA":
-                                                        rDomini = new RespostaOrdenada(Integer.valueOf(rDTO.getResposta()), (PreguntaOrdenada) p, user);
-                                                        break;
-                                                    case "NOORDENADAMULTIPLE":
-                                                        //aqui haig de passar un set amb les opcions,esta a get respostes??
-                                                      //  rDomini = new RespostaNoOrdenadaMultiple(rDTO.getResposta(), (PreguntaNoOrdenadaMultiple) p, user);
-                                                        break;
-                                                    case "NOORDENADAUNICA":
-                                                        rDomini = new RespostaNoOrdenadaUnica(rDTO.getResposta(), (PreguntaNoOrdenadaUnica) p, user);
-                                                        break;
-                                                    default:
-                                                        System.out.println("ERROR EN OBTENIR PREGUNTA");
+                                            if (resposta.isFile() && resposta.getName().startsWith(user.getUsername())) {
+                                                //Llegim el fitxer
+                                                String respostaJson = "";
+                                                try {
+                                                    respostaJson = Files.readString(resposta.toPath(), StandardCharsets.UTF_8);
+                                                } catch (Exception e) {
+                                                    System.out.println(e.getMessage());
                                                 }
-                                                //Afegim la resposta a l’usuari
-                                                user.associarRespostes(rDomini);
-                                            } catch (Exception ex) {
-                                                System.out.println(ex.getMessage());
+
+                                                //llegim resposta
+                                                RespostajsonDTO rDTO = gson.fromJson(respostaJson, RespostajsonDTO.class); //hauria de ser respostajsonDTO perque es el que fem servir qan guardem
+                                                try {
+                                                    // 2) Obtenim la pregunta de domini a la capa de persistencia
+                                                    Pregunta p = getPregunta(idPregunta, idEnquesta);
+                                                    if (p == null) System.out.println("ERROR EN OBTENIR PREGUNTA");
+                                                    Resposta<?> rDomini = null;
+                                                    //FALTA POSAR BÉ ELS ATRIBUTS no es pot passar la pregunta, ha der ser del tipus conret com ho faig?
+                                                    switch (p.getTipus()) {
+                                                        case "TEXT":
+                                                            rDomini = new RespostaText(rDTO.getResposta(), (PreguntaText) p, user);
+                                                            p.associarResposta(rDomini);
+                                                            break;
+                                                        case "NUMERIC":
+                                                            rDomini = new RespostaNumeric(Double.valueOf(rDTO.getResposta()), (PreguntaNumeric) p, user);
+                                                            p.associarResposta(rDomini);
+                                                            break;
+                                                        case "ORDENADA":
+                                                            rDomini = new RespostaOrdenada(Integer.valueOf(rDTO.getResposta()), (PreguntaOrdenada) p, user);
+                                                            p.associarResposta(rDomini);
+                                                            break;
+                                                        case "NOORDENADAMULTIPLE":
+                                                            rDomini = new RespostaNoOrdenadaMultiple(rDTO.getRespostaToSet(), (PreguntaNoOrdenadaMultiple) p, user);
+                                                            p.associarResposta(rDomini);
+                                                            break;
+                                                        case "NOORDENADAUNICA":
+                                                            rDomini = new RespostaNoOrdenadaUnica(rDTO.getResposta(), (PreguntaNoOrdenadaUnica) p, user);
+                                                            p.associarResposta(rDomini);
+                                                            break;
+                                                        default:
+                                                            System.out.println("ERROR EN OBTENIR PREGUNTA");
+                                                    }
+                                                    //Afegim la resposta a l’usuari
+                                                    user.associarRespostes(rDomini);
+                                                } catch (Exception ex) {
+                                                    System.out.println(ex.getMessage());
+                                                }
+
                                             }
 
                                         }
-
                                     }
-                                }
 
+                                }
                             }
                         }
 
