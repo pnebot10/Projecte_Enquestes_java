@@ -196,4 +196,12 @@ public abstract class Pregunta {
      * @return la informació de la pregunta en format String.
      */
     public abstract String preguntaToString(boolean mostrarResposta, String username);
+
+    /**
+     * Retorna el nom de la classe concreta que implementa aquesta pregunta.
+     * Per exemple: "PreguntaText", "PreguntaNumeric", etc.
+     */
+    public String getTipus() {
+        return this.getClass().getSimpleName();
+    }
 }

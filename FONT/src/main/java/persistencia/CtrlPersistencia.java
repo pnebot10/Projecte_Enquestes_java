@@ -237,7 +237,6 @@ public class CtrlPersistencia {
                                                 } catch (Exception e) {
                                                     System.out.println(e.getMessage());
                                                 }
-
                                                 //llegim resposta
                                                 RespostajsonDTO rDTO = gson.fromJson(respostaJson, RespostajsonDTO.class); //hauria de ser respostajsonDTO perque es el que fem servir qan guardem
                                                 try {
@@ -247,23 +246,23 @@ public class CtrlPersistencia {
                                                     Resposta<?> rDomini = null;
                                                     //FALTA POSAR BÉ ELS ATRIBUTS no es pot passar la pregunta, ha der ser del tipus conret com ho faig?
                                                     switch (p.getTipus()) {
-                                                        case "TEXT":
+                                                        case "PreguntaText":
                                                             rDomini = new RespostaText(rDTO.getResposta(), (PreguntaText) p, user);
                                                             p.associarResposta(rDomini);
                                                             break;
-                                                        case "NUMERIC":
+                                                        case "PreguntaNumeric":
                                                             rDomini = new RespostaNumeric(Double.valueOf(rDTO.getResposta()), (PreguntaNumeric) p, user);
                                                             p.associarResposta(rDomini);
                                                             break;
-                                                        case "ORDENADA":
+                                                        case "PreguntaOrdenada":
                                                             rDomini = new RespostaOrdenada(Integer.valueOf(rDTO.getResposta()), (PreguntaOrdenada) p, user);
                                                             p.associarResposta(rDomini);
                                                             break;
-                                                        case "NOORDENADAMULTIPLE":
+                                                        case "PreguntaNoOrdenadaMultiple":
                                                             rDomini = new RespostaNoOrdenadaMultiple(rDTO.getRespostaToSet(), (PreguntaNoOrdenadaMultiple) p, user);
                                                             p.associarResposta(rDomini);
                                                             break;
-                                                        case "NOORDENADAUNICA":
+                                                        case "PreguntaNoOrdenadaUnica":
                                                             rDomini = new RespostaNoOrdenadaUnica(rDTO.getResposta(), (PreguntaNoOrdenadaUnica) p, user);
                                                             p.associarResposta(rDomini);
                                                             break;
