@@ -92,9 +92,11 @@ public class CtrlPersistencia {
      * @return true si l'usuari existeix, false en cas contrari.
      */
     public boolean existeixUsuari(String username) {
-        File usuaris = new File("src/main/java/persistencia/dades/usuari");
-        File carpetaUsuari = new File(usuaris, username);
-        return (carpetaUsuari.exists() && carpetaUsuari.isDirectory());
+        Path carpetaUsuari = Paths.get(
+                "src/main/java/persistencia/dades/usuari",
+                username
+        );
+        return Files.exists(carpetaUsuari) && Files.isDirectory(carpetaUsuari);
     }
 
 
@@ -110,12 +112,10 @@ public class CtrlPersistencia {
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
         if (!existeixUsuari(username)) {
-            File usuariNou = new File("src/main/java/persistencia/dades/usuari/" + username);
             //excepcio
-            Path pathUsuari = Paths.get(usuariNou.getPath());
+            Path pathUsuari = Paths.get("src/main/java/persistencia/dades/usuari", username);
             try {
                 Files.createDirectories(pathUsuari);
-
             } catch (Exception e) {
                 //e.printStackTrace();
             }
@@ -132,7 +132,7 @@ public class CtrlPersistencia {
                 //e.printStackTrace();
             }
 
-//usuaris.put(username, nouUsuari);
+            //usuaris.put(username, nouUsuari);
         }else{
             throw new UsuariJaExisteix(username);
         }
@@ -234,7 +234,6 @@ public class CtrlPersistencia {
                                                 respostaJson = Files.readString(resposta.toPath(), StandardCharsets.UTF_8);
                                             } catch (Exception e) {
                                                 System.out.println(e.getMessage());
-                                                continue;
                                             }
 
                                             //llegim resposta
@@ -345,6 +344,7 @@ public class CtrlPersistencia {
         //PER FER EL DTO NO SE SI ES MILLOR PASSAR ELS ATRIBUTS:
         //RolDTO rDTO = new RolDTO(trol.toString(), usnm, encid);
         //O fer-ho aixi:
+        //Potser falta associar l'usuari al rol
         Rol r = new Rol(trol, u , e);
         RolDTO rDTO = new RolDTO(r);
 
@@ -688,9 +688,17 @@ public class CtrlPersistencia {
      * @return true si existeix una resposta per a la pregunta i enquesta especificades per l'usuari donat, false en cas contrari.
      */
     public boolean existeixResposta (String username,int idPregunta, int idEnquesta){
+        Path arxiuResposta = Paths.get(
+                "src/main/java/persistencia/dades/usuari",
+                Integer.toString(idEnquesta),
+                Integer.toString(idPregunta),
+                username+".json"
+        );
+        return Files.exists(arxiuResposta);
+        /*
         Pair<Integer, Integer> ids = new Pair<>(idPregunta, idEnquesta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-        return respostes.containsKey(aux);
+        return respostes.containsKey(aux);*/
     }
 
     /**
