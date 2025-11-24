@@ -217,11 +217,15 @@ public class CtrlPersistencia {
                 if (enquestes != null) {
 
                     for (File enquesta : enquestes) {
+                        if (!enquesta.isDirectory()) continue;
+                        if (!enquesta.getName().matches("\\d+")) continue;
                         int idEnquesta = Integer.parseInt(enquesta.getName());
                         File[] preguntes = enquesta.listFiles();
 
                         if (preguntes != null) {
                             for (File pregunta : preguntes) {
+                                if (!pregunta.isDirectory()) continue;
+                                if (!pregunta.getName().matches("\\d+")) continue;
                                 int idPregunta = Integer.parseInt(pregunta.getName());
                                 File[] respostes = pregunta.listFiles();
                                 if (respostes != null) {
@@ -256,7 +260,7 @@ public class CtrlPersistencia {
                                                         break;
                                                     case "NOORDENADAMULTIPLE":
                                                         //aqui haig de passar un set amb les opcions,esta a get respostes??
-                                                        rDomini = new RespostaNoOrdenadaMultiple(rDTO.getResposta(), (PreguntaNoOrdenadaMultiple) p, user);
+                                                      //  rDomini = new RespostaNoOrdenadaMultiple(rDTO.getResposta(), (PreguntaNoOrdenadaMultiple) p, user);
                                                         break;
                                                     case "NOORDENADAUNICA":
                                                         rDomini = new RespostaNoOrdenadaUnica(rDTO.getResposta(), (PreguntaNoOrdenadaUnica) p, user);
@@ -637,36 +641,43 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @param r L'objecte Resposta que es vol guardar al sistema de persistència.
      */
-    public void guardarResposta (String username,int idPregunta, int idEnquesta, Resposta<?>r){
+    public void guardarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> r) {
         try {
-            Path carpetaUsuari = Paths.get(
+            // Ruta de la pregunta
+            Path carpetaPregunta = Paths.get(
                     "src/main/java/persistencia/dades/enquesta",
                     String.valueOf(idEnquesta),
-                    String.valueOf(idPregunta),
-                    username
+                    String.valueOf(idPregunta)
             );
 
-            Files.createDirectories(carpetaUsuari);
+            // Crear carpeta si no existeix
+            Files.createDirectories(carpetaPregunta);
 
-            Path fitxer = carpetaUsuari.resolve("info.json");
+            // Fitxer de la resposta, nom: username.json
+            Path fitxerResposta = carpetaPregunta.resolve(username + ".json");
 
-            // Convertim a DTO (evita referències circulars)
+            // Convertim només el valor de la resposta
             RespostajsonDTO dto = new RespostajsonDTO(
-                    r.answerToString() // molt important: NOMÉS el valor!
+                    r.answerToString()  // aquí només hi va el valor de la resposta
             );
 
             Gson gson = new Gson();
             String json = gson.toJson(dto);
 
-            Files.writeString(fitxer, json, StandardCharsets.UTF_8,
+            // Escriure el JSON
+            Files.writeString(
+                    fitxerResposta,
+                    json,
+                    StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
-                    StandardOpenOption.TRUNCATE_EXISTING);
+                    StandardOpenOption.TRUNCATE_EXISTING
+            );
 
         } catch (IOException e) {
             System.err.println("Error guardant la resposta: " + e.getMessage());
         }
-
     }
+
 
     /**
      * Elimina una resposta del sistema.
@@ -675,10 +686,33 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      */
     public void eliminarResposta (String username,int idPregunta, int idEnquesta){
-        Pair<Integer, Integer> ids = new Pair<>(idEnquesta, idPregunta);
+       /* Pair<Integer, Integer> ids = new Pair<>(idEnquesta, idPregunta);
         Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-        respostes.remove(aux);
+        respostes.remove(aux);*/
+        try {
+            Path carpetaUsuari = Paths.get(
+                    "src/main/java/persistencia/dades/enquesta",
+                    String.valueOf(idEnquesta),
+                    String.valueOf(idPregunta),
+                    username
+            );
+
+            Path info = carpetaUsuari.resolve("info.json");
+
+            if (Files.exists(info)) {
+                Files.delete(info);
+            }
+
+            if (Files.isDirectory(carpetaUsuari) &&
+                    Files.list(carpetaUsuari).findAny().isEmpty()) {
+                Files.delete(carpetaUsuari);
+            }
+
+        } catch (IOException e) {
+            System.err.println("Error eliminant la resposta del sistema: " + e.getMessage());
+        }
     }
+
 
     /**
      * Comprova si existeix una resposta per a una pregunta específica d'una enquesta per un usuari donat.
@@ -689,7 +723,7 @@ public class CtrlPersistencia {
      */
     public boolean existeixResposta (String username,int idPregunta, int idEnquesta){
         Path arxiuResposta = Paths.get(
-                "src/main/java/persistencia/dades/usuari",
+                "src/main/java/persistencia/dades/enquesta",
                 Integer.toString(idEnquesta),
                 Integer.toString(idPregunta),
                 username+".json"
@@ -717,7 +751,7 @@ public class CtrlPersistencia {
         //FALTA ACABAR
 
         try {
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta), username,"info.json");
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta), username + ".json");
 
             if (!Files.exists(fitxer)) {
                 throw new PreguntaNoExisteix("No existeix info.json per la pregunta " + idPregunta, idPregunta);
