@@ -265,7 +265,7 @@ public class CtrlDomini {
         preguntes.add(new PreguntaText("On vius?",true));
         preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de credit", true));
         Plantilla plantilla2 = new Plantilla(1,preguntes,"EnquestaEstafa");*/
-        enquestaController.iniciarPlantilles();
+        //enquestaController.iniciarPlantilles();
     }
 
     /**
