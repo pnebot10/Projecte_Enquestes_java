@@ -532,11 +532,16 @@ public class CtrlPersistencia {
         }
         Path fitxerJson = carpetaEnquesta.resolve("info.json");
 
-        //Convertim l’enquesta a JSON
-        EnquestaDTO dto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), "");
+        //Convertim l’enquesta a enquestadtoJSON
+        ArrayList<Integer> preg = new ArrayList<Integer>();
+        ArrayList<Pregunta> pp= e.getPreguntes();
+        for(Pregunta p : pp ){
+            preg.add(p.getIdPregunta());
+        }
+        EnquestaDTOjson dto = new EnquestaDTOjson(e.getId(), e.getNom(), e.getDesc(), preg);
 
         Gson gson = new Gson();
-        String json = gson.toJson(dto, EnquestaDTO.class);
+        String json = gson.toJson(dto, EnquestaDTOjson.class);
 
         //Guardem el fitxer
         try {
@@ -896,9 +901,22 @@ public class CtrlPersistencia {
             String json = gson.toJson(dto);
             Path fitxer = carpetaPregunta.resolve("info.json");
             Files.writeString(fitxer, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+
+            //actualitzem info d'enquesta tenint en compte que hem afegit una nova pregunta
+            Path fitxerEnq = Paths.get("src/main/java/persistencia/dades/enquesta/",Integer.toString(idEnquesta), "/info.json");
+            String json2 = Files.readString(fitxerEnq);
+            EnquestaDTOjson e = gson.fromJson(json2, EnquestaDTOjson.class);
+            e.afegirPregunta(idPregunta);
+            String noujson = gson.toJson(e);
+            Files.writeString(fitxerEnq, noujson, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
+
         } catch (IOException e) {
             System.err.println("Error guardant la pregunta: " + e.getMessage());
         }
+
+
+
+
     }
 
 
@@ -960,6 +978,14 @@ public class CtrlPersistencia {
         if (Files.exists(carpetaPregunta)) {
             try {
                 borrarCarpeta(carpetaPregunta);
+                //actualitzem info d'enquesta tenint en compte que hem afegit una nova pregunta
+                Gson gson = new Gson();
+                Path fitxerEnq = Paths.get("src/main/java/persistencia/dades/enquesta/",Integer.toString(idEnquesta), "/info.json");
+                String json2 = Files.readString(fitxerEnq);
+                EnquestaDTOjson e = gson.fromJson(json2, EnquestaDTOjson.class);
+                e.esborrarPregunta(idPregunta);
+                String noujson = gson.toJson(e);
+                Files.writeString(fitxerEnq, noujson, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
             } catch (IOException e) {
                 System.out.println("Error esborrant la carpeta de la pregunta: " + e.getMessage());
             }

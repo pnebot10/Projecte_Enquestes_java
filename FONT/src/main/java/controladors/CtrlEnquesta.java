@@ -76,6 +76,7 @@ public class CtrlEnquesta {
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+        ctrlPersistencia.getUsuariPerRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
         return novaenq;
     }
     /**
@@ -98,6 +99,7 @@ public class CtrlEnquesta {
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+        ctrlPersistencia.getUsuariPerRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
         return novaenq;
     }
 
