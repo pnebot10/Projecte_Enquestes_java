@@ -192,6 +192,7 @@ public class CtrlPersistencia {
                     }
                 }
 
+                /*
                 //Associar plantilles
                 File pathPlantilles = new File("src/main/java/persistencia/dades/plantilla");
                 File[] plantilles = pathPlantilles.listFiles();
@@ -211,7 +212,7 @@ public class CtrlPersistencia {
                             user.associarplantillesusades(p);
                         }
                     }
-                }
+                }*/
 
                 //Hauriem de recorrer tots els rols i associar la mateixa instancia d'enquesta que la del rol
                 File pathEnquestes = new File("src/main/java/persistencia/dades/enquesta");

@@ -12,7 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-public class TESTCTRLPERSISTENCIA {
+public class testCtrlPersistencia {
 
     private static CtrlPersistencia ctrlPersistencia;
     String __newtestuser__ = "__newtestuser__";

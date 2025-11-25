@@ -257,16 +257,15 @@ public class CtrlDomini {
      * Es creen les plantilles les quals l'usuariActual podrà accedir per crear enquestes
      */
     public void iniciarPlantilles() {
-        ArrayList<Pregunta> preguntes = new ArrayList<>();
+        /*ArrayList<Pregunta> preguntes = new ArrayList<>();
         preguntes.add(new PreguntaText("Com et dius",true));
         preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
         Plantilla plantilla = new Plantilla(0,preguntes,"Predeterminat");
         preguntes.clear();
         preguntes.add(new PreguntaText("On vius?",true));
         preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de credit", true));
-        Plantilla plantilla2 = new Plantilla(1,preguntes,"EnquestaEstafa");
-        usuariActual.associarplantillesusades(plantilla);
-        usuariActual.associarplantillesusades(plantilla2);
+        Plantilla plantilla2 = new Plantilla(1,preguntes,"EnquestaEstafa");*/
+        enquestaController.iniciarPlantilles();
     }
 
     /**
@@ -276,8 +275,9 @@ public class CtrlDomini {
      *
      */
     public ArrayList<EnquestaDTO> getPlantillesUsuari() throws NoTeCapPlantilla {
+
         ArrayList<EnquestaDTO> plant = new ArrayList<>();
-        ArrayList<Plantilla> plantilles = usuariActual.getplantillesusades();
+        ArrayList<Plantilla> plantilles = enquestaController.getPlantilles();
         for (Plantilla p : plantilles) {
             plant.add(new EnquestaDTO(p.getIdPlantilla(),p.getNomPlantilla(), null, null));
         }
@@ -321,7 +321,7 @@ public class CtrlDomini {
      * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
     public Enquesta crearEnquestaplantilla(String titol,String desc, int seleccio) throws PlantillaNoExistent {
-        plantillaActual = usuariActual.getPlantilla(seleccio);
+        plantillaActual = enquestaController.getPlantilla(seleccio);
         if (plantillaActual == null) throw new PlantillaNoExistent(seleccio);
         enquestaActual = enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
         return enquestaActual;

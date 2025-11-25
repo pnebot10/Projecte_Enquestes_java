@@ -22,8 +22,8 @@ public class Usuari {
     private ArrayList<Rol> rols;
     /**Llista de respostes proporcionades per l'usuari a diferents preguntes d'enquestes.*/
     private ArrayList<Resposta<?>> respostes;
-    /**Llista de plantilles utilitzades per l'usuari.*/
-    private ArrayList<Plantilla> plantilles;
+    //**Llista de plantilles utilitzades per l'usuari.
+    //private ArrayList<Plantilla> plantilles;
 
     //constructora
     /**
@@ -33,7 +33,7 @@ public class Usuari {
         this.username = "";
         this.password = "";
         this.respostes = new ArrayList<>();
-        this.plantilles = new ArrayList<>();
+        //this.plantilles = new ArrayList<>();
         this.rols = new ArrayList<>();
     }
 
@@ -48,7 +48,7 @@ public class Usuari {
         this.username = username;
         this.password = password;
         this.respostes = new ArrayList<>();
-        this.plantilles = new ArrayList<>();
+       // this.plantilles = new ArrayList<>();
         this.rols = new ArrayList<>();
     }
 
@@ -100,21 +100,21 @@ public class Usuari {
         this.respostes.add(resposta);
     }
 
-    /**
+    /*
      * Retorna totes les plantilles utilitzades per l'usuari.
      * @return Una llista amb les plantilles associades a l'usuari.
-     */
+
     public ArrayList<Plantilla> getplantillesusades () {
         return plantilles;
-    }
+    }*/
 
-    /**
+    /*
      * Retorna la plantilla identificada per l'identificador donat.
      *
      * @param id L'identificador únic de la plantilla.
      * @return La plantilla que correspon a l'identificador indicat.
      * @throws PlantillaNoExistent Si no existeix cap plantilla amb aquest identificador.
-     */
+
     public Plantilla getPlantilla (int id) throws PlantillaNoExistent{
         for (Plantilla p : plantilles) {
             if (p.getIdPlantilla() == id) {
@@ -122,15 +122,15 @@ public class Usuari {
             }
         }
         throw new PlantillaNoExistent(id);
-    }
+    }*/
 
-    /**
+    /*
      * Afegeix una plantilla a la llista de plantilles utilitzades per l'usuari.
      * @param plantilla La plantilla que es vol associar a l'usuari.
-     */
+
     public void  associarplantillesusades(Plantilla plantilla) {
         this.plantilles.add(plantilla);
-    }
+    }*/
 
     /**
      * Retorna tots els rols associats a l'usuari.

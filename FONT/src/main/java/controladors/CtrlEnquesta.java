@@ -24,12 +24,17 @@ public class CtrlEnquesta {
      */
     private IntClustering clusteringStrategy;
 
+
+    private ArrayList<Plantilla> plantilles;
+
     /**
      * Constructora per defecte de CtrlEnquesta. S'encarrega d'inicialitzar els atributs.
      */
     private CtrlEnquesta() {
         ctrlPersistencia = CtrlPersistencia.getInstance();
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
+        this.plantilles = new ArrayList<>();
+        iniciarPlantilles();
     }
 
     /**
@@ -189,6 +194,34 @@ public class CtrlEnquesta {
         }
         AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
         return analisi.getQualitatCluster();
+    }
+
+
+    /**
+     * Es creen les plantilles les quals l'usuariActual podrà accedir per crear enquestes
+     */
+    public void iniciarPlantilles() {
+        ArrayList<Pregunta> preguntes = new ArrayList<>();
+        preguntes.add(new PreguntaText("Com et dius",true));
+        preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
+        plantilles.add(new Plantilla(0,preguntes,"Predeterminat"));
+        preguntes.clear();
+        preguntes.add(new PreguntaText("On vius?",true));
+        preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de credit", true));
+       plantilles.add(new Plantilla(1,preguntes,"EnquestaEstafa"));
+    }
+
+    public ArrayList<Plantilla> getPlantilles() {
+        return plantilles;
+    }
+
+    public Plantilla getPlantilla(int idPlantilla) {
+        for (Plantilla plantilla : plantilles) {
+            if (plantilla.getIdPlantilla() == idPlantilla) {
+                return plantilla;
+            }
+        }
+        return null; // Retorna null si no es troba cap plantilla amb l'ID especificat -> canviar-ho a excepcio
     }
 
 }
