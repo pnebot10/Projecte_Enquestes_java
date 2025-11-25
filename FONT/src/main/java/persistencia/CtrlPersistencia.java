@@ -410,7 +410,7 @@ public class CtrlPersistencia {
         File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + usnm );
         if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
             String json = "";
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm + trol + encid + ".json");
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm +"."+ trol+"." + encid + ".json");
             if (Files.exists(fitxer)) {
                 //ja exiteix el rol l'elimino
                 try {
@@ -418,8 +418,6 @@ public class CtrlPersistencia {
                 } catch (IOException e) {
                     System.out.println("No s'ha pogut borrar el fitxer: " + e.getMessage());
                 }
-            } else {
-                    //no existeix el rol hauira de saltar alguna excepcio
             }
         }
         /*
@@ -1032,7 +1030,8 @@ public class CtrlPersistencia {
             }
             Gson gson = new Gson();
             System.out.println("Checkpoint at CtrlPersistencia getEnquesta. JSON: " + json);
-            EnquestaDTO eDTO = gson.fromJson(json, EnquestaDTO.class);
+            EnquestaDTOjson eDTO = gson.fromJson(json, EnquestaDTOjson.class);
+            //falta gestionar les preguntes que te l'enquesta i els rols de moment aqui s'inicialitza com a empty
             Enquesta result = new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
 
             //Agafar totes les preguntes
@@ -1123,7 +1122,7 @@ public class CtrlPersistencia {
                         opcions
                 );
 
-            case "NOORDENADA_UNICA":
+            case "NOORDENADAUNICA":
                 return new PreguntaNoOrdenadaUnica(
                         dto.getIdPregunta(),
                         dto.getQuestion(),
@@ -1131,7 +1130,7 @@ public class CtrlPersistencia {
                         opcions
                 );
 
-            case "NOORDENADA_MULTIPLE": // corregido para coincidir con el DTO
+            case "NOORDENADAMULTIPLE": // corregido para coincidir con el DTO
                 return new PreguntaNoOrdenadaMultiple(
                         dto.getIdPregunta(),
                         dto.getQuestion(),

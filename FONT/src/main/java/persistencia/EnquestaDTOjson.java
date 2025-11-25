@@ -22,4 +22,20 @@ public class EnquestaDTOjson {
     public void esborrarPregunta(Integer id){
         preguntes.remove(id);
     }
+
+    public Integer getId(){
+        return id;
+    }
+
+    public String getNom(){
+        return nom;
+    }
+
+    public String getDesc(){
+        return desc;
+    }
+
+    public ArrayList<Integer> getPreguntes(){
+        return preguntes;
+    }
 }
