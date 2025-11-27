@@ -1,7 +1,6 @@
-package presentacio.vistes;
+package presentacio.vistes; // CORRECCIÓN: Asumimos que VistaPantallaInicial está en el paquete 'vistes'
 
 import presentacio.Controladors.CtrlVistaPantInicial;
-import presentacio.vistes.RoundJButton; // Asegúrate de que RoundJButton esté en el paquete 'vistes'
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,7 +13,7 @@ public class VistaPantallaInicial extends JFrame {
 
     // Variable renombrada para mayor claridad, aunque se mantendrá ctrlVistaInicio
     // por consistencia con tu código anterior.
-    private CtrlVistaPantInicial ctrlVistaInicio;
+    private CtrlVistaPantInicial ctrlvistapantinicial;
 
     // Componentes de la interfaz
     private RoundJButton btnCrearCuenta;
@@ -24,10 +23,10 @@ public class VistaPantallaInicial extends JFrame {
 
     // Constructor que recibe el controlador de vista
     public VistaPantallaInicial(CtrlVistaPantInicial ctrl) {
-        this.ctrlVistaInicio = ctrl;
+        this.ctrlvistapantinicial = ctrl;
 
         // Configuración básica de la ventana
-        setTitle("Encuestas Fáciles");
+        setTitle("Enquestes Fàcils");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
 
@@ -53,7 +52,7 @@ public class VistaPantallaInicial extends JFrame {
         panelNorte.setLayout(new BoxLayout(panelNorte, BoxLayout.Y_AXIS));
         panelNorte.setBorder(BorderFactory.createEmptyBorder(100, 0, 80, 0));
 
-        JLabel lblTitulo = new JLabel("ENCUESTAS FÀCILS", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("ENQUESTES FÀCILS", SwingConstants.CENTER);
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 30));
         lblTitulo.setForeground(Color.BLACK);
         lblTitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -114,15 +113,15 @@ public class VistaPantallaInicial extends JFrame {
         this.setContentPane(panelPrincipal);
 
         // Asignar los listeners al final
-        //asignarListeners(); // Descomentamos la llamada
+        asignarListeners(); // Descomentamos la llamada
     }
 
     // Conecta las acciones de los botones con los métodos del controlador
-   private void asignarListeners() { // Descomentamos la función
-        //btnCrearCuenta.addActionListener(e -> ctrlVistaInicio.crearComptePulsat());
+    private void asignarListeners() { // Descomentamos la función
+       // btnCrearCuenta.addActionListener(e -> ctrlVistaInicio.crearComptePulsat());
         //btnIniciarSesion.addActionListener(e -> ctrlVistaInicio.iniciarSessioPulsat());
-        btnSalir.addActionListener(e -> ctrlVistaInicio.sortirPulsat());
-        btnInformacion.addActionListener(e -> ctrlVistaInicio.mostrarInformacioPulsat());
+        btnSalir.addActionListener(e -> ctrlvistapantinicial.sortirPulsat());
+        btnInformacion.addActionListener(e -> ctrlvistapantinicial.mostrarInformacioPulsat());
     }
 
     // Métodos de visibilidad

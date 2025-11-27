@@ -17,7 +17,10 @@ public class CtrlVistaPantInicial {
     }
 
     public void arrancar() {
-        this.vista = new VistaPantallaInicial(this);
+        // Solo creamos la vista si es la primera vez (para evitar recrear la ventana cada vez)
+        if (this.vista == null) {
+            this.vista = new VistaPantallaInicial(this);
+        }
         this.vista.hacerVisible();
     }
 
@@ -31,7 +34,7 @@ public class CtrlVistaPantInicial {
     // Métodos de Acción (Llamados por la Vista)
     // -----------------------------------------------------------------
 
-   /* public void crearComptePulsat() {
+    /*public void crearComptePulsat() {
         JOptionPane.showMessageDialog(this.vista, "Anant a la pantalla de registre...", "DEBUG", 1);
         this.ctrlPresentacio.mostrarVistaCrearCuenta(); // Delega la navegación
     }*/
@@ -39,14 +42,15 @@ public class CtrlVistaPantInicial {
     /*public void iniciarSessioPulsat() {
         JOptionPane.showMessageDialog(this.vista, "Anant a la pantalla d'inici de sessió...", "DEBUG", 1);
         this.ctrlPresentacio.mostrarVistaLogin(); // Delega la navegación
-    } */
-
+    }
+*/
+    /**
+     * Llama al controlador central para navegar a la vista de información.
+     */
     public void mostrarInformacioPulsat() {
-        // Lógica de información (local al controlador de vista)
-        JOptionPane.showMessageDialog(this.vista,
-                "Aplicació per crear, compartir i respondre enquestes.\nVersió 1.0",
-                "Informació d'Enquestes Fàcils",
-                JOptionPane.INFORMATION_MESSAGE);
+        System.out.println("CtrlVistaPantInicial: Botón Información pulsado. Delegando al CtrlPresentacio.");
+        // EL CAMBIO CLAVE: Llama al método de navegación real en el controlador central
+        this.ctrlPresentacio.mostrarVistaInformacio();
     }
 
     public void sortirPulsat() {

@@ -1,6 +1,7 @@
 package presentacio.Controladors; // Asumimos que el controlador central está en 'presentacio'
 
-import presentacio.Controladors.CtrlVistaPantInicial; // Importamos el controlador de vista específico
+import presentacio.Controladors.CtrlVistaPantInicial;
+import presentacio.Controladors.CtrlVistaInformacio;// Importamos el controlador de vista específico
 import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
 
 public class CtrlPresentacio {
@@ -8,6 +9,7 @@ public class CtrlPresentacio {
     // Referencias a todos los controladores de vista
     // Estandarizamos el nombre de la variable para que coincida con la clase y el estilo de Java
     private CtrlVistaPantInicial ctrlVistaPantInicial;
+    private CtrlVistaInformacio ctrlVistaInformacio;
     // private CtrlVistaLogin ctrlVistaLogin;
     // ...
 
@@ -15,6 +17,7 @@ public class CtrlPresentacio {
         // Inicializar todos los controladores de vista
         // Creamos la instancia, pasándole una referencia de sí mismo (this)
         this.ctrlVistaPantInicial = new CtrlVistaPantInicial(this);
+        this.ctrlVistaInformacio = new CtrlVistaInformacio(this);
         // this.ctrlVistaLogin = new CtrlVistaLogin(this);
     }
 
@@ -24,6 +27,16 @@ public class CtrlPresentacio {
     public void arrancarAplicacion() {
         // Delega la responsabilidad de arrancar la vista a su controlador específico
         ctrlVistaPantInicial.arrancar();
+    }
+
+    public void mostrarVistaPantInicial() {
+        // Si la vista inicial ya está arrancada, simplemente hazla visible.
+        // Para simplificar, simplemente la volvemos a arrancar.
+        ctrlVistaPantInicial.arrancar();
+    }
+    public void mostrarVistaInformacio() {
+        ctrlVistaPantInicial.ocultar();
+        ctrlVistaInformacio.arrancar(); // <-- Arrancar el nuevo controlador
     }
 
     // -----------------------------------------------------------------
