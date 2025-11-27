@@ -163,8 +163,9 @@ public class CtrlDomini {
         if (u != null) {
             usuariActual = u;
         }
-        iniciarPlantilles();
+        //iniciarPlantilles();
     }
+
     /**
      * Se li assigna a un usuari un rol determinat dins d'una enquesta
      *
@@ -609,6 +610,7 @@ public class CtrlDomini {
      * @throws PreguntaNoExisteix Si la pregunta ja existeix
      */
     public void esborrarPregunta(String question, int id_question) throws IllegalArgumentException,PreguntaNoExisteix{
+        //hem d'esborrar directament des de peristencia
         preguntaActual = enquestaActual.getPregunta(question, id_question);
         preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
     }

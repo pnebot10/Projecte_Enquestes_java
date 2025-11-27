@@ -1,7 +1,6 @@
 package persistencia;
 
 import java.io.File;
-import java.lang.reflect.Array;
 import java.util.*;
 
 import Excepcions.ContrasenyaIncorrecte;
@@ -13,12 +12,10 @@ import domini.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
-import dto.EnquestaDTO;
 
 //alt enter
 import com.google.gson.Gson;
 import dto.PreguntaDTO;
-import dto.RespostaDTO;
 import dto.RespostajsonDTO;
 
 /**
@@ -149,7 +146,7 @@ public class CtrlPersistencia {
      * @throws ContrasenyaIncorrecte Si la contrasenya no coincideix.
      * @throws UsuariNoExisteix Si l’usuari no existeix.
      */
-    public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix{
+    public Usuari getUsuari(String username, String pwd) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix {
         if (username == null || pwd == null || username.isEmpty() || pwd.isEmpty()) {
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
@@ -165,8 +162,9 @@ public class CtrlPersistencia {
             Gson gson = new Gson();
             UsuariDTO u = gson.fromJson(json, UsuariDTO.class);
             String pwd_aux = u.getPassword();
+            Usuari user = null;
             if (pwd_aux != null && pwd_aux.equals(pwd)) {
-                Usuari user = new Usuari(u.getUsername(), u.getPassword());
+                user = new Usuari(u.getUsername(), u.getPassword());
 
                 //Agafem tots els arxius de la carpeta de l'usuari (rols)
                 File[] rols = usuarisCarpeta.listFiles();
@@ -175,17 +173,10 @@ public class CtrlPersistencia {
                         //tots els fitxers - el del usuari
                         if (rol.isFile() && !rol.getName().equals(username + ".json")) {
                             //Llegim el fitxer
-                            String rolJson = "";
-                            try {
-                                rolJson = Files.readString(rol.toPath(), StandardCharsets.UTF_8);
-                            } catch (Exception e) {
-                                System.out.println(e.getMessage());
-                                continue;
-                            }
-                            RolDTO rDTO = gson.fromJson(rolJson, RolDTO.class);
-
-                            Enquesta e = getEnquesta(rDTO.getIdEnquesta());
-                            Rol r = new Rol(rDTO.gettRol(), user, e);
+                            //usuari.rol.idenquesta
+                            String[] inforol = rol.getName().split(".");
+                            Enquesta e = getEnquestaBuida(Integer.parseInt(inforol[2]));
+                            Rol r = new Rol(tipusRol.valueOf(inforol[1]), user, e);
                             user.afegirRol(r);
                             e.addRol(r);
                         }
@@ -212,7 +203,7 @@ public class CtrlPersistencia {
                             user.associarplantillesusades(p);
                         }
                     }
-                }*/
+                }
 
                 //Hauriem de recorrer tots els rols i associar la mateixa instancia d'enquesta que la del rol
                 File pathEnquestes = new File("src/main/java/persistencia/dades/enquesta");
@@ -276,17 +267,13 @@ public class CtrlPersistencia {
                                                 } catch (Exception ex) {
                                                     System.out.println(ex.getMessage());
                                                 }
-
                                             }
-
                                         }
                                     }
 
                                 }
                             }
                         }
-
-
                     }
                 }
                 return user;
@@ -296,6 +283,12 @@ public class CtrlPersistencia {
         }else{
             throw new UsuariNoExisteix(username);
         }
+        */
+                return user;
+            }
+            throw new ContrasenyaIncorrecte();
+        }
+        throw new UsuariNoExisteix(username);
     }
 
 
@@ -397,6 +390,11 @@ public class CtrlPersistencia {
             throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
         }
         */
+    }
+
+    private Enquesta getEnquestaBuida(int idEnquesta){
+        //agafar l'enquesta simple de persistencia
+        return new Enquesta();
     }
 
     /**
@@ -572,7 +570,7 @@ public class CtrlPersistencia {
         //haig d'anar per cada usuari i mirar els rols que no siguin de l'enquesta, i borrar els rols
         File baseUsuaris = new File("src/main/java/persistencia/dades/usuari");
         File[] carpetesUsuaris = baseUsuaris.listFiles(File::isDirectory);
-        String sufix = idEnquesta + ".json"; // <-- exemple: "12.json"
+        String sufix = idEnquesta + ".json";
         if (carpetesUsuaris == null) return; // no hi ha usuaris
         for (File carpetaUsuari : carpetesUsuaris) {
             File[] fitxers = carpetaUsuari.listFiles((dir, name) -> name.endsWith(sufix));
@@ -964,6 +962,11 @@ public class CtrlPersistencia {
         } catch (IOException e) {
             throw new RuntimeException("Error llegint info.json", e);
         }
+    }
+
+    public ArrayList<Pregunta> getPreguntes(int idE){
+        //anar carpeta d'enquesta i fer un get de cada pregunta per posar a l'arraylist
+        return new ArrayList<>();
     }
     /**
      * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
