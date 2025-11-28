@@ -124,10 +124,23 @@ public class VistaCrearUsuari extends JFrame {
     // Métodos de visibilidad
     public void ferVisible() {
         setVisible(true);
+        limpiarCampos();
+    }
+
+    public void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Error al Crear Usuario", JOptionPane.ERROR_MESSAGE);
     }
 
     public void ferInvisible() {
         setVisible(false);
         dispose();
+    }
+    public void limpiarCampos() {
+        if (txtNomUsuari != null) {
+            txtNomUsuari.setText(""); // Limpia el campo de nombre de usuario
+        }
+        if (txtContrasenya != null) {
+            txtContrasenya.setText(""); // Limpia el campo de contraseña
+        }
     }
 }

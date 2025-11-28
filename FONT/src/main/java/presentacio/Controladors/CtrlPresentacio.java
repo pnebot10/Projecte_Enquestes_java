@@ -1,7 +1,6 @@
 package presentacio.Controladors; // Asumimos que el controlador central está en 'presentacio'
 import controladors.CtrlDomini; // Nuevo: Importamos el controlador de Dominio
-import presentacio.Controladors.CtrlVistaPantInicial;
-import presentacio.Controladors.CtrlVistaInformacio;// Importamos el controlador de vista específico
+import presentacio.Controladors.*;// Importamos el controlador de vista específico
 import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
 
 public class CtrlPresentacio {
@@ -10,10 +9,10 @@ public class CtrlPresentacio {
     // Estandarizamos el nombre de la variable para que coincida con la clase y el estilo de Java
     private CtrlVistaPantInicial ctrlVistaPantInicial;
     private CtrlVistaInformacio ctrlVistaInformacio;
-    private CtrlVistaCrearUsuari ctrlvistaCrearUsuari;
+    private CtrlVistaCrearUsuari ctrlVistaCrearUsuari;
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance(); // Nuevo: Referencia al controlador de Dominio
-
-    // private CtrlVistaLogin ctrlVistaLogin;
+    private CtrlVistaIniciarSessio ctrlVistaIniciarSessio;
+    private CtrlVistaMenu ctrlVistaMenu;
     // ...
 
     public CtrlPresentacio() {
@@ -22,7 +21,9 @@ public class CtrlPresentacio {
         //this.ctrlDomini = new CtrlDomini(); // Nuevo: Inicializar el controlador de Dominio
         this.ctrlVistaPantInicial = new CtrlVistaPantInicial(this);
         this.ctrlVistaInformacio = new CtrlVistaInformacio(this);
-        this.ctrlvistaCrearUsuari = new CtrlVistaCrearUsuari(this);
+        this.ctrlVistaCrearUsuari = new CtrlVistaCrearUsuari(this);
+        this.ctrlVistaIniciarSessio = new CtrlVistaIniciarSessio(this);
+        this.ctrlVistaMenu = new CtrlVistaMenu(this);
     }
 
     /**
@@ -42,34 +43,42 @@ public class CtrlPresentacio {
         ctrlVistaPantInicial.ocultar();
         ctrlVistaInformacio.arrancar(); // <-- Arrancar el nuevo controlador
     }
-
+    public void mostrarVistaMenu() {
+        ctrlVistaIniciarSessio.ocultar();
+        ctrlVistaMenu.arrancar();
+    }
     // -----------------------------------------------------------------
     // Métodos de Navegación (Transiciones entre Vistas)
     // -----------------------------------------------------------------
 
-    /*public void mostrarVistaLogin() {
+    public void mostrarVistaLogin() {
         // 1. Ocultar la vista actual
         ctrlVistaPantInicial.ocultar(); // Usamos la variable corregida
 
         // 2. Arrancar la nueva vista (Simulación)
         // Lógica real: ctrlVistaLogin.arrancar();
-        JOptionPane.showMessageDialog(null, "Transició a LOGIN", "DEBUG", JOptionPane.INFORMATION_MESSAGE);
 
         // Devolvemos la vista inicial para simular, ya que la vista de Login no está implementada
-        ctrlVistaPantInicial.arrancar();
-    } */
+        ctrlVistaIniciarSessio.arrancar();
+    }
 
     public void mostrarVistaCrearUsuari() {
         // 1. Ocultar la vista actual
         ctrlVistaPantInicial.ocultar(); // Usamos la variable corregida
 
         // 2. Arrancar la nueva vista (Simulación)
-        ctrlvistaCrearUsuari.arrancar();
+        ctrlVistaCrearUsuari.arrancar();
     }
 
     public void crearUsuari(String nomUsuari, String contrasenya) {
         ctrlDomini.crearUsuari(nomUsuari, contrasenya);
     }
 
+    public void iniciarsessio(String nomUsuari, String contrasenya) {
+        ctrlDomini.iniciarSessio(nomUsuari, contrasenya);
+    }
+    public void tancasessio() {
+        ctrlDomini.tancarSessio();
+    }
 
 }

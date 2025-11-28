@@ -1,5 +1,6 @@
 package presentacio.Controladors;
 
+import Excepcions.*;
 import presentacio.vistes.VistaCrearUsuari; // Importamos la vista que controlamos
 import presentacio.Controladors.CtrlPresentacio; // Importamos el controlador central
 import javax.swing.JOptionPane; // Para mostrar mensajes de éxito o error
@@ -61,15 +62,22 @@ public class CtrlVistaCrearUsuari {
         System.out.println("CtrlVistaCrearUsuari: Intentant crear usuari: " + nomUsuari);
 
         // En un caso real, aquí iría:
-         ctrlPresentacio.crearUsuari(nomUsuari, contrasenya);
+        try {
+            ctrlPresentacio.crearUsuari(nomUsuari, contrasenya);
+            // Éxito: mostrar mensaje de éxito y navegar
+            JOptionPane.showMessageDialog(this.vista,
+                    "Usuari " + nomUsuari + " creat amb èxit! Redirigint a l'inici.",
+                    "Registre Correcte",
+                    JOptionPane.INFORMATION_MESSAGE);
 
-        JOptionPane.showMessageDialog(this.vista,
-                "Usuari " + nomUsuari + " creat amb èxit! Redirigint a l'inici.",
-                "Registre Correcte",
-                JOptionPane.INFORMATION_MESSAGE);
+            // Una vez creado, volvemos a la pantalla inicial o vamos a Iniciar Sesión.
+            this.tornarPulsat();
+        } catch (UsuariJaExisteix e) {
+            // Fracaso: capturamos la excepción y mostramos el error en la vista
+            vista.mostrarError("ERROR: El nombre de usuario ya existe. Por favor, elige otro.");
+        }
+         //ctrlPresentacio.crearUsuari(nomUsuari, contrasenya);
 
-        // Una vez creado, volvemos a la pantalla inicial o vamos a Iniciar Sesión.
-        this.tornarPulsat();
     }
 
     /**

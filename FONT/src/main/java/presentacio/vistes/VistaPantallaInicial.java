@@ -119,8 +119,8 @@ public class VistaPantallaInicial extends JFrame {
     // Conecta las acciones de los botones con los métodos del controlador
     private void asignarListeners() { // Descomentamos la función
         btnCrearCuenta.addActionListener(e -> ctrlvistapantinicial.crearComptePulsat());
-        //btnIniciarSesion.addActionListener(e -> ctrlVistaInicio.iniciarSessioPulsat());
-       // btnSalir.addActionListener(e -> ctrlvistapantinicial.sortirPulsat());
+        btnIniciarSesion.addActionListener(e -> ctrlvistapantinicial.iniciarSessioPulsat());
+        btnSalir.addActionListener(e -> ctrlvistapantinicial.sortirPulsat());
         btnInformacion.addActionListener(e -> ctrlvistapantinicial.mostrarInformacioPulsat());
     }
 

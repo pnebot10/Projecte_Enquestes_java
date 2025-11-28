@@ -38,11 +38,11 @@ public class CtrlVistaPantInicial {
         this.ctrlPresentacio.mostrarVistaCrearUsuari(); // Delega la navegación
     }
 
-    /*public void iniciarSessioPulsat() {
+    public void iniciarSessioPulsat() {
         JOptionPane.showMessageDialog(this.vista, "Anant a la pantalla d'inici de sessió...", "DEBUG", 1);
         this.ctrlPresentacio.mostrarVistaLogin(); // Delega la navegación
     }
-*/
+
     /**
      * Llama al controlador central para navegar a la vista de información.
      */
