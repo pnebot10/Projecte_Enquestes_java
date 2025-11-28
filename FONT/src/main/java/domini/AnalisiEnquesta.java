@@ -29,8 +29,9 @@ public class AnalisiEnquesta {
 
     /**
      * Enquesta que es vol analitzar.
+     * El transient indica que aquest atribut no s'ha de serialitzar.
      */
-    private Enquesta enquesta;
+    private transient Enquesta enquesta;
     /**
      * Metode d'avaluacio de clustering que s'utilitza per analitzar l'enquesta.
      */

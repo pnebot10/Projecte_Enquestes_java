@@ -155,13 +155,12 @@ public class CtrlEnquesta {
      */
     public void analitzaEnquesta(Enquesta enquestaActual) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
-        /*for (Pregunta p : enquestaActual.getPreguntes()) {
-
-            Resposta<?> resposta = ctrlPersistencia.getRespostesPregunta(p.getId());
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
+            for (Resposta<?> r : respostesRespostes) {
+                p.associarResposta(r);
+            }
         }
-        ArrayList<Pregunta> preguntesRespostes = ctrlPersistencia.getPreguntesAmbRespostes();
-        enquestaActual.setPreguntes(preguntesRespostes);*/
-
         analisi.executaAnalisiEnquestaOptim();
         enquestaActual.setAnalisiEnquesta(analisi);
         ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
@@ -174,6 +173,12 @@ public class CtrlEnquesta {
      */
     public void analitzaEnquestaMaximaQualitat (Enquesta enquestaActual) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
+            for (Resposta<?> r : respostesRespostes) {
+                p.associarResposta(r);
+            }
+        }
         analisi.executaAnalisiMaximaQualitat();
         enquestaActual.setAnalisiEnquesta(analisi);
         ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
@@ -188,6 +193,12 @@ public class CtrlEnquesta {
      */
     public void analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
+        for (Pregunta p : enquestaActual.getPreguntes()) {
+            ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
+            for (Resposta<?> r : respostesRespostes) {
+                p.associarResposta(r);
+            }
+        }
         analisi.executaAnalisiEnquestaAmbKClusters(k);
         enquestaActual.setAnalisiEnquesta(analisi);
         ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);

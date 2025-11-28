@@ -756,8 +756,8 @@ public class CtrlPersistencia {
             RespostajsonDTO dto = gson.fromJson(json, RespostajsonDTO.class);
 
             Pregunta p = getPregunta(idPregunta, idEnquesta);
-
             return construirRespostaDesDeString(dto.getResposta(), p);
+
 
         } catch (IOException e) {
             throw new RuntimeException("Error llegint info.json", e);
@@ -825,15 +825,45 @@ public class CtrlPersistencia {
     /**
      *
      */
-    public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, int idPregunta){
+    public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, Pregunta p){
         //FALTA FER
+        int idPregunta = p.getIdPregunta();
         ArrayList<Resposta<?>> respostes = new ArrayList<>();
         Path carpetaPregunta = Paths.get(
                 "src/main/java/persistencia/dades/enquesta",
                 String.valueOf(idEnquesta),
                 String.valueOf(idPregunta)
         );
-        return new ArrayList<>();
+        File[] respostesPregunta = carpetaPregunta.toFile().listFiles();
+        if (respostesPregunta == null) {
+            return respostes; // Retorna llista buida si no hi ha respostes
+        }
+        for (File resposta : respostesPregunta) {
+            if (resposta.isFile() && resposta.getName().endsWith(".json") && !resposta.getName().equals("info.json")) {
+                String username = resposta.getName().replace(".json", "");
+
+                try {
+                    Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta), username + ".json");
+
+                    if (!Files.exists(fitxer)) {
+                        throw new PreguntaNoExisteix("No existeix info.json per la pregunta " + idPregunta, idPregunta);
+                    }
+
+                    String json = Files.readString(fitxer, StandardCharsets.UTF_8);
+
+                    Gson gson = new Gson();
+                    RespostaDTO dto = gson.fromJson(json, RespostaDTO.class);
+                    Resposta<?> r = construirRespostaDesDeString(dto.getResposta(), p);
+                    r.setUsuari(new Usuari(username, ""));
+                    respostes.add(r);
+
+                } catch (IOException e) {
+                    throw new RuntimeException("Error llegint info.json", e);
+                }
+
+            }
+        }
+        return respostes;
     }
 
     /**
@@ -1212,7 +1242,7 @@ public class CtrlPersistencia {
         }
 
         if (p instanceof PreguntaOrdenada po) {
-            int num = Integer.parseInt(valor);
+            int num = po.getOpcions().indexOf(valor)+1;
             return new RespostaOrdenada(num, po, null);
         }
 

@@ -810,6 +810,7 @@ public class CtrlDomini {
 
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
                 Resposta<?> r = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
+                r.setUsuari(usuariActual);
                 info += p.getIdPregunta() + "/_/" + r.answerToString() + "/_/";
             }
         }
