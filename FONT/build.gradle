@@ -8,7 +8,7 @@ version = '1.0-SNAPSHOT'
 
 ext {
     // Definició de la classe principal per al JAR de l'aplicació principal
-    javaMainClass = 'domini.Main'
+    javaMainClass = 'Main'
 }
 
 application {
@@ -44,11 +44,22 @@ dependencies {
 }
 
 // ===============================
+//   CONFIGURACIÓ DE COMPILACIÓ PER GUI (Swing)
+// ===============================
+// Aquesta configuració assegura que el mòdul java.desktop (on hi ha Swing) sigui accessible
+tasks.withType(JavaCompile) {
+    options.compilerArgs << '--add-modules' << 'java.desktop'
+}
+
+// ===============================
 //   GENERACIÓ DE JARS PER DRIVERS
 // ===============================
 
 // RUTA CLAU CORREGIDA: Utilitza projectDir per pujar un nivell i assegurar-se que la ruta a EXE és correcta.
 def driversBaseDir = projectDir.getParentFile().toPath().resolve("EXE").toFile()
+
+// RUTA PER L'APP PRINCIPAL: Definim el directori de destí per al JAR de l'aplicació principal
+def mainDriverDir = file("$driversBaseDir/Main")
 
 // Llista de drivers i les seves classes main (ruta completa del package)
 def driverClasses = [
@@ -75,8 +86,6 @@ driverClasses.each { driverName, mainClass ->
         // Inclou les classes compilades
         from sourceSets.main.output
 
-
-
         //Inclou la llibreria gson dintre del codi
         from {
             configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
@@ -95,6 +104,58 @@ driverClasses.each { driverName, mainClass ->
         dependsOn classes
     }
 }
+
+// ===============================
+//   TASQUES PER L'APLICACIÓ PRINCIPAL
+// ===============================
+
+// 1. Tasca per crear el JAR executable de l'aplicació principal (buildMain)
+tasks.register('buildMain', Jar) {
+    group = "application"
+    description = "Genera el JAR executable de l'aplicació principal (Main) a la carpeta EXE/Main"
+
+    // Directori de destí: ../EXE/Main
+    destinationDirectory = mainDriverDir
+
+    // Nom del JAR: Main.jar
+    archiveFileName = "Main.jar"
+
+    // Inclou totes les classes compilades
+    from sourceSets.main.output
+
+    // Inclou les dependències al JAR (shaded JAR)
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes(
+                "Main-Class": javaMainClass
+        )
+    }
+
+    dependsOn classes
+}
+
+// 2. Tasca per executar el JAR principal (exe_main)
+tasks.register('exe_main', JavaExec) {
+    group = "application"
+    description = "Executa el JAR executable de l'aplicació principal"
+
+    // Assegurem que el JAR s'ha creat abans d'intentar executar-lo
+    dependsOn buildMain
+
+    // Especifica la classe principal per a l'execució (per si de cas)
+    mainClass = javaMainClass
+
+    // Configurem el classpath per utilitzar la sortida de la compilació i les dependències
+    // Alternativament, podríem executar directament el JAR amb 'java -jar ...',
+    // però utilitzar 'JavaExec' amb el classpath de Gradle és més robust.
+    classpath = sourceSets.main.runtimeClasspath
+}
+
 
 // Tasca agregada per generar tots els jars dels drivers amb un sol comando
 tasks.register("buildDrivers") {
@@ -119,6 +180,7 @@ tasks.register('cleanDrivers', Delete) {
     description = 'Elimina SÓLS els arxius JAR generats a les subcarpetes de EXE.'
 
     // Utilitzem 'delete' per indicar els arxius a esborrar
+    delete file("$mainDriverDir/Main.jar") // Neteja el JAR principal
     driverClasses.each { driverName, mainClass ->
         // Construïm la ruta a l'arxiu .jar específic a esborrar
         delete file("$driversBaseDir/$driverName/${driverName}.jar")
