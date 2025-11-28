@@ -98,7 +98,7 @@ public class CtrlPregunta {
     /**
      * Crea una nova pregunta de tipus "No Ordenada Multiple" i la guarda en el sistema de persistència.
      *
-     * @param pregunta El text de la pregunta que es vol crear  .
+     * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param e L'enquesta a la qual es vol afegir la nova pregunta.
      * @param op Llistat de les opcions de resposta per a la pregunta.

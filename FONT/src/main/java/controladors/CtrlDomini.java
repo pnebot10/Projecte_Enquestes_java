@@ -180,6 +180,10 @@ public class CtrlDomini {
      */
     public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq)throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat {
         //agafar l'enquesta
+        if (usuariActual.getUsername().equals(usrol)) {
+            throw new IllegalArgumentException("L'usuari creador de l'enquesta no es pot assignar un rol a si mateix");
+        }
+
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
         for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
@@ -191,20 +195,23 @@ public class CtrlDomini {
         if (enquestaact == null) {
             throw new EnquestaNoExisteix("");
         }
+        /*
         //comprovar si ja existeix el rol
         ArrayList<Rol> rolsenq = enquestaact.getRols();
         for (Rol re : rolsenq) {
             if (re.getUsuari().getUsername().equals(usrol) && (re.gettRol().equals(rolSeleccionat) || re.gettRol().equals(tipusRol.CREADOR))) {
                 throw new RolJaAssociat("");
             }
-        }
+        }*/
 
-        Usuari u = ctrlPersistencia.getUsuariPerRol (usrol,rolSeleccionat,enquestaact.getId());
+        ctrlPersistencia.assignarRol(usrol,rolSeleccionat,enquestaact.getId());
+        /*
         Rol rolasignat = new Rol (rolSeleccionat, u, enquestaact);
         rolasignat.setUsuari(u);
         u.afegirRol(rolasignat);
         enquestaact.addRol(rolasignat);
         rolasignat.setEnquesta(enquestaact);
+        */
     }
 
     /**

@@ -3,11 +3,7 @@ package persistencia;
 import java.io.File;
 import java.util.*;
 
-import Excepcions.ContrasenyaIncorrecte;
-import Excepcions.EnquestaNoExisteix;
-import Excepcions.PreguntaNoExisteix;
-import Excepcions.UsuariJaExisteix;
-import Excepcions.UsuariNoExisteix;
+import Excepcions.*;
 import com.google.gson.GsonBuilder;
 import domini.*;
 import java.io.IOException;
@@ -176,7 +172,7 @@ public class CtrlPersistencia {
                         if (rol.isFile() && !rol.getName().equals(username + ".json")) {
                             //Llegim el fitxer
                             //usuari.rol.idenquesta
-                            String[] inforol = rol.getName().split(".");
+                            String[] inforol = rol.getName().split("\\.");
                             Enquesta e = getEnquestaBuida(Integer.parseInt(inforol[2]));
                             Rol r = new Rol(tipusRol.valueOf(inforol[1]), user, e);
                             user.afegirRol(r);
@@ -338,32 +334,22 @@ public class CtrlPersistencia {
      * @param usnm Nom d'usuari que volem consultar.
      * @param trol Tipus de rol que volem assignar o consultar.
      * @param encid Identificador de l'enquesta.
-     * @return Instància de l'usuari associat.
      * @throws IllegalArgumentException Si l'usuari ja tenia el rol assignat.
      * @throws UsuariNoExisteix Si l'usuari no existeix.
+     * @throws RolJaAssociat si el rol entre enquesta i usuari ja existeix
      */
-    public Usuari getUsuariPerRol(String usnm, tipusRol trol, int encid) throws IllegalArgumentException, UsuariNoExisteix {
-        Usuari u = getUsuari(usnm);
-        Enquesta e = getEnquesta(encid);
+    public void assignarRol(String usnm, tipusRol trol, int encid) throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat {
 
-        //PER FER EL DTO NO SE SI ES MILLOR PASSAR ELS ATRIBUTS:
-        //RolDTO rDTO = new RolDTO(trol.toString(), usnm, encid);
-        //O fer-ho aixi:
-        //Potser falta associar l'usuari al rol
-        Rol r = new Rol(trol, u , e);
-        RolDTO rDTO = new RolDTO(r);
-
+        RolDTO rDTO = new RolDTO(trol, usnm, encid);
         File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + usnm );
         if (usuarisCarpeta.exists() && usuarisCarpeta.isDirectory()) {
             String json = "";
             Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm+ "." + trol + "." + encid + ".json");
            if(Files.exists(fitxer)){
-               //ja exiteix el rol
-               throw new IllegalArgumentException("L'usuari ja te assignat aquest rol a l'enquesta");
+               throw new RolJaAssociat("");
            }else{
                //no existeix el rol, el creo
                 Gson gson = new Gson();
-                //AQUI SERIALITZEM EL DTO EN LLOC DEL ROL DIRECTAMENT
                 String rolJson = gson.toJson(rDTO);
                 try {
                     Files.writeString(fitxer, rolJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
@@ -371,9 +357,6 @@ public class CtrlPersistencia {
                     System.out.println(ex.getMessage());
                 }
            }
-           u.afegirRol(r);
-           e.addRol(r);
-           return u;
         }else {
             throw new UsuariNoExisteix(usnm);
         }
@@ -411,6 +394,7 @@ public class CtrlPersistencia {
 
             EnquestaDTO eDTO = gsonEnquestaSensePregunta.fromJson(json, EnquestaDTO.class);
             Enquesta e = new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
+            return e;
         }
         //agafar l'enquesta simple de persistencia
         throw new EnquestaNoExisteix("L'enquesta " + idEnquesta + " no existeix");
@@ -541,30 +525,20 @@ public class CtrlPersistencia {
         Path carpetaEnquesta = base.resolve(idenquesta.toString());
         try {
             Files.createDirectories(carpetaEnquesta); //si no existeix la carpeta la creem
-        } catch (IOException ex) {
-            System.out.println("No s'ha pogut crear la carpeta de l'enquesta: " + ex.getMessage());
-            return;
-        }
-        Path fitxerJson = carpetaEnquesta.resolve("info.json");
-
-        //Convertim l’enquesta a enquestadtoJSON
-        ArrayList<Integer> preg = new ArrayList<Integer>();
-        ArrayList<Pregunta> pp= e.getPreguntes();
-        for(Pregunta p : pp ){
-            preg.add(p.getIdPregunta());
-        }
-        EnquestaDTOjson dto = new EnquestaDTOjson(e.getId(), e.getNom(), e.getDesc(), preg);
-
-        Gson gson = new Gson();
-        String json = gson.toJson(dto, EnquestaDTOjson.class);
-
-        //Guardem el fitxer
-        try {
+            Path fitxerJson = carpetaEnquesta.resolve("info.json");
+            EnquestaDTO dto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
+            Gson gsonEnquestaSensePregunta = new GsonBuilder()
+                    // Apliquem l'estratègia d'exclusió
+                    .setExclusionStrategies(new EnquestaExclusionStrat())
+                    .create();
+            String json = gsonEnquestaSensePregunta.toJson(dto, EnquestaDTO.class);
+            //guardem info fitxer json de l'enquesta
             Files.writeString(fitxerJson, json, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
                     StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException ex) {
-            System.out.println("No s'ha pogut escriure info.json: " + ex.getMessage());
+            System.out.println(ex.getMessage());
+            return;
         }
         //ABANS: enquestes.put(idenquesta, e);
     }
@@ -917,14 +891,14 @@ public class CtrlPersistencia {
             Path fitxer = carpetaPregunta.resolve("info.json");
             Files.writeString(fitxer, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
 
-            //actualitzem info d'enquesta tenint en compte que hem afegit una nova pregunta
+            /* a enquesta no tenim la llista de les preguntes de l'enquesta perquè ja hi podem accedir en carpeta
             Path fitxerEnq = Paths.get("src/main/java/persistencia/dades/enquesta/",Integer.toString(idEnquesta), "/info.json");
             String json2 = Files.readString(fitxerEnq);
             EnquestaDTOjson e = gson.fromJson(json2, EnquestaDTOjson.class);
             e.afegirPregunta(idPregunta);
             String noujson = gson.toJson(e);
             Files.writeString(fitxerEnq, noujson, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
-
+             */
         } catch (IOException e) {
             System.err.println("Error guardant la pregunta: " + e.getMessage());
         }
@@ -983,9 +957,32 @@ public class CtrlPersistencia {
         }
     }
 
-    public ArrayList<Pregunta> getPreguntes(int idE){
+    public ArrayList<Pregunta> getPreguntes(int idE) {
         //anar carpeta d'enquesta i fer un get de cada pregunta per posar a l'arraylist
-        return new ArrayList<>();
+        ArrayList<Pregunta> preg = new ArrayList<>();
+        File carpetaPregunta = new File("src/main/java/persistencia/dades/enquesta/" + idE);
+        File[] preguntes = carpetaPregunta.listFiles();
+        if (preguntes != null) {
+            for (File pregunta : preguntes) {
+                if (pregunta.isDirectory()) {
+                    //llegim la info de la pregunta
+                    try {
+                        Path fitxer = Paths.get(carpetaPregunta.getAbsolutePath(), "info.json");
+                        String json = Files.readString(fitxer);
+                        Gson gson = new Gson();
+                        PreguntaDTO pDTO = gson.fromJson(json, PreguntaDTO.class);
+                        Pregunta p = construirPreguntaDesdeDTO(pDTO);
+                        preg.add(p);
+                    }catch (IOException e) {
+                        System.out.println(e.getMessage());
+                        return new ArrayList<>();
+                    }
+
+                }
+            }
+        }
+        //cal mirar si preg es buit?? es a dir que no existeixen preguntes
+        return preg;
     }
     /**
      * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
@@ -999,13 +996,13 @@ public class CtrlPersistencia {
             try {
                 borrarCarpeta(carpetaPregunta);
                 //actualitzem info d'enquesta tenint en compte que hem afegit una nova pregunta
-                Gson gson = new Gson();
-                Path fitxerEnq = Paths.get("src/main/java/persistencia/dades/enquesta/",Integer.toString(idEnquesta), "/info.json");
-                String json2 = Files.readString(fitxerEnq);
-                EnquestaDTOjson e = gson.fromJson(json2, EnquestaDTOjson.class);
-                e.esborrarPregunta(idPregunta);
-                String noujson = gson.toJson(e);
-                Files.writeString(fitxerEnq, noujson, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
+               // Gson gson = new Gson();
+               // Path fitxerEnq = Paths.get("src/main/java/persistencia/dades/enquesta/",Integer.toString(idEnquesta), "/info.json");
+              // String json2 = Files.readString(fitxerEnq);
+               // EnquestaDTO e = gson.fromJson(json2, EnquestaDTO.class);
+                //e.esborrarPregunta(idPregunta);
+                //String noujson = gson.toJson(e);
+                //Files.writeString(fitxerEnq, noujson, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
             } catch (IOException e) {
                 System.out.println("Error esborrant la carpeta de la pregunta: " + e.getMessage());
             }
@@ -1114,9 +1111,8 @@ public class CtrlPersistencia {
         // Opcions només si el tipus les necessita
         ArrayList<String> opcions = null;
         if (tipus.equals("ORDENADA")
-                || tipus.equals("NOORDENADA_UNICA")
-                || tipus.equals("NOORDENADA_MULTIPLE")) {
-
+                || tipus.equals("NOORDENADAUNICA")
+                || tipus.equals("NOORDENADAMULTIPLE")) {
             opcions = new ArrayList<>(dto.getOpcions());
         }
 

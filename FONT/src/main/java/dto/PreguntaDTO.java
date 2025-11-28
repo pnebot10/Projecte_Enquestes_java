@@ -10,7 +10,7 @@ public class PreguntaDTO {
     private int idPregunta;
     private String question;
     private boolean obligatoria;
-    private String tipus;          // Ex: "TEXT", "NUMERIC", "ORDENADA", "NOORDENADA_UNICA", etc.
+    private String tipus;          // Ex: "TEXT", "NUMERIC", "ORDENADA", "NOORDENADAUNICA", etc.
     private List<String> opcions;  // Només aplicable a preguntes amb opcions (pot ser null)
     private String respostaUsuari; // Per guardar la resposta donada per l'usuari (opcional)
 

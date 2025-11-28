@@ -34,6 +34,22 @@ public class EnquestaDTO {
         this.creador = creador;
         this.preguntes = new ArrayList<>();
     }
+
+    /**
+     * Constructora completa sense preguntes ni creador. Assigna id, nom i descripció.
+     *
+     * @param id Identificador únic de l'enquesta.
+     * @param nom Nom de l'enquesta.
+     * @param desc Descripció breu.
+     *
+     */
+    public EnquestaDTO(int id, String nom, String desc) {
+        this.id = id;
+        this.nom = nom;
+        this.desc = desc;
+        this.creador = "";
+        this.preguntes = new ArrayList<>();
+    }
     /**
      * Constructora completa amb la llista de preguntes inclosa.
      *

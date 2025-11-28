@@ -369,9 +369,7 @@ public class DriverRespostes {
             System.out.println("\n"+(i + 1) + ". " + p.getQuestion());
             if(p.estaResposta())
             {
-
-                    System.out.println("Resposta actual: " +p.getRespostaUsuari());
-
+                System.out.println("Resposta actual: " +p.getRespostaUsuari());
             }
 
         }
