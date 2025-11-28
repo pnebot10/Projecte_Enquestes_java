@@ -8,6 +8,7 @@ import Excepcions.EnquestaNoExisteix;
 import Excepcions.PreguntaNoExisteix;
 import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
+import com.google.gson.GsonBuilder;
 import domini.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -15,6 +16,7 @@ import java.nio.file.*;
 
 //alt enter
 import com.google.gson.Gson;
+import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 import dto.RespostajsonDTO;
 
@@ -392,9 +394,26 @@ public class CtrlPersistencia {
         */
     }
 
-    private Enquesta getEnquestaBuida(int idEnquesta){
+    private Enquesta getEnquestaBuida(int idEnquesta) {
+        File enquestaCarpeta = new File("src/main/java/persistencia/dades/enquesta/" + idEnquesta );
+        if (enquestaCarpeta.exists() && enquestaCarpeta.isDirectory()) {
+            String json = "";
+            Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta), "info.json");
+            try {
+                json = Files.readString(fitxer, StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+            Gson gsonEnquestaSensePregunta = new GsonBuilder()
+                    // Apliquem l'estratègia d'exclusió
+                    .setExclusionStrategies(new EnquestaExclusionStrat())
+                    .create();
+
+            EnquestaDTO eDTO = gsonEnquestaSensePregunta.fromJson(json, EnquestaDTO.class);
+            Enquesta e = new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
+        }
         //agafar l'enquesta simple de persistencia
-        return new Enquesta();
+        throw new EnquestaNoExisteix("L'enquesta " + idEnquesta + " no existeix");
     }
 
     /**
