@@ -1,5 +1,5 @@
 package presentacio.Controladors; // Asumimos que el controlador central está en 'presentacio'
-
+import controladors.CtrlDomini; // Nuevo: Importamos el controlador de Dominio
 import presentacio.Controladors.CtrlVistaPantInicial;
 import presentacio.Controladors.CtrlVistaInformacio;// Importamos el controlador de vista específico
 import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
@@ -10,15 +10,19 @@ public class CtrlPresentacio {
     // Estandarizamos el nombre de la variable para que coincida con la clase y el estilo de Java
     private CtrlVistaPantInicial ctrlVistaPantInicial;
     private CtrlVistaInformacio ctrlVistaInformacio;
+    private CtrlVistaCrearUsuari ctrlvistaCrearUsuari;
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance(); // Nuevo: Referencia al controlador de Dominio
+
     // private CtrlVistaLogin ctrlVistaLogin;
     // ...
 
     public CtrlPresentacio() {
         // Inicializar todos los controladores de vista
         // Creamos la instancia, pasándole una referencia de sí mismo (this)
+        //this.ctrlDomini = new CtrlDomini(); // Nuevo: Inicializar el controlador de Dominio
         this.ctrlVistaPantInicial = new CtrlVistaPantInicial(this);
         this.ctrlVistaInformacio = new CtrlVistaInformacio(this);
-        // this.ctrlVistaLogin = new CtrlVistaLogin(this);
+        this.ctrlvistaCrearUsuari = new CtrlVistaCrearUsuari(this);
     }
 
     /**
@@ -55,17 +59,17 @@ public class CtrlPresentacio {
         ctrlVistaPantInicial.arrancar();
     } */
 
-    /*public void mostrarVistaCrearCuenta() {
+    public void mostrarVistaCrearUsuari() {
         // 1. Ocultar la vista actual
         ctrlVistaPantInicial.ocultar(); // Usamos la variable corregida
 
         // 2. Arrancar la nueva vista (Simulación)
-        // Lógica real: ctrlVistaRegistro.arrancar();
-        JOptionPane.showMessageDialog(null, "Transició a CREAR COMPTE", "DEBUG", JOptionPane.INFORMATION_MESSAGE);
+        ctrlvistaCrearUsuari.arrancar();
+    }
 
-        // Devolvemos la vista inicial para simular, ya que la vista de Registro no está implementada
-        ctrlVistaPantInicial.arrancar();
-    }*/
+    public void crearUsuari(String nomUsuari, String contrasenya) {
+        ctrlDomini.crearUsuari(nomUsuari, contrasenya);
+    }
 
-    // ... (Métodos para mostrar otras vistas) ...
+
 }

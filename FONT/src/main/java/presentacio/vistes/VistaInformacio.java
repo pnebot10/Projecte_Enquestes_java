@@ -11,7 +11,7 @@ import java.awt.*;
 public class VistaInformacio extends JFrame {
 
     private CtrlVistaInformacio ctrlVistaInformacio;
-  //  private RoundJButton btnTornar; // Botón per tornar a la pantalla inicial
+    private RoundJButton btnTornar; // Botón per tornar a la pantalla inicial
 
     public VistaInformacio(CtrlVistaInformacio ctrl) {
         this.ctrlVistaInformacio = ctrl;
@@ -67,18 +67,19 @@ public class VistaInformacio extends JFrame {
         panelSud.setBackground(Color.WHITE);
         panelSud.setBorder(BorderFactory.createEmptyBorder(0, 0, 40, 0));
 
-        //btnTornar = new RoundJButton("TORNAR");
-        //panelSud.add(btnTornar);
+        btnTornar = new RoundJButton("TORNAR");
+        panelSud.add(btnTornar);
 
         panelPrincipal.add(panelSud, BorderLayout.SOUTH);
 
         this.setContentPane(panelPrincipal);
-       // asignarListeners();
+         asignarListeners();
     }
 
-   // private void asignarListeners() {
-       // btnTornar.addActionListener(e -> ctrlVistaInformacio.tornarPulsat());
-    //}
+     private void asignarListeners() {
+        btnTornar.addActionListener(e -> ctrlVistaInformacio.tornarPulsat());
+     }
+
 
     // Mètodes de visibilitat
     public void ferVisible() {

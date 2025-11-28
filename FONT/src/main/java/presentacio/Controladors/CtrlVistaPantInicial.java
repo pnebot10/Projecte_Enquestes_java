@@ -34,10 +34,9 @@ public class CtrlVistaPantInicial {
     // Métodos de Acción (Llamados por la Vista)
     // -----------------------------------------------------------------
 
-    /*public void crearComptePulsat() {
-        JOptionPane.showMessageDialog(this.vista, "Anant a la pantalla de registre...", "DEBUG", 1);
-        this.ctrlPresentacio.mostrarVistaCrearCuenta(); // Delega la navegación
-    }*/
+    public void crearComptePulsat() {
+        this.ctrlPresentacio.mostrarVistaCrearUsuari(); // Delega la navegación
+    }
 
     /*public void iniciarSessioPulsat() {
         JOptionPane.showMessageDialog(this.vista, "Anant a la pantalla d'inici de sessió...", "DEBUG", 1);
