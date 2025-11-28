@@ -689,26 +689,17 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      */
     public void eliminarResposta (String username,int idPregunta, int idEnquesta){
-       /* Pair<Integer, Integer> ids = new Pair<>(idEnquesta, idPregunta);
-        Pair<String, Pair<Integer, Integer>> aux = new Pair<>(username, ids);
-        respostes.remove(aux);*/
         try {
             Path carpetaUsuari = Paths.get(
                     "src/main/java/persistencia/dades/enquesta",
                     String.valueOf(idEnquesta),
-                    String.valueOf(idPregunta),
-                    username
+                    String.valueOf(idPregunta)
             );
 
-            Path info = carpetaUsuari.resolve("info.json");
+            Path info = carpetaUsuari.resolve(username + ".json");
 
             if (Files.exists(info)) {
                 Files.delete(info);
-            }
-
-            if (Files.isDirectory(carpetaUsuari) &&
-                    Files.list(carpetaUsuari).findAny().isEmpty()) {
-                Files.delete(carpetaUsuari);
             }
 
         } catch (IOException e) {

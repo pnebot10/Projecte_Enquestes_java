@@ -691,11 +691,11 @@ public class CtrlDomini {
                 throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatoria");
             }
             else{
-                respostaActual = respostaController.getResposta(username, idPregunta, idEnquesta);
+                //respostaActual = respostaController.getResposta(username, idPregunta, idEnquesta);
                 respostaController.esborrarResposta(username, idEnquesta, idPregunta);
                 // Dessasociar instancies
-                usuariActual.desassociarResposta(respostaActual);
-                preguntaActual.desassociarResposta(respostaActual);
+                //usuariActual.desassociarResposta(respostaActual);
+                //preguntaActual.desassociarResposta(respostaActual);
             }
         } else {
             throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
@@ -708,8 +708,7 @@ public class CtrlDomini {
 
      */
     public void modificarResposta(RespostaDTO respostaDTO) throws  NumberFormatException, FormatRespostaIncorrecte {
-
-
+/*
         if(respostaController.existeixResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId())) {
 
             Resposta<?> respostaExistent = respostaController.getResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId());
@@ -721,7 +720,9 @@ public class CtrlDomini {
         Resposta<?> respostaModificada = preguntaActual.crearResposta(respostaDTO.getResposta(), usuariActual);
         preguntaActual.associarResposta(respostaModificada);
         usuariActual.associarRespostes(respostaModificada);
-
+*/
+        Resposta<?> respostaModificada = preguntaActual.crearResposta(respostaDTO.getResposta(), usuariActual);
+        preguntaActual.isRespostaValida(respostaDTO.getResposta());
         ctrlPersistencia.guardarResposta(
                 usuariActual.getUsername(),
                 preguntaActual.getIdPregunta(),
@@ -927,6 +928,8 @@ public class CtrlDomini {
         for (Rol r : usuariActual.getRols()) {
             if (r.getEnquesta().getId() == idEnquesta) {
                 enquestaActual = r.getEnquesta();
+                //carregar preguntes de les enquestes
+                enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
                 return enquestaActual;
             }
         }
@@ -968,13 +971,12 @@ public class CtrlDomini {
                     tipus,
                     opcions
             );
-
+            /*
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
                 Resposta<?> resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
 
                  dto.setRespostaUsuari(resposta.answerToString());
-            }
-
+            }*/
             preguntesDTO.add(dto);
         }
 

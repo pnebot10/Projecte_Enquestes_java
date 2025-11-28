@@ -38,7 +38,6 @@ public class DriverRespostes {
                     break;
                 case 1:
                     System.out.println("Funcionalitat d'esborrar resposta");
-
                         b = false;
                         PreguntaDTO preguntaEscollida = null;
                         EnquestaDTO escollida1 = null;
@@ -60,7 +59,9 @@ public class DriverRespostes {
                             while (!b2) {
                                 System.out.println("Selecciona la pregunta de la qual vols esborrar la resposta:");
 
-                                try{preguntaEscollida = d.usuariSeleccionaPregunta();} catch(IndexOutOfBoundsException e) {
+                                try{
+                                    preguntaEscollida = d.usuariSeleccionaPregunta();
+                                } catch(IndexOutOfBoundsException e) {
                                     System.out.println("----------------------------------------------------");
                                     System.out.println("Cal seleccionar una pregunta existent de les opcions");
                                     System.out.println("----------------------------------------------------");
@@ -70,14 +71,18 @@ public class DriverRespostes {
                                     System.out.println(e.getMessage());
                                     continue;
                                 }
-
+                                if(preguntaEscollida == null) continue;
+                                ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
+                                ctrlDomini.eliminarRespostaActual();
+                                b2 = true;
+                                // ----- a partir d'aqui no
+                                /*
                                 if(preguntaEscollida == null)b2 = true;//Quan == null, cas que l'usuari vulgui tornar a escollir enquesta
                                 if(!b2){
                                     if (!preguntaEscollida.estaResposta()){
                                         System.out.println("---------------------------------------");
                                         System.out.println("La pregunta NO s'ha respost previament.");
                                         System.out.println("---------------------------------------");
-
                                     }
                                     else{
                                         ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
@@ -102,6 +107,7 @@ public class DriverRespostes {
 
                                     }
                                 }
+                                */
                             }
                         }
 
@@ -206,8 +212,6 @@ public class DriverRespostes {
                     break;
                 case 4:
                     System.out.println("Funcionalitat de modificar resposta");
-
-
                         b = false;
                         PreguntaDTO p = null;
                         EnquestaDTO escollida2 = null;
@@ -230,8 +234,10 @@ public class DriverRespostes {
 
                             while (!b3) {
                                 System.out.println("Selecciona la pregunta de la qual vols modificar la resposta:");
-
-                                try{p = d.usuariSeleccionaPregunta();} catch(IndexOutOfBoundsException e) {
+                                try{
+                                    p = d.usuariSeleccionaPregunta();
+                                }
+                                catch(IndexOutOfBoundsException e) {
                                     System.out.println("----------------------------------------------------");
                                     System.out.println("Cal seleccionar una pregunta existent de les opcions");
                                     System.out.println("----------------------------------------------------");
@@ -245,17 +251,13 @@ public class DriverRespostes {
                                     while(!b4) {
                                         try{
                                             ctrlDomini.seleccionarPregunta(p.getIdPregunta());
-
+                                            System.out.println("Pregunta seleccionada: " + p.getQuestion());
                                             if (p.getOpcions() != null && !p.getOpcions().isEmpty()) {//Cas que sigui pregunta amb opcions les imprimeix
                                                 System.out.println("Opcions:");
                                                 List<String> opcions1 = p.getOpcions();
                                                 for(int i = 0; i < opcions1.size(); ++i){
                                                     System.out.println("\t"+(i+1)+". "+opcions1.get(i));
                                                 }
-                                            }
-                                            if (p.estaResposta()) {
-
-                                                System.out.println("Resposta actual: " + p.getRespostaUsuari());
                                             }
 
                                             if(p.getTipus().equals("NOORDENADAMULTIPLE")){
