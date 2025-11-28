@@ -452,7 +452,7 @@ public class CtrlPersistencia {
                 System.out.println(e.getMessage());
             }
             Gson gson = new Gson();
-            Enquesta e = gson.fromJson(json, Enquesta.class);
+            EnquestaDTO e = gson.fromJson(json, EnquestaDTO.class);
             e.setNom(nom);
             String enquestaJson = gson.toJson(e);
             try {
@@ -697,7 +697,6 @@ public class CtrlPersistencia {
             );
 
             Path info = carpetaUsuari.resolve(username + ".json");
-
             if (Files.exists(info)) {
                 Files.delete(info);
             }
@@ -821,6 +820,20 @@ public class CtrlPersistencia {
             throw new RuntimeException("Error llegint resposta JSON", e);
         }*/
 
+    }
+
+    /**
+     *
+     */
+    public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, int idPregunta){
+        //FALTA FER
+        ArrayList<Resposta<?>> respostes = new ArrayList<>();
+        Path carpetaPregunta = Paths.get(
+                "src/main/java/persistencia/dades/enquesta",
+                String.valueOf(idEnquesta),
+                String.valueOf(idPregunta)
+        );
+        return new ArrayList<>();
     }
 
     /**
@@ -956,7 +969,7 @@ public class CtrlPersistencia {
                 if (pregunta.isDirectory()) {
                     //llegim la info de la pregunta
                     try {
-                        Path fitxer = Paths.get(carpetaPregunta.getAbsolutePath(), "info.json");
+                        Path fitxer = Paths.get(pregunta.getAbsolutePath(), "info.json");
                         String json = Files.readString(fitxer);
                         Gson gson = new Gson();
                         PreguntaDTO pDTO = gson.fromJson(json, PreguntaDTO.class);
@@ -1094,6 +1107,44 @@ public class CtrlPersistencia {
         //Aqui hauria de retornar l'equesta amb els rols que te i les preguntes que te?
         //return enquestes.get(idEnquesta); //l'antic
     }
+
+    public void guardarAnalisiEnquesta(int idEnquesta, AnalisiEnquesta analisi) {
+        Path carpetaEnquesta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
+        if (!Files.exists(carpetaEnquesta)) {
+            throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
+        }
+        // Fitxer específic de l'anàlisi
+        Path fitxerAnalisi = carpetaEnquesta.resolve("analisi.json");
+        try {
+            Gson gson = new Gson();
+            String json = gson.toJson(analisi, AnalisiEnquesta.class);
+            Files.writeString(fitxerAnalisi, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException("Error guardant l'anàlisi de l'enquesta: " + e.getMessage());
+        }
+    }
+
+    public AnalisiEnquesta getAnalisiEnquesta(int idEnquesta) {
+        Path carpetaEnquesta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
+        if (!Files.exists(carpetaEnquesta)) {
+            throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
+        }
+        // Fitxer específic de l'anàlisi
+        Path fitxerAnalisi = carpetaEnquesta.resolve("analisi.json");
+        if (!Files.exists(fitxerAnalisi)) {
+            throw new RuntimeException("No existeix l'anàlisi per l'enquesta " + idEnquesta);
+        }
+        try {
+            String json = Files.readString(fitxerAnalisi, StandardCharsets.UTF_8);
+            Gson gson = new Gson();
+            return gson.fromJson(json, AnalisiEnquesta.class);
+        } catch (IOException e) {
+            throw new RuntimeException("Error llegint l'anàlisi de l'enquesta: " + e.getMessage());
+        }
+
+    }
+
+
     private Pregunta construirPreguntaDesdeDTO(PreguntaDTO dto) {
 
         String tipus = dto.getTipus().toUpperCase();

@@ -16,9 +16,9 @@ public class VistaPantallaInicial extends JFrame {
     private CtrlVistaPantInicial ctrlvistapantinicial;
 
     // Componentes de la interfaz
-    private RoundJButton btnCrearCuenta;
-    private RoundJButton btnIniciarSesion;
-    private RoundJButton btnSalir;
+    //private RoundJButton btnCrearCuenta;
+    //private RoundJButton btnIniciarSesion;
+   // private RoundJButton btnSalir;
     private JButton btnInformacion;
 
     // Constructor que recibe el controlador de vista
@@ -77,20 +77,20 @@ public class VistaPantallaInicial extends JFrame {
         panelCentro.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 50));
 
         // Inicialización de botones con la clase personalizada
-        btnCrearCuenta = new RoundJButton("CREAR COMPTE");
-        btnIniciarSesion = new RoundJButton("INICIAR SESSIÓ");
-        btnSalir = new RoundJButton("SORTIR DE L'APLICACIÓ");
+       // btnCrearCuenta = new RoundJButton("CREAR COMPTE");
+       // btnIniciarSesion = new RoundJButton("INICIAR SESSIÓ");
+       // btnSalir = new RoundJButton("SORTIR DE L'APLICACIÓ");
 
         // Centrar y añadir los botones
         // Cambio: Usamos el tipo RoundJButton para la matriz para ser más específicos.
-        RoundJButton[] botones = {btnCrearCuenta, btnIniciarSesion, btnSalir};
-        for (RoundJButton btn : botones) {
-            btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-            panelCentro.add(btn);
-            panelCentro.add(Box.createRigidArea(new Dimension(0, 20)));
-        }
+      //  RoundJButton[] botones = {btnCrearCuenta, btnIniciarSesion, btnSalir};
+        //for (RoundJButton btn : botones) {
+       //     btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        //    panelCentro.add(btn);
+        //    panelCentro.add(Box.createRigidArea(new Dimension(0, 20)));
+       // }
 
-        panelPrincipal.add(panelCentro, BorderLayout.CENTER);
+        //panelPrincipal.add(panelCentro, BorderLayout.CENTER);
 
         // ---------------------------------------------
         // SUR: Botón de Información
@@ -120,7 +120,7 @@ public class VistaPantallaInicial extends JFrame {
     private void asignarListeners() { // Descomentamos la función
        // btnCrearCuenta.addActionListener(e -> ctrlVistaInicio.crearComptePulsat());
         //btnIniciarSesion.addActionListener(e -> ctrlVistaInicio.iniciarSessioPulsat());
-        btnSalir.addActionListener(e -> ctrlvistapantinicial.sortirPulsat());
+       // btnSalir.addActionListener(e -> ctrlvistapantinicial.sortirPulsat());
         btnInformacion.addActionListener(e -> ctrlvistapantinicial.mostrarInformacioPulsat());
     }
 

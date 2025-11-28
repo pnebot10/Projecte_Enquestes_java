@@ -72,8 +72,12 @@ public class DriverRespostes {
                                     continue;
                                 }
                                 if(preguntaEscollida == null) continue;
-                                ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
-                                ctrlDomini.eliminarRespostaActual();
+                                try {
+                                    ctrlDomini.seleccionarPregunta(preguntaEscollida.getIdPregunta());
+                                    ctrlDomini.eliminarRespostaActual();
+                                } catch (Exception e) {
+                                    System.out.println(e.getMessage());
+                                }
                                 b2 = true;
                                 // ----- a partir d'aqui no
                                 /*

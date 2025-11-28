@@ -155,8 +155,16 @@ public class CtrlEnquesta {
      */
     public void analitzaEnquesta(Enquesta enquestaActual) {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
+        /*for (Pregunta p : enquestaActual.getPreguntes()) {
+
+            Resposta<?> resposta = ctrlPersistencia.getRespostesPregunta(p.getId());
+        }
+        ArrayList<Pregunta> preguntesRespostes = ctrlPersistencia.getPreguntesAmbRespostes();
+        enquestaActual.setPreguntes(preguntesRespostes);*/
+
         analisi.executaAnalisiEnquestaOptim();
         enquestaActual.setAnalisiEnquesta(analisi);
+        ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
     }
 
     /**
@@ -168,6 +176,7 @@ public class CtrlEnquesta {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         analisi.executaAnalisiMaximaQualitat();
         enquestaActual.setAnalisiEnquesta(analisi);
+        ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
     }
 
     /**
@@ -181,6 +190,7 @@ public class CtrlEnquesta {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         analisi.executaAnalisiEnquestaAmbKClusters(k);
         enquestaActual.setAnalisiEnquesta(analisi);
+        ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
     }
 
     /**
@@ -189,12 +199,17 @@ public class CtrlEnquesta {
      *
      */
     public double qualitatCluster(Enquesta enquestaActual) {
+        AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (RuntimeException e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            }
         }
-        AnalisiEnquesta analisi = enquestaActual.getAnalisiEnquesta();
+         if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
         return analisi.getQualitatCluster();
     }
 

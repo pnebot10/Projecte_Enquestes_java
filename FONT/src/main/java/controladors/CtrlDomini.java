@@ -691,11 +691,7 @@ public class CtrlDomini {
                 throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatoria");
             }
             else{
-                //respostaActual = respostaController.getResposta(username, idPregunta, idEnquesta);
-                respostaController.esborrarResposta(username, idEnquesta, idPregunta);
-                // Dessasociar instancies
-                //usuariActual.desassociarResposta(respostaActual);
-                //preguntaActual.desassociarResposta(respostaActual);
+                respostaController.esborrarResposta(username, idPregunta, idEnquesta);
             }
         } else {
             throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
@@ -866,12 +862,19 @@ public class CtrlDomini {
      * @return Llistat dels usuaris per cluster
      */
     public List<List<String>> obtenirMembresXCluster() {
+        AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (RuntimeException e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            }
         }
-        return (enquestaActual.getAnalisiEnquesta()).getMembresPerCluster();
+        if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
+
+        return analisi.getMembresPerCluster();
     }
 
     /**
@@ -881,13 +884,19 @@ public class CtrlDomini {
      * @return Centroid de cada cluster d'un analisi en format List
      */
     public List<List<String>> obtenirPerfilsXCluster() {
+        AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (RuntimeException e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            }
         }
+        if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
 
-        return (enquestaActual.getAnalisiEnquesta()).getPerfilsPerCluster();
+        return analisi.getPerfilsPerCluster();
     }
 
     /**
@@ -896,12 +905,19 @@ public class CtrlDomini {
      * @return Per cada cluster d'un anàlisi, el username de l'usuari més proper al centroid del seu cluster
      */
     public List<String> representantsXCluster() {
+        AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
-            throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (RuntimeException e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            }
         }
-        return (enquestaActual.getAnalisiEnquesta()).getRepresentantsCluster();
+        if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
+
+        return analisi.getRepresentantsCluster();
     }
 
     public void setKMeansDistanciaEuclidea() {

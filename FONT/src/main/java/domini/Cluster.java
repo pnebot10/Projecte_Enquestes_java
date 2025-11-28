@@ -13,7 +13,7 @@ public class Cluster {
     /**
      * L'usuari que representa el clúster.
      */
-    private Usuari representant;
+    private String representant;
     /**
      * Centroid del clúster. Llista de respostes que representa el centre del cluster.
      */
@@ -22,7 +22,7 @@ public class Cluster {
     /**
      * Llista d'usuaris que estan mes aprop d'aquest centroid
      */
-    private ArrayList<Usuari> membres;
+    private ArrayList<String> membres;
 
     /**
      * Creadora per defecte que crea un Cluster sense cap valor associat.
@@ -48,7 +48,7 @@ public class Cluster {
      *
      * @param usuari L'usuari que es vol afegir al clúster.
      */
-    public void afegirMembre(Usuari usuari) {
+    public void afegirMembre(String usuari) {
         membres.add(usuari);
     }
 
@@ -57,7 +57,7 @@ public class Cluster {
      *
      * @return Llista de membres del clúster.
      */
-    public ArrayList<Usuari> getMembres() {
+    public ArrayList<String> getMembres() {
         return membres;
     }
 
@@ -82,7 +82,7 @@ public class Cluster {
      *
      * @param representant L'usuari que es vol establir com a representant del clúster.
      */
-    public void setRepresentant(Usuari representant) {
+    public void setRepresentant(String representant) {
         this.representant = representant;
     }
 
@@ -91,7 +91,7 @@ public class Cluster {
      *
      * @return L'usuari representant del cluster.
      */
-    public Usuari getRepresentant() {
+    public String getRepresentant() {
         return representant;
     }
 

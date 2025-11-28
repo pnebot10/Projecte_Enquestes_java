@@ -110,10 +110,7 @@ public class AnalisiEnquesta {
     public List<List<String>> getMembresPerCluster() {
         List<List<String>> rpc = new ArrayList<>();
         for (Cluster c : clusters) {
-            List<String> repC = new ArrayList<>();
-            for (Usuari u : c.getMembres()) {
-                repC.add(u.getUsername());
-            }
+            List<String> repC = new ArrayList<>(c.getMembres());
             rpc.add(repC);
         }
         return rpc;
@@ -143,7 +140,7 @@ public class AnalisiEnquesta {
         List<String> repC = new ArrayList<>();
         for (Cluster c : clusters) {
             if (c.getRepresentant() == null) repC.add("emptyCentroid");
-            else repC.add(c.getRepresentant().getUsername());
+            else repC.add(c.getRepresentant());
         }
         return repC;
     }
