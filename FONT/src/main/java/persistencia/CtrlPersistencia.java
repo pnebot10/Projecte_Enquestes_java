@@ -14,6 +14,7 @@ import java.nio.file.*;
 import com.google.gson.Gson;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
+import dto.RespostaDTO;
 import dto.RespostajsonDTO;
 
 /**
@@ -655,16 +656,13 @@ public class CtrlPersistencia {
                     String.valueOf(idPregunta)
             );
 
-            // Crear carpeta si no existeix
-            Files.createDirectories(carpetaPregunta);
-
             // Fitxer de la resposta, nom: username.json
             Path fitxerResposta = carpetaPregunta.resolve(username + ".json");
 
             // Convertim només el valor de la resposta
-            RespostajsonDTO dto = new RespostajsonDTO(
-                    r.answerToString()  // aquí només hi va el valor de la resposta
-            );
+            // aquí només hi va el valor de la resposta
+            String tipusResposta = r.getClass().getSimpleName().replace("Resposta", "").toUpperCase();
+            RespostaDTO dto = new RespostaDTO(idPregunta, tipusResposta , r.answerToString(), username);
 
             Gson gson = new Gson();
             String json = gson.toJson(dto);

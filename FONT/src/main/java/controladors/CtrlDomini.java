@@ -637,7 +637,6 @@ public class CtrlDomini {
         for (Pregunta p : enquestaActual.getPreguntes()) {
             if (p.getIdPregunta() == idPregunta) {
                 preguntaActual = p;
-                System.out.println("Pregunta seleccionada: " + p.getQuestion());
                 return;
             }
         }
