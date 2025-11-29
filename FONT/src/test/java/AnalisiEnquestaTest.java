@@ -24,7 +24,7 @@ public class AnalisiEnquestaTest {
     private PreguntaNoOrdenadaUnica pnou;
     private PreguntaNumeric pnum;
     private Cluster c1,c2,c3;
-    private Usuari u1,u2,u3,u4,u5, u6;
+    private String u1,u2,u3,u4,u5, u6;
     private RespostaOrdenada ro1, ro2;
     private RespostaText rt1, rt2;
     private RespostaNoOrdenadaMultiple rnom1, rnom2;
@@ -53,6 +53,12 @@ public class AnalisiEnquestaTest {
         rnom2 = mock(RespostaNoOrdenadaMultiple.class);
         rnou2 = mock(RespostaNoOrdenadaUnica.class);
         rnum2 = mock(RespostaNumeric.class);
+        u1 = "u1";
+        u2 = "u2";
+        u3 = "u3";
+        u4 = "u4";
+        u5 = "u5";
+        u6 = "u6";
 
         preguntes = new ArrayList<>();
         preguntes.add(po);
@@ -64,27 +70,22 @@ public class AnalisiEnquestaTest {
         clusters.add(c1);
         clusters.add(c2);
         clusters.add(c3);
-        u1 = mock(Usuari.class);
-        u2 = mock(Usuari.class);
-        u3 = mock(Usuari.class);
-        u4 = mock(Usuari.class);
-        u5 = mock(Usuari.class);
-        u6 = mock(Usuari.class);
+
 
         when(enquesta.getPreguntes()).thenReturn(preguntes);
 
         when(intClustering.analitzaOptim(preguntes)).thenReturn(clusters);
         when(intClustering.analitzaEnKGrups(preguntes, 3)).thenReturn(clusters);
         when(intClustering.avaluaQualitatCluster(clusters, preguntes)).thenReturn(0.85);
-        ArrayList<Usuari> mC1 = new ArrayList<>();
+        ArrayList<String> mC1 = new ArrayList<>();
         mC1.add(u1);
         mC1.add(u2);
-        ArrayList<Usuari> mC2 = new ArrayList<>();
+        ArrayList<String> mC2 = new ArrayList<>();
         mC2.add(u3);
         mC2.add(u4);
         mC2.add(u5);
         mC2.add(u6);
-        ArrayList<Usuari> mC3 = new ArrayList<>();
+        ArrayList<String> mC3 = new ArrayList<>();
 
         ArrayList<Resposta<?>> centroidC1 = new ArrayList<>();
         centroidC1.add(ro1);
@@ -109,13 +110,6 @@ public class AnalisiEnquestaTest {
         when(c1.getCentroid()).thenReturn(centroidC1);
         when(c2.getCentroid()).thenReturn(centroidC2);
         when(c3.getCentroid()).thenReturn(centroidC3);
-
-        when(u1.getUsername()).thenReturn("u1");
-        when(u2.getUsername()).thenReturn("u2");
-        when(u3.getUsername()).thenReturn("u3");
-        when(u4.getUsername()).thenReturn("u4");
-        when(u5.getUsername()).thenReturn("u5");
-        when(u6.getUsername()).thenReturn("u6");
 
         when(rnom1.answerToString()).thenReturn("rnom1");
         when(rnom2.answerToString()).thenReturn("rnom2");

@@ -123,14 +123,14 @@ public class TestFuncionalitatAnalisi {
         Cluster c1, c2, c3, c4, c5, c6;
         Cluster eC1, eC2, eC3, eC4, eC5, eC6;
         eC1 = new Cluster();
-        eC1.afegirMembre(u1);
-        eC1.afegirMembre(u3);
-        eC1.afegirMembre(u5);
+        eC1.afegirMembre(u1.getUsername());
+        eC1.afegirMembre(u3.getUsername());
+        eC1.afegirMembre(u5.getUsername());
         eC2 = new Cluster();
-        eC2.afegirMembre(u2);
-        eC2.afegirMembre(u4);
+        eC2.afegirMembre(u2.getUsername());
+        eC2.afegirMembre(u4.getUsername());
         eC3 = new Cluster();
-        eC3.afegirMembre(u6);
+        eC3.afegirMembre(u6.getUsername());
         eC4 = new Cluster();
         eC5 = new Cluster();
         // Executem l'algorisme K-means

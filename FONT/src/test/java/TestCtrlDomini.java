@@ -97,14 +97,14 @@ public class TestCtrlDomini {
     @Test(expected = UsuariNoExisteix.class)
     public void assignar_rols_us_no_exists() {
         e = ctrlPersistencia.getEnquesta(0);
-        ctrlDomini.assignarRol("pepito", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), e.getCreador()));
+        ctrlDomini.assignarRol("pepito", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc()));
     }
     @Test
     public void assignar_rols_correct() {
         ctrlDomini.crearUsuari("assignar_rols_correct", "assignar_rols_correct");
         e = ctrlPersistencia.getEnquesta(0);
 
-        ctrlDomini.assignarRol("assignar_rols_correct", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), e.getCreador()));
+        ctrlDomini.assignarRol("assignar_rols_correct", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc()));
 
         Enquesta e2 = ctrlDomini.getEnquestaActual();
         assertEquals(e, e2);
@@ -115,7 +115,7 @@ public class TestCtrlDomini {
     public void assignar_rol_rol_ja_exists() {
 
         e = ctrlPersistencia.getEnquesta(0);
-        ctrlDomini.assignarRol("anna", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), e.getCreador()));
+        ctrlDomini.assignarRol("anna", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc()));
         Enquesta e2 = ctrlDomini.getEnquestaActual();
         assertEquals(e, e2);
 
@@ -125,18 +125,18 @@ public class TestCtrlDomini {
     @Test (expected = EnquestaNoExisteix.class)
     public void dessasignar_rols_enquesta_no_exists() {
         ctrlDomini.iniciarSessio("anna", "anna");
-        ctrlDomini.desassignarRol("anna", tipusRol.RESPONENT, new EnquestaDTO(999, "nom", "desc", "creador"));
+        ctrlDomini.desassignarRol("anna", tipusRol.RESPONENT, new EnquestaDTO(999, "nom", "desc"));
     }
 
     @Test (expected = UsuariNoExisteix.class)
     public void dessasignar_rols_UsuariNoExisteix() {
         e = ctrlPersistencia.getEnquesta(0);
-        ctrlDomini.desassignarRol("dessasignar_rols_UsuariNoExisteix", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), e.getCreador()));
+        ctrlDomini.desassignarRol("dessasignar_rols_UsuariNoExisteix", tipusRol.RESPONENT, new EnquestaDTO(e.getId(), e.getNom(), e.getDesc()));
     }
 
     @Test (expected = UsuariNoTePermis.class)
     public void dessasignar_rols_UsuariNoTePermis() {
         e = ctrlPersistencia.getEnquesta(0);
-        ctrlDomini.desassignarRol("anna", tipusRol.RESPONENT, new EnquestaDTO(0, e.getNom(), e.getDesc(), e.getCreador()));
+        ctrlDomini.desassignarRol("anna", tipusRol.RESPONENT, new EnquestaDTO(0, e.getNom(), e.getDesc()));
     }
 }

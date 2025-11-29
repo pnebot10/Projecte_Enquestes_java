@@ -52,7 +52,7 @@ public class DriverRol {
         PreguntaNoOrdenadaMultiple pnom1 = ctrlDomini.crearPreguntaNoOrdenadaMultiple("Color que t'agradin", true, opnoord );
 
         //assignem un rol a us1 perque es pugui testejar el dessassignar rol
-        EnquestaDTO enq = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador());
+        EnquestaDTO enq = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc());
         ctrlDomini.assignarRol("us1", tipusRol.RESPONENT, enq);
 
         System.out.println("BENVINGUT A EnQ - ANALITZADOR D'ENQUESTES");

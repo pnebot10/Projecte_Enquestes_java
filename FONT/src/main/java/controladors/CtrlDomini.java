@@ -104,6 +104,7 @@ public class CtrlDomini {
         respostaController = CtrlResposta.getInstance();
         preguntaController = CtrlPregunta.getInstance();
         if (ctrlPersistencia == null) ctrlPersistencia = CtrlPersistencia.getInstance();
+        Enquesta.setIdMax(ctrlPersistencia.getIdMaxEnquesta());
         // Inicialitza altres atributs si cal
     }
 
@@ -428,7 +429,6 @@ public class CtrlDomini {
                         r.getEnquesta().getId(),
                         r.getEnquesta().getNom(),
                         r.getEnquesta().getDesc(),
-                        r.getEnquesta().getCreador(),
                         pdto
                 );
                 result.add(e);
@@ -751,7 +751,7 @@ public class CtrlDomini {
         String nomUsuari = usuariActual.getUsername();
 
         int idPregunta;
-        ArrayList<Pregunta> preguntesEnquesta = new ArrayList<Pregunta>();
+        ArrayList<Pregunta> preguntesEnquesta = enquestaActual.getPreguntes();
 
         //COMPROVEM PRIMER SI LA IMPORTACIÓ ES CORRECTA
         for(int i = 0; i < parts.length; i += 2){
@@ -760,7 +760,7 @@ public class CtrlDomini {
             if(!preguntaController.existeixPregunta(idPregunta, idEnquesta)){
                 throw new FormatRespostaIncorrecte ("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
             }
-            Pregunta p = preguntaController.getPregunta(idPregunta, idEnquesta);
+            Pregunta p = preguntesEnquesta.get(idPregunta);
             if(p instanceof PreguntaOrdenada){
                 ArrayList<String> opt = ((PreguntaOrdenada) p).getOpcions();
                 int answ = opt.indexOf(parts[i+1]);
@@ -788,7 +788,7 @@ public class CtrlDomini {
             );
         }
 
-        System.out.println("Respostes importades correctament.");
+
 
     }
 

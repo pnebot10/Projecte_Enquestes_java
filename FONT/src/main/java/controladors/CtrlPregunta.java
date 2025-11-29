@@ -4,6 +4,7 @@ import Excepcions.*;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -107,10 +108,11 @@ public class CtrlPregunta {
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
-        Pregunta novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
+        PreguntaNoOrdenadaMultiple novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
-        ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
-        return (PreguntaNoOrdenadaMultiple) novaPregunta;
+        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        novaPregunta.setIdPregunta(id);
+        return novaPregunta;
     }
 
     /**
@@ -125,10 +127,11 @@ public class CtrlPregunta {
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
-        Pregunta novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
+        PreguntaNoOrdenadaUnica novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
-        ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
-        return (PreguntaNoOrdenadaUnica) novaPregunta;
+        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        novaPregunta.setIdPregunta(id);
+        return novaPregunta;
     }
     /**
      * Crea una nova pregunta de tipus "Ordenada" i la guarda en el sistema de persistència.
@@ -141,10 +144,11 @@ public class CtrlPregunta {
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
-        Pregunta novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
+        PreguntaOrdenada novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
-        ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
-        return (PreguntaOrdenada) novaPregunta;
+        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        novaPregunta.setIdPregunta(id);
+        return novaPregunta;
     }
 
     /**
@@ -158,10 +162,11 @@ public class CtrlPregunta {
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix{
-        Pregunta novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
+        PreguntaNumeric novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
-        ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
-        return (PreguntaNumeric) novaPregunta;
+        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        novaPregunta.setIdPregunta(id);
+        return novaPregunta;
     }
 
     /**
@@ -175,9 +180,10 @@ public class CtrlPregunta {
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
     public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e)throws IllegalArgumentException, PreguntaJaExisteix{
-        Pregunta novaPregunta = new PreguntaText(pregunta, esObligatoria);
+        PreguntaText novaPregunta = new PreguntaText(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
-        ctrlPersistencia.guardarPregunta(novaPregunta.getIdPregunta(), e.getId(), novaPregunta);
-        return (PreguntaText) novaPregunta;
+        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        novaPregunta.setIdPregunta(id);
+        return novaPregunta;
     }
 }

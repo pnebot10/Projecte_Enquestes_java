@@ -14,8 +14,8 @@ public class ClusterTest {
     private Resposta<String> ansU1Q1;
     private Resposta<Integer> ansU1Q2;
 
-    private Usuari U1;
-    private Usuari U2;
+    private String U1;
+    private String U2;
 
     @Before
     @SuppressWarnings("unchecked")
@@ -25,8 +25,8 @@ public class ClusterTest {
         // Creem mocks per les respostes i preguntes
         ansU1Q1 = (Resposta<String>) mock(Resposta.class);
         ansU1Q2 = (Resposta<Integer>) mock(Resposta.class);
-        U1 = mock(Usuari.class);
-        U2 = mock(Usuari.class);
+        U1 = "u1";
+        U2 = "u2";
 
 
 

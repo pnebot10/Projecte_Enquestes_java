@@ -33,7 +33,7 @@ public class DriverEnquesta {
         ctrlDomini.crearUsuari("nomUsuari", "contrasenya");
         ctrlDomini.iniciarSessio("nomUsuari1", "contrasenya1");
         Enquesta enqM = ctrlDomini.crearEnquestaBuida("EnquestaProvarRols", "aquesta enquesta es buida");
-        ctrlDomini.assignarRol("nomUsuari", tipusRol.MODIFICADOR, new EnquestaDTO(enqM.getId(), enqM.getNom(), enqM.getDesc(), enqM.getCreador()));
+        ctrlDomini.assignarRol("nomUsuari", tipusRol.MODIFICADOR, new EnquestaDTO(enqM.getId(), enqM.getNom(), enqM.getDesc()));
         ctrlDomini.tancarSessio();
 
 

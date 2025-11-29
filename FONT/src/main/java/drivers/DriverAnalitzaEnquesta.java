@@ -270,7 +270,7 @@ public class DriverAnalitzaEnquesta {
      * @param enq3 enquesta que podran respondre els usuaris
      */
     public void donar_permisos(Enquesta enq1, Enquesta enq2, Enquesta enq3) {
-        EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), enq1.getCreador(),ctrlDomini.PreguntaDTOConverter(enq1.getPreguntes()));
+        EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), ctrlDomini.PreguntaDTOConverter(enq1.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto1);
@@ -286,7 +286,7 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.assignarRol("judit",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("pere",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("pau",tipusRol.RESPONENT,enqdto1);
-        EnquestaDTO enqdto2 = new EnquestaDTO(enq2.getId(),enq2.getNom(), enq2.getDesc(), enq2.getCreador(),ctrlDomini.PreguntaDTOConverter(enq2.getPreguntes()));
+        EnquestaDTO enqdto2 = new EnquestaDTO(enq2.getId(),enq2.getNom(), enq2.getDesc(), ctrlDomini.PreguntaDTOConverter(enq2.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto2);
@@ -302,7 +302,7 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.assignarRol("judit",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("pere",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("pau",tipusRol.RESPONENT,enqdto2);
-        EnquestaDTO enqdto3 = new EnquestaDTO(enq3.getId(),enq3.getNom(), enq3.getDesc(), enq3.getCreador(),ctrlDomini.PreguntaDTOConverter(enq3.getPreguntes()));
+        EnquestaDTO enqdto3 = new EnquestaDTO(enq3.getId(),enq3.getNom(), enq3.getDesc(), ctrlDomini.PreguntaDTOConverter(enq3.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto3);
         ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto3);
         ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto3);

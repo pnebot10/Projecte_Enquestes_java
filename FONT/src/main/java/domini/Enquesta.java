@@ -13,11 +13,8 @@ import Excepcions.*;
  * les respostes.</p>
  */
 public class Enquesta {
-    /*
-    Cada vegada que iniciem el projecte es posara a 0.
-     */
     /** Identificador màxim utilitzat per assignar nous IDs d'enquesta. */
-    private static int idMax = 0;
+    private static int idMax;
     /** Identificador únic de l'enquesta. */
     private int id;
     /** Descripció de l'enquesta. */
@@ -267,6 +264,13 @@ public class Enquesta {
      */
     public void setId(int id) {
         this.id = id;
+    }
+
+    /**
+     * Estableix l'identificador maxim utilitzat per assignar nous IDs d'enquesta.
+     */
+    public static void setIdMax(int idMax) {
+        Enquesta.idMax = idMax;
     }
 
     /**

@@ -13,7 +13,6 @@ public class EnquestaDTO {
     private int id;
     private String nom;
     private String desc;
-    private String creador;
     private List<PreguntaDTO> preguntes;
 
     public EnquestaDTO(){
@@ -25,45 +24,26 @@ public class EnquestaDTO {
      * @param id Identificador únic de l'enquesta.
      * @param nom Nom de l'enquesta.
      * @param desc Descripció breu.
-     * @param creador Nom del creador de l'enquesta.
-     */
-    public EnquestaDTO(int id, String nom, String desc, String creador) {
-        this.id = id;
-        this.nom = nom;
-        this.desc = desc;
-        this.creador = creador;
-        this.preguntes = new ArrayList<>();
-    }
-
-    /**
-     * Constructora completa sense preguntes ni creador. Assigna id, nom i descripció.
-     *
-     * @param id Identificador únic de l'enquesta.
-     * @param nom Nom de l'enquesta.
-     * @param desc Descripció breu.
-     *
      */
     public EnquestaDTO(int id, String nom, String desc) {
         this.id = id;
         this.nom = nom;
         this.desc = desc;
-        this.creador = "";
         this.preguntes = new ArrayList<>();
     }
+
     /**
      * Constructora completa amb la llista de preguntes inclosa.
      *
      * @param id Identificador únic de l'enquesta.
      * @param nom Nom de l'enquesta.
      * @param desc Descripció breu.
-     * @param creador Nom del creador de l'enquesta.
      * @param preguntes Llista de preguntes en format {@link PreguntaDTO}.
      */
-    public EnquestaDTO(int id, String nom, String desc, String creador, List<PreguntaDTO> preguntes) {
+    public EnquestaDTO(int id, String nom, String desc, List<PreguntaDTO> preguntes) {
         this.id = id;
         this.nom = nom;
         this.desc = desc;
-        this.creador = creador;
         this.preguntes = preguntes != null ? preguntes : new ArrayList<>();
     }
 
@@ -87,12 +67,6 @@ public class EnquestaDTO {
     public String getDesc() { return desc; }
 
     /**
-     * Retorna el nom del creador de l'enquesta.
-     * @return Cadena amb el nom del creador.
-     */
-    public String getCreador() { return creador; }
-
-    /**
      * Retorna la llista de preguntes en format {@link PreguntaDTO}.
      * @return Llista de preguntes de l'enquesta.
      */
@@ -111,14 +85,6 @@ public class EnquestaDTO {
      * @param desc Cadena amb la nova descripció.
      */
     public void setDesc(String desc) { this.desc = desc; }
-
-
-
-    /**
-     * Assigna el nom del creador.
-     * @param creador Cadena amb el nou nom de creador.
-     */
-    public void setCreador(String creador) { this.creador = creador; }
 
     /**
      * Assigna la llista de preguntes en format {@link PreguntaDTO}.

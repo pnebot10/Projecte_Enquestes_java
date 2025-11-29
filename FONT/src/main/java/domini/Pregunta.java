@@ -12,8 +12,6 @@ import Excepcions.*;
  *
  */
 public abstract class Pregunta {
-    /** Identificador màxim utilitzat per assignar IDs únics a les preguntes. */
-    private static int idMax = 0;
     /** Identificador únic de la pregunta. */
     private int idPregunta;
     /** Contingut textual de la pregunta. */
@@ -36,7 +34,7 @@ public abstract class Pregunta {
     public Pregunta(String question,boolean obligatori) {
         this.question = question;
         this.obligatori = obligatori;
-        this.idPregunta = idMax++;
+        this.idPregunta = -1;
     }
 
     public Pregunta(int id,String question,boolean obligatori){
@@ -59,8 +57,8 @@ public abstract class Pregunta {
      * Assigna un identificador únic a la pregunta.L'identificador es genera automàticament incrementant el valor
      * màxim global d'identificadors de preguntes.
      */
-    public void setIdPregunta() {
-        this.idPregunta = idMax++;
+    public void setIdPregunta(int id) {
+        this.idPregunta = id;
     }
 
     //Associar

@@ -161,7 +161,7 @@ public class DriverRespostes {
 
                     try{
                         ctrlDomini.importarRespostes(infoRespostes);
-
+                        System.out.println("Respostes importades correctament.");
                         List<PreguntaDTO> preguntes2 = ctrlDomini.getPreguntesDeEnquestaActual();
                         for(int i = 0; i < preguntes2.size(); i++) {
                             PreguntaDTO p = preguntes2.get(i);

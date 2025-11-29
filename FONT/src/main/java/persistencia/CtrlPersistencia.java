@@ -88,7 +88,7 @@ public class CtrlPersistencia {
      * @return true si l'usuari existeix, false en cas contrari.
      */
     public boolean existeixUsuari(String username) {
-        if (username == null ||username.isEmpty()) return false;
+        if (username == null || username.trim().isEmpty()) return false;
         Path carpetaUsuari = Paths.get(
                 "src/main/java/persistencia/dades/usuari",
                 username
@@ -105,7 +105,7 @@ public class CtrlPersistencia {
      * @throws IllegalArgumentException Si el nom d’usuari o la contrasenya són null.
      */
     public void crearUsuari(String username, String pwd) throws UsuariJaExisteix,IllegalArgumentException{
-        if(username == null || pwd == null || username.isEmpty() || pwd.isEmpty()){
+        if(username == null || pwd == null || username.trim().isEmpty() || pwd.trim().isEmpty()){
             throw new IllegalArgumentException("El nom d'usuari o la contrasenya no poden ser null");
         }
         if (!existeixUsuari(username)) {
@@ -895,16 +895,17 @@ public class CtrlPersistencia {
     /**
      * Guarda una nova pregunta al sistema de persistència.
      *
-     * @param idPregunta L'identificador únic de la pregunta que es vol guardar.
      * @param idEnquesta L'identificador de l'enquesta a la qual s'associa la pregunta.
      * @param pregunta L'objecte Pregunta que es vol guardar al sistema de persistència.
      */
-    public void guardarPregunta(int idPregunta, int idEnquesta, Pregunta pregunta) {
+    public int guardarPregunta(int idEnquesta, Pregunta pregunta) {
         Path carpetaEnquesta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
         if (!Files.exists(carpetaEnquesta)) {
-            System.err.println("Error: L'enquesta " + idEnquesta + " no existeix.");
-            return;
+            throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         }
+
+        int idPregunta = getNextIdPregunta(idEnquesta);
+        pregunta.setIdPregunta(idPregunta);
         // Carpeta específica de la pregunta
         Path carpetaPregunta = carpetaEnquesta.resolve(String.valueOf(idPregunta));
         try {
@@ -923,6 +924,7 @@ public class CtrlPersistencia {
             Path fitxer = carpetaPregunta.resolve("info.json");
             Files.writeString(fitxer, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
 
+
             /* a enquesta no tenim la llista de les preguntes de l'enquesta perquè ja hi podem accedir en carpeta
             Path fitxerEnq = Paths.get("src/main/java/persistencia/dades/enquesta/",Integer.toString(idEnquesta), "/info.json");
             String json2 = Files.readString(fitxerEnq);
@@ -934,10 +936,7 @@ public class CtrlPersistencia {
         } catch (IOException e) {
             System.err.println("Error guardant la pregunta: " + e.getMessage());
         }
-
-
-
-
+        return idPregunta;
     }
 
 
@@ -1014,6 +1013,7 @@ public class CtrlPersistencia {
             }
         }
         //cal mirar si preg es buit?? es a dir que no existeixen preguntes
+        preg.sort(Comparator.comparingInt(Pregunta::getIdPregunta));
         return preg;
     }
     /**
@@ -1079,9 +1079,11 @@ public class CtrlPersistencia {
                 System.out.println("Exception at CtrlPersistencia getEnquesta: " + e);
                 return null;
             }
-            Gson gson = new Gson();
-            System.out.println("Checkpoint at CtrlPersistencia getEnquesta. JSON: " + json);
-            EnquestaDTOjson eDTO = gson.fromJson(json, EnquestaDTOjson.class);
+            Gson gsonEnquesta = new GsonBuilder()
+                    // Apliquem l'estratègia d'exclusió
+                    .setExclusionStrategies(new EnquestaExclusionStrat())
+                    .create();
+            EnquestaDTO eDTO = gsonEnquesta.fromJson(json, EnquestaDTO.class);
             //falta gestionar les preguntes que te l'enquesta i els rols de moment aqui s'inicialitza com a empty
             Enquesta result = new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
 
@@ -1173,6 +1175,62 @@ public class CtrlPersistencia {
         }
 
     }
+
+    public int getIdMaxEnquesta() {
+        Path carpetaBase = Paths.get("src/main/java/persistencia/dades/enquesta");
+        if (!Files.exists(carpetaBase) || !Files.isDirectory(carpetaBase)) {
+            return 0; // No hi ha enquestes
+        }
+        try {
+            int maxId = 0;
+            File [] fitxers = carpetaBase.toFile().listFiles(File::isDirectory);
+            if (fitxers == null) {
+                return 0; // No hi ha enquestes
+            }
+            for (File fitxer : fitxers) {
+                try {
+                    int id = Integer.parseInt(fitxer.getName());
+                    if (id > maxId) {
+                        maxId = id;
+                    }
+                } catch (NumberFormatException e) {
+                    // Ignorar carpetes que no siguin números
+                }
+            }
+            return maxId+1;
+        } catch (Exception e) {
+            throw new RuntimeException("Error llegint les enquestes: " + e.getMessage());
+        }
+    }
+
+    private int getNextIdPregunta(int idEnquesta) throws EnquestaNoExisteix, RuntimeException {
+        Path carpetaBase = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
+        if (!Files.exists(carpetaBase) || !Files.isDirectory(carpetaBase)) {
+            throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
+        }
+        try {
+            int maxId = -1;
+            File [] fitxers = carpetaBase.toFile().listFiles(File::isDirectory);
+            if (fitxers == null) {
+                return 0; // No hi ha enquestes
+            }
+
+            for (File fitxer : fitxers) {
+                try {
+                    int id = Integer.parseInt(fitxer.getName());
+                    if (id > maxId) {
+                        maxId = id;
+                    }
+                } catch (NumberFormatException e) {
+                    // Ignorar carpetes que no siguin números
+                }
+            }
+            return maxId+1;
+        } catch (Exception e) {
+            throw new RuntimeException("Error llegint les enquestes: " + e.getMessage());
+        }
+    }
+
 
 
     private Pregunta construirPreguntaDesdeDTO(PreguntaDTO dto) {

@@ -57,6 +57,7 @@ public class TestCtrlUsuari {
         u = ctrlPersistencia.getUsuari("a");
         assertEquals("a", u.getUsername());
         assertEquals("a", u.getPassword());
+        //!!!!!!!!! FALTA ESBORRAR LUSUARI
     }
 
     // ------ iniciar sessio

@@ -132,6 +132,13 @@ public class StrategyKmeansTest {
         when(p5r4u4.getUsuari()).thenReturn(u4);
         when(p5r5u5.getUsuari()).thenReturn(u5);
 
+        when(u1.getUsername()).thenReturn("u1");
+        when(u2.getUsername()).thenReturn("u2");
+        when(u3.getUsername()).thenReturn("u3");
+        when(u4.getUsername()).thenReturn("u4");
+        when(u5.getUsername()).thenReturn("u5");
+
+
         //Clusters de membres
         /*
         Distancies entre usuaris:
@@ -146,13 +153,13 @@ public class StrategyKmeansTest {
         u3-u5: 0.9
         u4-u5: 0.3
          */
-        ArrayList<Usuari> membresC1 = new ArrayList<>();
-        ArrayList<Usuari> membresC2 = new ArrayList<>();
-        membresC1.add(u1);
-        membresC1.add(u2);
-        membresC2.add(u3);
-        membresC2.add(u4);
-        membresC2.add(u5);
+        ArrayList<String> membresC1 = new ArrayList<>();
+        ArrayList<String> membresC2 = new ArrayList<>();
+        membresC1.add("u1");
+        membresC1.add("u2");
+        membresC2.add("u3");
+        membresC2.add("u4");
+        membresC2.add("u5");
         when(c1.getMembres()).thenReturn(membresC1);
         when(c2.getMembres()).thenReturn(membresC2);
         when(c3.getMembres()).thenReturn(new ArrayList<>());
