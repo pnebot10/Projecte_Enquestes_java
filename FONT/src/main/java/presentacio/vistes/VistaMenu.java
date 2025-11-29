@@ -5,8 +5,9 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.awt.geom.RoundRectangle2D;
-import java.awt.Shape;
+// Ya no es necesario importar estas clases si están en RoundButtonBase
+// import java.awt.geom.RoundRectangle2D;
+// import java.awt.Shape;
 
 public class VistaMenu extends JFrame {
 
@@ -42,27 +43,50 @@ public class VistaMenu extends JFrame {
 
         // ---------------------------------------------
         // NORTE: Título y Botón Tanca Sessio
+        // Usamos GridBagLayout para centrar el título con el botón a la derecha
         // ---------------------------------------------
-        JPanel panelNorte = new JPanel(new BorderLayout());
+        JPanel panelNorte = new JPanel(new GridBagLayout());
         panelNorte.setOpaque(false); // Transparente para que se vea el fondo blanco
 
-        // Título central
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        // --- 1. Espaciador de Balance (Columna 0) ---
+        // Este espaciador "ocupa" el espacio que el botón ocupa a la derecha,
+        // forzando al título a centrarse visualmente.
+        JPanel spacer = new JPanel();
+        spacer.setOpaque(false);
+        // Usamos el mismo tamaño que el botón de cerrar sesión
+        spacer.setPreferredSize(new Dimension(120, 30));
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0.0; // No toma peso
+        gbc.anchor = GridBagConstraints.WEST;
+        panelNorte.add(spacer, gbc);
+
+        // --- 2. Título central (Columna 1) ---
         JLabel lblTitol = new JLabel("MENÚ PRINCIPAL", SwingConstants.CENTER);
         lblTitol.setFont(new Font("SansSerif", Font.BOLD, 28));
         lblTitol.setForeground(new Color(52, 152, 219)); // Azul
-        panelNorte.add(lblTitol, BorderLayout.CENTER);
 
-        // Botón Tanca Sessio (esquina superior derecha)
-        btnTancaSessio = new RoundJButtonRed("Tanca Sessió");
-        btnTancaSessio.setPreferredSize(new Dimension(120, 30)); // Más pequeño
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.weightx = 1.0; // Le da todo el peso horizontal para que se expanda y centre su contenido
+        gbc.anchor = GridBagConstraints.CENTER;
+        panelNorte.add(lblTitol, gbc);
+
+        // --- 3. Botón Tanca Sessio (Columna 2) ---
+        // Se asume que RoundJButtonRed acepta la dimensión en el constructor
+        btnTancaSessio = new RoundJButtonRed("Tanca Sessió", new Dimension(120, 30));
+        // No necesitamos setPreferredSize ya que lo pasamos en el constructor
         btnTancaSessio.setFont(new Font("SansSerif", Font.PLAIN, 12));
 
-        // Wrapper para alinearlo a la derecha en el BorderLayout.NORTH
-        JPanel panelTancaSessio = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        panelTancaSessio.setOpaque(false);
-        panelTancaSessio.add(btnTancaSessio);
+        gbc.gridx = 2;
+        gbc.gridy = 0;
+        gbc.weightx = 0.0; // No toma peso
+        gbc.anchor = GridBagConstraints.EAST;
+        panelNorte.add(btnTancaSessio, gbc);
 
-        panelNorte.add(panelTancaSessio, BorderLayout.EAST);
         panelPrincipal.add(panelNorte, BorderLayout.NORTH);
 
         // ---------------------------------------------
@@ -72,22 +96,24 @@ public class VistaMenu extends JFrame {
         panelMenu.setBackground(Color.WHITE);
         panelMenu.setLayout(new BoxLayout(panelMenu, BoxLayout.Y_AXIS)); // Vertical
 
+        // Tamaño grande para los botones del menú (se asume que RoundJButton lo usará)
         Dimension buttonSize = new Dimension(350, 70);
         Font buttonFont = new Font("SansSerif", Font.BOLD, 18);
 
         // --- Botones principales ---
-
-        btnEnquestes = new RoundJButton("Enquestes");
+        // Asumiendo que RoundJButton no requiere la dimensión en el constructor
+        // o usa un constructor que se ajusta automáticamente a su tamaño preferido grande.
+        btnEnquestes = new RoundJButton("Enquestes", new Dimension(250,40));
         btnEnquestes.setFont(buttonFont);
         btnEnquestes.setMaximumSize(buttonSize);
         btnEnquestes.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        btnRespostes = new RoundJButton("Respostes");
+        btnRespostes = new RoundJButton("Respostes", new Dimension(250,40));
         btnRespostes.setFont(buttonFont);
         btnRespostes.setMaximumSize(buttonSize);
         btnRespostes.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        btnAnalisi = new RoundJButton("Anàlisi d'enquestes");
+        btnAnalisi = new RoundJButton("Anàlisi d'enquestes", new Dimension(250,40));
         btnAnalisi.setFont(buttonFont);
         btnAnalisi.setMaximumSize(buttonSize);
         btnAnalisi.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -134,86 +160,4 @@ public class VistaMenu extends JFrame {
         setVisible(false);
     }
 
-    // --- CLASES PERSONALIZADAS DE BOTONES ---
-
-    /**
-     * Clase Base para los botones redondeados (Azul por defecto).
-     */
-    private static class RoundButtonBase extends JButton {
-        private static final int ARC_SIZE = 25;
-        protected Color baseColor;
-
-        public RoundButtonBase(String text, Color color) {
-            super(text);
-            this.baseColor = color;
-            setContentAreaFilled(false);
-            setFocusPainted(false);
-            setOpaque(false);
-            setBorderPainted(false);
-            setBackground(color);
-            setForeground(Color.WHITE);
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            Graphics2D g2 = (Graphics2D) g.create();
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-            Color currentColor = baseColor;
-            if (getModel().isArmed()) {
-                currentColor = baseColor.darker();
-            } else if (getModel().isRollover()) {
-                // Hacemos el efecto hover ligeramente más claro
-                currentColor = new Color(Math.min(255, baseColor.getRed() + 20),
-                        Math.min(255, baseColor.getGreen() + 20),
-                        Math.min(255, baseColor.getBlue() + 20));
-            }
-
-            g2.setColor(currentColor);
-
-            // Dibuja la forma redondeada
-            g2.fill(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), ARC_SIZE, ARC_SIZE));
-
-            super.paintComponent(g2);
-            g2.dispose();
-        }
-
-        @Override
-        protected void paintBorder(Graphics g) {
-            // No pintamos borde o un borde muy fino si fuera necesario
-        }
-
-        private Shape shape;
-        @Override
-        public boolean contains(int x, int y) {
-            if (shape == null || !shape.getBounds().equals(getBounds())) {
-                shape = new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), ARC_SIZE, ARC_SIZE);
-            }
-            return shape.contains(x, y);
-        }
-    }
-
-    /**
-     * Botón Principal (Azul - Color de acción positiva).
-     */
-    public static class RoundJButton extends RoundButtonBase {
-        // Azul claro corporativo
-        private static final Color BLUE_COLOR = new Color(52, 152, 219);
-
-        public RoundJButton(String text) {
-            super(text, BLUE_COLOR);
-        }
-    }
-
-    /**
-     * Botón de Acción Negativa/Secundaria (Rojo para Tanca Sessio).
-     */
-    public static class RoundJButtonRed extends RoundButtonBase {
-        // Rojo para acciones de salida/peligro
-        private static final Color RED_COLOR = new Color(231, 76, 60);
-
-        public RoundJButtonRed(String text) {
-            super(text, RED_COLOR);
-        }
-    }
 }

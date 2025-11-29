@@ -77,9 +77,9 @@ public class VistaPantallaInicial extends JFrame {
         panelCentro.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 50));
 
         // Inicialización de botones con la clase personalizada
-         btnCrearCuenta = new RoundJButton("CREAR COMPTE");
-         btnIniciarSesion = new RoundJButton("INICIAR SESSIÓ");
-         btnSalir = new RoundJButton("SORTIR DE L'APLICACIÓ");
+         btnCrearCuenta = new RoundJButton("CREAR COMPTE", new Dimension(250,40));
+         btnIniciarSesion = new RoundJButton("INICIAR SESSIÓ", new Dimension(250,40));
+         btnSalir = new RoundJButton("SORTIR DE L'APLICACIÓ", new Dimension(250,40));
 
         // Centrar y añadir los botones
         // Cambio: Usamos el tipo RoundJButton para la matriz para ser más específicos.

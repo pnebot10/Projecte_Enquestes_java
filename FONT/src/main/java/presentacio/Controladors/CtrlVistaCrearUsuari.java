@@ -72,7 +72,7 @@ public class CtrlVistaCrearUsuari {
 
             // Una vez creado, volvemos a la pantalla inicial o vamos a Iniciar Sesión.
             this.tornarPulsat();
-        } catch (UsuariJaExisteix e) {
+        } catch (Exception e) {
             // Fracaso: capturamos la excepción y mostramos el error en la vista
             vista.mostrarError("ERROR: El nombre de usuario ya existe. Por favor, elige otro.");
         }

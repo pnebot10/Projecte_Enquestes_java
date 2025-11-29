@@ -11,7 +11,7 @@ import java.awt.*;
 public class VistaInformacio extends JFrame {
 
     private CtrlVistaInformacio ctrlVistaInformacio;
-    private RoundJButton btnTornar; // Botón per tornar a la pantalla inicial
+    private RoundJButtonRed btnTornar; // Botón per tornar a la pantalla inicial
 
     public VistaInformacio(CtrlVistaInformacio ctrl) {
         this.ctrlVistaInformacio = ctrl;
@@ -67,7 +67,7 @@ public class VistaInformacio extends JFrame {
         panelSud.setBackground(Color.WHITE);
         panelSud.setBorder(BorderFactory.createEmptyBorder(0, 0, 40, 0));
 
-        btnTornar = new RoundJButton("TORNAR");
+        btnTornar = new RoundJButtonRed("TORNAR",new Dimension(250,40));
         panelSud.add(btnTornar);
 
         panelPrincipal.add(panelSud, BorderLayout.SOUTH);

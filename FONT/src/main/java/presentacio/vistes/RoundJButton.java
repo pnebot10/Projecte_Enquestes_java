@@ -12,13 +12,16 @@ public class RoundJButton extends JButton {
 
     // El radio de las esquinas redondeadas
     private static final int ARC = 15;
+    protected Dimension preferredSize;
 
     // Colores base de la aplicación
     private static final Color COLOR_PRIMARIO = new Color(52, 152, 219); // Azul brillante
     private static final Color COLOR_HOVER = new Color(41, 128, 185); // Azul más oscuro
 
-    public RoundJButton(String text) {
+    public RoundJButton(String text, Dimension preferredSize) {
         super(text);
+        this.preferredSize = preferredSize;
+        setBorderPainted(false);
         setContentAreaFilled(false); // No usar el fondo por defecto
         setFocusPainted(false);      // No pintar el borde de foco
         setForeground(Color.WHITE);  // Texto en blanco para contraste
@@ -51,15 +54,17 @@ public class RoundJButton extends JButton {
         g2.dispose();
     }
 
-    // No dibujar el borde por defecto de Swing
-    @Override
-    protected void paintBorder(Graphics g) {
-        // Dejar vacío para no pintar el borde cuadrado
+    public Dimension getPreferredSize() {
+        // Asegurar un tamaño adecuado, puedes ajustar esto si es necesario.
+        return preferredSize;
     }
 
+    private Shape shape;
     @Override
-    public Dimension getPreferredSize() {
-        // Asegurar un tamaño adecuado para el botón
-        return new Dimension(280, 50);
+    public boolean contains(int x, int y) {
+        if (shape == null || !shape.getBounds().equals(getBounds())) {
+            shape = new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), ARC, ARC);
+        }
+        return shape.contains(x, y);
     }
 }

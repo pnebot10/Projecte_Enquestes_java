@@ -80,7 +80,7 @@ public class VistaIniciarSessio extends JFrame {
         panelFormulari.add(Box.createRigidArea(new Dimension(0, 30)));
 
         // --- Botón Crear Compte ---
-        btnCrearCompte = new RoundJButton("INICIA SESSIO");
+        btnCrearCompte = new RoundJButton("INICIA SESSIO", new Dimension(250,40));
         btnCrearCompte.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnCrearCompte.setMaximumSize(new Dimension(250, 40)); // Aseguramos el mismo tamaño
 
@@ -88,7 +88,7 @@ public class VistaIniciarSessio extends JFrame {
         panelFormulari.add(Box.createRigidArea(new Dimension(0, 15)));
 
         // --- Botón Tornar Enrere (Movido al panel central) ---
-        btnTornar = new RoundJButtonRed("TORNAR ENRERE");
+        btnTornar = new RoundJButtonRed("TORNAR ENRERE", new Dimension(250,40));
         btnTornar.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnTornar.setMaximumSize(new Dimension(250, 40)); // Aseguramos el mismo tamaño
         // CAMBIO DE ESTILO: Hacemos que tenga el mismo estilo que CREAR COMPTE

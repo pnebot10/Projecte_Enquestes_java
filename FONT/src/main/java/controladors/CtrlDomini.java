@@ -535,6 +535,7 @@ public class CtrlDomini {
      */
     public void exportarEnquesta(String idNom,String path, String nomFitxer)throws IOException{
         enquestaActual = (usuariActual.getRolEnquesta(idNom)).getEnquesta();
+        System.out.println("HOLAAAA " + usuariActual.getRolEnquesta(idNom).getEnquesta().getNom());
         String info = enquestaActual.getInfoExportar();
         ctrlPersistencia.exportarEnquesta(info, path, nomFitxer);
 
@@ -947,6 +948,7 @@ public class CtrlDomini {
                 enquestaActual = r.getEnquesta();
                 //carregar preguntes de les enquestes
                 enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
+                System.out.println("HOLAA ESTOY AQUIIIIIIII TONTO");
                 return enquestaActual;
             }
         }

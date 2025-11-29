@@ -54,7 +54,7 @@ public class CtrlVistaMenu  {
     public void menuEnquestesPulsat() {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
-        JOptionPane.showMessageDialog(vistaMenu, "Acceso a Gestión de Enquestes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
+        ctrlPresentacio.mostrarVistaEnquestes();
     }
 
     public void menuRespostesPulsat() {
