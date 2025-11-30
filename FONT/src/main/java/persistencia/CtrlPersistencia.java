@@ -15,7 +15,6 @@ import com.google.gson.Gson;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
-import dto.RespostajsonDTO;
 
 /**
  * Controlador encarregat de gestionar la capa de persistència de l’aplicació d’enquestes.
@@ -28,25 +27,10 @@ import dto.RespostajsonDTO;
 public class CtrlPersistencia {
     private static CtrlPersistencia singletonObject;
 
-    //clau: username
-    Map<String, Usuari> usuaris;
-    //clau: idEnquesta
-    Map<Integer, Enquesta> enquestes;
-    //clau: username, (idPregunta, idEnquesta)
-    Map<Pair<String, Pair<Integer, Integer>>, Resposta<?>> respostes;
-    //clau: idPlantilla
-    Map<Integer, Plantilla> plantilles;
-    //clau: idPregunta, idEnquesta
-    Map<Pair<Integer,Integer>,Pregunta> preguntes;
-    //clau: (username, (idEnquesta, tipusRol))
-    Map<Pair<String, Pair<Integer, tipusRol>>, Rol> rols;
-
-
     /**
      * Constructor privat de CtrlPersistencia.
      */
     private CtrlPersistencia() {
-        inicialitzar();
     }
 
     /**
@@ -59,25 +43,6 @@ public class CtrlPersistencia {
             singletonObject = new CtrlPersistencia();
         }
         return singletonObject;
-    }
-
-    /**
-     * Inicialitza les estructures de dades necessàries per a la gestió d'usuaris, enquestes,
-     * respostes, plantilles i preguntes.
-     * - Usuaris: Emmagatzema una map d'usuaris (clau: String, valor: Usuari).
-     * - Enquestes: Emmagatzema una map d'enquestes (clau: Integer, valor: Enquesta).
-     * - Respostes: Emmagatzema les respostes de les enquestes (clau: Pair&lt;String, Pair&lt;Integer, Integer&gt;&gt;, valor: Resposta&lt;?&lt;).
-     * - Plantilles: Emmagatzema plantilles d'enquestes (clau: Integer, valor: Plantilla).
-     * - Preguntes: Emmagatzema preguntes per a les enquestes (clau: Pair&lt;Integer, Integer&gt;, valor: Pregunta).
-     */
-    public void inicialitzar() {
-        // Inicialitza altres atributs si cal
-        usuaris = new HashMap<String, Usuari>(); //inicialitzo a un map buit, pero s'hauria de carrergar del fitxer
-        enquestes = new HashMap<Integer, Enquesta>();
-        respostes = new HashMap<Pair<String, Pair<Integer, Integer>>, Resposta<?>>();
-        plantilles = new HashMap<Integer, Plantilla>();
-        preguntes = new HashMap<Pair<Integer,Integer>,Pregunta>();
-        rols = new HashMap<Pair<String, Pair<Integer, tipusRol>>, Rol>();
     }
 
 
@@ -768,7 +733,7 @@ public class CtrlPersistencia {
             String json = Files.readString(fitxer, StandardCharsets.UTF_8);
 
             Gson gson = new Gson();
-            RespostajsonDTO dto = gson.fromJson(json, RespostajsonDTO.class);
+            RespostaDTO dto = gson.fromJson(json, RespostaDTO.class);
 
             Pregunta p = getPregunta(idPregunta, idEnquesta);
             return construirRespostaDesDeString(dto.getResposta(), p);
