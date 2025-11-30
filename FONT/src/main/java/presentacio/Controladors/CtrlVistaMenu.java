@@ -60,7 +60,7 @@ public class CtrlVistaMenu  {
     public void menuRespostesPulsat() {
         // Lógica para mostrar la vista de gestión de respuestas
         ctrlPresentacio.mostrarVistaRespostes();
-        //JOptionPane.showMessageDialog(vistaMenu, "Acceso a Gestión de Respostes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(vistaMenu, "Acceso a Gestión de Respostes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public void menuAnalisiPulsat() {

@@ -18,6 +18,7 @@ public class VistaCanviarTitol extends JFrame {
     private final JTextField txtNouTitol = new JTextField(40);
     private final RoundJButton btnAplicarCanvi = new RoundJButton("Aplicar Canvi", new Dimension(200, 40));
     private final RoundJButtonRed btnTornarEnrere = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 40));
+    private JLabel lblTitolActual;
 
     /**
      * Constructor.
@@ -122,6 +123,7 @@ public class VistaCanviarTitol extends JFrame {
      * Fa visible la vista.
      */
     public void ferVisible() {
+        inicialitzarComponents();
         setVisible(true);
     }
 

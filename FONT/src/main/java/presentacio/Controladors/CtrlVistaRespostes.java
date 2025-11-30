@@ -40,13 +40,14 @@ public class CtrlVistaRespostes {
     // -------------------------------------------------------------------------
 
     public void respondreEnquestaPulsat(){
-        // Lógica para mostrar la vista de modificar respuesta
+        ctrlPresentacio.mostrarVistaSeleccionarEnquestaRespondre();
+        ocultar();
     }
 
     public void modificarRespostaPulsat() {
         // Lógica para mostrar la vista de modificar respuesta
 
-        //ctrlPresentacio.mostrarVistaModificarResposta();
+        ctrlPresentacio.mostrarVistaModificarResposta();
     }
 
     public void esborrarRespostaPulsat() {

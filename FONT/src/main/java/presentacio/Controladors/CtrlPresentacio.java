@@ -8,6 +8,7 @@ import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
 import java.util.ArrayList;
 import java.util.List;
 import domini.tipusRol;
+import dto.RespostaDTO;
 
 public class CtrlPresentacio {
 
@@ -21,7 +22,7 @@ public class CtrlPresentacio {
     private CtrlVistaMenu ctrlVistaMenu;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
     private CtrlVistaRespostes ctrlVistaRespostes;
-    private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
+    //private CtrlVistaModificarResposta ctrlVistaModificarResposta;
     private CtrlVistaCrearEnquesta ctrlVistaCrearEnquesta;
     private CtrlVistaAssignarNomEnquesta ctrlVistaAssignarNomEnquesta;
     private CtrlVistaCrearPregunta ctrlVistaCrearPregunta;
@@ -34,6 +35,10 @@ public class CtrlPresentacio {
     private CtrlVistaCanviarDescripcio ctrlVistaCanviarDescripcio;
     private CtrlVistaAssignarRol ctrlVistaAssignarRol;
     private CtrlVistaDesassignarRol ctrlVistaDesassignarRol;
+    private CtrlVistaRespondrePregunta ctrlVistaRespondrePregunta;
+    private CtrlVistaSeleccionarEnquestaResp ctrlVistaSeleccionarEnquestaResp;
+    private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
+
 
     public CtrlPresentacio() {
         // Inicializar todos los controladores de vista
@@ -45,7 +50,7 @@ public class CtrlPresentacio {
         this.ctrlVistaIniciarSessio = new CtrlVistaIniciarSessio(this);
         this.ctrlVistaMenu = new CtrlVistaMenu(this);
         this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
-        this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
+        //this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
         this.ctrlVistaCrearEnquesta = new CtrlVistaCrearEnquesta(this);
         this.ctrlVistaAssignarNomEnquesta = new CtrlVistaAssignarNomEnquesta(this);
@@ -59,7 +64,9 @@ public class CtrlPresentacio {
         this.ctrlVistaCanviarDescripcio = new CtrlVistaCanviarDescripcio(this,0,null,null);
         this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this,0,null);
         this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this,0,null);
-
+        this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
+        this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
+        this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
     }
 
     /**
@@ -170,20 +177,38 @@ public class CtrlPresentacio {
         ctrlDomini.seleccionarEnquesta(idenquesta);
         ctrlVistaDesassignarRol.arrancar(nomenq,idenquesta);
     }
+    public void mostrarVistaEsborrarResposta() {
 
+
+
+        ctrlVistaRespostes.ocultar();
+
+        ctrlVistaEsborrarResposta.arrancar();
+
+
+
+    }
     //Vista Respostes
     public void mostrarVistaRespostes(){
         ctrlVistaMenu.ocultar();
         ctrlVistaRespostes.arrancar();
     }
-
-    public void mostrarVistaEsborrarResposta() {
-
+    public void mostrarVistaRespondrePregunta(int idenq,String nomenq) {
         ctrlVistaRespostes.ocultar();
-        ctrlVistaEsborrarResposta.arrancar();
+        ctrlDomini.seleccionarEnquesta(idenq);
+        ctrlVistaRespondrePregunta.arrancar();
 
     }
-
+    public void mostrarVistaSeleccionarEnquestaRespondre() {
+        ctrlVistaRespostes.ocultar();
+        ctrlVistaSeleccionarEnquestaResp.arrancar();
+    }
+    public void mostrarVistaModificarResposta() {
+        /*
+        ctrlVistaRespostes.ocultar();
+        ctrlVistaModificarResposta.arrancar();
+         */
+    }
     public void crearUsuari(String nomUsuari, String contrasenya) {
 
         ctrlDomini.crearUsuari(nomUsuari, contrasenya);
@@ -198,9 +223,6 @@ public class CtrlPresentacio {
 
     public void crearenquestanova(String nom, String descripcio) {
         ctrlDomini.crearEnquestaBuida(nom, descripcio);
-    }
-    public void assignarEnquestaActual(int idenquesta){
-        ctrlDomini.seleccionarEnquesta(idenquesta);
     }
 
     public void crearpregunta (String tipus, String textPregunta, ArrayList<String> opcions, boolean esObligatoria) {
@@ -296,10 +318,27 @@ public class CtrlPresentacio {
         ctrlDomini.desassignarRol(username,trol,edto);
     }
 
-    public void esborrarResposta(int idPregunta)throws IllegalArgumentException{
+
+    public void registrarResposta(int idPregunta, String tipus, String resp) {
         ctrlDomini.seleccionarPregunta(idPregunta);
-        ctrlDomini.eliminarRespostaActual();
+        RespostaDTO res = new RespostaDTO(idPregunta, tipus, resp);
+        ctrlDomini.respondrePregunta(res);
     }
 
+    public void finalitzarSessioResposta() {
+        ctrlVistaRespondrePregunta.ocultar();
+        mostrarVistaRespostes();
+    }
+    public void esborrarResposta(int idPregunta)throws IllegalArgumentException{
 
+        ctrlDomini.seleccionarPregunta(idPregunta);
+
+        ctrlDomini.eliminarRespostaActual();
+
+    }
+    public void assignarEnquestaActual(int idenquesta){
+
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+
+    }
 }
