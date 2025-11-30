@@ -79,6 +79,7 @@ public class CtrlVistaCanviarTitol {
      * Torna a la vista anterior sense aplicar canvis.
      */
     public void tornarEnrerePulsat() {
+        this.ocultar();
         // Tornem a la vista de modificació detallada amb el nom actual
         ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNomActual, enquestaId);
     }

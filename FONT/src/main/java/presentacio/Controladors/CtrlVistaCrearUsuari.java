@@ -50,7 +50,7 @@ public class CtrlVistaCrearUsuari {
      */
     public void crearComptePulsat(String nomUsuari, String contrasenya) {
         // Lógica de validación básica
-        if (nomUsuari.isEmpty() || contrasenya.isEmpty()) {
+        if (nomUsuari.trim().isEmpty() || contrasenya.trim().isEmpty()) {
             JOptionPane.showMessageDialog(this.vista,
                     "El nom d'usuari i la contrasenya no poden estar buits.",
                     "Error de Registre",
@@ -72,8 +72,13 @@ public class CtrlVistaCrearUsuari {
 
             // Una vez creado, volvemos a la pantalla inicial o vamos a Iniciar Sesión.
             this.tornarPulsat();
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             // Fracaso: capturamos la excepción y mostramos el error en la vista
+            vista.mostrarError(e.getMessage());
+        }
+        catch (Exception e) {
+            // Fracaso: capturamos la excepción y mostramos el error en la vista
+            System.out.println(e.getMessage());
             vista.mostrarError("ERROR: El nombre de usuario ya existe. Por favor, elige otro.");
         }
          //ctrlPresentacio.crearUsuari(nomUsuari, contrasenya);

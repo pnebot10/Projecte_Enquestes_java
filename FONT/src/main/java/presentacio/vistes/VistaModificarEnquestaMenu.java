@@ -145,6 +145,7 @@ public class VistaModificarEnquestaMenu extends JFrame {
      * Fa visible la vista.
      */
     public void ferVisible() {
+        setTitle("Modificar Enquesta: " + ctrlVista.getEnquestaNom());
         setVisible(true);
     }
 

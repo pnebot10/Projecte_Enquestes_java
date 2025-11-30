@@ -226,7 +226,7 @@ public class CtrlPresentacio {
                 break;
         }
     }
-    List<EnquestaDTO> obtenirenquestesxrol(tipusRol trol) {
+    public List<EnquestaDTO> obtenirenquestesxrol(tipusRol trol) {
         List <EnquestaDTO> x = ctrlDomini.getEnquestesPerRol(trol);
         return x;
     }

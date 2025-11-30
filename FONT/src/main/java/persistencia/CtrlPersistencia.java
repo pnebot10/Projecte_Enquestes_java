@@ -311,6 +311,21 @@ public class CtrlPersistencia {
             }
             Gson gson = new Gson();
             Usuari u = gson.fromJson(json, Usuari.class);
+            File[] rols = usuarisCarpeta.listFiles();
+            if (rols != null) {
+                for (File rol : rols) {
+                    //tots els fitxers - el del usuari
+                    if (rol.isFile() && !rol.getName().equals(username + ".json")) {
+                        //Llegim el fitxer
+                        //usuari.rol.idenquesta
+                        String[] inforol = rol.getName().split("\\.");
+                        Enquesta e = getEnquestaBuida(Integer.parseInt(inforol[2]));
+                        Rol r = new Rol(tipusRol.valueOf(inforol[1]), u, e);
+                        u.afegirRol(r);
+                        e.addRol(r);
+                    }
+                }
+            }
             return u;
         }else{
             throw new UsuariNoExisteix(username);
@@ -398,7 +413,7 @@ public class CtrlPersistencia {
             return e;
         }
         //agafar l'enquesta simple de persistencia
-        throw new EnquestaNoExisteix("L'enquesta " + idEnquesta + " no existeix");
+        throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
     }
 
     /**
@@ -420,7 +435,7 @@ public class CtrlPersistencia {
                 } catch (IOException e) {
                     System.out.println("No s'ha pogut borrar el fitxer: " + e.getMessage());
                 }
-            }
+            } else throw new UsuariNoTePermis(trol.toString());
         }
         /*
         Pair<Integer,tipusRol> p1 = new Pair<>(encid,tipusRol.RESPONENT);

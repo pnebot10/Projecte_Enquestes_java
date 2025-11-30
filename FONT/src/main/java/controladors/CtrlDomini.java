@@ -227,7 +227,23 @@ public class CtrlDomini {
      * @throws UsuariNoExisteix quan l'usuari que es vol desassignar no existeix.
      */
     public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix {
+        if (!ctrlPersistencia.existeixUsuari(usrol)) throw new UsuariNoExisteix(usrol);
+        Enquesta enquestaact = null;
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
+        for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
+            if (r.getEnquesta().getId() == enq.getId()) {
+                enquestaact = r.getEnquesta();
+                break;
+            }
+        }
+        if (enquestaact == null) {
+            throw new EnquestaNoExisteix("");
+        }
+
+        ctrlPersistencia.desassignarRol(usrol, enq.getId(), rolSeleccionat);
+
+
+        /*ArrayList<Rol> rolsusuari = usuariActual.getRols();
         Enquesta enquestaact = null;
         for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
             if (r.getEnquesta().getId() == enq.getId()) {
@@ -251,8 +267,8 @@ public class CtrlDomini {
         }
         if (u == null) {
             throw new UsuariNoTePermis(rolSeleccionat.toString());
-        }
-        ctrlPersistencia.desassignarRol(usrol, enquestaact.getId(), rolSeleccionat);
+        }*/
+
     }
     /**
      * Es tanca la sessió que estava oberta actualment
