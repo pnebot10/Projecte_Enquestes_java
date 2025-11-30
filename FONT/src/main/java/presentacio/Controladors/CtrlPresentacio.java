@@ -1,0 +1,279 @@
+package presentacio.Controladors; // Asumimos que el controlador central está en 'presentacio'
+import controladors.CtrlDomini; // Nuevo: Importamos el controlador de Dominio
+import domini.Enquesta;
+import dto.EnquestaDTO;
+import dto.PreguntaDTO;
+import presentacio.Controladors.*;// Importamos el controlador de vista específico
+import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
+import java.util.ArrayList;
+import java.util.List;
+import domini.tipusRol;
+
+public class CtrlPresentacio {
+
+    // Referencias a todos los controladores de vista
+    // Estandarizamos el nombre de la variable para que coincida con la clase y el estilo de Java
+    private CtrlVistaPantInicial ctrlVistaPantInicial;
+    private CtrlVistaInformacio ctrlVistaInformacio;
+    private CtrlVistaCrearUsuari ctrlVistaCrearUsuari;
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance(); // Nuevo: Referencia al controlador de Dominio
+    private CtrlVistaIniciarSessio ctrlVistaIniciarSessio;
+    private CtrlVistaMenu ctrlVistaMenu;
+    private CtrlVistaEnquestes ctrlVistaEnquestes;
+    private CtrlVistaCrearEnquesta ctrlVistaCrearEnquesta;
+    private CtrlVistaAssignarNomEnquesta ctrlVistaAssignarNomEnquesta;
+    private CtrlVistaCrearPregunta ctrlVistaCrearPregunta;
+    private CtrlVistaModificarEnquesta ctrlVistaModificarEnquesta;
+    private CtrlVistaExportarEnquesta ctrlVistaExportarEnquesta;
+    private CtrlVistaEsborrarEnquesta ctrlVistaEsborrarEnquesta;
+    private CtrlVistaModificarEnquestaMenu ctrlVistaModificarEnquestaMenu;
+    private CtrlVistaEsborrarPregunta ctrlVistaEsborrarPregunta;
+    private CtrlVistaCanviarTitol ctrlVistaCanviarTitol;
+    private CtrlVistaCanviarDescripcio ctrlVistaCanviarDescripcio;
+    private CtrlVistaAssignarRol ctrlVistaAssignarRol;
+    private CtrlVistaDesassignarRol ctrlVistaDesassignarRol;
+
+    public CtrlPresentacio() {
+        // Inicializar todos los controladores de vista
+        // Creamos la instancia, pasándole una referencia de sí mismo (this)
+        //this.ctrlDomini = new CtrlDomini(); // Nuevo: Inicializar el controlador de Dominio
+        this.ctrlVistaPantInicial = new CtrlVistaPantInicial(this);
+        this.ctrlVistaInformacio = new CtrlVistaInformacio(this);
+        this.ctrlVistaCrearUsuari = new CtrlVistaCrearUsuari(this);
+        this.ctrlVistaIniciarSessio = new CtrlVistaIniciarSessio(this);
+        this.ctrlVistaMenu = new CtrlVistaMenu(this);
+        this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
+        this.ctrlVistaCrearEnquesta = new CtrlVistaCrearEnquesta(this);
+        this.ctrlVistaAssignarNomEnquesta = new CtrlVistaAssignarNomEnquesta(this);
+        this.ctrlVistaCrearPregunta = new CtrlVistaCrearPregunta(this);
+        this.ctrlVistaModificarEnquesta = new CtrlVistaModificarEnquesta(this);
+        this.ctrlVistaExportarEnquesta = new CtrlVistaExportarEnquesta(this);
+        this.ctrlVistaEsborrarEnquesta = new CtrlVistaEsborrarEnquesta(this);
+        this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquestaMenu(this,null, 0);
+        this.ctrlVistaEsborrarPregunta = new CtrlVistaEsborrarPregunta(this, null, 0);
+        this.ctrlVistaCanviarTitol = new CtrlVistaCanviarTitol(this,0,null);
+        this.ctrlVistaCanviarDescripcio = new CtrlVistaCanviarDescripcio(this,0,null,null);
+        this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this,0,null);
+        this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this,0,null);
+
+    }
+
+    /**
+     * Inicia la aplicación mostrando la vista inicial.
+     */
+    public void arrancarAplicacion() {
+        // Delega la responsabilidad de arrancar la vista a su controlador específico
+        ctrlVistaPantInicial.arrancar();
+    }
+
+    public void mostrarVistaPantInicial() {
+        // Si la vista inicial ya está arrancada, simplemente hazla visible.
+        // Para simplificar, simplemente la volvemos a arrancar.
+        ctrlVistaPantInicial.arrancar();
+    }
+    public void mostrarVistaInformacio() {
+        ctrlVistaPantInicial.ocultar();
+        ctrlVistaInformacio.arrancar(); // <-- Arrancar el nuevo controlador
+    }
+    public void mostrarVistaMenu() {
+        ctrlVistaIniciarSessio.ocultar();
+        ctrlVistaMenu.arrancar();
+    }
+    // -----------------------------------------------------------------
+    // Métodos de Navegación (Transiciones entre Vistas)
+    // -----------------------------------------------------------------
+
+    public void mostrarVistaLogin() {
+        // 1. Ocultar la vista actual
+        ctrlVistaPantInicial.ocultar(); // Usamos la variable corregida
+
+        // 2. Arrancar la nueva vista (Simulación)
+        // Lógica real: ctrlVistaLogin.arrancar();
+
+        // Devolvemos la vista inicial para simular, ya que la vista de Login no está implementada
+        ctrlVistaIniciarSessio.arrancar();
+    }
+
+    public void mostrarVistaCrearUsuari() {
+        // 1. Ocultar la vista actual
+        ctrlVistaPantInicial.ocultar(); // Usamos la variable corregida
+
+        // 2. Arrancar la nueva vista (Simulación)
+        ctrlVistaCrearUsuari.arrancar();
+    }
+    public void mostrarVistaEnquestes() {
+        ctrlVistaMenu.ocultar();
+        ctrlVistaEnquestes.arrancar();
+    }
+
+    public void mostrarVistaCrearEnquesta() {
+        ctrlVistaEnquestes.ocultar();
+        ctrlVistaCrearEnquesta.arrancar();
+    }
+
+    public void mostrarVistaAssignarNomEnquesta() {
+        ctrlVistaCrearEnquesta.ocultar();
+        ctrlVistaAssignarNomEnquesta.arrancar();
+    }
+
+    public void mostrarVistaCrearPregunta() {
+        ctrlVistaCrearEnquesta.ocultar();
+        ctrlVistaCrearPregunta.arrancar();
+
+    }
+    public void mostrarVistaModificarEnquesta() {
+        ctrlVistaEnquestes.ocultar();
+        ctrlVistaModificarEnquesta.arrancar();
+    }
+    public void mostrarVistaExportarEnquesta() {
+        ctrlVistaEnquestes.ocultar();
+        ctrlVistaExportarEnquesta.arrancar();
+    }
+
+    public void mostrarVistaEsborrarEnquesta() {
+        ctrlVistaEnquestes.ocultar();
+        ctrlVistaEsborrarEnquesta.arrancar();
+    }
+    public void  mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta) {
+        ctrlVistaModificarEnquesta.ocultar();
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+        ctrlVistaModificarEnquestaMenu.arrancar(nomenq,idenquesta);
+    }
+    public void mostrarVistaEsborrarPregunta(String nomenq, int idenquesta) {
+        ctrlVistaModificarEnquestaMenu.ocultar();
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+        ctrlVistaEsborrarPregunta.arrancar(nomenq, idenquesta);
+    }
+    public void mostrarVistaCanviarTitol(String nomenq, int idenquesta) {
+        ctrlVistaModificarEnquestaMenu.ocultar();
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+        ctrlVistaCanviarTitol.arrancar(nomenq,idenquesta);
+    }
+    public void mostrarVistaCanviarDescripcio(String nomenq, int idenquesta) {
+        ctrlVistaModificarEnquestaMenu.ocultar();
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+        ctrlVistaCanviarDescripcio.arrancar(nomenq,idenquesta);
+    }
+
+    public void mostrarVistaAssignarRol(String nomenq, int idenquesta) {
+        ctrlVistaModificarEnquestaMenu.ocultar();
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+        ctrlVistaAssignarRol.arrancar(nomenq,idenquesta);
+    }
+
+    public void mostrarVistaDesassignarRol(String nomenq, int idenquesta) {
+        ctrlVistaModificarEnquestaMenu.ocultar();
+        ctrlDomini.seleccionarEnquesta(idenquesta);
+        ctrlVistaDesassignarRol.arrancar(nomenq,idenquesta);
+    }
+    public void crearUsuari(String nomUsuari, String contrasenya) {
+
+        ctrlDomini.crearUsuari(nomUsuari, contrasenya);
+    }
+
+    public void iniciarsessio(String nomUsuari, String contrasenya) {
+        ctrlDomini.iniciarSessio(nomUsuari, contrasenya);
+    }
+    public void tancasessio() {
+        ctrlDomini.tancarSessio();
+    }
+
+    public void crearenquestanova(String nom, String descripcio) {
+        ctrlDomini.crearEnquestaBuida(nom, descripcio);
+    }
+
+    public void crearpregunta (String tipus, String textPregunta, ArrayList<String> opcions, boolean esObligatoria) {
+        switch (tipus) {
+            case "PreguntaText":
+                try{
+                    ctrlDomini.crearPreguntaText(textPregunta,esObligatoria);
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+            case "PreguntaNumerica" :
+                try{
+                    ctrlDomini.crearPreguntaNumeric(textPregunta,esObligatoria);
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+            case "PreguntaOrdenada":
+                try{
+                    ctrlDomini.crearPreguntaOrdenada(textPregunta,esObligatoria,opcions);
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+            case "PreguntaNoOrdenadaUnica":
+                try{
+                    ctrlDomini.crearPreguntaNoOrdenadaUnica(textPregunta,esObligatoria,opcions);
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+            case "PreguntaNoOrdenadaMultiple":
+                try{
+                    ctrlDomini.crearPreguntaNoOrdenadaMultiple(textPregunta,esObligatoria,opcions);
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+        }
+    }
+    public List<EnquestaDTO> obtenirenquestesxrol(tipusRol trol) {
+        List <EnquestaDTO> x = ctrlDomini.getEnquestesPerRol(trol);
+        return x;
+    }
+    public void exportarEnquesta(int id,String nomenq, String path, String nomfitxer) {
+        try {
+            ctrlDomini.seleccionarEnquesta(id);
+            ctrlDomini.exportarEnquesta(id + "." + nomenq,path, nomfitxer);
+
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    public void esborrarenquesta(String nomenq,int id) {
+        ctrlDomini.esborrarEnquesta(id + "."+ nomenq);
+        ctrlVistaEsborrarEnquesta.ocultar();
+        mostrarVistaEnquestes();
+    }
+    public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
+        return ctrlDomini.getPreguntesDeEnquestaActual();
+    }
+    public void esborrarpregunta(String question, int idpreg) {
+        ctrlDomini.esborrarPregunta(question, idpreg);
+    }
+    public void modificarTitol(String titol) {
+        ctrlDomini.setTitol(titol);
+    }
+    public void modificarDesc(String desc) {
+        ctrlDomini.setDescripcio(desc);
+    }
+
+    public void assignarRol(String username, String rolSeleccionat, int enquestaId) {
+        tipusRol trol = null;
+        if (rolSeleccionat.equals("RESPONENT")) {trol = tipusRol.RESPONENT;}
+        else if (rolSeleccionat.equals("MODIFICADOR")) {trol = tipusRol.MODIFICADOR;}
+        Enquesta e = ctrlDomini.getEnquestaActual();
+        EnquestaDTO edto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
+        ctrlDomini.assignarRol(username,trol,edto);
+    }
+
+    public void desassignarRol(String username, String rolSeleccionat, int enquestaId) {
+        tipusRol trol = null;
+        if (rolSeleccionat.equals("RESPONENT")) {trol = tipusRol.RESPONENT;}
+        else if (rolSeleccionat.equals("MODIFICADOR")) {trol = tipusRol.MODIFICADOR;}
+        Enquesta e = ctrlDomini.getEnquestaActual();
+        EnquestaDTO edto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
+        ctrlDomini.desassignarRol(username,trol,edto);
+    }
+
+
+}
