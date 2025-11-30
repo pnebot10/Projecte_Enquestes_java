@@ -159,5 +159,4 @@ public class VistaMenu extends JFrame {
     public void ferInvisible() {
         setVisible(false);
     }
-
 }

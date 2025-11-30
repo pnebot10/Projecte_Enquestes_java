@@ -90,5 +90,4 @@ public class CtrlVistaIniciarSessio {
         // 2. Pedimos al controlador central que muestre la vista inicial
         this.ctrlPresentacio.mostrarVistaPantInicial();
     }
-
 }

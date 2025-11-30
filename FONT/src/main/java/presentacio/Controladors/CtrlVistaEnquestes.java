@@ -72,5 +72,4 @@ public class CtrlVistaEnquestes {
         // 2. Pedimos al controlador central que muestre la vista inicial
         this.ctrlPresentacio.mostrarVistaMenu();
     }
-
 }

@@ -50,3 +50,4 @@ public class CtrlVistaCrearPregunta {
         ctrlPresentacio.crearpregunta(tipus,textPregunta,opcions,esObligatoria);
     }
 }
+
