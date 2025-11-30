@@ -3,7 +3,7 @@ import controladors.CtrlDomini; // Nuevo: Importamos el controlador de Dominio
 import domini.Enquesta;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
-import presentacio.Controladors.*;// Importamos el controlador de vista específico
+
 import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +20,8 @@ public class CtrlPresentacio {
     private CtrlVistaIniciarSessio ctrlVistaIniciarSessio;
     private CtrlVistaMenu ctrlVistaMenu;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
+    private CtrlVistaRespostes ctrlVistaRespostes;
+    //private CtrlVistaModificarResposta ctrlVistaModificarResposta;
     private CtrlVistaCrearEnquesta ctrlVistaCrearEnquesta;
     private CtrlVistaAssignarNomEnquesta ctrlVistaAssignarNomEnquesta;
     private CtrlVistaCrearPregunta ctrlVistaCrearPregunta;
@@ -42,6 +44,8 @@ public class CtrlPresentacio {
         this.ctrlVistaCrearUsuari = new CtrlVistaCrearUsuari(this);
         this.ctrlVistaIniciarSessio = new CtrlVistaIniciarSessio(this);
         this.ctrlVistaMenu = new CtrlVistaMenu(this);
+        this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
+        //this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
         this.ctrlVistaCrearEnquesta = new CtrlVistaCrearEnquesta(this);
         this.ctrlVistaAssignarNomEnquesta = new CtrlVistaAssignarNomEnquesta(this);
@@ -165,6 +169,19 @@ public class CtrlPresentacio {
         ctrlVistaModificarEnquestaMenu.ocultar();
         ctrlDomini.seleccionarEnquesta(idenquesta);
         ctrlVistaDesassignarRol.arrancar(nomenq,idenquesta);
+    }
+
+    //Vista Respostes
+    public void mostrarVistaRespostes(){
+        ctrlVistaMenu.ocultar();
+        ctrlVistaRespostes.arrancar();
+    }
+
+    public void mostrarVistaModificarResposta() {
+        /*
+        ctrlVistaRespostes.ocultar();
+        ctrlVistaModificarResposta.arrancar();
+         */
     }
     public void crearUsuari(String nomUsuari, String contrasenya) {
 
