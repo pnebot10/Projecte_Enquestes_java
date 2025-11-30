@@ -89,6 +89,7 @@ public class CtrlVistaCanviarDescripcio {
      */
     public void tornarEnrerePulsat() {
         // Tornem a la vista de modificació detallada amb el nom actual
+        this.ocultar();
         ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
     }
 }

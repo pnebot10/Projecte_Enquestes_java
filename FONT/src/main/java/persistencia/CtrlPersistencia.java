@@ -431,7 +431,10 @@ public class CtrlPersistencia {
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
-            Gson gson = new Gson();
+            Gson gson = new GsonBuilder()
+                    // Apliquem l'estratègia d'exclusió
+                    .setExclusionStrategies(new EnquestaExclusionStrat())
+                    .create();
             EnquestaDTO e = gson.fromJson(json, EnquestaDTO.class);
             e.setNom(nom);
             String enquestaJson = gson.toJson(e);
@@ -469,8 +472,11 @@ public class CtrlPersistencia {
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
-            Gson gson = new Gson();
-            Enquesta e = gson.fromJson(json, Enquesta.class);
+            Gson gson = new GsonBuilder()
+                    // Apliquem l'estratègia d'exclusió
+                    .setExclusionStrategies(new EnquestaExclusionStrat())
+                    .create();
+            EnquestaDTO e = gson.fromJson(json, EnquestaDTO.class);
             e.setDesc(desc);
             String enquestaJson = gson.toJson(e);
             try {

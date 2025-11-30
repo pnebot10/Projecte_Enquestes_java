@@ -86,5 +86,6 @@ public class CtrlVistaEsborrarPregunta {
     public void tornarEnrerePulsat() {
         // Tornem a la vista de modificació detallada
         ctrlPresentacio.mostrarVistaModificarEnquestaMenu(this.enquestaNom,this.idenquesta);
+        this.ocultar();
     }
 }

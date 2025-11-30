@@ -43,7 +43,7 @@ public class CtrlVistaAssignarNomEnquesta {
     public void crearEnquestaPulsat(String Nom, String Descripcio) {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
-        if (Nom.isEmpty()) {
+        if (Nom.trim().isEmpty()) {
             JOptionPane.showMessageDialog(this.vistaAssignarNomEnquesta,
                     "El nom d'enquesta no pot estar buit",
                     "Error de creacio",
