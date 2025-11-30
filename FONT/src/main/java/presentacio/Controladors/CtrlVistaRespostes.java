@@ -46,12 +46,12 @@ public class CtrlVistaRespostes {
     public void modificarRespostaPulsat() {
         // Lógica para mostrar la vista de modificar respuesta
 
-        ctrlPresentacio.mostrarVistaModificarResposta();
+        //ctrlPresentacio.mostrarVistaModificarResposta();
     }
 
     public void esborrarRespostaPulsat() {
         // Lógica para mostrar la vista de borrar respuesta
-        //ctrlPresentacio.mostrarVistaEsborrarResposta();
+        ctrlPresentacio.mostrarVistaEsborrarResposta();
     }
 
     public void importarRespostaPulsat() {

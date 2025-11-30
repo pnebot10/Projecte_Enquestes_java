@@ -21,7 +21,7 @@ public class CtrlPresentacio {
     private CtrlVistaMenu ctrlVistaMenu;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
     private CtrlVistaRespostes ctrlVistaRespostes;
-    //private CtrlVistaModificarResposta ctrlVistaModificarResposta;
+    private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
     private CtrlVistaCrearEnquesta ctrlVistaCrearEnquesta;
     private CtrlVistaAssignarNomEnquesta ctrlVistaAssignarNomEnquesta;
     private CtrlVistaCrearPregunta ctrlVistaCrearPregunta;
@@ -45,7 +45,7 @@ public class CtrlPresentacio {
         this.ctrlVistaIniciarSessio = new CtrlVistaIniciarSessio(this);
         this.ctrlVistaMenu = new CtrlVistaMenu(this);
         this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
-        //this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
+        this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
         this.ctrlVistaCrearEnquesta = new CtrlVistaCrearEnquesta(this);
         this.ctrlVistaAssignarNomEnquesta = new CtrlVistaAssignarNomEnquesta(this);
@@ -177,12 +177,13 @@ public class CtrlPresentacio {
         ctrlVistaRespostes.arrancar();
     }
 
-    public void mostrarVistaModificarResposta() {
-        /*
+    public void mostrarVistaEsborrarResposta() {
+
         ctrlVistaRespostes.ocultar();
-        ctrlVistaModificarResposta.arrancar();
-         */
+        ctrlVistaEsborrarResposta.arrancar();
+
     }
+
     public void crearUsuari(String nomUsuari, String contrasenya) {
 
         ctrlDomini.crearUsuari(nomUsuari, contrasenya);
@@ -197,6 +198,9 @@ public class CtrlPresentacio {
 
     public void crearenquestanova(String nom, String descripcio) {
         ctrlDomini.crearEnquestaBuida(nom, descripcio);
+    }
+    public void assignarEnquestaActual(int idenquesta){
+        ctrlDomini.seleccionarEnquesta(idenquesta);
     }
 
     public void crearpregunta (String tipus, String textPregunta, ArrayList<String> opcions, boolean esObligatoria) {
@@ -290,6 +294,11 @@ public class CtrlPresentacio {
         Enquesta e = ctrlDomini.getEnquestaActual();
         EnquestaDTO edto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
         ctrlDomini.desassignarRol(username,trol,edto);
+    }
+
+    public void esborrarResposta(int idPregunta)throws IllegalArgumentException{
+        ctrlDomini.seleccionarPregunta(idPregunta);
+        ctrlDomini.eliminarRespostaActual();
     }
 
 

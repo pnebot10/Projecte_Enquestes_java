@@ -1006,12 +1006,12 @@ public class CtrlDomini {
                     tipus,
                     opcions
             );
-            /*
+
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
                 Resposta<?> resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
 
                  dto.setRespostaUsuari(resposta.answerToString());
-            }*/
+            }
             preguntesDTO.add(dto);
         }
 
