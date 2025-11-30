@@ -63,7 +63,7 @@ public class CtrlVistaDesassignarRol {
     /**
      * Executa la lògica per assignar el rol especificat a l'usuari.
      * @param username El nom d'usuari a qui s'assigna el rol.
-     * @param rolSeleccionat El rol a assignar ("MODIFICADOR" o "RESPONDENT").
+     * @param rolSeleccionat El rol a assignar ("MODIFICADOR" o "RESPONENT").
      */
     public void desassignarRolPulsat(String username, String rolSeleccionat) {
         if (username.isEmpty()) {

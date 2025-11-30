@@ -7,7 +7,7 @@ import presentacio.Controladors.CtrlVistaAssignarRol;
 
 
 /**
- * Vista simple per assignar un rol (Modificador o Respondent) a un usuari
+ * Vista simple per assignar un rol (Modificador o Responent) a un usuari
  * per a una enquesta específica.
  */
 public class VistaAssignarRol extends JFrame {
@@ -28,7 +28,7 @@ public class VistaAssignarRol extends JFrame {
         this.ctrlVista = ctrl;
 
         // Inicialització del ComboBox amb les opcions demanades
-        String[] rols = {"MODIFICADOR", "RESPONDENT"};
+        String[] rols = {"MODIFICADOR", "RESPONENT"};
         this.cmbRol = new JComboBox<>(rols);
 
         setTitle("Assignar Rol a l'Enquesta: " + ctrl.getEnquestaNom());
