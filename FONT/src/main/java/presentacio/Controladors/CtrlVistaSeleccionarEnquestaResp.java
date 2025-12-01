@@ -76,7 +76,7 @@ public class CtrlVistaSeleccionarEnquestaResp {
         try {
             // Assumim que només els CREADORS poden gestionar les respostes de les seves enquestes.
             // Si es volguessin totes les enquestes obertes per a RESPONDRE, s'utilitzaria un altre rol.
-            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.CREADOR);
+            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.RESPONENT);
         } catch (Exception ex) {
 
             System.err.println("Error al carregar enquestes per a gestió de resposta: " + ex.getMessage());

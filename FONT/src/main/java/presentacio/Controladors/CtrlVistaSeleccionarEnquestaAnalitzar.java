@@ -7,15 +7,15 @@ import dto.EnquestaDTO;
 
 import java.util.List;
 public class CtrlVistaSeleccionarEnquestaAnalitzar {
-    private  CtrlPresentacio ctrlPresentacion;
+    private  CtrlPresentacio ctrlPresentacio;
     private  VistaSeleccionarEnquestaAnalitzar vista;
 
     /**
      * Constructor.
-     * @param ctrlPresentacion Referència al controlador de presentació principal.
+     * @param ctrlPresentacio Referència al controlador de presentació principal.
      */
-    public CtrlVistaSeleccionarEnquestaAnalitzar(CtrlPresentacio ctrlPresentacion) {
-        this.ctrlPresentacion = ctrlPresentacion;
+    public CtrlVistaSeleccionarEnquestaAnalitzar(CtrlPresentacio ctrlPresentacio) {
+        this.ctrlPresentacio = ctrlPresentacio;
         // Inicialització de la vista, passant-se a si mateix com a controlador
         this.vista = new VistaSeleccionarEnquestaAnalitzar(this);
     }
@@ -26,7 +26,7 @@ public class CtrlVistaSeleccionarEnquestaAnalitzar {
      */
     public List<EnquestaDTO> obtenirEnquestesPerSeleccio() {
         // Delega la tasca al controlador de domini
-        return ctrlPresentacion.obtenirenquestesxrol(tipusRol.CREADOR);
+        return ctrlPresentacio.obtenirenquestesxrol(tipusRol.CREADOR);
     }
 
     /**
@@ -40,13 +40,7 @@ public class CtrlVistaSeleccionarEnquestaAnalitzar {
 
         // 1. Ocultem la vista actual
         ocultar();
-
-        // 2. Iniciem l'anàlisi (delegant al domini)
-       // ctrlDominio.analitzarEnquesta(enquestaId);
-
-        // 3. Deleguem al controlador de presentació la navegació a la vista de resultats
-        // Assumim l'existència d'una vista futura per mostrar els resultats
-        //ctrlPresentacion.navegarAMostrarResultatsAnalisi(enquestaId, enquestaNom);
+        ctrlPresentacio.mostarVistaCrearAnalisi(enquestaId,enquestaNom);
     }
 
     /**
@@ -59,7 +53,7 @@ public class CtrlVistaSeleccionarEnquestaAnalitzar {
         ocultar();
 
         // 2. Deleguem al controlador de presentació la navegació al menú d'anàlisi
-        ctrlPresentacion.mostrarVistaMenuAnalisi();
+        ctrlPresentacio.mostrarVistaMenuAnalisi();
     }
 
     public void arrancar() {

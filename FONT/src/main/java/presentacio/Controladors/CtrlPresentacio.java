@@ -40,6 +40,7 @@ public class CtrlPresentacio {
     private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
     private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
     private CtrlVistaSeleccionarEnquestaAnalitzar ctrlVistaSeleccionarEnquestaAnalitzar;
+    private CtrlVistaCrearAnalisi ctrlVistaCrearAnalisi;
 
 
     public CtrlPresentacio() {
@@ -71,6 +72,7 @@ public class CtrlPresentacio {
         this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
         this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
         this.ctrlVistaSeleccionarEnquestaAnalitzar = new CtrlVistaSeleccionarEnquestaAnalitzar(this);
+        this. ctrlVistaCrearAnalisi = new CtrlVistaCrearAnalisi(this, 0, null);
     }
 
     /**
@@ -221,6 +223,11 @@ public class CtrlPresentacio {
         ctrlVistaMenuAnalisi.ocultar();
         ctrlVistaSeleccionarEnquestaAnalitzar.arrancar();
     }
+
+    public void mostarVistaCrearAnalisi(int idenquesta, String nomenq) {
+        ctrlVistaCrearAnalisi.arrancar(nomenq,idenquesta);
+    }
+
     public void crearUsuari(String nomUsuari, String contrasenya) {
 
         ctrlDomini.crearUsuari(nomUsuari, contrasenya);
@@ -351,6 +358,35 @@ public class CtrlPresentacio {
     public void assignarEnquestaActual(int idenquesta){
 
         ctrlDomini.seleccionarEnquesta(idenquesta);
+
+    }
+
+    public void crearclustering(int idEnquestaActual, String tipusDistancia, String tipusAnalisi, Integer numClusters) {
+        ctrlDomini.seleccionarEnquesta(idEnquestaActual);
+        switch (tipusDistancia) {
+            case "distancia euclediana":
+                ctrlDomini.setKMeansDistanciaEuclidea();
+                break;
+            case "distancia manhattan":
+                ctrlDomini.setKMeansDistanciaManhattan();
+                break;
+
+        }
+        switch (tipusAnalisi) {
+            case "nombre de clusters específic":
+
+                ctrlDomini.analitzaEnquestaAmbKClusters(numClusters);
+                break;
+            case "nombre optim de clusters":
+                ctrlDomini.analitzaEnquesta();
+                break;
+            case "nombre de clusters amb millor qualitat":
+                ctrlDomini.analitzaEnquestaMaximaQualitat();
+                break;
+            default:
+                System.out.println("Selecció d'analisi no valid.");
+                break;
+        }
 
     }
 }
