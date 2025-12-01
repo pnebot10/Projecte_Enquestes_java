@@ -178,8 +178,13 @@ public class PreguntaNumeric extends Pregunta {
      * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
      */
     public boolean isRespostaValida(Object resp)throws NumberFormatException {
-        Double respostadouble = Double.valueOf(String.valueOf(resp));
-        return true;
+        try {
+            Double.valueOf(String.valueOf(resp));
+            return true;
+        } catch (NumberFormatException e) {
+            // Capturem l'error i el rellancem amb un missatge més clar
+            throw new NumberFormatException("El valor introduït ('" + resp + "') no és un format numèric vàlid per la pregunta "+getQuestion());
+        }
     }
 
     @Override

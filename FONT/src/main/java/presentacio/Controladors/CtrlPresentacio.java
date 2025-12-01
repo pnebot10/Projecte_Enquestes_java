@@ -1,10 +1,15 @@
 package presentacio.Controladors; // Asumimos que el controlador central está en 'presentacio'
+import Excepcions.FormatRespostaIncorrecte;
+import Excepcions.PreguntaNoExisteix;
 import controladors.CtrlDomini; // Nuevo: Importamos el controlador de Dominio
 import domini.Enquesta;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 
 import javax.swing.JOptionPane; // Necesario para los diálogos de simulación
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import domini.tipusRol;
@@ -38,6 +43,7 @@ public class CtrlPresentacio {
     private CtrlVistaRespondrePregunta ctrlVistaRespondrePregunta;
     private CtrlVistaSeleccionarEnquestaResp ctrlVistaSeleccionarEnquestaResp;
     private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
+    private CtrlVistaImportarResposta ctrlVistaImportarResposta;
     private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
     private CtrlVistaSeleccionarEnquestaAnalitzar ctrlVistaSeleccionarEnquestaAnalitzar;
     private CtrlVistaCrearAnalisi ctrlVistaCrearAnalisi;
@@ -70,6 +76,7 @@ public class CtrlPresentacio {
         this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
         this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
         this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
+        this.ctrlVistaImportarResposta = new CtrlVistaImportarResposta(this);
         this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
         this.ctrlVistaSeleccionarEnquestaAnalitzar = new CtrlVistaSeleccionarEnquestaAnalitzar(this);
         this. ctrlVistaCrearAnalisi = new CtrlVistaCrearAnalisi(this, 0, null);
@@ -184,21 +191,19 @@ public class CtrlPresentacio {
         ctrlDomini.seleccionarEnquesta(idenquesta);
         ctrlVistaDesassignarRol.arrancar(nomenq,idenquesta);
     }
-    public void mostrarVistaEsborrarResposta() {
 
-
-
-        ctrlVistaRespostes.ocultar();
-
-        ctrlVistaEsborrarResposta.arrancar();
-
-
-
-    }
     //Vista Respostes
     public void mostrarVistaRespostes(){
         ctrlVistaMenu.ocultar();
         ctrlVistaRespostes.arrancar();
+    }
+    public void mostrarVistaEsborrarResposta() {
+        ctrlVistaRespostes.ocultar();
+        ctrlVistaEsborrarResposta.arrancar();
+    }
+    public void mostrarVistaImportarResposta(){
+        ctrlVistaRespostes.ocultar();
+        ctrlVistaImportarResposta.arrancar();
     }
     public void mostrarVistaRespondrePregunta(int idenq,String nomenq) {
         ctrlVistaRespostes.ocultar();
@@ -359,6 +364,21 @@ public class CtrlPresentacio {
         ctrlDomini.seleccionarPregunta(idPregunta);
 
         ctrlDomini.eliminarRespostaActual();
+
+    }
+    public void importarResposta(File fitxer) throws FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix, IOException {
+        String contingut = "";
+
+        BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(fitxer));
+
+            // LLegim la línia (el format acordat és tot en una línia)
+            contingut = br.readLine();
+
+            if (contingut == null) {
+                contingut = ""; // Per evitar nulls si el fitxer fos buit
+            }
+
+            ctrlDomini.importarRespostes(contingut);
 
     }
     public void assignarEnquestaActual(int idenquesta){

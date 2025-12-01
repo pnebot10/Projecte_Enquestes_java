@@ -58,7 +58,7 @@ public class CtrlVistaRespostes {
     public void importarRespostaPulsat() {
         // Lógica para importar respuestas.
         // Siguiendo tu ejemplo, dejamos un mensaje si está pendiente o llamamos al controlador principal.
-        JOptionPane.showMessageDialog(vistaRespostes, "Accés a Importar Respostes (Pendent d'implementar)", "Navegació", JOptionPane.INFORMATION_MESSAGE);
+        ctrlPresentacio.mostrarVistaImportarResposta();
     }
 
     public void exportarRespostaPulsat() {

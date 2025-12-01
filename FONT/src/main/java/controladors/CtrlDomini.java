@@ -769,6 +769,7 @@ public class CtrlDomini {
 
         int idPregunta;
         ArrayList<Pregunta> preguntesEnquesta = enquestaActual.getPreguntes();
+        ArrayList<Pregunta> preguntesRespostes = new  ArrayList<>();
 
         //COMPROVEM PRIMER SI LA IMPORTACIÓ ES CORRECTA
         for(int i = 0; i < parts.length; i += 2){
@@ -785,14 +786,23 @@ public class CtrlDomini {
 
             }
             if(p.isRespostaValida(parts[i+1])){
-                preguntesEnquesta.add(p);
+                preguntesRespostes.add(p);
+            }
+
+        }
+        for(int i = 0; i < preguntesEnquesta.size(); i++){
+            Pregunta p1 = preguntesEnquesta.get(i);
+            if(p1.getObligatori()){
+                if(!preguntesRespostes.contains(p1)){
+                    throw new FormatRespostaIncorrecte("Pregunta: "+p1.getQuestion()+" es obligatoria i no s'ha contestat.");
+                }
             }
 
         }
         //CREA LES RESPOSTES SI EL FORMAT ES CORRECTE
 
         for(int i = 0; i < parts.length; i += 2) {
-            Pregunta p = preguntesEnquesta.get(i / 2);
+            Pregunta p = preguntesRespostes.get(i / 2);
             Resposta<?> respostaCreada = p.crearResposta(parts[i + 1], usuariActual);
 
             usuariActual.associarRespostes(respostaCreada);

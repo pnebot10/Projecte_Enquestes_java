@@ -168,7 +168,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
             ArrayList<String> opcions = getOpcions();
 
             if (!opcions.containsAll(respostesUsuari)) {
-                throw new FormatRespostaIncorrecte("Alguna de les respostes NO és una opció valida per a la pregunta: " + getQuestion());
+                throw new FormatRespostaIncorrecte("Alguna de les respostes NO és una opció valida per a la pregunta: " + getQuestion()+
+                        "\nFormat Resposta: res1&res2 (separar amb char '&')");
             }
 
         return true;
