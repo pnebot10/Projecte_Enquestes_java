@@ -63,7 +63,7 @@ public class CtrlVistaRespostes {
 
     public void exportarRespostaPulsat() {
         // Lógica para exportar respuestas
-        //ctrlPresentacio.mostrarVistaExportarResposta();
+        ctrlPresentacio.mostrarVistaExportarResposta();
     }
 
     public void tornarEnrerePulsat() {

@@ -44,6 +44,7 @@ public class CtrlPresentacio {
     private CtrlVistaSeleccionarEnquestaResp ctrlVistaSeleccionarEnquestaResp;
     private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
     private CtrlVistaImportarResposta ctrlVistaImportarResposta;
+    private CtrlVistaExportarResposta ctrlVistaExportarResposta;
     private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
     private CtrlVistaSeleccionarEnquestaAnalitzar ctrlVistaSeleccionarEnquestaAnalitzar;
     private CtrlVistaCrearAnalisi ctrlVistaCrearAnalisi;
@@ -77,6 +78,7 @@ public class CtrlPresentacio {
         this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
         this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
         this.ctrlVistaImportarResposta = new CtrlVistaImportarResposta(this);
+        this.ctrlVistaExportarResposta = new CtrlVistaExportarResposta(this);
         this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
         this.ctrlVistaSeleccionarEnquestaAnalitzar = new CtrlVistaSeleccionarEnquestaAnalitzar(this);
         this. ctrlVistaCrearAnalisi = new CtrlVistaCrearAnalisi(this, 0, null);
@@ -204,6 +206,10 @@ public class CtrlPresentacio {
     public void mostrarVistaImportarResposta(){
         ctrlVistaRespostes.ocultar();
         ctrlVistaImportarResposta.arrancar();
+    }
+    public void mostrarVistaExportarResposta(){
+        ctrlVistaRespostes.ocultar();
+        ctrlVistaExportarResposta.arrancar();
     }
     public void mostrarVistaRespondrePregunta(int idenq,String nomenq) {
         ctrlVistaRespostes.ocultar();
@@ -380,6 +386,9 @@ public class CtrlPresentacio {
 
             ctrlDomini.importarRespostes(contingut);
 
+    }
+    public void exportarResposta(String ruta, String nomF)throws IOException {
+        ctrlDomini.exportarRespostes(ruta, nomF);
     }
     public void assignarEnquestaActual(int idenquesta){
 
