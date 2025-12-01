@@ -9,6 +9,7 @@ import java.util.List;
 public class CtrlVistaSeleccionarEnquestaAnalitzar {
     private  CtrlPresentacio ctrlPresentacio;
     private  VistaSeleccionarEnquestaAnalitzar vista;
+    private int crear; // sera 1 si s'ha de crear l'analisi. 0 si ja esta creat
 
     /**
      * Constructor.
@@ -40,7 +41,15 @@ public class CtrlVistaSeleccionarEnquestaAnalitzar {
 
         // 1. Ocultem la vista actual
         ocultar();
-        ctrlPresentacio.mostarVistaCrearAnalisi(enquestaId,enquestaNom);
+        switch(crear) {
+            case 0:
+                ctrlPresentacio.comprovarAnalisi(enquestaId);
+                ctrlPresentacio.getAnalisiFet(enquestaId);
+                break;
+            case 1: ctrlPresentacio.mostarVistaCrearAnalisi(enquestaId,enquestaNom);
+            break;
+
+        }
     }
 
     /**
@@ -56,11 +65,12 @@ public class CtrlVistaSeleccionarEnquestaAnalitzar {
         ctrlPresentacio.mostrarVistaMenuAnalisi();
     }
 
-    public void arrancar() {
+    public void arrancar(int i) {
         // Inicializa la vista si no existe y se pasa a sí mismo como controlador
         if (this.vista == null) {
             this.vista = new VistaSeleccionarEnquestaAnalitzar(this);
         }
+        this.crear = i;
         this.vista.ferVisible();
     }
 

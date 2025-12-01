@@ -2,6 +2,7 @@ package presentacio.Controladors; // Asumimos que el controlador central está e
 import Excepcions.FormatRespostaIncorrecte;
 import Excepcions.PreguntaNoExisteix;
 import controladors.CtrlDomini; // Nuevo: Importamos el controlador de Dominio
+import domini.AnalisiEnquesta;
 import domini.Enquesta;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
@@ -233,7 +234,11 @@ public class CtrlPresentacio {
     }
     public void mostrarVistaSeleccionarEnquestaAnalitzar() {
         ctrlVistaMenuAnalisi.ocultar();
-        ctrlVistaSeleccionarEnquestaAnalitzar.arrancar();
+        ctrlVistaSeleccionarEnquestaAnalitzar.arrancar(1);
+    }
+    public void mostrarVistaSeleccionarEnquestajaAnalitzada() {
+        ctrlVistaMenuAnalisi.ocultar();
+        ctrlVistaSeleccionarEnquestaAnalitzar.arrancar(0);
     }
 
     public void mostarVistaCrearAnalisi(int idenquesta, String nomenq) {
@@ -244,6 +249,8 @@ public class CtrlPresentacio {
         ctrlVistaCrearAnalisi.ocultar();
         ctrlVistaMostrarAnalisi.arrancar(nomenq);
     }
+
+
 
     public void crearUsuari(String nomUsuari, String contrasenya) {
 
@@ -439,5 +446,22 @@ public class CtrlPresentacio {
 
     public double qualitatClustering() {
         return ctrlDomini.qualitatClustering();
+    }
+
+    public void getAnalisiFet(int enquestaId) {
+        ctrlDomini.seleccionarEnquesta(enquestaId);
+        AnalisiEnquesta analisiEnquesta = ctrlDomini.getAnalisiEnquestaActual();
+    }
+
+    public void comprovarAnalisi(int enquestaId) {
+        ctrlDomini.seleccionarEnquesta(enquestaId);
+        AnalisiEnquesta act = ctrlDomini.getAnalisiEnquestaActual();
+        if (act == null) {
+            JOptionPane.showMessageDialog(null,"L'enquesta no te cap analisi fet");
+
+        }
+        else {
+            ctrlVistaMostrarAnalisi.arrancar(ctrlDomini.getEnquestaActual().getNom());
+        }
     }
 }

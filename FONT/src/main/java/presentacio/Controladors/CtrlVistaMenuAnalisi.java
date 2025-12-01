@@ -43,20 +43,6 @@ public class CtrlVistaMenuAnalisi {
         }
     }
 
-    /**
-     * Muestra la vista.
-     */
-    public void activar() {
-        vista.ferVisible();
-    }
-
-    /**
-     * Oculta la vista.
-     */
-    public void desactivar() {
-        vista.ferInvisible();
-    }
-
     public void tornarenrerepremut() {
         vista.ferInvisible();
         ctrlPresentacio.mostrarVistaMenu();
@@ -64,5 +50,9 @@ public class CtrlVistaMenuAnalisi {
     public void crearanalisipremut() {
         vista.ferInvisible();
         ctrlPresentacio.mostrarVistaSeleccionarEnquestaAnalitzar();
+    }
+    public void veureanalisipremut() {
+        vista.ferInvisible();
+        ctrlPresentacio.mostrarVistaSeleccionarEnquestajaAnalitzada();
     }
 }

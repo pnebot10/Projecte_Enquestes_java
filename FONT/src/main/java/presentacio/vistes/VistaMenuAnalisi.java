@@ -138,7 +138,7 @@ public class VistaMenuAnalisi extends JFrame {
     private void asignarListeners() {
         // Enlazamos las acciones de los botones a los métodos del controlador.
         // Los métodos del controlador (que deben existir)
-        //btnMostrarAnalisis.addActionListener(e -> ctrlVistaAnalisi.mostrarAnalisisPulsat());
+        btnMostrarAnalisis.addActionListener(e -> ctrlVistaAnalisi.veureanalisipremut());
         btnCrearAnalisis.addActionListener(e -> ctrlVistaAnalisi.crearanalisipremut());
         btnTornar.addActionListener(e -> ctrlVistaAnalisi.tornarenrerepremut());
     }

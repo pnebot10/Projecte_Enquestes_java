@@ -1027,5 +1027,8 @@ public class CtrlDomini {
 
         return preguntesDTO;
     }
+    public AnalisiEnquesta getAnalisiEnquestaActual() {
+        return ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+    }
 
 }
