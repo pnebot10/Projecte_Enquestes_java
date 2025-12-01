@@ -65,8 +65,8 @@ public class CtrlVistaMenu  {
 
     public void menuAnalisiPulsat() {
         // Lógica para mostrar la vista de análisis de encuestas
-        // ctrlPresentacio.mostrarVistaAnalisi();
-        JOptionPane.showMessageDialog(vistaMenu, "Acceso a Anàlisi d'enquestes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
+        ctrlPresentacio.mostrarVistaMenuAnalisi();
+        //JOptionPane.showMessageDialog(vistaMenu, "Acceso a Anàlisi d'enquestes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public void tancarSessio() {

@@ -38,6 +38,7 @@ public class CtrlPresentacio {
     private CtrlVistaRespondrePregunta ctrlVistaRespondrePregunta;
     private CtrlVistaSeleccionarEnquestaResp ctrlVistaSeleccionarEnquestaResp;
     private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
+    private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
 
 
     public CtrlPresentacio() {
@@ -67,6 +68,7 @@ public class CtrlPresentacio {
         this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
         this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
         this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
+        this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
     }
 
     /**
@@ -208,6 +210,10 @@ public class CtrlPresentacio {
         ctrlVistaRespostes.ocultar();
         ctrlVistaModificarResposta.arrancar();
          */
+    }
+    public void mostrarVistaMenuAnalisi() {
+        ctrlVistaMenu.ocultar();
+        ctrlVistaMenuAnalisi.arrancar();
     }
     public void crearUsuari(String nomUsuari, String contrasenya) {
 
