@@ -59,7 +59,7 @@ public class CtrlVistaCrearAnalisi {
 
         // 3. Delegar al domini per iniciar el procés de clustering (anàlisi)
         ctrlPresentacio.crearclustering(idEnquestaActual, metrica, criteriClusters, numClusters);
-
+        ctrlPresentacio.mostrarVistaMostrarAnalisi(nomEnquestaActual, idEnquestaActual);
         // 4. Navegar a la vista de resultats o de càrrega
     }
 

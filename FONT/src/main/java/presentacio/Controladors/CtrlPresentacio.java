@@ -41,7 +41,7 @@ public class CtrlPresentacio {
     private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
     private CtrlVistaSeleccionarEnquestaAnalitzar ctrlVistaSeleccionarEnquestaAnalitzar;
     private CtrlVistaCrearAnalisi ctrlVistaCrearAnalisi;
-
+    private CtrlVistaMostrarAnalisi ctrlVistaMostrarAnalisi;
 
     public CtrlPresentacio() {
         // Inicializar todos los controladores de vista
@@ -73,6 +73,7 @@ public class CtrlPresentacio {
         this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
         this.ctrlVistaSeleccionarEnquestaAnalitzar = new CtrlVistaSeleccionarEnquestaAnalitzar(this);
         this. ctrlVistaCrearAnalisi = new CtrlVistaCrearAnalisi(this, 0, null);
+        this.ctrlVistaMostrarAnalisi = new CtrlVistaMostrarAnalisi(this, null);
     }
 
     /**
@@ -226,6 +227,11 @@ public class CtrlPresentacio {
 
     public void mostarVistaCrearAnalisi(int idenquesta, String nomenq) {
         ctrlVistaCrearAnalisi.arrancar(nomenq,idenquesta);
+    }
+
+    public void mostrarVistaMostrarAnalisi(String nomenq, int idenquesta) {
+        ctrlVistaCrearAnalisi.ocultar();
+        ctrlVistaMostrarAnalisi.arrancar(nomenq);
     }
 
     public void crearUsuari(String nomUsuari, String contrasenya) {
@@ -388,5 +394,21 @@ public class CtrlPresentacio {
                 break;
         }
 
+    }
+
+    public List<List<String>> obtenirMembresXCluster() {
+        return ctrlDomini.obtenirMembresXCluster();
+    }
+
+    public List<List<String>> obtenirPerfilsXCluster() {
+        return ctrlDomini.obtenirPerfilsXCluster();
+    }
+
+    public List<String> representantsXCluster() {
+        return ctrlDomini.representantsXCluster();
+    }
+
+    public double qualitatClustering() {
+        return ctrlDomini.qualitatClustering();
     }
 }
