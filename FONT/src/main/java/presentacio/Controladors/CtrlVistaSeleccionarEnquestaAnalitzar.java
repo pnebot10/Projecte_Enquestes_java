@@ -44,7 +44,7 @@ public class CtrlVistaSeleccionarEnquestaAnalitzar {
         switch(crear) {
             case 0:
                 ctrlPresentacio.comprovarAnalisi(enquestaId);
-                ctrlPresentacio.getAnalisiFet(enquestaId);
+                //ctrlPresentacio.getAnalisiFet(enquestaId);
                 break;
             case 1: ctrlPresentacio.mostarVistaCrearAnalisi(enquestaId,enquestaNom);
             break;

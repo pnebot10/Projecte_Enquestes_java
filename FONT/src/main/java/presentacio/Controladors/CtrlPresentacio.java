@@ -448,10 +448,10 @@ public class CtrlPresentacio {
         return ctrlDomini.qualitatClustering();
     }
 
-    public void getAnalisiFet(int enquestaId) {
+    /*public void getAnalisiFet(int enquestaId) {
         ctrlDomini.seleccionarEnquesta(enquestaId);
         AnalisiEnquesta analisiEnquesta = ctrlDomini.getAnalisiEnquestaActual();
-    }
+    }*/
 
     public void comprovarAnalisi(int enquestaId) {
         ctrlDomini.seleccionarEnquesta(enquestaId);
