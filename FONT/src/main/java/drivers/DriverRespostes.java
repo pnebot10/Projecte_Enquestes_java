@@ -296,7 +296,7 @@ public class DriverRespostes {
 
                                                     );
                                                     // Enviem la nova resposta al domini
-                                                    ctrlDomini.modificarResposta(respostaDTO);
+                                                    //ctrlDomini.modificarResposta(respostaDTO);
                                                     b = true;
                                                     b3 = true;
                                                     b4 = true;

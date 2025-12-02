@@ -717,10 +717,10 @@ public class CtrlDomini {
     /**
      * Modifiquem una resposta existent
      *
-     * @param respostaDTO Resposta ja modificada en format dto
+     * @param resposta la nova resposta del usuari
 
      */
-    public void modificarResposta(RespostaDTO respostaDTO) throws  NumberFormatException, FormatRespostaIncorrecte {
+    public void modificarResposta(String resposta) throws  NumberFormatException, FormatRespostaIncorrecte {
 /*
         if(respostaController.existeixResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId())) {
 
@@ -734,8 +734,9 @@ public class CtrlDomini {
         preguntaActual.associarResposta(respostaModificada);
         usuariActual.associarRespostes(respostaModificada);
 */
-        Resposta<?> respostaModificada = preguntaActual.crearResposta(respostaDTO.getResposta(), usuariActual);
-        preguntaActual.isRespostaValida(respostaDTO.getResposta());
+        preguntaActual.isRespostaValida(resposta);
+        Resposta<?> respostaModificada = preguntaActual.crearResposta(resposta, usuariActual);
+
         ctrlPersistencia.guardarResposta(
                 usuariActual.getUsername(),
                 preguntaActual.getIdPregunta(),

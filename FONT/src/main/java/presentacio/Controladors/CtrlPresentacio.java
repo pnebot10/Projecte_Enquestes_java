@@ -44,6 +44,7 @@ public class CtrlPresentacio {
     private CtrlVistaRespondrePregunta ctrlVistaRespondrePregunta;
     private CtrlVistaSeleccionarEnquestaResp ctrlVistaSeleccionarEnquestaResp;
     private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
+    private CtrlVistaModificarResposta ctrlVistaModificarResposta;
     private CtrlVistaImportarResposta ctrlVistaImportarResposta;
     private CtrlVistaExportarResposta ctrlVistaExportarResposta;
     private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
@@ -78,6 +79,7 @@ public class CtrlPresentacio {
         this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
         this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
         this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
+        this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
         this.ctrlVistaImportarResposta = new CtrlVistaImportarResposta(this);
         this.ctrlVistaExportarResposta = new CtrlVistaExportarResposta(this);
         this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
@@ -204,6 +206,7 @@ public class CtrlPresentacio {
         ctrlVistaRespostes.ocultar();
         ctrlVistaEsborrarResposta.arrancar();
     }
+
     public void mostrarVistaImportarResposta(){
         ctrlVistaRespostes.ocultar();
         ctrlVistaImportarResposta.arrancar();
@@ -223,10 +226,10 @@ public class CtrlPresentacio {
         ctrlVistaSeleccionarEnquestaResp.arrancar();
     }
     public void mostrarVistaModificarResposta() {
-        /*
+
         ctrlVistaRespostes.ocultar();
         ctrlVistaModificarResposta.arrancar();
-         */
+
     }
     public void mostrarVistaMenuAnalisi() {
         ctrlVistaMenu.ocultar();
@@ -378,6 +381,11 @@ public class CtrlPresentacio {
 
         ctrlDomini.eliminarRespostaActual();
 
+    }
+    public void modificarResposta(int idPregunta, String answer)throws NumberFormatException, FormatRespostaIncorrecte{
+        ctrlDomini.seleccionarPregunta(idPregunta);
+
+        ctrlDomini.modificarResposta(answer);
     }
     public void importarResposta(File fitxer) throws FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix, IOException {
         String contingut = "";
