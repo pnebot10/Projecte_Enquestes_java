@@ -22,8 +22,7 @@ public class Usuari {
     private ArrayList<Rol> rols;
     /**Llista de respostes proporcionades per l'usuari a diferents preguntes d'enquestes.*/
     private ArrayList<Resposta<?>> respostes;
-    //**Llista de plantilles utilitzades per l'usuari.
-    //private ArrayList<Plantilla> plantilles;
+
 
     //constructora
     /**
@@ -33,7 +32,6 @@ public class Usuari {
         this.username = "";
         this.password = "";
         this.respostes = new ArrayList<>();
-        //this.plantilles = new ArrayList<>();
         this.rols = new ArrayList<>();
     }
 
@@ -48,7 +46,6 @@ public class Usuari {
         this.username = username;
         this.password = password;
         this.respostes = new ArrayList<>();
-       // this.plantilles = new ArrayList<>();
         this.rols = new ArrayList<>();
     }
 

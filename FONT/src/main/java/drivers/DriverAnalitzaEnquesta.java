@@ -328,11 +328,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_pepe (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("pepe","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "59" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "pepe" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "59" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "pepe" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -340,11 +340,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "59" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "pepe" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "59" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "pepe" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell" );
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -352,11 +352,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "59" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "pepe" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "59" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "pepe" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -374,11 +374,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_paco (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("paco","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "12" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "paco" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "12" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "paco" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Vermell" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -386,11 +386,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "12" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "paco" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "3" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "12" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "paco" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Vermell" );
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -398,11 +398,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "12" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "paco" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "12" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "paco" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Vermell" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -420,11 +420,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_jose (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("jose","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "55" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "jose" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "55" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "jose" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -432,11 +432,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "55" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "jose" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "55" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "jose" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell" );
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -444,11 +444,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "55" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "jose" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau&Vermell" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "55" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "jose" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -466,11 +466,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_maria (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("maria","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "35" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "maria" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "2" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Groc" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "35" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "maria" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Groc" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -478,11 +478,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "35" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "maria" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "2" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Groc" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "35" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "maria" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Groc" );
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -490,11 +490,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "35" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "maria" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "2" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau&Groc" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "35" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "maria" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Groc" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -512,11 +512,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_laura (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("laura","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "9" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "laura" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "9" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "laura" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -524,11 +524,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "9" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "laura" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "3" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Groc" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "9" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "laura" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc" );
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -536,11 +536,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "9" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "laura" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "9" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "laura" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -558,11 +558,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_julia (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("julia","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "31" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "julia" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "2" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Vermell&Groc" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "31" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "julia" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Groc" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -570,11 +570,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "31" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "julia" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "2" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Vermell&Groc" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "31" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "julia" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Groc" );
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
         ctrlDomini.respondrePregunta(rdto8);
@@ -582,11 +582,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "31" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "julia" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "2" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Vermell&Groc" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "31" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "julia" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Groc" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -604,11 +604,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_gerard (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("gerard","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "60" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "gerard" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "60" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "gerard" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau" );
 
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
@@ -617,11 +617,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "60" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "gerard" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "60" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "gerard" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau" );
 
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
@@ -630,11 +630,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "60" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "gerard" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "60" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "gerard" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -652,11 +652,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_david (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("david","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "6" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "david" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "6" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "david" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Vermell" );
 
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
@@ -665,11 +665,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "6" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "david" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "3" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "6" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "david" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Vermell" );
 
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
@@ -678,11 +678,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "6" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "david" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc&Vermell" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "6" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "david" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Vermell" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -700,11 +700,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_raul (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("raul","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "58" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "raul" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau&Vermell&Groc" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "58" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "raul" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell&Groc" );
 
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
@@ -713,11 +713,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "58" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "raul" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "1" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Blau&Vermell&Groc" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "58" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "raul" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell&Groc" );
 
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
@@ -726,11 +726,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "58" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "raul" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau&Vermell&Groc" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "58" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "raul" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau&Vermell&Groc" );
 
 
         ctrlDomini.respondrePregunta(rdto11);
@@ -749,11 +749,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_dani (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("dani","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "33" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "dani" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "2" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Vermell&Blau" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "33" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "dani" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Blau" );
 
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
@@ -762,11 +762,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "33" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "dani" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "2" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Vermell&Blau" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "33" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "dani" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Blau" );
 
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
@@ -775,11 +775,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "33" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "dani" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "2" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Vermell&Blau" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "33" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "dani" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Blau" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -797,11 +797,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_nuria (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("nuria","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "2" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "nuria" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc&Blau" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "2" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "nuria" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Blau" );
 
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
@@ -810,11 +810,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto4);
         ctrlDomini.respondrePregunta(rdto5);
         ctrlDomini.seleccionarEnquesta(enq2.getId());
-        RespostaDTO rdto6 = new RespostaDTO(9, "NUMERIC", "2" );
-        RespostaDTO rdto7 = new RespostaDTO(10, "TEXT", "nuria" );
-        RespostaDTO rdto8 = new RespostaDTO(11, "ORDENADA", "3" );
-        RespostaDTO rdto9 = new RespostaDTO(12, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto10 = new RespostaDTO(13, "NOORDENADAMULTIPLE", "Groc&Blau" );
+        RespostaDTO rdto6 = new RespostaDTO(0, "NUMERIC", "2" );
+        RespostaDTO rdto7 = new RespostaDTO(1, "TEXT", "nuria" );
+        RespostaDTO rdto8 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto9 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto10 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Blau" );
 
         ctrlDomini.respondrePregunta(rdto6);
         ctrlDomini.respondrePregunta(rdto7);
@@ -823,11 +823,11 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto10);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto11 = new RespostaDTO(14, "NUMERIC", "2" );
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "nuria" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
-        RespostaDTO rdto14 = new RespostaDTO(17, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc&Blau" );
+        RespostaDTO rdto11 = new RespostaDTO(0, "NUMERIC", "2" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "nuria" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto14 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Blau" );
 
         ctrlDomini.respondrePregunta(rdto11);
         ctrlDomini.respondrePregunta(rdto12);
@@ -845,11 +845,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_judit (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("judit","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "58" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "judit" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "1" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Blau" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Blau" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "58" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "judit" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Blau" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau" );
 
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
@@ -860,9 +860,9 @@ public class DriverAnalitzaEnquesta {
 
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "judit" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "1" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Blau" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "judit" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "1" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Blau" );
 
         ctrlDomini.respondrePregunta(rdto12);
         ctrlDomini.respondrePregunta(rdto13);
@@ -878,11 +878,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_pere (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("pere","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "33" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "pere" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "2" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Vermell" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Vermell&Blau" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "33" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "pere" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Vermell" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Blau" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -893,9 +893,9 @@ public class DriverAnalitzaEnquesta {
 
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "pere" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "2" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Vermell&Blau" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "pere" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "2" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Vermell&Blau" );
 
         ctrlDomini.respondrePregunta(rdto12);
         ctrlDomini.respondrePregunta(rdto13);
@@ -911,11 +911,11 @@ public class DriverAnalitzaEnquesta {
      */
     public void contestar_pau (Enquesta enq1, Enquesta enq2, Enquesta enq3) {
         ctrlDomini.iniciarSessio("pau","123");
-        RespostaDTO rdto1 = new RespostaDTO(4, "NUMERIC", "11" );
-        RespostaDTO rdto2 = new RespostaDTO(5, "TEXT", "pau" );
-        RespostaDTO rdto3 = new RespostaDTO(6, "ORDENADA", "3" );
-        RespostaDTO rdto4 = new RespostaDTO(7, "NOORDENADAUNICA", "Groc" );
-        RespostaDTO rdto5 = new RespostaDTO(8, "NOORDENADAMULTIPLE", "Groc&Blau" );
+        RespostaDTO rdto1 = new RespostaDTO(0, "NUMERIC", "11" );
+        RespostaDTO rdto2 = new RespostaDTO(1, "TEXT", "pau" );
+        RespostaDTO rdto3 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto4 = new RespostaDTO(3, "NOORDENADAUNICA", "Groc" );
+        RespostaDTO rdto5 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Blau" );
         ctrlDomini.seleccionarEnquesta(enq1.getId());
         ctrlDomini.respondrePregunta(rdto1);
         ctrlDomini.respondrePregunta(rdto2);
@@ -924,9 +924,9 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.respondrePregunta(rdto5);
 
         ctrlDomini.seleccionarEnquesta(enq3.getId());
-        RespostaDTO rdto12 = new RespostaDTO(15, "TEXT", "pau" );
-        RespostaDTO rdto13 = new RespostaDTO(16, "ORDENADA", "3" );
-        RespostaDTO rdto15 = new RespostaDTO(18, "NOORDENADAMULTIPLE", "Groc&Blau" );
+        RespostaDTO rdto12 = new RespostaDTO(1, "TEXT", "pau" );
+        RespostaDTO rdto13 = new RespostaDTO(2, "ORDENADA", "3" );
+        RespostaDTO rdto15 = new RespostaDTO(4, "NOORDENADAMULTIPLE", "Groc&Blau" );
 
         ctrlDomini.respondrePregunta(rdto12);
         ctrlDomini.respondrePregunta(rdto13);
