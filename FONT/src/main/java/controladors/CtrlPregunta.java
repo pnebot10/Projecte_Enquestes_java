@@ -59,7 +59,7 @@ public class CtrlPregunta {
      * @return l’objecte {@link Pregunta} associat als identificadors.
      */
 
-    public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix
+    public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, IOException
     {
         return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
     }
@@ -88,7 +88,7 @@ public class CtrlPregunta {
      * @throws PreguntaNoExisteix si la pregunta no existeix a persistència.
      * @throws PreguntaNoExisteix si la pregunta no existeix en l'enquesta.
      */
-    public void esborrarPregunta(Pregunta p, Enquesta e) throws IllegalArgumentException,PreguntaNoExisteix{
+    public void esborrarPregunta(Pregunta p, Enquesta e) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
         ctrlPersistencia.esborrarPregunta(p.getIdPregunta(), e.getId());
         //borra associacions amb enquesta
         e.eliminarPregunta(p);
@@ -107,7 +107,7 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix {
+    public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNoOrdenadaMultiple novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
@@ -126,7 +126,7 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNoOrdenadaUnica novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
@@ -143,7 +143,7 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaOrdenada novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
         int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
@@ -161,7 +161,7 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNumeric novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
         int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
@@ -179,7 +179,7 @@ public class CtrlPregunta {
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
      */
-    public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e)throws IllegalArgumentException, PreguntaJaExisteix{
+    public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaText novaPregunta = new PreguntaText(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
         int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);

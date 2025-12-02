@@ -1,6 +1,7 @@
 package controladors;
 
 import Excepcions.ContrasenyaIncorrecte;
+import Excepcions.EnquestaNoExisteix;
 import Excepcions.UsuariJaExisteix;
 import Excepcions.UsuariNoExisteix;
 import domini.*;
@@ -47,7 +48,7 @@ public class CtrlUsuari {
      * @throws IllegalArgumentException Si la informació proporcionada és buida o no vàlida.
 
      */
-    public void crearUsuari(String username, String password) throws UsuariJaExisteix,IllegalArgumentException {
+    public void crearUsuari(String username, String password) throws UsuariJaExisteix, IllegalArgumentException, IOException {
         ctrlPersistencia.crearUsuari(username, password);
     }
 
@@ -58,7 +59,7 @@ public class CtrlUsuari {
      * @return Objecte {@link Usuari} associat al nom d'usuari.
      * @throws UsuariNoExisteix Si l'usuari no existeix en persistència.
      */
-    public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException {
+    public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException, EnquestaNoExisteix {
         return ctrlPersistencia.getUsuari(username);
     }
 
@@ -72,7 +73,7 @@ public class CtrlUsuari {
      * @throws ContrasenyaIncorrecte Si la contrasenya no és correcta.
      * @throws UsuariNoExisteix Si l'usuari no existeix.
      */
-    public Usuari iniciarSessio(String username, String password) throws IllegalArgumentException, ContrasenyaIncorrecte, UsuariNoExisteix{
+    public Usuari iniciarSessio(String username, String password) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte, EnquestaNoExisteix {
         return ctrlPersistencia.getUsuari(username, password);
     }
 }

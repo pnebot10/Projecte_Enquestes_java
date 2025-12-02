@@ -1,9 +1,10 @@
 package controladors;
 
-import Excepcions.EnquestaNoExisteix;
+import Excepcions.*;
 import domini.*;
 import persistencia.CtrlPersistencia;
 
+import java.io.IOException;
 import java.util.ArrayList;
 /**
  * Classe de control del domini encarregada de gestionar la creació, modificació,
@@ -66,7 +67,7 @@ public class CtrlEnquesta {
      * @param preguntes Les preguntes provinents de la plantilla que volem que tingui l'enquesta
      * @return retorna l'enquesta nova creada.
      */
-    public Enquesta crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) {
+    public Enquesta crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         Enquesta novaenq = new Enquesta(desc, titol);
         novaenq.setPreguntes(preguntes);
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
@@ -89,7 +90,7 @@ public class CtrlEnquesta {
      * @return retorna l'enquesta nova creada.
      * @throws  IllegalArgumentException el titol de l'enquesta no pot ser null.
      */
-    public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException {
+    public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         if(titol == null) throw new IllegalArgumentException("El titol de l'enquesta no pot ser null");
         Enquesta novaenq = new Enquesta(desc, titol);
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
@@ -110,7 +111,7 @@ public class CtrlEnquesta {
      * @param idEnquesta L'identificador únic de l'enquesta que es vol eliminar.
      *
      */
-    public void esborrarEnquesta(int idEnquesta)throws EnquestaNoExisteix {
+    public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         ctrlPersistencia.esborrarEnquesta(idEnquesta);
     }
 
@@ -121,7 +122,7 @@ public class CtrlEnquesta {
      * @param titol El títol que volem que tingui l'enquesta
      * @param id Id de l'enquesta on volem guardar el títol
      */
-    public void setNom(int id, String titol){
+    public void setNom(int id, String titol) throws EnquestaNoExisteix, IOException {
         ctrlPersistencia.setNom(id,titol);
     }
     /**
@@ -130,7 +131,7 @@ public class CtrlEnquesta {
      * @param desc Nova descripció.
      * @param id Identificador de l'enquesta que volem modificar.
      */
-    public void setDescripcio(int id, String desc){
+    public void setDescripcio(int id, String desc) throws EnquestaNoExisteix, IOException {
         ctrlPersistencia.setDescripcio(id, desc);
     }
 
@@ -153,7 +154,7 @@ public class CtrlEnquesta {
      *
      * @param enquestaActual Enquesta a la qual fem l'analisi
      */
-    public void analitzaEnquesta(Enquesta enquestaActual) {
+    public void analitzaEnquesta(Enquesta enquestaActual) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
             ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
@@ -171,7 +172,7 @@ public class CtrlEnquesta {
      *
      * @param enquestaActual Enquesta a la qual fem l'analisi
      */
-    public void analitzaEnquestaMaximaQualitat (Enquesta enquestaActual) {
+    public void analitzaEnquestaMaximaQualitat (Enquesta enquestaActual) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
             ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
@@ -191,7 +192,7 @@ public class CtrlEnquesta {
      * @param enquestaActual Enquesta a la qual fem l'anàlisi
      * @param k Número de clusters que volem a l'anàlisi
      */
-    public void analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) {
+    public void analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
             ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
@@ -209,7 +210,7 @@ public class CtrlEnquesta {
      * @return double que defineix la qualitat de l'anàlisi
      *
      */
-    public double qualitatCluster(Enquesta enquestaActual) {
+    public double qualitatCluster(Enquesta enquestaActual) throws IllegalStateException, EnquestaNoExisteix, AnalisiNoExisteix, IOException {
         AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");

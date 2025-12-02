@@ -78,7 +78,7 @@ public class CtrlPersistencia {
      * @throws UsuariNoExisteix Si l’usuari no existeix.
      * @throws IOException Si hi ha un error en la lectura dels fitxers.
      */
-    public Usuari getUsuari(String username, String pwd) throws UsuariNoExisteix, IOException, IllegalArgumentException, ContrasenyaIncorrecte {
+    public Usuari getUsuari(String username, String pwd) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte, EnquestaNoExisteix {
         Usuari u = getUsuari(username);
         String pwd_aux = u.getPassword();
 
@@ -385,10 +385,14 @@ public class CtrlPersistencia {
         return persistenciaEnquesta.getAnalisiEnquesta(idEnquesta);
     }
 
-    public int getIdMaxEnquesta() throws IOException {
+    public int getIdMaxEnquesta() {
         Path carpetaBase = Paths.get("src/main/java/persistencia/dades/enquesta");
         if (!Files.exists(carpetaBase) || !Files.isDirectory(carpetaBase)) return 0; // No hi ha enquestes
-        return getmaxId(carpetaBase);
+        try {
+            return getmaxId(carpetaBase);
+        } catch (IOException e) {
+            return 0; // En cas d'error, retornem 0
+        }
     }
 
     private int getNextIdPregunta(int idEnquesta) throws EnquestaNoExisteix, IOException {

@@ -1,7 +1,13 @@
 package controladors;
 
+import Excepcions.EnquestaNoExisteix;
+import Excepcions.PreguntaNoExisteix;
+import Excepcions.UsuariNoExisteix;
+import Excepcions.UsuariNoHaRespost;
 import domini.*;
 import persistencia.CtrlPersistencia;
+
+import java.io.IOException;
 
 /**
  * Controlador de la lògica de respostes en el sistema d'enquestes.
@@ -51,7 +57,7 @@ public class CtrlResposta {
      * @param idPregunta l’identificador de la pregunta associada.
      * @param idEnquesta l’identificador de l’enquesta a la qual pertany la resposta.
      */
-    public void esborrarResposta(String username, int idPregunta, int idEnquesta) {
+    public void esborrarResposta(String username, int idPregunta, int idEnquesta) throws UsuariNoExisteix, EnquestaNoExisteix, UsuariNoHaRespost, PreguntaNoExisteix, IOException {
         ctrlPersistencia.eliminarResposta(username, idPregunta, idEnquesta);
 
     }
@@ -76,7 +82,7 @@ public class CtrlResposta {
      * @param idEnquesta l’identificador de l’enquesta a la qual pertany la resposta.
      * @return un objecte {@link Resposta} corresponent als identificadors indicats.
      */
-    public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) {
+    public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) throws IOException, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariNoHaRespost {
         return ctrlPersistencia.getResposta(username, idPregunta, idEnquesta);
     }
 
