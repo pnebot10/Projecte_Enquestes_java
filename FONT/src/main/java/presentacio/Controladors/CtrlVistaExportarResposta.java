@@ -1,12 +1,11 @@
 package presentacio.Controladors;
 
-import Excepcions.FormatRespostaIncorrecte;
-import Excepcions.PreguntaNoExisteix;
+
 import domini.tipusRol;
 import dto.EnquestaDTO;
 import presentacio.vistes.VistaExportarResposta;
 
-import java.io.File;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +62,5 @@ public class CtrlVistaExportarResposta {
         }
         return new ArrayList<>();
     }
-    public void esborrarRespostaConfirmada(int idPregunta)throws IllegalArgumentException{
-        ctrlPresentacio.esborrarResposta(idPregunta);
-    }
+
 }

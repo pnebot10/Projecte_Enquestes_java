@@ -1,9 +1,14 @@
 package presentacio.Controladors;
 
+import Excepcions.NoExisteixTipusPregunta;
+import Excepcions.PreguntaIncompleta;
+import Excepcions.PreguntaJaExisteix;
 import domini.tipusRol;
 import dto.EnquestaDTO;
 import presentacio.vistes.VistaEnquestes;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,7 +79,8 @@ public class CtrlVistaEnquestes {
     public void crearDesDePlantillaPulsat() {
     }
 
-    public void importarEnquestaPulsat() {
+    public void importarEnquestaPulsat(File fitxer)throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, IOException {
+        ctrlPresentacio.importarEnquesta(fitxer);
     }
 
     public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {

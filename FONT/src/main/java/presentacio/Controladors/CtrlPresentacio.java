@@ -1,6 +1,5 @@
 package presentacio.Controladors;
-import Excepcions.FormatRespostaIncorrecte;
-import Excepcions.PreguntaNoExisteix;
+import Excepcions.*;
 import controladors.CtrlDomini;
 import domini.AnalisiEnquesta;
 import domini.Enquesta;
@@ -10,6 +9,7 @@ import dto.PreguntaDTO;
 import javax.swing.JOptionPane;
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -278,6 +278,20 @@ public class CtrlPresentacio {
         }catch(Exception e){
             JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
         }
+    }
+    public void importarEnquesta(File fitxer)throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, IOException  {
+        String contingut = "";
+
+        BufferedReader br = new java.io.BufferedReader(new FileReader(fitxer));
+
+        // LLegim la línia (el format acordat és tot en una línia)
+        contingut = br.readLine();
+
+        if (contingut == null) {
+            contingut = ""; // Per evitar nulls si el fitxer fos buit
+        }
+
+        ctrlDomini.importarEnquesta(contingut);
     }
     public void esborrarenquesta(String nomenq,int id) {
         ctrlDomini.esborrarEnquesta(id + "."+ nomenq);
