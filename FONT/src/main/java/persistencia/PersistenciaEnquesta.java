@@ -116,7 +116,7 @@ public class PersistenciaEnquesta {
      * @return true si l'enquesta existeix, false en cas contrari.
      */
     public boolean existeixEnquesta(int idEnquesta) {
-        Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta", String.valueOf(idEnquesta), "info.json");
+        Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta/", String.valueOf(idEnquesta), "info.json");
         return Files.exists(carpeta);
     }
 

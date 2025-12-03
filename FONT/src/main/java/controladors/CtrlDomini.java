@@ -147,7 +147,7 @@ public class CtrlDomini {
      * @throws ContrasenyaIncorrecte La contrasenya introduida no és correcte
      * @throws UsuariNoExisteix L'usuari nomusuari no existeix
      */
-    public void iniciarSessio(String nomusuari, String password) throws UsuariNoExisteix, ContrasenyaIncorrecte, EnquestaNoExisteix, ErrorEnFitxers {
+    public void iniciarSessio(String nomusuari, String password) throws UsuariNoExisteix, ContrasenyaIncorrecte, ErrorEnFitxers {
         // Deleguem la lògica d'autenticació al CtrlUsuari (que usa CtrlPersistencia)
         try {
             usuariController.iniciarSessio(nomusuari, password);

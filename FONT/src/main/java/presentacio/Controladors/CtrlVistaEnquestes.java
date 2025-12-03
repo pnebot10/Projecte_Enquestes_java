@@ -74,6 +74,7 @@ public class CtrlVistaEnquestes {
     }
 
     public void crearNovaEnquestaPulsat() {
+        vistaEnquestes.activarModeMenuCreacio();
     }
 
     public void crearDesDePlantillaPulsat() {
@@ -85,6 +86,10 @@ public class CtrlVistaEnquestes {
 
     public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {
         ctrlPresentacio.exportarEnquesta(id, nom, directori, fitxer);
+    }
+
+    public void crearNovaEnquesta(String nom, String descripcio) {
+        ctrlPresentacio.crearenquestanova(nom, descripcio);
     }
 }
 

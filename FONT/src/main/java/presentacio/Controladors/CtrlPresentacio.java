@@ -294,6 +294,7 @@ public class CtrlPresentacio {
         ctrlDomini.importarEnquesta(contingut);
     }
     public void esborrarenquesta(String nomenq,int id) {
+        ctrlDomini.seleccionarEnquesta(id);
         ctrlDomini.esborrarEnquesta(id + "."+ nomenq);
         ctrlVistaEnquestes.ocultar();
         mostrarVistaModificarEnquesta();

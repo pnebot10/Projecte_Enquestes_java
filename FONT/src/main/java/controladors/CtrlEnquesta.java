@@ -134,6 +134,7 @@ public class CtrlEnquesta {
         if(enquestaActual == null) throw new EnquestaNoExisteix(idNom);
         enquestaActual.eliminarEnquesta();
         ctrlPersistencia.esborrarEnquesta(enquestaActual.getId());
+
     }
 
     /**

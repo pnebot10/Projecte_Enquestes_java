@@ -78,7 +78,7 @@ public class CtrlPersistencia {
      * @throws UsuariNoExisteix Si l’usuari no existeix.
      * @throws IOException Si hi ha un error en la lectura dels fitxers.
      */
-    public Usuari getUsuari(String username, String pwd) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte, EnquestaNoExisteix {
+    public Usuari getUsuari(String username, String pwd) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte {
         Usuari u = getUsuari(username);
         String pwd_aux = u.getPassword();
 
@@ -98,7 +98,7 @@ public class CtrlPersistencia {
         Usuari u = persistenciaUsuari.getUsuari(username);
         File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + username);
         File[] rols = usuarisCarpeta.listFiles();
-        if (rols != null) {
+        if (rols != null && rols.length > 1) {
             for (File rol : rols) {
                 //tots els fitxers - el del usuari
                 if (rol.isFile() && !rol.getName().equals(username + ".json")) {
@@ -195,12 +195,12 @@ public class CtrlPersistencia {
     public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         try {
+            persistenciaEnquesta.esborrarEnquesta(idEnquesta);
             Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
             borrarCarpeta(carpeta);
         }catch (IOException ex) {
             throw new IOException("Error esborrant l'enquesta.", ex);
         }
-        persistenciaEnquesta.esborrarEnquesta(idEnquesta);
     }
 
 

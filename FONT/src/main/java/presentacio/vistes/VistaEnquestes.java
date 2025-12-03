@@ -2,6 +2,8 @@ package presentacio.vistes;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.DocumentEvent;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.File;
@@ -20,8 +22,9 @@ public class VistaEnquestes extends JFrame {
     private JPanel panelCards;
     private JPanel panelLlistaEnquestes;      // Mode Llista
     private JPanel panelDetallExportacio;    // Mode Detall Exportació
-    private JPanel panelImportacio;          // NOSTRE NOU PANELL: Mode Importació
+    private JPanel panelImportacio;          // Mode Importació
     private JPanel panelMenuCreacio;         // Mode Menú Creació
+    private JPanel panelAssignarNom;         // NOU PANELL: Mode Assignar Nom i Descripció
 
     // Components de control global (SUD)
     private final RoundJButton btnCrearNova = new RoundJButton("Crear Nova Enquesta", new Dimension(200, 45));
@@ -38,15 +41,16 @@ public class VistaEnquestes extends JFrame {
     private RoundJButton btnConfirmarExportar;
     private File directoriExportacioSeleccionat = null;
 
-    // Variables per a l'IMPORTACIÓ (NOU)
+    // Variables per a l'IMPORTACIÓ
     private JLabel lblFitxerImportSeleccionat;
     private RoundJButton btnConfirmarImportar;
     private File fitxerImportSeleccionat = null;
 
     private static final String CARD_LLISTA = "LLISTA";
     private static final String CARD_DETALL_EXPORTACIO = "DETALL_EXPORTACIO";
-    private static final String CARD_IMPORTACIO = "IMPORTACIO"; // NOVA TARGETA
+    private static final String CARD_IMPORTACIO = "IMPORTACIO";
     private static final String CARD_MENU_CREACIO = "MENU_CREACIO";
+    private static final String CARD_ASSIGNAR_NOM = "ASSIGNAR_NOM"; // NOVA TARGETA
 
     /**
      * Constructor.
@@ -112,6 +116,11 @@ public class VistaEnquestes extends JFrame {
         panelMenuCreacio.setBackground(Color.WHITE);
         panelCards.add(panelMenuCreacio, CARD_MENU_CREACIO);
 
+        // 5. Panell d'Assignació de Nom (NOU)
+        panelAssignarNom = new JPanel(new BorderLayout());
+        panelAssignarNom.setBackground(Color.WHITE);
+        panelCards.add(panelAssignarNom, CARD_ASSIGNAR_NOM);
+
         panelPrincipal.add(panelCards, BorderLayout.CENTER);
 
         // ---------------------------------------------
@@ -123,6 +132,8 @@ public class VistaEnquestes extends JFrame {
         Font fontBoto = new Font("SansSerif", Font.BOLD, 14);
 
         btnCrearNova.setFont(fontBoto);
+        // MODIFICAT: Ara el botó "Crear Nova" va directament al panell d'Assignar Nom
+        btnCrearNova.addActionListener(e -> activarModeAssignarNom());
         panelSud.add(btnCrearNova);
 
         btnCrearPlantilla.setFont(fontBoto);
@@ -150,7 +161,8 @@ public class VistaEnquestes extends JFrame {
     private void asignarListeners() {
         btnTornarEnrere.addActionListener(e -> ctrlVista.tornarEnrerePulsat());
 
-        btnCrearNova.addActionListener(e -> activarModeMenuCreacio());
+        // btnCrearNova listener modificat a inicialitzarComponents
+
         btnCrearPlantilla.addActionListener(e -> ctrlVista.crearDesDePlantillaPulsat());
 
         // MODIFICAT: Ara el botó importar obre el panell intern d'importació
@@ -195,7 +207,8 @@ public class VistaEnquestes extends JFrame {
         ));
 
         // Descripció (a l'esquerra)
-        JLabel lblDescripcio = new JLabel("<html><b>" + enquesta.getNom() + "</b><br><small>" + enquesta.getDesc() + "</small></html>");
+        // MODIFICAT: Utilitzem un estil en línia per fer la font de la descripció "súper petita" (10px)
+        JLabel lblDescripcio = new JLabel("<html><b>" + enquesta.getNom() + "</b><br><span style='font-size: 10px;'>" + enquesta.getDesc() + "</span></html>");
         lblDescripcio.setFont(new Font("SansSerif", Font.PLAIN, 14));
         lblDescripcio.setPreferredSize(new Dimension(450, 60));
         lblDescripcio.setBorder(new EmptyBorder(0, 10, 0, 0));
@@ -251,6 +264,8 @@ public class VistaEnquestes extends JFrame {
         btnCrearNova.setVisible(true);
         btnCrearPlantilla.setVisible(true);
         btnImportar.setVisible(true);
+        // Assegurar que el botó de Tornar Enrere (global) es veu en mode llista si cal
+        // Tot i que normalment s'amagaria si és la vista principal, es manté visible per si l'usuari el vol.
 
         pack();
     }
@@ -287,14 +302,15 @@ public class VistaEnquestes extends JFrame {
         RoundJButton btnEnquestaNovaMenu = new RoundJButton("Crear Enquesta Nova", buttonSize);
         btnEnquestaNovaMenu.setFont(buttonFont);
         btnEnquestaNovaMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnEnquestaNovaMenu.addActionListener(e -> ctrlVista.crearNovaEnquestaPulsat());
+        // MODIFICAT: Ara va al nou mode d'assignació de nom
+        btnEnquestaNovaMenu.addActionListener(e -> activarModeAssignarNom());
 
         RoundJButton btnEnquestaPlantillaMenu = new RoundJButton("Crear Enquesta amb Plantilla", buttonSize);
         btnEnquestaPlantillaMenu.setFont(buttonFont);
         btnEnquestaPlantillaMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnEnquestaPlantillaMenu.addActionListener(e -> ctrlVista.crearDesDePlantillaPulsat());
 
-        // MODIFICAT: Redirigeix al mode importació intern
+        // Redirigeix al mode importació intern
         RoundJButton btnImportarMenu = new RoundJButton("Importar Enquesta", buttonSize);
         btnImportarMenu.setFont(buttonFont);
         btnImportarMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -321,7 +337,128 @@ public class VistaEnquestes extends JFrame {
     }
 
     // =========================================================
-    // MODE: IMPORTACIÓ (NOU)
+    // NOU MODE: ASSIGNAR NOM I DESCRIPCIÓ
+    // =========================================================
+
+    /**
+     * Activa el mode d'Assignació de Nom i Descripció per a una nova enquesta.
+     */
+    public void activarModeAssignarNom() {
+        // Amagar botons globals
+        btnCrearNova.setVisible(false);
+        btnCrearPlantilla.setVisible(false);
+        btnImportar.setVisible(false);
+
+        lblTitol.setText("Pas 1: Nom i Descripció de l'Enquesta");
+
+        carregarVistaAssignarNom();
+        cardLayout.show(panelCards, CARD_ASSIGNAR_NOM);
+
+        pack();
+    }
+
+    /**
+     * Construeix el panell d'assignació de nom i descripció.
+     */
+    private void carregarVistaAssignarNom() {
+        panelAssignarNom.removeAll();
+        panelAssignarNom.setLayout(new GridBagLayout());
+
+        JPanel panelForm = new JPanel(new GridBagLayout());
+        panelForm.setBackground(Color.WHITE);
+        panelForm.setBorder(new EmptyBorder(50, 50, 50, 50));
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(15, 10, 15, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1.0; // Per defecte, que els camps ocupin tot l'espai disponible horitzontalment
+
+        // Títol
+        JLabel lblTitolAssignar = new JLabel("Detalls de la Nova Enquesta", SwingConstants.CENTER);
+        lblTitolAssignar.setFont(new Font("SansSerif", Font.BOLD, 24));
+        lblTitolAssignar.setForeground(new Color(52, 152, 219));
+        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
+        panelForm.add(lblTitolAssignar, gbc);
+
+        gbc.gridwidth = 1;
+
+        // Camp Nom
+        JLabel lblNom = new JLabel("Nom de l'Enquesta (obligatori):");
+        lblNom.setFont(new Font("SansSerif", Font.BOLD, 14));
+        gbc.gridx = 0; gbc.gridy = 1;
+        panelForm.add(lblNom, gbc);
+
+        JTextField txtNomEnquesta = new JTextField();
+        txtNomEnquesta.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        // MODIFICAT: Augmentar la mida preferida del camp de text
+        txtNomEnquesta.setPreferredSize(new Dimension(450, 35));
+        gbc.gridx = 1; gbc.gridy = 1;
+        panelForm.add(txtNomEnquesta, gbc);
+
+        // Camp Descripció
+        JLabel lblDescripcio = new JLabel("Descripció:");
+        lblDescripcio.setFont(new Font("SansSerif", Font.BOLD, 14));
+        gbc.gridx = 0; gbc.gridy = 2;
+        panelForm.add(lblDescripcio, gbc);
+
+        // MODIFICAT: Tornar a utilitzar JTextField (camp d'una sola línia) i augmentar la mida
+        JTextField txtDescripcioEnquesta = new JTextField();
+        txtDescripcioEnquesta.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        txtDescripcioEnquesta.setPreferredSize(new Dimension(450, 35)); // Mida similar al Nom
+        gbc.gridx = 1; gbc.gridy = 2;
+        panelForm.add(txtDescripcioEnquesta, gbc);
+
+
+        // Botons Acció
+
+        // NOU: Botó Crear Enquesta (RoundJButton blau)
+        RoundJButton btnConfirmarCreacio = new RoundJButton("Crear Enquesta", new Dimension(250, 50));
+        btnConfirmarCreacio.setFont(new Font("SansSerif", Font.BOLD, 16));
+        btnConfirmarCreacio.setEnabled(true); // Inicialment deshabilitat
+
+        btnConfirmarCreacio.addActionListener(e -> {
+            String nom = txtNomEnquesta.getText().trim();
+            String descripcio = txtDescripcioEnquesta.getText().trim();
+            if (!nom.isEmpty()) {
+                ctrlVista.crearNovaEnquesta(nom, descripcio); // Crida al controlador amb dades
+                // REQUERIMENT: Després de crear, tornem a la llista d'enquestes (menú inicial)
+                activarModeLlista();
+            }
+        });
+
+        // Listener per validar el formulari: Nom no pot ser buit
+        DocumentListener docListener = new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) { validarFormulariAssignarNom(txtNomEnquesta, btnConfirmarCreacio); }
+            @Override
+            public void removeUpdate(DocumentEvent e) { validarFormulariAssignarNom(txtNomEnquesta, btnConfirmarCreacio); }
+            @Override
+            public void changedUpdate(DocumentEvent e) { validarFormulariAssignarNom(txtNomEnquesta, btnConfirmarCreacio); }
+        };
+        txtNomEnquesta.getDocument().addDocumentListener(docListener);
+        // La descripció no és obligatòria, així que no cal listener
+
+
+        JPanel panelBotonsAccio = new JPanel(new FlowLayout(FlowLayout.CENTER, 40, 30));
+        panelBotonsAccio.setOpaque(false);
+        // Només el botó de Crear Enquesta, confiant en el botó global 'Tornar Enrere'
+        panelBotonsAccio.add(btnConfirmarCreacio);
+
+        gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
+        panelForm.add(panelBotonsAccio, gbc);
+
+        panelAssignarNom.add(panelForm, new GridBagConstraints());
+        panelAssignarNom.revalidate();
+        panelAssignarNom.repaint();
+    }
+
+    private void validarFormulariAssignarNom(JTextField txtNom, RoundJButton btnConfirmar) {
+        boolean hiHaNom = !txtNom.getText().trim().isEmpty();
+        btnConfirmar.setEnabled(hiHaNom);
+    }
+
+    // =========================================================
+    // MODE: IMPORTACIÓ
     // =========================================================
 
     /**
@@ -575,7 +712,20 @@ public class VistaEnquestes extends JFrame {
             directoriExportacioSeleccionat = dirChooser.getSelectedFile();
             lblDirectoriSeleccionat.setText(" " + directoriExportacioSeleccionat.getAbsolutePath());
             lblDirectoriSeleccionat.setForeground(new Color(44, 62, 80));
-            btnConfirmarExportar.setEnabled(true);
+
+            // Per revalidar el botó d'exportar si s'està en el mode de detall
+            Component[] components = panelDetallExportacio.getComponents();
+            if (components.length > 0 && components[0] instanceof JPanel) {
+                // Buscar el camp de text per revalidar
+                for (Component comp : ((JPanel) components[0]).getComponents()) {
+                    if (comp instanceof JTextField) {
+                        validarFormulariExportacio((JTextField) comp);
+                        break;
+                    }
+                }
+            } else {
+                btnConfirmarExportar.setEnabled(true);
+            }
         }
     }
 
