@@ -42,7 +42,7 @@ public class CtrlVistaModificarEnquestaMenu {
     }
     public void tornarEnrerePulsat() {
         this.ocultar();
-        ctrlPresentacio.mostrarVistaEnquestes();
+        ctrlPresentacio.mostrarVistaModificarEnquesta();
     }
     // --- Getters per a la Vista ---
 

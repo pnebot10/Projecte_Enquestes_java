@@ -1,15 +1,13 @@
 package presentacio.Controladors;
 
-import presentacio.Controladors.CtrlPresentacio;
+import domini.tipusRol;
+import dto.EnquestaDTO;
 import presentacio.vistes.VistaEnquestes;
-import presentacio.vistes.VistaMenu;
 
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.JOptionPane;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CtrlVistaEnquestes {
-
     private CtrlPresentacio ctrlPresentacio;
     private VistaEnquestes vistaEnquestes;
 
@@ -40,36 +38,47 @@ public class CtrlVistaEnquestes {
             this.vistaEnquestes.ferInvisible();
         }
     }
-
-    public void crearEnquestaPulsat() {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
-        ctrlPresentacio.mostrarVistaCrearEnquesta();
-    }
-    public void esborrarEnquestaPulsat() {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
-        ctrlPresentacio.mostrarVistaEsborrarEnquesta();
-    }
-    public void modificarEnquestaPulsat() {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
-        ctrlPresentacio.mostrarVistaModificarEnquesta();
-    }
-    public void importarEnquestaPulsat() {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
-        JOptionPane.showMessageDialog(vistaEnquestes, "Acceso a Gestión de Enquestes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
-    }
-    public void exportarEnquestaPulsat() {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
-        ctrlPresentacio.mostrarVistaExportarEnquesta();
-    }
     public void tornarEnrerePulsat() {
         this.ocultar();
+        ctrlPresentacio.mostrarVistaMenu();
+    }
+    public void enquestaSeleccionadaPulsat(int idenq, String nomenq) {
+        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(nomenq, idenq);
+    }
+    public List<EnquestaDTO> obtenirEnquestesPerSeleccio() {
+        // Lógica para mostrar la vista de gestión de encuestas
+        // ctrlPresentacio.mostrarVistaEnquestes();
+        try {
+            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.CREADOR);
 
-        // 2. Pedimos al controlador central que muestre la vista inicial
-        this.ctrlPresentacio.mostrarVistaMenu();
+        }
+        catch (Exception ex) {
+            //vistaSeleccionarEnquesta.mostrarError("ERROR: El nombre de usuario ya existe. Por favor, elige otro.");
+
+        }
+    return new ArrayList<>();
+    }
+
+    public void enquestaExportarPulsat(int id, String nom) {
+
+    }
+
+    public void enquestaEsborrarPulsat(int id, String nom) {
+        ctrlPresentacio.esborrarenquesta(nom, id);
+
+    }
+
+    public void crearNovaEnquestaPulsat() {
+    }
+
+    public void crearDesDePlantillaPulsat() {
+    }
+
+    public void importarEnquestaPulsat() {
+    }
+
+    public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {
+        ctrlPresentacio.exportarEnquesta(id, nom, directori, fitxer);
     }
 }
+
