@@ -2,10 +2,12 @@ package controladors;
 
 import Excepcions.*;
 import domini.*;
+import dto.PreguntaDTO;
 import persistencia.CtrlPersistencia;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Controlador de la lògica de preguntes en el sistema d'enquestes.
@@ -20,6 +22,11 @@ public class CtrlPregunta {
      * Instància única del controlador de pregunta (patró Singleton).
      */
     private static CtrlPregunta singletonObject;
+
+    /**
+     * Instància de la pregunta que s’està creant, borrant o editant actualment dins de l’enquesta.
+     */
+    private Pregunta preguntaActual;
 
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
@@ -49,6 +56,10 @@ public class CtrlPregunta {
             singletonObject = new CtrlPregunta();
         }
         return singletonObject;
+    }
+
+    public Pregunta getPreguntaActual(){
+        return preguntaActual;
     }
 
     /**
@@ -82,18 +93,37 @@ public class CtrlPregunta {
      * <p>Aquest mètode garanteix que es desassociïn correctament totes les relacions
      * entre la pregunta, l’enquesta i les respostes associades.</p>
      *
-     * @param p la pregunta que es vol eliminar.
      * @param e l’enquesta a la qual pertany la pregunta.
+     * @param question la pregunta que es vol esborrar
+     * @param id_question l'id de la pregunta que es vol esborrar
      * @throws IllegalArgumentException si la pregunta és {@code null}.
      * @throws PreguntaNoExisteix si la pregunta no existeix a persistència.
      * @throws PreguntaNoExisteix si la pregunta no existeix en l'enquesta.
      */
-    public void esborrarPregunta(Pregunta p, Enquesta e) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
-        ctrlPersistencia.esborrarPregunta(p.getIdPregunta(), e.getId());
+    public void esborrarPregunta(Enquesta e, String question, int id_question) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
+        preguntaActual = e.getPregunta(question, id_question);
+        ctrlPersistencia.esborrarPregunta(preguntaActual.getIdPregunta(), e.getId());
         //borra associacions amb enquesta
-        e.eliminarPregunta(p);
+        e.eliminarPregunta(preguntaActual);
         //borra associacions amb resposta
-        p.esborrarPregunta();
+        preguntaActual.esborrarPregunta();
+    }
+
+    /**
+     * Fem que una pregunta sigui la preguntaActual
+     *
+     * @param idPregunta id de la pregunta que volem seleccionar
+     * @param e l'enquesta a la qual pertany la pregunta
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid
+     */
+    public void seleccionarPregunta(Enquesta e, int idPregunta) throws IllegalArgumentException{
+        for (Pregunta p : e.getPreguntes()) {
+            if (p.getIdPregunta() == idPregunta) {
+                preguntaActual = p;
+                return;
+            }
+        }
+        throw new IllegalArgumentException("No s'ha trobat cap pregunta amb ID " + idPregunta);
     }
 
     /**
@@ -185,5 +215,37 @@ public class CtrlPregunta {
         int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
         novaPregunta.setIdPregunta(id);
         return novaPregunta;
+    }
+
+    /**
+     * Converteix una llista d'objectes Pregunta en una llista d'objectes PreguntaDTO.
+     * Analitza cada pregunta per obtenir el tipus i les opcions (si escau),
+     * i construeix l'objecte PreguntaDTO associat amb la informació corresponent.
+     *
+     * @param preguntas Llista de preguntes (objectes de domini) que es vol convertir.
+     * @return Una ArrayList amb cada pregunta convertida a format PreguntaDTO.
+     */
+    public ArrayList<PreguntaDTO> PreguntaDTOConverter (ArrayList<Pregunta> preguntas) {
+        ArrayList<PreguntaDTO> preguntaDTO = new ArrayList<>();
+        for (Pregunta p : preguntas) {
+            String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
+            List<String> opcions = null;
+            if (p instanceof PreguntaNoOrdenada) {
+                opcions = ((PreguntaNoOrdenada) p).getOpcions().stream().toList();
+            } else if (p instanceof PreguntaOrdenada) {
+                opcions = ((PreguntaOrdenada) p).getOpcions();
+            }
+
+            PreguntaDTO pdto = new PreguntaDTO (
+                    p.getIdPregunta(),
+                    p.getQuestion(),
+                    p.getObligatori(),
+                    tipus,
+                    opcions
+
+            );
+            preguntaDTO.add(pdto);
+        }
+        return preguntaDTO;
     }
 }

@@ -2,10 +2,13 @@ package controladors;
 
 import Excepcions.*;
 import domini.*;
+import dto.RespostaDTO;
 import persistencia.CtrlPersistencia;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Classe de control del domini encarregada de gestionar la creació, modificació,
  * accés i anàlisi de les enquestes.
@@ -24,6 +27,11 @@ public class CtrlEnquesta {
      * Estratègia de clustering utilitzada per l'anàlisi d'enquestes.
      */
     private IntClustering clusteringStrategy;
+
+    /**
+     * Instància de l'enquesta que s’està gestionant en aquest moment.
+     */
+    private Enquesta enquestaActual;
 
 
     private ArrayList<Plantilla> plantilles;
@@ -58,6 +66,15 @@ public class CtrlEnquesta {
         this.ctrlPersistencia = ctrlPersistencia;}
 
     /**
+     * Retorna l'enquesta que s'està utilitzant el sistema.
+     *
+     * @return l'enquesta actual.
+     */
+    public Enquesta getEnquestaActual() {
+        return enquestaActual;
+    }
+
+    /**
      *Crear una nova enquesta amb les preguntes d'una plantilla
      *
      *
@@ -65,9 +82,8 @@ public class CtrlEnquesta {
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
      * @param preguntes Les preguntes provinents de la plantilla que volem que tingui l'enquesta
-     * @return retorna l'enquesta nova creada.
      */
-    public Enquesta crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
+    public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         Enquesta novaenq = new Enquesta(desc, titol);
         novaenq.setPreguntes(preguntes);
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
@@ -78,7 +94,7 @@ public class CtrlEnquesta {
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
         ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
-        return novaenq;
+        enquestaActual = novaenq;
     }
     /**
      *Crear una nova enquesta buida
@@ -87,10 +103,9 @@ public class CtrlEnquesta {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
-     * @return retorna l'enquesta nova creada.
      * @throws  IllegalArgumentException el titol de l'enquesta no pot ser null.
      */
-    public Enquesta crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
+    public void crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         if(titol == null) throw new IllegalArgumentException("El titol de l'enquesta no pot ser null");
         Enquesta novaenq = new Enquesta(desc, titol);
         //ara hem de crear un rol que tingui la nova enquesta i l'usuari
@@ -101,18 +116,73 @@ public class CtrlEnquesta {
         UsuariActual.afegirRol(rolcreador);
         ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
         ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
-        return novaenq;
+        enquestaActual = novaenq;
     }
 
 
     /**
      * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.
      *
-     * @param idEnquesta L'identificador únic de l'enquesta que es vol eliminar.
+     * @param us identifica l'usuari del qual volem borrar l'enquesta
      *
      */
-    public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
-        ctrlPersistencia.esborrarEnquesta(idEnquesta);
+    public void esborrarEnquesta(Usuari us, String idNom) throws EnquestaNoExisteix,UsuariNoTePermis,IllegalStateException, IOException {
+        if (us == null || enquestaActual == null) throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
+        Rol r = us.getRolEnquesta(idNom);
+        if (r == null) throw new UsuariNoTePermis("");
+        enquestaActual = r.getEnquesta();
+        if(enquestaActual == null) throw new EnquestaNoExisteix(idNom);
+        enquestaActual.eliminarEnquesta();
+        ctrlPersistencia.esborrarEnquesta(enquestaActual.getId());
+    }
+
+    /**
+     *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
+     * @param respostaDTO Resposta en formatDTO, conté també l'entrada de l'usuari
+     *
+     * @throws IllegalStateException quan la sessio o l'enquesta no estan inicialitzades
+     * @throws PreguntaNoExisteix quan la pregunta no existeix
+     * @throws UsuariJaHaRespostPregunta si l'usuari ja ha respost la pregunta
+     */
+    public void respondrePregunta(RespostaDTO respostaDTO, Usuari us) throws IllegalStateException, ErrorEnFitxers, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta {
+        if (us == null || enquestaActual == null) {
+            throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
+        }
+
+        Pregunta p = null;
+        for (Pregunta q : enquestaActual.getPreguntes()) {
+            if (q.getIdPregunta() == respostaDTO.getIdPregunta()) {
+                p = q;
+                break;
+            }
+        }
+
+        if (p == null) {
+            throw new PreguntaNoExisteix(respostaDTO.getIdPregunta());
+        }
+
+        for (Resposta<?> r : p.getRespostes()) {
+            if (r.getUsuari().getUsername().equals(us.getUsername())) {
+                throw new UsuariJaHaRespostPregunta(p.getQuestion());
+            }
+        }
+
+        p.isRespostaValida(respostaDTO.getResposta());
+        Resposta<?> respostaCreada = p.crearResposta(respostaDTO.getResposta(), us);
+
+        //p.associarResposta(respostaCreada);
+        us.associarRespostes(respostaCreada);
+
+        try {
+            ctrlPersistencia.guardarResposta(
+                    us.getUsername(),
+                    p.getIdPregunta(),
+                    enquestaActual.getId(),
+                    respostaCreada
+            );
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -120,19 +190,19 @@ public class CtrlEnquesta {
      *
      *
      * @param titol El títol que volem que tingui l'enquesta
-     * @param id Id de l'enquesta on volem guardar el títol
      */
-    public void setNom(int id, String titol) throws EnquestaNoExisteix, IOException {
-        ctrlPersistencia.setNom(id,titol);
+    public void setNom(String titol) throws EnquestaNoExisteix, IOException {
+        enquestaActual.setNom(titol);
+        ctrlPersistencia.setNom(enquestaActual.getId(),titol);
     }
     /**
      * Actualitza la descripció de l'enquesta amb l'identificador indicat.
      *
      * @param desc Nova descripció.
-     * @param id Identificador de l'enquesta que volem modificar.
      */
-    public void setDescripcio(int id, String desc) throws EnquestaNoExisteix, IOException {
-        ctrlPersistencia.setDescripcio(id, desc);
+    public void setDescripcio(String desc) throws EnquestaNoExisteix, IOException {
+        enquestaActual.setDesc(desc);
+        ctrlPersistencia.setDescripcio(enquestaActual.getId(), desc);
     }
 
     /**
@@ -150,11 +220,8 @@ public class CtrlEnquesta {
 
     /**
      *Du a terme l'analisi per l'enquestaActual
-     *
-     *
-     * @param enquestaActual Enquesta a la qual fem l'analisi
      */
-    public void analitzaEnquesta(Enquesta enquestaActual) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
+    public void analitzaEnquesta() throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
             ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
@@ -169,10 +236,8 @@ public class CtrlEnquesta {
 
     /**
      *Du a terme l'analisi per l'enquestaActual buscant la maxima qualitat possible
-     *
-     * @param enquestaActual Enquesta a la qual fem l'analisi
      */
-    public void analitzaEnquestaMaximaQualitat (Enquesta enquestaActual) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
+    public void analitzaEnquestaMaximaQualitat () throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
             ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
@@ -189,10 +254,9 @@ public class CtrlEnquesta {
      *Du a terme l'analisi per l'enquestaActual i determinem el numero de clusters que volem
      *
      *
-     * @param enquestaActual Enquesta a la qual fem l'anàlisi
      * @param k Número de clusters que volem a l'anàlisi
      */
-    public void analitzaEnquestaEnKGrups(Enquesta enquestaActual, int k) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
+    public void analitzaEnquestaEnKGrups(int k) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
             ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
@@ -210,7 +274,7 @@ public class CtrlEnquesta {
      * @return double que defineix la qualitat de l'anàlisi
      *
      */
-    public double qualitatCluster(Enquesta enquestaActual) throws IllegalStateException, EnquestaNoExisteix, AnalisiNoExisteix, IOException {
+    public double qualitatCluster() throws IllegalStateException, EnquestaNoExisteix, AnalisiNoExisteix, IOException {
         AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
@@ -251,6 +315,145 @@ public class CtrlEnquesta {
             }
         }
         return null; // Retorna null si no es troba cap plantilla amb l'ID especificat -> canviar-ho a excepcio
+    }
+
+    /**
+     * Es crea un fitxer amb la informació de l'enquesta per exportar
+     *
+     * @param idNom Nom de l'enquesta que exportem
+     * @param path path del lloc on es crea el fitxer
+     * @param nomFitxer nom del fitxer
+     * @param us usuari que exporta el fitxer
+     * @throws IllegalStateException no hi ha cap enquesta o usuari seleccionat
+     * @throws UsuariNoTePermis usuari no te permis per exportar enquesta
+     *
+     */
+    public void exportarEnquesta(String idNom,String path, String nomFitxer, Usuari us) throws IllegalStateException, ErrorEnFitxers, UsuariNoTePermis {
+        if (enquestaActual == null) throw new IllegalStateException("No hi ha cap enquesta seleccionada per exportar.");
+        if (us == null) throw new IllegalStateException("No hi ha cap usuari amb sessio iniciada.");
+        Rol r = us.getRolEnquesta(idNom);
+        if (r == null) throw new UsuariNoTePermis("");
+        enquestaActual = r.getEnquesta();
+        String info = enquestaActual.getInfoExportar();
+        try {
+            System.out.println(path);
+            ctrlPersistencia.exportar(path, nomFitxer, info);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
+    }
+
+
+    /**
+     * Es retorna els usuaris que formen part de cada cluster de enquestaActual
+     * @throws ErrorEnFitxers
+     * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
+     * @return Llistat dels usuaris per cluster
+     */
+    public List<List<String>> obtenirMembresXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers, IllegalStateException {
+        AnalisiEnquesta analisi = null;
+        if (enquestaActual == null) {
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (AnalisiNoExisteix e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            } catch (IOException io) {
+                throw  new ErrorEnFitxers(io.getMessage());
+            }
+        }
+        if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
+
+        return analisi.getMembresPerCluster();
+    }
+
+    /**
+     * Retorna els centroid de cada cluster de l'anàlisi de enquestaActual
+     *
+     * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
+     * @throws ErrorEnFitxers
+     * @return Centroid de cada cluster d'un analisi en format List
+     */
+    public List<List<String>> obtenirPerfilsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
+        AnalisiEnquesta analisi = null;
+        if (enquestaActual == null) {
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (AnalisiNoExisteix e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            } catch (IOException io) {
+                throw  new ErrorEnFitxers(io.getMessage());
+            }
+        }
+        if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
+
+        return analisi.getPerfilsPerCluster();
+    }
+
+    /**
+     * Retorna el representant de cada cluster (usuari mes proper al centroid del seu cluster)
+     * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
+     * @throws ErrorEnFitxers
+     * @return Per cada cluster d'un anàlisi, el username de l'usuari més proper al centroid del seu cluster
+     */
+    public List<String> representantsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers, IllegalStateException {
+        AnalisiEnquesta analisi = null;
+        if (enquestaActual == null) {
+            throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
+        } else if (enquestaActual.getAnalisiEnquesta() == null) {
+            try {
+                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+            } catch (AnalisiNoExisteix e) {
+                throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            } catch (IOException e) {
+                throw new ErrorEnFitxers(e.getMessage());
+            }
+        }
+        if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
+
+        return analisi.getRepresentantsCluster();
+    }
+
+    /**
+     * S'assigna com a enquestaActual una enquesta seleccionada per l'usuari
+     * @param us usuari actual que te la sessio iniciada
+     * @param idEnquesta id de l'enquesta que volem com a enquestaActual
+     * @throws ErrorEnFitxers
+     * @return retorna l'enquesta actual que s'ha seleccionat.
+     */
+    public Enquesta seleccionarEnquesta(Usuari us, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers{
+        // Busquem entre els rols de l’usuari alguna enquesta amb aquest ID
+        for (Rol r : us.getRols()) {
+            if (r.getEnquesta().getId() == idEnquesta) {
+                enquestaActual = r.getEnquesta();
+                //carregar preguntes de les enquestes
+                try {
+                    enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
+                    AnalisiEnquesta ae = ctrlPersistencia.getAnalisiEnquesta(idEnquesta);
+                    enquestaActual.setAnalisiEnquesta(ae);
+                    for (Cluster c : ae.getClusters()) {
+                        for (Resposta<?> resposta : c.getCentroid()) {
+                            if (resposta instanceof RespostaOrdenada) {
+                                ArrayList<Pregunta> preguntes = enquestaActual.getPreguntes();
+                                PreguntaOrdenada po = (PreguntaOrdenada) preguntes.get(resposta.getPregunta().getIdPregunta());
+                                PreguntaOrdenada pregCentroid = ((RespostaOrdenada) resposta).getPreguntaOrdenada();
+                                pregCentroid.setOpcions(po.getOpcions());
+                            }
+                        }
+                    }
+                } catch (IOException e) {
+                    throw new ErrorEnFitxers(e.getMessage());
+                } catch (AnalisiNoExisteix e) {
+                    //L'enquesta no te analisi, no passa res
+                }
+                return enquestaActual;
+            }
+        }
+        //no hauria de saltar mai l'excepcio
+        throw new IllegalArgumentException("No existeix l'enquesta.");
     }
 
 }
