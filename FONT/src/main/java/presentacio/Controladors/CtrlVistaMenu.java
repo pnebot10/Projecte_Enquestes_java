@@ -1,7 +1,6 @@
 package presentacio.Controladors;
 
 import presentacio.Controladors.CtrlPresentacio;
-import presentacio.vistes.VistaIniciarSessio;
 import presentacio.vistes.VistaMenu;
 
 import java.awt.event.ActionListener;
@@ -53,8 +52,8 @@ public class CtrlVistaMenu  {
 
     public void menuEnquestesPulsat() {
         // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
-        ctrlPresentacio.mostrarVistaEnquestes();
+        ocultar();
+        ctrlPresentacio.mostrarVistaModificarEnquesta();
     }
 
     public void menuRespostesPulsat() {

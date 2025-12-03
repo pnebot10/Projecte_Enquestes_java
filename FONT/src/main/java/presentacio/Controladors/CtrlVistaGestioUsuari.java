@@ -1,0 +1,177 @@
+
+package presentacio.Controladors;
+
+import javax.swing.JOptionPane;
+import presentacio.vistes.VistaGestioUsuari;
+
+/**
+ * Controlador de la vista unificada de gestió d'usuari.
+ * <p>
+ * Aquesta s'encarrega de la  interacció entre la capa de presentació
+ * ({@link VistaGestioUsuari}) i el controlador principal
+ * ({@link CtrlPresentacio}) per a totes les funcionalitats relacionades amb:
+ * <ul>
+ *     <li>Pantalla inicial de l'aplicació (menú d'entrada).</li>
+ *     <li>Inici de sessió d'un usuari existent.</li>
+ *     <li>Creació d'un nou usuari.</li>
+ *     <li>Tancament de l'aplicació.</li>
+ * </ul>
+ * Gestiona també la navegació entre les diferents pantalles de la vista
+ * de gestió d'usuari.
+ */
+public class CtrlVistaGestioUsuari {
+    /** Controlador principal de presentació */
+    private final CtrlPresentacio ctrlPresentacio;
+    /** Vista asociada a aquest controlador*/
+    private VistaGestioUsuari vista;
+
+    /**
+     * Creadora d'un nou controlador per a la vista de gestió d'usuari.
+     *
+     * També es crea i inicialitza la {@link VistaGestioUsuari}
+     * passant-hi aquest controlador com a referència.
+     *
+     * @param ctrlPresentacio controlador principal de presentació
+     *                        amb el qual es coordina aquesta vista.
+     */
+    public CtrlVistaGestioUsuari(CtrlPresentacio ctrlPresentacio) {
+        this.ctrlPresentacio = ctrlPresentacio;
+        this.vista = new VistaGestioUsuari(this);
+    }
+
+    /**
+     * Arrenca el flux de gestió d'usuari.
+     */
+    public void arrancar() {
+        vista.mostrarPantallaInicial();
+        vista.ferVisible();
+    }
+
+    //navegacio entre pantalles de les vistes
+    /**
+     * Gestiona l'acció del botó "Iniciar sessió" a la pantalla inicial.
+     * <p>
+     * Canvia la pantalla actual de {@link VistaGestioUsuari} a la pantalla
+     * de login, on l'usuari pot introduir credencials.
+     */    public void botoAnarALogin() {
+        vista.mostrarPantallaLogin();
+    }
+
+    /**
+     * Gestiona l'acció del botó "Crear compte" a la pantalla inicial.
+     * <p>
+     * Canvia la pantalla actual de {@link VistaGestioUsuari} a la pantalla
+     * de creació de nou usuari.
+     */
+    public void botoAnarACrearUsuari() {
+        vista.mostrarPantallaCrearUsuari();
+    }
+
+    /**
+     * Gestiona l'acció dels botons de "Tornar enrere" (tant des de login
+     * com des de creació d'usuari).
+     * <p>
+     * Canvia la pantalla actual de {@link VistaGestioUsuari} i torna a
+     * mostrar la pantalla inicial.
+     */
+    public void botoTornarAPantallaInicial() {
+        vista.mostrarPantallaInicial();
+    }
+
+    /**
+     * Acció quan l'usuari prem el botó "Crear compte". Delega la creacio de
+     * l'usuari a {@link CtrlPresentacio}.
+     *
+     * @param username Nom d'usuari introduït
+     * @param password Contrasenya introduïda
+     */
+    public void crearUsuariPulsat(String username, String password) {
+        if (username == null || username.isBlank() ||
+                password == null || password.isBlank()) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Cal omplir el nom d'usuari i la contrasenya.",
+                    "Error en crear usuari",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            ctrlPresentacio.crearUsuari(username, password);
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Usuari creat correctament.",
+                    "Crear usuari",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+            // Després de crear l'usuari, el portem al login
+            vista.mostrarPantallaLogin();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    e.getMessage(),
+                    "Error en crear usuari",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    /**
+     * Acció quan l'usuari prem el botó "Entrar" a la pantalla de login.
+     *
+     * @param username Nom d'usuari
+     * @param password Contrasenya
+     */
+    public void iniciarSessioPulsat(String username, String password) {
+        if (username == null || username.isBlank() ||
+                password == null || password.isBlank()) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Cal omplir el nom d'usuari i la contrasenya.",
+                    "Error en iniciar sessió",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            ctrlPresentacio.iniciarsessio(username, password);
+            vista.ferInvisible();
+            ctrlPresentacio.mostrarVistaMenu();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    e.getMessage(),
+                    "Error en iniciar sessió",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+    /**
+     * Acció associada al botó "SORTIR DE L'APLICACIÓ" de la pantalla inicial.
+     * <p>
+     * Mostra un diàleg de confirmació a l'usuari. Si l'usuari confirma
+     * que vol sortir, es tanca definitivament l'aplicació */
+    public void tancarAplicacio() {
+        int confirmacio = JOptionPane.showConfirmDialog(this.vista,
+                "Estàs segur que vols sortir de l'aplicació?",
+                "Sortir",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirmacio == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
+
+    /**
+     * Oculta la {@link VistaGestioUsuari} si aquesta existeix.
+     * */
+    public void ocultar() {
+        if (this.vista != null) {
+            this.vista.ferInvisible();
+        }
+    }
+}

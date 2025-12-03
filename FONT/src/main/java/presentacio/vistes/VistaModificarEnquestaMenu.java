@@ -4,7 +4,8 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import presentacio.Controladors.CtrlVistaModificarEnquestaMenu;
- // Assumint que RoundJButtonRed és al paquet vistes
+import presentacio.Controladors.CtrlVistaModificarEnquestaMenu;
+// Assumint que RoundJButtonRed és al paquet vistes
 
 /**
  * Vista detallada per modificar una enquesta seleccionada.

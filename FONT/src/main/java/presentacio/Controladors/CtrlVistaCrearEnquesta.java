@@ -1,7 +1,6 @@
 package presentacio.Controladors;
 
 import presentacio.vistes.VistaCrearEnquesta;
-import presentacio.vistes.VistaEnquestes;
 
 import javax.swing.*;
 
