@@ -7,6 +7,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import domini.AnalisiEnquesta;
 import domini.Enquesta;
+import domini.Resposta;
 import dto.EnquestaDTO;
 
 import java.io.File;
@@ -116,7 +117,7 @@ public class PersistenciaEnquesta {
      */
     public boolean existeixEnquesta(int idEnquesta) {
         Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta", String.valueOf(idEnquesta), "info.json");
-        return Files.exists(carpeta) && Files.isDirectory(carpeta);
+        return Files.exists(carpeta);
     }
 
     public Enquesta getEnquestaBuida(int idEnquesta) throws EnquestaNoExisteix, IOException {
@@ -141,7 +142,7 @@ public class PersistenciaEnquesta {
 
         // Fitxer específic de l'anàlisi
         try {
-            Gson gson = new Gson();
+            Gson gson = new GsonBuilder().registerTypeAdapter(Resposta.class, new RespostaAdapter()).create();
             Path fitxerAnalisi = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta), "analisi.json");
             String json = gson.toJson(analisi, AnalisiEnquesta.class);
             Files.writeString(fitxerAnalisi, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
@@ -161,7 +162,7 @@ public class PersistenciaEnquesta {
         }
         try {
             String json = Files.readString(fitxerAnalisi, StandardCharsets.UTF_8);
-            Gson gson = new Gson();
+            Gson gson = new GsonBuilder().registerTypeAdapter(Resposta.class, new RespostaAdapter()).create();
             return gson.fromJson(json, AnalisiEnquesta.class);
         } catch (IOException e) {
             throw new IOException("Error llegint l'anàlisi de l'enquesta.", e);

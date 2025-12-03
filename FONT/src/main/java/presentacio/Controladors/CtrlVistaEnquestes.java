@@ -49,7 +49,7 @@ public class CtrlVistaEnquestes {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
         try {
-            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.CREADOR);
+            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.MODIFICADOR);
 
         }
         catch (Exception ex) {

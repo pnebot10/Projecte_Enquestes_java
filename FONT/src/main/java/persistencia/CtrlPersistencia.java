@@ -293,6 +293,7 @@ public class CtrlPersistencia {
      * @throws IOException Si hi ha un error d’escriptura.
      */
     public void exportar(String path, String nomFitxer, String info) throws IOException {
+        System.out.println(path);
         Path carpeta = Paths.get(path); // crea la carpeta si no existeix
         if (!Files.isDirectory(carpeta)) throw new IOException("Error: El path especificat no és un directori vàlid.");
 

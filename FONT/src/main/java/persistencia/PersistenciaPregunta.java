@@ -66,8 +66,8 @@ public class PersistenciaPregunta {
      * @return true si la pregunta existeix en l'enquesta, false en cas contrari.
      */
     public boolean existeixPregunta(int idPregunta, int idEnquesta) {
-        Path carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta",Integer.toString(idEnquesta),Integer.toString(idPregunta));
-        return Files.exists(carpetaPregunta) && Files.isDirectory(carpetaPregunta);
+        Path carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta",Integer.toString(idEnquesta),Integer.toString(idPregunta), "info.json");
+        return Files.exists(carpetaPregunta);
     }
 
     /**

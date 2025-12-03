@@ -35,7 +35,7 @@ public class AnalisiEnquesta {
     /**
      * Metode d'avaluacio de clustering que s'utilitza per analitzar l'enquesta.
      */
-    private IntClustering intClustering;
+    private transient IntClustering intClustering;
 
     /**
      * Constructor de la classe AnalisiEnquesta
@@ -127,7 +127,9 @@ public class AnalisiEnquesta {
             List<String> perfC = new ArrayList<>();
             for (Resposta<?> r : c.getCentroid()) {
                 if (r.getAnswer() == null) perfC.add("Centroid null");
-                else perfC.add(r.answerToString());
+                else {
+                    perfC.add(r.getAnswer().toString());
+                }
             }
             ppc.add(perfC);
         }

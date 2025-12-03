@@ -34,7 +34,7 @@ public class PersistenciaUsuari {
     public boolean existeixUsuari(String username) {
         if (username == null || username.trim().isEmpty()) return false;
         Path usuari = Paths.get("src/main/java/persistencia/dades/usuari", username, username + ".json");
-        return Files.exists(usuari) && Files.isDirectory(usuari);
+        return Files.exists(usuari);
     }
 
     /**

@@ -217,7 +217,7 @@ public class CtrlEnquesta {
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
                 analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
-            } catch (RuntimeException e) {
+            } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
             }
         }

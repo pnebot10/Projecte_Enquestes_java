@@ -99,10 +99,8 @@ public class DriverRol {
                         System.out.println("Seleccio d'analisi no valid.");
                         break;
                 }
-            } catch (NoTeCapEnquesta en) {
-                System.out.println(en.getMessage());
-            } catch (IllegalArgumentException en) {
-                System.out.println(en.getMessage());
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -116,7 +114,7 @@ public class DriverRol {
      * @throws NoTeCapEnquesta Si l’usuari no té cap enquesta amb el rol especificat.
      * @throws IllegalArgumentException Si s’introdueix un identificador invàlid.
      */
-    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException{
+    public static EnquestaDTO usuariSeleccionaEnquesta(tipusRol trol) throws NoTeCapEnquesta, IllegalArgumentException, IOException {
         ArrayList<EnquestaDTO> e = ctrlDomini.getEnquestesPerRol(trol);
         if(e.isEmpty()) {
             throw new NoTeCapEnquesta();

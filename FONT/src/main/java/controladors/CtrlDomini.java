@@ -120,8 +120,12 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si el paràmetre passat és buit o invàlid
      *
      */
-    public void crearUsuari(String nomusuari, String password) throws UsuariJaExisteix, IllegalArgumentException, IOException {
-        usuariController.crearUsuari(nomusuari, password);
+    public void crearUsuari(String nomusuari, String password) throws UsuariJaExisteix, IllegalArgumentException, ErrorEnFitxers {
+        try {
+            usuariController.crearUsuari(nomusuari, password);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -158,9 +162,14 @@ public class CtrlDomini {
      * @throws ContrasenyaIncorrecte La contrasenya introduida no és correcte
      * @throws UsuariNoExisteix L'usuari nomusuari no existeix
      */
-    public void iniciarSessio(String nomusuari, String password) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte, EnquestaNoExisteix {
+    public void iniciarSessio(String nomusuari, String password) throws UsuariNoExisteix, ContrasenyaIncorrecte, EnquestaNoExisteix, ErrorEnFitxers {
         // Deleguem la lògica d'autenticació al CtrlUsuari (que usa CtrlPersistencia)
-        Usuari u = usuariController.iniciarSessio(nomusuari, password);
+        Usuari u;
+        try {
+            u = usuariController.iniciarSessio(nomusuari, password);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         if (u != null) {
             usuariActual = u;
         }
@@ -178,7 +187,7 @@ public class CtrlDomini {
      * @throws RolJaAssociat Usrol ja té el rolSeleccionat a l'enquesta
      *
      */
-    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat, EnquestaNoExisteix, IOException {
+    public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat, EnquestaNoExisteix, ErrorEnFitxers {
         //agafar l'enquesta
         if (usuariActual.getUsername().equals(usrol)) {
             throw new IllegalArgumentException("L'usuari creador de l'enquesta no es pot assignar un rol a si mateix");
@@ -204,7 +213,11 @@ public class CtrlDomini {
             }
         }*/
 
-        ctrlPersistencia.assignarRol(usrol,rolSeleccionat,enquestaact.getId());
+        try {
+            ctrlPersistencia.assignarRol(usrol, rolSeleccionat, enquestaact.getId());
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         /*
         Rol rolasignat = new Rol (rolSeleccionat, u, enquestaact);
         rolasignat.setUsuari(u);
@@ -225,7 +238,7 @@ public class CtrlDomini {
      * @throws UsuariNoTePermis El permis que vols desassociar no existeix.
      * @throws UsuariNoExisteix quan l'usuari que es vol desassignar no existeix.
      */
-    public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix, IOException {
+    public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix, ErrorEnFitxers {
         if (!ctrlPersistencia.existeixUsuari(usrol)) throw new UsuariNoExisteix(usrol);
         Enquesta enquestaact = null;
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
@@ -239,7 +252,11 @@ public class CtrlDomini {
             throw new EnquestaNoExisteix("");
         }
 
-        ctrlPersistencia.desassignarRol(usrol, enq.getId(), rolSeleccionat);
+        try {
+            ctrlPersistencia.desassignarRol(usrol, enq.getId(), rolSeleccionat);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
 
 
         /*ArrayList<Rol> rolsusuari = usuariActual.getRols();
@@ -316,10 +333,14 @@ public class CtrlDomini {
      * @param titol Titol que li assignem a l'enquestaActual
      *
      */
-    public void setTitol(String titol) throws EnquestaNoExisteix, IOException {
+    public void setTitol(String titol) throws EnquestaNoExisteix, ErrorEnFitxers {
         enquestaActual.setNom(titol);
         //persistència
-        enquestaController.setNom(enquestaActual.getId(), titol);
+        try {
+            enquestaController.setNom(enquestaActual.getId(), titol);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -329,9 +350,13 @@ public class CtrlDomini {
      * @param descripcio Descripció que li assignem a l'enquestaActual
 
      */
-    public void setDescripcio(String descripcio) throws EnquestaNoExisteix, IOException {
+    public void setDescripcio(String descripcio) throws EnquestaNoExisteix, ErrorEnFitxers {
         enquestaActual.setDesc(descripcio);
-        enquestaController.setDescripcio(enquestaActual.getId(), descripcio);
+        try {
+            enquestaController.setDescripcio(enquestaActual.getId(), descripcio);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -344,10 +369,14 @@ public class CtrlDomini {
      * @return retorna l'enquesta creada.
      * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
-    public Enquesta crearEnquestaplantilla(String titol,String desc, int seleccio) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException, PlantillaNoExistent {
+    public Enquesta crearEnquestaplantilla(String titol,String desc, int seleccio) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, PlantillaNoExistent, ErrorEnFitxers {
         plantillaActual = enquestaController.getPlantilla(seleccio);
         if (plantillaActual == null) throw new PlantillaNoExistent(seleccio);
-        enquestaActual = enquestaController.crearEnquestaplant(titol,desc, usuariActual, plantillaActual.getPreguntes());
+        try {
+            enquestaActual = enquestaController.crearEnquestaplant(titol, desc, usuariActual, plantillaActual.getPreguntes());
+        }  catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         return enquestaActual;
     }
 
@@ -361,8 +390,12 @@ public class CtrlDomini {
      * @return retorna l'enquesta creada.
      * @throws IllegalArgumentException Si el titol de l'enquesta és null o invàlid
      */
-    public Enquesta crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
-        enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
+    public Enquesta crearEnquestaBuida(String titol, String desc) throws IllegalArgumentException, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, ErrorEnFitxers {
+        try {
+            enquestaActual = enquestaController.crearEnquesta(titol, desc, usuariActual);
+        }  catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         return enquestaActual;
     }
 
@@ -373,7 +406,7 @@ public class CtrlDomini {
      * @param idNom Nom de l'enquesta que volem esborrar
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
      */
-    public void esborrarEnquesta(String idNom) throws EnquestaNoExisteix, IOException, UsuariNoTePermis, IllegalStateException {
+    public void esborrarEnquesta(String idNom) throws EnquestaNoExisteix, UsuariNoTePermis, IllegalStateException, ErrorEnFitxers {
         //comprovar si l'usuari actual es el creador de l'enquesta
         if (usuariActual == null || enquestaActual == null) throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
         Rol r = usuariActual.getRolEnquesta(idNom);
@@ -381,7 +414,11 @@ public class CtrlDomini {
         enquestaActual = r.getEnquesta();
         if(enquestaActual == null) throw new EnquestaNoExisteix(idNom);
         enquestaActual.eliminarEnquesta();
-        enquestaController.esborrarEnquesta(enquestaActual.getId());
+        try {
+            enquestaController.esborrarEnquesta(enquestaActual.getId());
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         enquestaActual = null; //hem esborrat l'enquesta actual
     }
 
@@ -390,7 +427,7 @@ public class CtrlDomini {
      * @param respostaDTO Resposta en formatDTO, conté també l'entrada de l'usuari
      *
      */
-    public void respondrePregunta(RespostaDTO respostaDTO) throws IllegalStateException, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, IOException, NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta {
+    public void respondrePregunta(RespostaDTO respostaDTO) throws IllegalStateException, ErrorEnFitxers, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta {
         if (usuariActual == null || enquestaActual == null) {
             throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
         }
@@ -420,12 +457,16 @@ public class CtrlDomini {
         usuariActual.associarRespostes(respostaCreada);
 
 
-        ctrlPersistencia.guardarResposta(
-                usuariActual.getUsername(),
-                p.getIdPregunta(),
-                enquestaActual.getId(),
-                respostaCreada
-        );
+        try {
+            ctrlPersistencia.guardarResposta(
+                    usuariActual.getUsername(),
+                    p.getIdPregunta(),
+                    enquestaActual.getId(),
+                    respostaCreada
+            );
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
 
     }
 
@@ -464,7 +505,7 @@ public class CtrlDomini {
      * @throws PreguntaIncompleta Si falta informació de la pregunta.
      * @throws PreguntaJaExisteix Si la pregunta ja existeix.
      */
-    public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
+    public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, ErrorEnFitxers, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat {
         String[] parts = infoEnquesta.split("/_/");
         if(parts.length >= 2) {
             crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
@@ -472,72 +513,90 @@ public class CtrlDomini {
             while(i < parts.length) {
                 String tipuspregunta = parts[i];
                 if(!tipuspregunta.isEmpty()) { //comprovar que la resposta no sigui buida
+
                     switch (tipuspregunta) {
                         case "PreguntaText":
                             //Espera: pregunta/_/obligatori/_/
-                            if(i+2 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
+                            if (i + 2 >= parts.length) {
+                                throw new PreguntaIncompleta(tipuspregunta);
+                            }
                             String preg = parts[i + 1];
                             boolean oblig = parts[i + 2].equals("true");
-                            crearPreguntaText(preg,oblig);
+                            crearPreguntaText(preg, oblig);
                             i += 3;
                             break;
                         case "PreguntaNumeric":
                             //Espera: pregunta/_/obligatori/_/
-                            if(i+2 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
+                            if (i + 2 >= parts.length) {
+                                throw new PreguntaIncompleta(tipuspregunta);
+                            }
                             String pregN = parts[i + 1];
                             boolean obligN = parts[i + 2].equals("true");
-                            crearPreguntaNumeric(pregN,obligN);
+                            crearPreguntaNumeric(pregN, obligN);
                             i += 3;
                             break;
                         case "PreguntaOrdenada":
                             //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if(i+3 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
+                            if (i + 3 >= parts.length) {
+                                throw new PreguntaIncompleta(tipuspregunta);
+                            }
                             String pO = parts[i + 1];
-                            boolean obligO = (parts[i+2]).equals("true");
-                            Integer numOp = Integer.parseInt(parts[i+3]);
+                            boolean obligO = (parts[i + 2]).equals("true");
+                            Integer numOp = Integer.parseInt(parts[i + 3]);
                             ArrayList<String> opcions = new ArrayList<>();
                             if (numOp <= 0) {
                                 throw new IllegalArgumentException("Numop no pot ser menor que 1");
                             }
-                            for(int j = 0; j < numOp; j++) {
-                                if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
-                                opcions.add(parts[i+4+j]);
+                            for (int j = 0; j < numOp; j++) {
+                                if (i + 4 + j >= parts.length) {
+                                    throw new PreguntaIncompleta(tipuspregunta);
+                                }
+                                opcions.add(parts[i + 4 + j]);
                             }
-                            crearPreguntaOrdenada(pO,obligO,opcions);
+                            crearPreguntaOrdenada(pO, obligO, opcions);
                             i = i + 4 + numOp;
                             break;
 
                         case "PreguntaNoOrdenadaMultiple":
                             //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if(i+3 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
-                            String pNoM = parts[i + 1];
-                            boolean obligNoM = (parts[i+2]).equals("true");
-                            Integer numOpNoM = Integer.parseInt(parts[i+3]);
-                            ArrayList<String> opcionsNoM = new ArrayList<>();
-                            for(int j = 0; j < numOpNoM; j++) {
-                                if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
-                                opcionsNoM.add(parts[i+4+j]);
+                            if (i + 3 >= parts.length) {
+                                throw new PreguntaIncompleta(tipuspregunta);
                             }
-                            crearPreguntaNoOrdenadaMultiple(pNoM,obligNoM,opcionsNoM);
+                            String pNoM = parts[i + 1];
+                            boolean obligNoM = (parts[i + 2]).equals("true");
+                            Integer numOpNoM = Integer.parseInt(parts[i + 3]);
+                            ArrayList<String> opcionsNoM = new ArrayList<>();
+                            for (int j = 0; j < numOpNoM; j++) {
+                                if (i + 4 + j >= parts.length) {
+                                    throw new PreguntaIncompleta(tipuspregunta);
+                                }
+                                opcionsNoM.add(parts[i + 4 + j]);
+                            }
+                            crearPreguntaNoOrdenadaMultiple(pNoM, obligNoM, opcionsNoM);
                             i = i + 4 + numOpNoM;
                             break;
                         case "PreguntaNoOrdenadaUnica":
                             //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if(i+3 >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
-                            String pNoU = parts[i + 1];
-                            boolean obligNoU = (parts[i+2]).equals("true");
-                            Integer numOpNoU = Integer.parseInt(parts[i+3]);
-                            ArrayList<String> opcionsNoU = new ArrayList<>();
-                            for(int j = 0; j < numOpNoU; j++) {
-                                if(i+4+j >= parts.length) {throw new PreguntaIncompleta(tipuspregunta);}
-                                opcionsNoU.add(parts[i+4+j]);
+                            if (i + 3 >= parts.length) {
+                                throw new PreguntaIncompleta(tipuspregunta);
                             }
-                            crearPreguntaNoOrdenadaUnica(pNoU,obligNoU,opcionsNoU);
+                            String pNoU = parts[i + 1];
+                            boolean obligNoU = (parts[i + 2]).equals("true");
+                            Integer numOpNoU = Integer.parseInt(parts[i + 3]);
+                            ArrayList<String> opcionsNoU = new ArrayList<>();
+                            for (int j = 0; j < numOpNoU; j++) {
+                                if (i + 4 + j >= parts.length) {
+                                    throw new PreguntaIncompleta(tipuspregunta);
+                                }
+                                opcionsNoU.add(parts[i + 4 + j]);
+                            }
+                            crearPreguntaNoOrdenadaUnica(pNoU, obligNoU, opcionsNoU);
                             i = i + 4 + numOpNoU;
                             break;
                         default:
                             throw new NoExisteixTipusPregunta(tipuspregunta);
                     }
+
                 }else{
                     throw new IllegalArgumentException("Per importar correctament ha de assignar un tipus de pregunta valid");
                 }
@@ -552,16 +611,20 @@ public class CtrlDomini {
      * @param idNom Nom de l'enquesta que exportem
      *
      */
-    public void exportarEnquesta(String idNom,String path, String nomFitxer) throws IOException, IllegalStateException {
+    public void exportarEnquesta(String idNom,String path, String nomFitxer) throws IllegalStateException, ErrorEnFitxers, UsuariNoTePermis {
         if (enquestaActual == null) throw new IllegalStateException("No hi ha cap enquesta seleccionada per exportar.");
         if (usuariActual == null) throw new IllegalStateException("No hi ha cap usuari amb sessio iniciada.");
         Rol r = usuariActual.getRolEnquesta(idNom);
         if (r == null) throw new UsuariNoTePermis("");
         enquestaActual = r.getEnquesta();
 
-        //System.out.println("HOLAAAA " + usuariActual.getRolEnquesta(idNom).getEnquesta().getNom());
         String info = enquestaActual.getInfoExportar();
-        ctrlPersistencia.exportar(info, path, nomFitxer);
+        try {
+            System.out.println(path);
+            ctrlPersistencia.exportar(path, nomFitxer, info);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
 
     }
 
@@ -576,8 +639,14 @@ public class CtrlDomini {
      * @throws  IllegalArgumentException Si algun paràmetre és invàlid.
      * @throws  PreguntaJaExisteix Si la pregunta ja existeix.
      */
-    public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
-        return preguntaController.crearPreguntaOrdenada(pregunta,esObligatoria, enquestaActual, op);
+    public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
+        PreguntaOrdenada p;
+        try {
+             p = preguntaController.crearPreguntaOrdenada(pregunta, esObligatoria, enquestaActual, op);
+         } catch (IOException e) {
+             throw new ErrorEnFitxers(e.getMessage());
+         }
+        return p;
     }
 
     /**
@@ -590,8 +659,12 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
-        return preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
+    public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
+        try {
+            return preguntaController.crearPreguntaNoOrdenadaUnica(pregunta, esObligatoria, enquestaActual, op);
+        }    catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -605,8 +678,12 @@ public class CtrlDomini {
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      *
      */
-    public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
-        return preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
+    public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
+       try {
+            return preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaActual, op);
+       } catch (IOException e){
+           throw new ErrorEnFitxers(e.getMessage());
+       }
     }
 
     /**
@@ -617,8 +694,12 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
-        return preguntaController.crearPreguntaNumeric(pregunta, esObligatoria, enquestaActual);
+    public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
+        try {
+            return preguntaController.crearPreguntaNumeric(pregunta, esObligatoria, enquestaActual);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -629,8 +710,12 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaJaExisteix Si la pregunta ja existeix
      */
-    public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
-        return preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
+    public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
+        try {
+            return preguntaController.crearPreguntaText(pregunta, esObligatoria, enquestaActual);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -641,10 +726,14 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaNoExisteix Si la pregunta ja existeix
      */
-    public void esborrarPregunta(String question, int id_question) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
+    public void esborrarPregunta(String question, int id_question) throws ErrorEnFitxers, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
         //hem d'esborrar directament des de peristencia
         preguntaActual = enquestaActual.getPregunta(question, id_question);
-        preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
+        try {
+            preguntaController.esborrarPregunta(preguntaActual, enquestaActual);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
 
@@ -707,7 +796,7 @@ public class CtrlDomini {
      *
      * @throws IllegalArgumentException per indicar que no es pot esborrar la resposta d'una pregunta obligatòria.
      */
-    public void eliminarRespostaActual() throws UsuariNoExisteix, EnquestaNoExisteix, UsuariNoHaRespost, PreguntaNoExisteix, IOException, IllegalArgumentException {
+    public void eliminarRespostaActual() throws UsuariNoExisteix, EnquestaNoExisteix, UsuariNoHaRespost, PreguntaNoExisteix, ErrorEnFitxers, IllegalArgumentException {
         String username = usuariActual.getUsername();
         int idPregunta = preguntaActual.getIdPregunta();
         int idEnquesta = enquestaActual.getId();
@@ -716,7 +805,11 @@ public class CtrlDomini {
                 throw new IllegalArgumentException("No es pot esborrar la resposta d'una pregunta obligatoria");
             }
             else{
-                respostaController.esborrarResposta(username, idPregunta, idEnquesta);
+                try {
+                    respostaController.esborrarResposta(username, idPregunta, idEnquesta);
+                } catch (IOException e) {
+                    throw new ErrorEnFitxers(e.getMessage());
+                }
             }
         } else {
             throw new IllegalArgumentException("No existeix cap resposta per a aquesta pregunta i usuari");
@@ -728,7 +821,7 @@ public class CtrlDomini {
      * @param resposta la nova resposta del usuari
 
      */
-    public void modificarResposta(String resposta) throws UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariJaHaRespostPregunta, IOException,  NumberFormatException, FormatRespostaIncorrecte {
+    public void modificarResposta(String resposta) throws UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariJaHaRespostPregunta, ErrorEnFitxers,  NumberFormatException, FormatRespostaIncorrecte {
 /*
         if(respostaController.existeixResposta(usuariActual.getUsername(), respostaDTO.getIdPregunta(), enquestaActual.getId())) {
 
@@ -745,12 +838,16 @@ public class CtrlDomini {
         preguntaActual.isRespostaValida(resposta);
         Resposta<?> respostaModificada = preguntaActual.crearResposta(resposta, usuariActual);
 
-        ctrlPersistencia.guardarResposta(
-                usuariActual.getUsername(),
-                preguntaActual.getIdPregunta(),
-                enquestaActual.getId(),
-                respostaModificada
-        );
+       try {
+           try {
+               ctrlPersistencia.eliminarResposta(usuariActual.getUsername(), preguntaActual.getIdPregunta(), enquestaActual.getId());
+           } catch (UsuariNoHaRespost e) {
+               //
+           }
+           ctrlPersistencia.guardarResposta(usuariActual.getUsername(), preguntaActual.getIdPregunta(), enquestaActual.getId(), respostaModificada);
+        } catch (IOException e) {
+           throw new ErrorEnFitxers(e.getMessage());
+       }
 
     }
 
@@ -763,7 +860,7 @@ public class CtrlDomini {
      * @throws PreguntaNoExisteix Si alguna pregunta no existeix a l'enquesta que es vol importar.
      *
      */
-    public void importarRespostes(String infoRespostes) throws  UsuariNoExisteix, EnquestaNoExisteix, UsuariJaHaRespostPregunta, IOException, FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix {
+    public void importarRespostes(String infoRespostes) throws  UsuariNoExisteix, EnquestaNoExisteix, UsuariJaHaRespostPregunta, ErrorEnFitxers, FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix {
 
         //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2/_/idPregunta3/_/resposta3...
 
@@ -816,12 +913,21 @@ public class CtrlDomini {
 
             usuariActual.associarRespostes(respostaCreada);
 
-            ctrlPersistencia.guardarResposta(
-                    usuariActual.getUsername(),
-                    p.getIdPregunta(),
-                    enquestaActual.getId(),
-                    respostaCreada
-            );
+            try {
+                try {
+                    ctrlPersistencia.eliminarResposta(nomUsuari, p.getIdPregunta(), idEnquesta);
+                } catch (UsuariNoHaRespost e) {
+                    //
+                }
+                ctrlPersistencia.guardarResposta(
+                        usuariActual.getUsername(),
+                        p.getIdPregunta(),
+                        enquestaActual.getId(),
+                        respostaCreada
+                );
+            } catch (IOException e) {
+                throw new ErrorEnFitxers(e.getMessage());
+            }
         }
 
 
@@ -836,26 +942,35 @@ public class CtrlDomini {
      * @param nomFitxer Nom del fitxer de sortida.
      * @throws IOException Si no hi ha respostes a exportar o hi ha un error d'escriptura.
      */
-    public void exportarRespostes(String path, String nomFitxer) throws IOException {
+    public void exportarRespostes(String path, String nomFitxer) throws ErrorEnFitxers {
         //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...
 
         String info = "";
         ArrayList<Pregunta> preguntes = enquestaActual.getPreguntes();
 
         for(Pregunta p: preguntes){
-
+            Resposta<?> r;
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
-                Resposta<?> r = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
+                try {
+                    r = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
+                } catch (Exception e) {
+                    throw new ErrorEnFitxers(e.getMessage());
+                }
+
                 r.setUsuari(usuariActual);
                 info += p.getIdPregunta() + "/_/" + r.answerToString() + "/_/";
             }
         }
             if(info.isEmpty()){
-                throw new IOException("L'usuari no te respostes a l'enquesta seleccionada.");
+                throw new ErrorEnFitxers("L'usuari no te respostes a l'enquesta seleccionada.");
             }
             info = info.substring(0, info.length() - 3); //ELIMINEM L'ULTIM /_/
 
-        ctrlPersistencia.exportar(path, nomFitxer, info);
+        try {
+            ctrlPersistencia.exportar(path, nomFitxer, info);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         System.out.println("Respostes exportades correctament a " + path + "/" + nomFitxer);
     }
 
@@ -866,15 +981,23 @@ public class CtrlDomini {
      * Es realitza l'anàlisi de l'enquestaActual
      *
      */
-    public void analitzaEnquesta() throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
-        enquestaController.analitzaEnquesta(enquestaActual);
+    public void analitzaEnquesta() throws ErrorEnFitxers, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
+        try {
+            enquestaController.analitzaEnquesta(enquestaActual);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
      * Es du a terme l'anàlisi de l'enquestaActual per obtenir la màxima qualitat possible
      */
-    public void analitzaEnquestaMaximaQualitat () throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
-        enquestaController.analitzaEnquestaMaximaQualitat(enquestaActual);
+    public void analitzaEnquestaMaximaQualitat () throws ErrorEnFitxers, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
+        try {
+            enquestaController.analitzaEnquestaMaximaQualitat(enquestaActual);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -882,16 +1005,24 @@ public class CtrlDomini {
      *
      * @param k número de clusters que volguem que tregui l'ànalisi
      */
-    public void analitzaEnquestaAmbKClusters(int k) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
-        enquestaController.analitzaEnquestaEnKGrups(enquestaActual, k);
+    public void analitzaEnquestaAmbKClusters(int k) throws ErrorEnFitxers, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
+        try {
+            enquestaController.analitzaEnquestaEnKGrups(enquestaActual, k);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
      * Es comprova la qualitat del clustering aplicat a enquestaActual
      * @return double que defineix la qualitat de l'anàlisi
      */
-    public double qualitatClustering() throws IllegalStateException, EnquestaNoExisteix, AnalisiNoExisteix, IOException {
-        return enquestaController.qualitatCluster(enquestaActual);
+    public double qualitatClustering() throws IllegalStateException, EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
+        try {
+            return enquestaController.qualitatCluster(enquestaActual);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
     /**
      * Es retorna els usuaris que formen part de cada cluster de enquestaActual
@@ -899,15 +1030,17 @@ public class CtrlDomini {
      * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
      * @return Llistat dels usuaris per cluster
      */
-    public List<List<String>> obtenirMembresXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, IOException {
+    public List<List<String>> obtenirMembresXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
         AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
                 analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
-            } catch (RuntimeException e) {
+            } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            } catch (IOException io) {
+                throw  new ErrorEnFitxers(io.getMessage());
             }
         }
         if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
@@ -921,15 +1054,17 @@ public class CtrlDomini {
      *
      * @return Centroid de cada cluster d'un analisi en format List
      */
-    public List<List<String>> obtenirPerfilsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, IOException {
+    public List<List<String>> obtenirPerfilsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
         AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
                 analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
-            } catch (RuntimeException e) {
+            } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            } catch (IOException io) {
+                throw  new ErrorEnFitxers(io.getMessage());
             }
         }
         if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
@@ -942,15 +1077,17 @@ public class CtrlDomini {
      *
      * @return Per cada cluster d'un anàlisi, el username de l'usuari més proper al centroid del seu cluster
      */
-    public List<String> representantsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, IOException {
+    public List<String> representantsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
         AnalisiEnquesta analisi = null;
         if (enquestaActual == null) {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
                 analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
-            } catch (RuntimeException e) {
+            } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
+            } catch (IOException e) {
+                throw new ErrorEnFitxers(e.getMessage());
             }
         }
         if (analisi == null) analisi = enquestaActual.getAnalisiEnquesta();
@@ -973,7 +1110,7 @@ public class CtrlDomini {
      * @param idEnquesta id de l'enquesta que volem com a enquestaActual
      * @return retorna l'enquesta actual que s'ha seleccionat.
      */
-    public Enquesta seleccionarEnquesta(int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, IOException {
+    public Enquesta seleccionarEnquesta(int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers {
         if (usuariActual == null) {
             throw new IllegalStateException("Cap sessio iniciada.");
         }
@@ -983,7 +1120,11 @@ public class CtrlDomini {
             if (r.getEnquesta().getId() == idEnquesta) {
                 enquestaActual = r.getEnquesta();
                 //carregar preguntes de les enquestes
-                enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
+                try {
+                    enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
+                } catch (IOException e) {
+                    throw new ErrorEnFitxers(e.getMessage());
+                }
                 System.out.println("HOLAA ESTOY AQUIIIIIIII TONTO");
                 return enquestaActual;
             }
@@ -1000,7 +1141,7 @@ public class CtrlDomini {
      * @throws NoTePreguntes si l'enquesta no té preguntes
      */
 
-    public List<PreguntaDTO> getPreguntesDeEnquestaActual() throws IOException, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariNoHaRespost, NoTePreguntes, IllegalStateException {
+    public List<PreguntaDTO> getPreguntesDeEnquestaActual() throws ErrorEnFitxers, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariNoHaRespost, NoTePreguntes, IllegalStateException {
         if (enquestaActual == null) {
             throw new IllegalStateException("No hi ha cap enquesta seleccionada.");
         }
@@ -1026,10 +1167,13 @@ public class CtrlDomini {
                     tipus,
                     opcions
             );
-
+            Resposta<?> resposta;
             if(respostaController.existeixResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId())) {
-                Resposta<?> resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
-
+                try {
+                    resposta = respostaController.getResposta(usuariActual.getUsername(), p.getIdPregunta(), enquestaActual.getId());
+                } catch (IOException e) {
+                    throw new ErrorEnFitxers(e.getMessage());
+                }
                  dto.setRespostaUsuari(resposta.answerToString());
             }
             preguntesDTO.add(dto);
@@ -1037,8 +1181,12 @@ public class CtrlDomini {
 
         return preguntesDTO;
     }
-    public AnalisiEnquesta getAnalisiEnquestaActual() throws EnquestaNoExisteix, AnalisiNoExisteix, IOException {
-        return ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+    public AnalisiEnquesta getAnalisiEnquestaActual() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
+        try {
+            return ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
 }
