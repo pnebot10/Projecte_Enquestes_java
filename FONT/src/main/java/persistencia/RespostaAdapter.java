@@ -17,30 +17,36 @@ public class RespostaAdapter implements JsonSerializer<Resposta<?>>, JsonDeseria
         Resposta<?> r = null;
         String tipusR = dto.getTipus();
         String resposta = dto.getResposta();
+        int pId = dto.getIdPregunta();
 
         switch (tipusR) {
             case "RespostaNumeric":
-                r = new RespostaNumeric();
+                PreguntaNumeric pn = new PreguntaNumeric(pId, null, false);
+                r = new RespostaNumeric(null, pn, null);
                 Double v = gson.fromJson(resposta, Double.class);
                 ((RespostaNumeric) r).setAnswer(v);
                 break;
             case "RespostaText":
-                r = new RespostaText();
+                PreguntaText pt = new PreguntaText(pId, null, false);
+                r = new RespostaText(null, pt, null);
                 String s = gson.fromJson(resposta, String.class);
                 ((RespostaText) r).setAnswer(s);
                 break;
             case "RespostaNoOrdenadaMultiple":
-                r = new RespostaNoOrdenadaMultiple();
+                PreguntaNoOrdenadaMultiple pnom = new PreguntaNoOrdenadaMultiple(pId, null, false, null);
+                r = new RespostaNoOrdenadaMultiple(null, pnom, null);
                 Set<String> arr = gson.fromJson(resposta, new com.google.gson.reflect.TypeToken<Set<String>>(){}.getType());
                 ((RespostaNoOrdenadaMultiple) r).setAnswer(arr);
                 break;
             case "RespostaNoOrdenadaUnica":
-                r = new RespostaNoOrdenadaUnica();
+                PreguntaNoOrdenadaUnica pnou = new PreguntaNoOrdenadaUnica(pId, null, false, null);
+                r = new RespostaNoOrdenadaUnica(null, pnou, null);
                 String val = gson.fromJson(resposta, String.class);
                 ((RespostaNoOrdenadaUnica) r).setAnswer(val);
                 break;
             case "RespostaOrdenada":
-                r = new RespostaOrdenada();
+                PreguntaOrdenada po = new PreguntaOrdenada(pId, null, false, null);
+                r = new RespostaOrdenada(null, po, null);
                 int valO = gson.fromJson(resposta, Integer.class);
                 ((RespostaOrdenada) r).setAnswer(valO);
                 break;

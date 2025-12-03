@@ -128,7 +128,7 @@ public class AnalisiEnquesta {
             for (Resposta<?> r : c.getCentroid()) {
                 if (r.getAnswer() == null) perfC.add("Centroid null");
                 else {
-                    perfC.add(r.getAnswer().toString());
+                    perfC.add(r.answerToString());
                 }
             }
             ppc.add(perfC);

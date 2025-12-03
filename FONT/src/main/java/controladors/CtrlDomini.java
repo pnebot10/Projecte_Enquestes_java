@@ -1122,8 +1122,22 @@ public class CtrlDomini {
                 //carregar preguntes de les enquestes
                 try {
                     enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
+                    AnalisiEnquesta ae = ctrlPersistencia.getAnalisiEnquesta(idEnquesta);
+                    enquestaActual.setAnalisiEnquesta(ae);
+                    for (Cluster c : ae.getClusters()) {
+                        for (Resposta<?> resposta : c.getCentroid()) {
+                            if (resposta instanceof RespostaOrdenada) {
+                                ArrayList<Pregunta> preguntes = enquestaActual.getPreguntes();
+                                PreguntaOrdenada po = (PreguntaOrdenada) preguntes.get(resposta.getPregunta().getIdPregunta());
+                                PreguntaOrdenada pregCentroid = ((RespostaOrdenada) resposta).getPreguntaOrdenada();
+                                pregCentroid.setOpcions(po.getOpcions());
+                            }
+                        }
+                    }
                 } catch (IOException e) {
                     throw new ErrorEnFitxers(e.getMessage());
+                } catch (AnalisiNoExisteix e) {
+                    //L'enquesta no te analisi, no passa res
                 }
                 System.out.println("HOLAA ESTOY AQUIIIIIIII TONTO");
                 return enquestaActual;
