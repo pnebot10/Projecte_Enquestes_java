@@ -1,7 +1,6 @@
 package presentacio.Controladors;
 
 import domini.AnalisiEnquesta;
-import presentacio.vistes.VistaModificarEnquestaMenu;
 import presentacio.vistes.VistaMostrarAnalisi;
 
 import java.text.DecimalFormat;

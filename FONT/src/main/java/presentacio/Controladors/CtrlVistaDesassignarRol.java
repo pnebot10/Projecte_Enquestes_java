@@ -84,7 +84,7 @@ public class CtrlVistaDesassignarRol {
 
         try{
             ctrlPresentacio.desassignarRol(username,rolSeleccionat,enquestaId);
-            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
+        //    ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
             ocultar();
 
         }
@@ -109,7 +109,7 @@ public class CtrlVistaDesassignarRol {
      */
     public void tornarEnrerePulsat() {
         // Tornem a la vista de modificació detallada
-        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
+       // ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId, desc);
         ocultar();
     }
 }

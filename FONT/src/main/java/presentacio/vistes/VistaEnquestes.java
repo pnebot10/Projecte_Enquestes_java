@@ -232,7 +232,7 @@ public class VistaEnquestes extends JFrame {
         RoundJButton btnModificar = new RoundJButton("Modificar", midaBotoAccio);
         btnModificar.setFont(new Font("SansSerif", Font.BOLD, 13));
         btnModificar.addActionListener(e -> {
-            ctrlVista.enquestaSeleccionadaPulsat(enquesta.getId(), enquesta.getNom());
+            ctrlVista.enquestaSeleccionadaPulsat(enquesta.getId(), enquesta.getNom(),enquesta.getDesc());
         });
         panelBotons.add(btnModificar);
 

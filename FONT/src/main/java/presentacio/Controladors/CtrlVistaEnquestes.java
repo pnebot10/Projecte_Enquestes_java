@@ -47,8 +47,8 @@ public class CtrlVistaEnquestes {
         this.ocultar();
         ctrlPresentacio.mostrarVistaMenu();
     }
-    public void enquestaSeleccionadaPulsat(int idenq, String nomenq) {
-        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(nomenq, idenq);
+    public void enquestaSeleccionadaPulsat(int idenq, String nomenq, String desc) {
+        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(nomenq, idenq,desc);
     }
     public List<EnquestaDTO> obtenirEnquestesPerSeleccio() {
         // Lógica para mostrar la vista de gestión de encuestas

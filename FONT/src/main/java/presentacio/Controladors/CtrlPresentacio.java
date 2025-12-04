@@ -20,17 +20,11 @@ public class CtrlPresentacio {
 
     private CtrlVistaGestioUsuari ctrlVistaGestioUsuaris;
     private CtrlVistaMenu ctrlVistaMenu;
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades"); // Nuevo: Referencia al controlador de Dominio
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("C:\\Users\\Arnau Cano\\subgrup-prop11.2\\FONT"); // Nuevo: Referencia al controlador de Dominio
     private CtrlVistaRespostes ctrlVistaRespostes;
     //private CtrlVistaModificarResposta ctrlVistaModificarResposta;
-    private CtrlVistaCrearEnquesta ctrlVistaCrearEnquesta;
-    private CtrlVistaAssignarNomEnquesta ctrlVistaAssignarNomEnquesta;
-    private CtrlVistaCrearPregunta ctrlVistaCrearPregunta;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
-    private CtrlVistaModificarEnquestaMenu ctrlVistaModificarEnquestaMenu;
-    private CtrlVistaEsborrarPregunta ctrlVistaEsborrarPregunta;
-    private CtrlVistaCanviarTitol ctrlVistaCanviarTitol;
-    private CtrlVistaCanviarDescripcio ctrlVistaCanviarDescripcio;
+    private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
     private CtrlVistaAssignarRol ctrlVistaAssignarRol;
     private CtrlVistaDesassignarRol ctrlVistaDesassignarRol;
     private CtrlVistaRespondrePregunta ctrlVistaRespondrePregunta;
@@ -52,14 +46,8 @@ public class CtrlPresentacio {
         this.ctrlVistaMenu = new CtrlVistaMenu(this);
         this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
         //this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
-        this.ctrlVistaCrearEnquesta = new CtrlVistaCrearEnquesta(this);
-        this.ctrlVistaAssignarNomEnquesta = new CtrlVistaAssignarNomEnquesta(this);
-        this.ctrlVistaCrearPregunta = new CtrlVistaCrearPregunta(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
-        this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquestaMenu(this,null,0);
-        this.ctrlVistaEsborrarPregunta = new CtrlVistaEsborrarPregunta(this, null, 0);
-        this.ctrlVistaCanviarTitol = new CtrlVistaCanviarTitol(this,0,null);
-        this.ctrlVistaCanviarDescripcio = new CtrlVistaCanviarDescripcio(this,0,null,null);
+        this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquesta(this,null,0,null);
         this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this,0,null);
         this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this,0,null);
         this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
@@ -98,58 +86,18 @@ public class CtrlPresentacio {
     //   ctrlVistaEnquestes.arrancar();
     }
 
-    public void mostrarVistaCrearEnquesta() {
-  //      ctrlVistaEnquestes.ocultar();
-        ctrlVistaCrearEnquesta.arrancar();
-    }
-
-    public void mostrarVistaAssignarNomEnquesta() {
-        ctrlVistaCrearEnquesta.ocultar();
-        ctrlVistaAssignarNomEnquesta.arrancar();
-    }
-
-    public void mostrarVistaCrearPregunta() {
-        ctrlVistaCrearEnquesta.ocultar();
-        ctrlVistaCrearPregunta.arrancar();
-
-    }
     public void mostrarVistaModificarEnquesta() {
         ctrlVistaEnquestes.arrancar();
     }
 
 
-    public void  mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta) {
+    public void  mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta, String desc) {
         ctrlVistaEnquestes.ocultar();
         ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaModificarEnquestaMenu.arrancar(nomenq,idenquesta);
-    }
-    public void mostrarVistaEsborrarPregunta(String nomenq, int idenquesta) {
-        ctrlVistaModificarEnquestaMenu.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaEsborrarPregunta.arrancar(nomenq, idenquesta);
-    }
-    public void mostrarVistaCanviarTitol(String nomenq, int idenquesta) {
-        ctrlVistaModificarEnquestaMenu.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaCanviarTitol.arrancar(nomenq,idenquesta);
-    }
-    public void mostrarVistaCanviarDescripcio(String nomenq, int idenquesta) {
-        ctrlVistaModificarEnquestaMenu.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaCanviarDescripcio.arrancar(nomenq,idenquesta);
+        ctrlVistaModificarEnquestaMenu.arrancar(nomenq,idenquesta,desc);
     }
 
-    public void mostrarVistaAssignarRol(String nomenq, int idenquesta) {
-        ctrlVistaModificarEnquestaMenu.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaAssignarRol.arrancar(nomenq,idenquesta);
-    }
 
-    public void mostrarVistaDesassignarRol(String nomenq, int idenquesta) {
-        ctrlVistaModificarEnquestaMenu.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaDesassignarRol.arrancar(nomenq,idenquesta);
-    }
 
     //Vista Respostes
     public void mostrarVistaRespostes(){
@@ -438,4 +386,5 @@ public class CtrlPresentacio {
             ctrlVistaMostrarAnalisi.arrancar(ctrlDomini.getEnquestaActual().getNom());
         }
     }
+
 }

@@ -1,6 +1,5 @@
 package presentacio.Controladors;
 
-import presentacio.vistes.VistaAssignarNomEnquesta;
 import presentacio.vistes.VistaAssignarRol;
 
 import javax.swing.JOptionPane;
@@ -83,7 +82,7 @@ public class CtrlVistaAssignarRol {
 
         try {
             ctrlPresentacio.assignarRol(username,rolSeleccionat,enquestaId);
-            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
+//            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
             ocultar();
 
         }catch(Exception e) {
@@ -101,7 +100,7 @@ public class CtrlVistaAssignarRol {
      */
     public void tornarEnrerePulsat() {
         // Tornem a la vista de modificació detallada
-        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
+      //  ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
         ocultar();
     }
 }

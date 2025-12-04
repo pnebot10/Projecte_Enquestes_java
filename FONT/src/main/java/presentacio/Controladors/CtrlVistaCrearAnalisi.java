@@ -1,11 +1,8 @@
 package presentacio.Controladors;
 
-import presentacio.vistes.VistaAssignarNomEnquesta;
 import presentacio.vistes.VistaCrearAnalisi;
 
 import javax.swing.*;
-import java.awt.*;
-import java.util.List;
 
 /**
  * Controlador per a la VistaCrearAnalisi.
