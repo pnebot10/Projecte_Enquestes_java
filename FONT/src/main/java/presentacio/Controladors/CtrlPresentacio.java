@@ -20,7 +20,7 @@ public class CtrlPresentacio {
 
     private CtrlVistaGestioUsuari ctrlVistaGestioUsuaris;
     private CtrlVistaMenu ctrlVistaMenu;
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("C:\\Users\\Arnau Cano\\subgrup-prop11.2\\FONT"); // Nuevo: Referencia al controlador de Dominio
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades"); // Nuevo: Referencia al controlador de Dominio
     private CtrlVistaRespostes ctrlVistaRespostes;
     //private CtrlVistaModificarResposta ctrlVistaModificarResposta;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
