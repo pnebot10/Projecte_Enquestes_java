@@ -14,7 +14,7 @@ import Excepcions.*;
  */
 public class Enquesta {
     /** Identificador màxim utilitzat per assignar nous IDs d'enquesta. */
-    private static int idMax;
+    //private static int idMax;
     /** Identificador únic de l'enquesta. */
     private int id;
     /** Descripció de l'enquesta. */
@@ -38,7 +38,7 @@ public class Enquesta {
      * @param nom  el nom de l'enquesta.
      */
     public Enquesta(String desc, String nom) {
-        this.id = idMax++;
+        //this.id = idMax++;
         this.desc = desc;
         this.nom = nom;
         this.preguntes = new ArrayList<>();
@@ -64,7 +64,7 @@ public class Enquesta {
      * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
      */
     public Enquesta(){
-        this.id = idMax++;
+       // this.id = idMax++;
         this.desc = "";
         this.nom = "";
         this.preguntes = new ArrayList<>();
@@ -80,7 +80,7 @@ public class Enquesta {
      * @param nom  el nom de l'enquesta.
      */
     public Enquesta(String nom){
-        this.id = idMax++;
+        //this.id = idMax++;
         this.desc = "";
         this.nom = nom;
         this.preguntes = new ArrayList<>();
@@ -265,12 +265,12 @@ public class Enquesta {
         this.id = id;
     }
 
-    /**
+    /*
      * Estableix l'identificador maxim utilitzat per assignar nous IDs d'enquesta.
-     */
+     *
     public static void setIdMax(int idMax) {
         Enquesta.idMax = idMax;
-    }
+    }*/
 
     /**
      * Estableix la llista de preguntes associades a l'enquesta amb la llista passada per paràmetre.

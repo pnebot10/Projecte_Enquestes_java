@@ -3,6 +3,7 @@ import Excepcions.*;
 import controladors.CtrlDomini;
 import domini.AnalisiEnquesta;
 import domini.Enquesta;
+import dto.DTOconverter;
 import dto.EnquestaDTO;
 import dto.PreguntaDTO;
 
@@ -37,6 +38,8 @@ public class CtrlPresentacio {
     private CtrlVistaSeleccionarEnquestaAnalitzar ctrlVistaSeleccionarEnquestaAnalitzar;
     private CtrlVistaCrearAnalisi ctrlVistaCrearAnalisi;
     private CtrlVistaMostrarAnalisi ctrlVistaMostrarAnalisi;
+
+    private static DTOconverter dtoConverter = DTOconverter.getInstance();
 
     public CtrlPresentacio() {
         // Inicializar todos los controladores de vista
@@ -265,8 +268,7 @@ public class CtrlPresentacio {
         if (rolSeleccionat.equals("RESPONENT")) {trol = tipusRol.RESPONENT;}
         else if (rolSeleccionat.equals("MODIFICADOR")) {trol = tipusRol.MODIFICADOR;}
         Enquesta e = ctrlDomini.getEnquestaActual();
-        EnquestaDTO edto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
-        ctrlDomini.assignarRol(username,trol,edto);
+        ctrlDomini.assignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
     }
 
     public void desassignarRol(String username, String rolSeleccionat, int enquestaId) {
@@ -274,8 +276,7 @@ public class CtrlPresentacio {
         if (rolSeleccionat.equals("RESPONENT")) {trol = tipusRol.RESPONENT;}
         else if (rolSeleccionat.equals("MODIFICADOR")) {trol = tipusRol.MODIFICADOR;}
         Enquesta e = ctrlDomini.getEnquestaActual();
-        EnquestaDTO edto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
-        ctrlDomini.desassignarRol(username,trol,edto);
+        ctrlDomini.desassignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
     }
 
 

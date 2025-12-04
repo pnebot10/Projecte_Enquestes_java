@@ -180,12 +180,21 @@ public class CtrlPersistencia {
     /**
      * Guarda una nova enquesta al sistema de persistència.
      *
-     * @param idenquesta L'identificador únic de l'enquesta que es vol guardar.
      * @param e L'objecte Enquesta que es vol guardar al sistema de persistència.
      */
-    public void guardarEnquesta(Integer idenquesta, Enquesta e) throws IOException {
-        persistenciaEnquesta.guardarEnquesta(idenquesta, e);
+    public int guardarEnquesta(Enquesta e) throws IOException {
+        int idEnquesta = getNextIdEnquesta();
+        e.setId(idEnquesta);
+        persistenciaEnquesta.guardarEnquesta(idEnquesta, e);
+        return idEnquesta;
     }
+/*
+    public int guardarPregunta(int idEnquesta, Pregunta pregunta) throws EnquestaNoExisteix, IOException {
+        if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
+        int idPregunta = getNextIdPregunta(idEnquesta);
+        pregunta.setIdPregunta(idPregunta);
+        return persistenciaPregunta.guardarPregunta(idEnquesta, pregunta);
+    }*/
 
     /**
      * Elimina l'enquesta especificada i tots els elements associats a ella (preguntes, respostes i rol).
@@ -387,7 +396,7 @@ public class CtrlPersistencia {
         return persistenciaEnquesta.getAnalisiEnquesta(idEnquesta);
     }
 
-    public int getIdMaxEnquesta() {
+    public int getNextIdEnquesta() {
         Path carpetaBase = Paths.get(BASE_PATH+"/enquesta");
         if (!Files.exists(carpetaBase) || !Files.isDirectory(carpetaBase)) return 0; // No hi ha enquestes
         try {

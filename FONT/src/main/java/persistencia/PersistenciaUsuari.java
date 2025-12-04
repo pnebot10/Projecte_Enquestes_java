@@ -5,6 +5,9 @@ import com.google.gson.Gson;
 
 import domini.Usuari;
 import domini.tipusRol;
+import dto.DTOconverter;
+import dto.RolDTO;
+import dto.UsuariDTO;
 
 
 import java.io.IOException;
@@ -16,6 +19,7 @@ import java.nio.file.StandardOpenOption;
 
 public class PersistenciaUsuari {
     private static PersistenciaUsuari persistenciaUsuari;
+    private static DTOconverter dtoConverter;
 
     private static String BASE_PATH;
 
@@ -27,6 +31,7 @@ public class PersistenciaUsuari {
         if(persistenciaUsuari == null){
             persistenciaUsuari = new PersistenciaUsuari();
         }
+        dtoConverter = DTOconverter.getInstance();
         return persistenciaUsuari;
     }
 
@@ -99,8 +104,8 @@ public class PersistenciaUsuari {
             throw new IOException("Error al llegir el fitxer de l'usuari.", e);
         }
         Gson gson = new Gson();
-        UsuariDTO uDto = gson.fromJson(json, UsuariDTO.class);
-        return new Usuari(uDto.getUsername(), uDto.getPassword());
+        UsuariDTO u = gson.fromJson(json, UsuariDTO.class);
+        return dtoConverter.dtoToUsuari(u);
     }
 
     /**

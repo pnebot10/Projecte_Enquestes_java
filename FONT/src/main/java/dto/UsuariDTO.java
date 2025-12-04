@@ -1,4 +1,4 @@
-package persistencia;
+package dto;
 
 
 public class UsuariDTO {

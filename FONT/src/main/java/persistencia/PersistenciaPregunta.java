@@ -3,6 +3,7 @@ package persistencia;
 import Excepcions.*;
 import com.google.gson.Gson;
 import domini.*;
+import dto.DTOconverter;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
 
@@ -17,6 +18,7 @@ import java.util.*;
 
 public class PersistenciaPregunta {
     private static PersistenciaPregunta persistenciaPregunta;
+    private static DTOconverter dtoconverter;
     private PersistenciaPregunta(){}
 
     private static String BASE_PATH;
@@ -26,6 +28,7 @@ public class PersistenciaPregunta {
         if(persistenciaPregunta == null){
             persistenciaPregunta = new PersistenciaPregunta();
         }
+        dtoconverter = DTOconverter.getInstance();
         return persistenciaPregunta;
     }
 
@@ -42,14 +45,9 @@ public class PersistenciaPregunta {
         try {
             // Crear directorio de la pregunta si no existe
             Files.createDirectories(carpetaPregunta);
-            String tipus = pregunta.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
-            List<String> opcions = null;
-            if (pregunta instanceof PreguntaNoOrdenada) {
-                opcions = ((PreguntaNoOrdenada) pregunta).getOpcions().stream().toList();
-            } else if (pregunta instanceof PreguntaOrdenada) {
-                opcions = ((PreguntaOrdenada) pregunta).getOpcions();
-            }
-            PreguntaDTO dto = new PreguntaDTO(idPregunta, pregunta.getQuestion(),pregunta.getObligatori(),tipus,opcions);
+
+            PreguntaDTO dto = dtoconverter.preguntaToDTO(pregunta);
+
             Gson gson = new Gson();
             String json = gson.toJson(dto);
             Path fitxer = carpetaPregunta.resolve("info.json");
@@ -87,7 +85,7 @@ public class PersistenciaPregunta {
             String json = Files.readString(fitxer, StandardCharsets.UTF_8);
             Gson gson = new Gson();
             PreguntaDTO dto = gson.fromJson(json, PreguntaDTO.class);
-            return construirPreguntaDesdeDTO(dto);
+            return dtoconverter.construirPreguntaDesdeDTO(dto);
         } catch (IOException e) {
             throw new IOException("Error llegint info.json", e);
         }
@@ -136,9 +134,7 @@ public class PersistenciaPregunta {
 
             // Convertim només el valor de la resposta
             // aquí només hi va el valor de la resposta
-            String tipusResposta = r.getClass().getSimpleName().replace("Resposta", "").toUpperCase();
-            RespostaDTO dto = new RespostaDTO(idPregunta, tipusResposta , r.answerToString(), username);
-
+            RespostaDTO dto = dtoconverter.respostaToDTO(r, username, idPregunta);
             Gson gson = new Gson();
             String json = gson.toJson(dto);
             Files.writeString(fitxerResposta,json, StandardCharsets.UTF_8, StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING);
@@ -202,7 +198,7 @@ public class PersistenciaPregunta {
             Gson gson = new Gson();
             RespostaDTO dto = gson.fromJson(json, RespostaDTO.class);
             Pregunta p = getPregunta(idPregunta, idEnquesta);
-            return construirRespostaDesDeString(dto.getResposta(), p);
+            return dtoconverter.construirRespostaDesDeString(dto, p);
 
         } catch (Exception e) {
             throw new IOException("Error llegint la resposta.", e);
@@ -230,7 +226,7 @@ public class PersistenciaPregunta {
                     String json = Files.readString(resposta.toPath(), StandardCharsets.UTF_8);
                     RespostaDTO dto = gson.fromJson(json, RespostaDTO.class);
 
-                    Resposta<?> r = construirRespostaDesDeString(dto.getResposta(), p);
+                    Resposta<?> r = dtoconverter.construirRespostaDesDeString(dto, p);
                     r.setUsuari(new Usuari(username, ""));
                     respostes.add(r);
 
@@ -241,92 +237,5 @@ public class PersistenciaPregunta {
             }
         }
         return respostes;
-    }
-
-    private Resposta<?> construirRespostaDesDeString(String valor, Pregunta p) throws IOException {
-        try {
-            if (p instanceof PreguntaText pt) {
-                return new RespostaText(valor, pt, null);
-            }
-
-
-            if (p instanceof PreguntaNumeric pn) {
-                Double num = Double.parseDouble(valor);
-                return new RespostaNumeric(num, pn, null);
-            }
-
-            if (p instanceof PreguntaOrdenada po) {
-                int num = po.getOpcions().indexOf(valor) + 1;
-                return new RespostaOrdenada(num, po, null);
-            }
-
-            if (p instanceof PreguntaNoOrdenadaUnica pu) {
-                return new RespostaNoOrdenadaUnica(valor, pu, null);
-            }
-
-            if (p instanceof PreguntaNoOrdenadaMultiple pm) {
-                Set<String> conjunt = new HashSet<>(Arrays.asList(valor.split("&")));
-                return new RespostaNoOrdenadaMultiple(conjunt, pm, null);
-            }
-        } catch (Exception e) {
-            throw new IOException("Error construint la resposta des de string.", e);
-        }
-        throw  new IOException("Tipus de pregunta desconegut.");
-    }
-
-    private Pregunta construirPreguntaDesdeDTO(PreguntaDTO dto) throws IOException {
-
-        String tipus = dto.getTipus().toUpperCase();
-        // Opcions només si el tipus les necessita
-        ArrayList<String> opcions = null;
-        if (tipus.equals("ORDENADA")
-                || tipus.equals("NOORDENADAUNICA")
-                || tipus.equals("NOORDENADAMULTIPLE")) {
-            opcions = new ArrayList<>(dto.getOpcions());
-        }
-
-        switch (tipus) {
-
-            case "TEXT":
-                return new PreguntaText(
-                        dto.getIdPregunta(),
-                        dto.getQuestion(),
-                        dto.isObligatoria()
-                );
-
-            case "NUMERIC":
-                return new PreguntaNumeric(
-                        dto.getIdPregunta(),
-                        dto.getQuestion(),
-                        dto.isObligatoria()
-                );
-
-            case "ORDENADA":
-                return new PreguntaOrdenada(
-                        dto.getIdPregunta(),
-                        dto.getQuestion(),
-                        dto.isObligatoria(),
-                        opcions
-                );
-
-            case "NOORDENADAUNICA":
-                return new PreguntaNoOrdenadaUnica(
-                        dto.getIdPregunta(),
-                        dto.getQuestion(),
-                        dto.isObligatoria(),
-                        opcions
-                );
-
-            case "NOORDENADAMULTIPLE": // corregido para coincidir con el DTO
-                return new PreguntaNoOrdenadaMultiple(
-                        dto.getIdPregunta(),
-                        dto.getQuestion(),
-                        dto.isObligatoria(),
-                        opcions
-                );
-
-            default:
-                throw new IOException("Tipus de pregunta desconegut: " + tipus);
-        }
     }
 }

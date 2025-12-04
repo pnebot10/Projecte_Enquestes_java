@@ -5,6 +5,7 @@ import controladors.*;
 
 import java.util.*;
 import domini.*;
+import dto.DTOconverter;
 import dto.EnquestaDTO;
 
 import dto.RespostaDTO;
@@ -20,6 +21,8 @@ public class DriverAnalitzaEnquesta {
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades");
     /** Scanner per llegir l'entrada de l'usuari */
     private Scanner s = new Scanner(System.in);
+
+    private static DTOconverter dtoConverter = DTOconverter.getInstance();
 
     /**
      * Punt d’entrada del programa.
@@ -270,7 +273,7 @@ public class DriverAnalitzaEnquesta {
      * @param enq3 enquesta que podran respondre els usuaris
      */
     public void donar_permisos(Enquesta enq1, Enquesta enq2, Enquesta enq3) {
-        EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), ctrlDomini.PreguntaDTOConverter(enq1.getPreguntes()));
+        EnquestaDTO enqdto1 = new EnquestaDTO(enq1.getId(),enq1.getNom(), enq1.getDesc(), dtoConverter.preguntesToDTOs(enq1.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto1);
@@ -286,7 +289,7 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.assignarRol("judit",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("pere",tipusRol.RESPONENT,enqdto1);
         ctrlDomini.assignarRol("pau",tipusRol.RESPONENT,enqdto1);
-        EnquestaDTO enqdto2 = new EnquestaDTO(enq2.getId(),enq2.getNom(), enq2.getDesc(), ctrlDomini.PreguntaDTOConverter(enq2.getPreguntes()));
+        EnquestaDTO enqdto2 = new EnquestaDTO(enq2.getId(),enq2.getNom(), enq2.getDesc(), dtoConverter.preguntesToDTOs(enq2.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto2);
@@ -302,7 +305,7 @@ public class DriverAnalitzaEnquesta {
         ctrlDomini.assignarRol("judit",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("pere",tipusRol.RESPONENT,enqdto2);
         ctrlDomini.assignarRol("pau",tipusRol.RESPONENT,enqdto2);
-        EnquestaDTO enqdto3 = new EnquestaDTO(enq3.getId(),enq3.getNom(), enq3.getDesc(), ctrlDomini.PreguntaDTOConverter(enq3.getPreguntes()));
+        EnquestaDTO enqdto3 = new EnquestaDTO(enq3.getId(),enq3.getNom(), enq3.getDesc(), dtoConverter.preguntesToDTOs(enq3.getPreguntes()));
         ctrlDomini.assignarRol("pepe",tipusRol.RESPONENT,enqdto3);
         ctrlDomini.assignarRol("paco",tipusRol.RESPONENT,enqdto3);
         ctrlDomini.assignarRol("jose",tipusRol.RESPONENT,enqdto3);

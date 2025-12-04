@@ -8,6 +8,7 @@ import com.google.gson.GsonBuilder;
 import domini.AnalisiEnquesta;
 import domini.Enquesta;
 import domini.Resposta;
+import dto.DTOconverter;
 import dto.EnquestaDTO;
 
 import java.io.File;
@@ -21,6 +22,7 @@ import java.nio.file.StandardOpenOption;
 
 public class PersistenciaEnquesta {
     private static PersistenciaEnquesta persistenciaEnquesta;
+    private static DTOconverter dtoConverter;
     private PersistenciaEnquesta(){}
 
     private static String BASE_PATH;
@@ -30,6 +32,7 @@ public class PersistenciaEnquesta {
         if(persistenciaEnquesta == null){
             persistenciaEnquesta = new PersistenciaEnquesta();
         }
+        dtoConverter = dto.DTOconverter.getInstance();
         return persistenciaEnquesta;
     }
 
@@ -73,7 +76,7 @@ public class PersistenciaEnquesta {
             Files.createDirectories(carpetaEnquesta); //si no existeix la carpeta la creem
 
             Path fitxerJson = carpetaEnquesta.resolve("info.json");
-            EnquestaDTO dto = new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
+            EnquestaDTO dto = dtoConverter.atributsEnquestaToDTO(e);
             Gson gsonEnquestaSensePregunta = new GsonBuilder()
                     // Apliquem l'estratègia d'exclusió
                     .setExclusionStrategies(new EnquestaExclusionStrat())
@@ -99,7 +102,7 @@ public class PersistenciaEnquesta {
 
         File baseUsuaris = new File(BASE_PATH+"/usuari");
         File[] carpetesUsuaris = baseUsuaris.listFiles(File::isDirectory);
-        String sufix = idEnquesta + ".json";
+        String sufix = "." + idEnquesta + ".json";
         if (carpetesUsuaris == null) return; // no hi ha usuaris
 
         boolean totEliminat = true;
@@ -107,6 +110,9 @@ public class PersistenciaEnquesta {
             File[] fitxers = carpetaUsuari.listFiles((dir, name) -> name.endsWith(sufix));
             if (fitxers == null) continue;
             for (File rol : fitxers) {
+                String[] parts = rol.getName().split("\\.");
+                if (parts.length != 4 && !carpetaUsuari.getName().equals(parts[0]) && idEnquesta != Integer.parseInt(parts[2]) && ("json").equals(parts[3])) continue; // format incorrecte
+
                 totEliminat = totEliminat && rol.delete(); // esborrem l'arxiu
             }
         }
@@ -137,7 +143,7 @@ public class PersistenciaEnquesta {
         // Apliquem l'estratègia d'exclusió
         Gson gsonEnquestaSensePregunta = new GsonBuilder().setExclusionStrategies(new EnquestaExclusionStrat()).create();
         EnquestaDTO eDTO = gsonEnquestaSensePregunta.fromJson(json, EnquestaDTO.class);
-        return new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
+        return dtoConverter.dtoToEnquestaBuida(eDTO);
     }
 
     public void guardarAnalisiEnquesta(int idEnquesta, AnalisiEnquesta analisi) throws IOException, EnquestaNoExisteix {

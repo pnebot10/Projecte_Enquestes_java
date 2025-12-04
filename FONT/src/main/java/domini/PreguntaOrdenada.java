@@ -140,6 +140,7 @@ public class PreguntaOrdenada extends Pregunta {
         */
         for (int i = 0; i < respostes.size(); ++i) {
             RespostaOrdenada r2 = (RespostaOrdenada) respostes.get(i);
+            if (r2 == null) continue;
             if (r2.getAnswer() == null) continue;
             res.set(r2.getAnswer()-1, res.get(r2.getAnswer()-1) + 1);
         }

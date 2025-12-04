@@ -1,4 +1,4 @@
-package persistencia;
+package dto;
 
 import domini.Enquesta;
 import domini.Rol;

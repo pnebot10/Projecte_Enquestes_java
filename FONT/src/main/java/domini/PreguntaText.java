@@ -125,6 +125,7 @@ public class PreguntaText extends Pregunta {
         //Per cada resposta comptem la frequencia de cada paraula
         //Cost O(m*p) on m es el nombre de respostes i p el numero de paraules diferents
         for (Resposta<?> r : respostes) {
+            if (r == null) continue;
             String answer = ((RespostaText) r).getAnswer();
             if (answer != null) {
                 //Aixo permet separar una entrada en un vector de paraules segons els espais

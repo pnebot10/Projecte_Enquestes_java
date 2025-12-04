@@ -100,6 +100,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         //Cost O(m*k) on m es el nombre de respostes i k el nombre maxim d'opcions seleccionades en una resposta
         for (Resposta<?> resposta : respostes) {
             RespostaNoOrdenadaMultiple r1 = (RespostaNoOrdenadaMultiple) resposta;
+            if (r1 == null) continue;
             if (r1.getAnswer() == null) continue;
             for (String s : r1.getAnswer()) {
                 res.put(s, res.getOrDefault(s, 0) + 1);

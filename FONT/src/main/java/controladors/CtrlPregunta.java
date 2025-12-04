@@ -216,14 +216,14 @@ public class CtrlPregunta {
         return novaPregunta;
     }
 
-    /**
+    /*
      * Converteix una llista d'objectes Pregunta en una llista d'objectes PreguntaDTO.
      * Analitza cada pregunta per obtenir el tipus i les opcions (si escau),
      * i construeix l'objecte PreguntaDTO associat amb la informació corresponent.
      *
      * @param preguntas Llista de preguntes (objectes de domini) que es vol convertir.
      * @return Una ArrayList amb cada pregunta convertida a format PreguntaDTO.
-     */
+
     public ArrayList<PreguntaDTO> PreguntaDTOConverter (ArrayList<Pregunta> preguntas) {
         ArrayList<PreguntaDTO> preguntaDTO = new ArrayList<>();
         for (Pregunta p : preguntas) {
@@ -246,5 +246,5 @@ public class CtrlPregunta {
             preguntaDTO.add(pdto);
         }
         return preguntaDTO;
-    }
+    }*/
 }

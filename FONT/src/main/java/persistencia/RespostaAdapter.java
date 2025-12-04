@@ -47,6 +47,10 @@ public class RespostaAdapter implements JsonSerializer<Resposta<?>>, JsonDeseria
             case "RespostaOrdenada":
                 PreguntaOrdenada po = new PreguntaOrdenada(pId, null, false, null);
                 r = new RespostaOrdenada(null, po, null);
+                if (resposta.equals("null")) {
+                    r.setAnswer(null);
+                    break;
+                }
                 int valO = gson.fromJson(resposta, Integer.class);
                 ((RespostaOrdenada) r).setAnswer(valO);
                 break;

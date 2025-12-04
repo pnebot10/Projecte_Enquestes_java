@@ -2,6 +2,7 @@ package controladors;
 
 import Excepcions.*;
 import domini.*;
+import dto.DTOconverter;
 import dto.PreguntaDTO;
 import dto.RespostaDTO;
 import persistencia.CtrlPersistencia;
@@ -48,6 +49,8 @@ public class CtrlDomini {
      */
     private static CtrlDomini singletonObject;
 
+    private static DTOconverter dtoconverter;
+
     /**
      * Instància de la plantilla que l’usuari està utilitzant o modificant actualment.
      */
@@ -88,9 +91,9 @@ public class CtrlDomini {
         enquestaController = CtrlEnquesta.getInstance(BASE_PATH);
         respostaController = CtrlResposta.getInstance(BASE_PATH);
         preguntaController = CtrlPregunta.getInstance(BASE_PATH);
-        /*if (ctrlPersistencia == null) */
         ctrlPersistencia = CtrlPersistencia.getInstance(BASE_PATH);
-        Enquesta.setIdMax(ctrlPersistencia.getIdMaxEnquesta());
+        dtoconverter = DTOconverter.getInstance();
+        //Enquesta.setIdMax(ctrlPersistencia.getIdMaxEnquesta());
         // Inicialitza altres atributs si cal
     }
 
@@ -219,7 +222,7 @@ public class CtrlDomini {
         ArrayList<EnquestaDTO> plant = new ArrayList<>();
         ArrayList<Plantilla> plantilles = enquestaController.getPlantilles();
         for (Plantilla p : plantilles) {
-            plant.add(new EnquestaDTO(p.getIdPlantilla(),p.getNomPlantilla(), null, null));
+            plant.add(dtoconverter.plantillaToDTOEnquesta(p));
         }
         if (plant.isEmpty()) throw new NoTeCapPlantilla();
         return plant;
@@ -336,14 +339,7 @@ public class CtrlDomini {
         ArrayList<EnquestaDTO> result = new ArrayList<>();
         for (Rol r : rols){
             if(r.gettRol() == tipusRol.CREADOR || r.gettRol() == trol){
-                ArrayList<Pregunta> paux = r.getEnquesta().getPreguntes();
-                ArrayList<PreguntaDTO> pdto = PreguntaDTOConverter(paux);
-                EnquestaDTO e = new EnquestaDTO(
-                        r.getEnquesta().getId(),
-                        r.getEnquesta().getNom(),
-                        r.getEnquesta().getDesc(),
-                        pdto
-                );
+                EnquestaDTO e = dtoconverter.enquestaToDTO(r.getEnquesta());
                 result.add(e);
             }
         }
@@ -361,8 +357,10 @@ public class CtrlDomini {
      */
     public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, ErrorEnFitxers, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat {
         String[] parts = infoEnquesta.split("/_/");
-        if(parts.length >= 2) {
-            crearEnquestaBuida(parts[0], parts[1]);//part0 = titol part1 = descripcio
+        if(parts.length >= 1) {
+            String desc = "";
+            if (parts.length >=2) desc = parts[1];
+            crearEnquestaBuida(parts[0], desc);//part0 = titol part1 = descripcio
             int i = 2;
             while(i < parts.length) {
                 String tipuspregunta = parts[i];
@@ -595,17 +593,17 @@ public class CtrlDomini {
         preguntaController.seleccionarPregunta(e, idPregunta);
     }
 
-    /**
+    /*
      * Converteix una llista d'objectes Pregunta en una llista d'objectes PreguntaDTO.
      * Analitza cada pregunta per obtenir el tipus i les opcions (si escau),
      * i construeix l'objecte PreguntaDTO associat amb la informació corresponent.
      *
      * @param preguntas Llista de preguntes (objectes de domini) que es vol convertir.
      * @return Una ArrayList amb cada pregunta convertida a format PreguntaDTO.
-     */
+
     public ArrayList<PreguntaDTO> PreguntaDTOConverter (ArrayList<Pregunta> preguntas) {
         return preguntaController.PreguntaDTOConverter(preguntas);
-    }
+    }*/
 
 
     //RESPOSTA
@@ -694,7 +692,19 @@ public class CtrlDomini {
             if(!preguntaController.existeixPregunta(idPregunta, idEnquesta)){
                 throw new FormatRespostaIncorrecte ("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
             }
-            Pregunta p = preguntesEnquesta.get(idPregunta);
+
+            Pregunta p = null;
+            for (Pregunta aux : preguntesEnquesta) {
+                if (aux.getIdPregunta() == idPregunta) {
+                    p = aux;
+                    break;
+                }
+            }
+
+            if (p == null) {
+                throw new FormatRespostaIncorrecte("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
+            }
+
             if(p instanceof PreguntaOrdenada){
                 ArrayList<String> opt = ((PreguntaOrdenada) p).getOpcions();
                 int answ = opt.indexOf(parts[i+1]);
@@ -904,25 +914,10 @@ public class CtrlDomini {
 
         List<PreguntaDTO> preguntesDTO = new ArrayList<>();
         System.out.println("L'enquesta actual es " + en.getNom());
+        //if (en.getPreguntes().isEmpty()) throw new NoTePreguntes();
+
         for (Pregunta p : en.getPreguntes()) {
-            String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
-            if (en.getPreguntes().isEmpty()) throw new NoTePreguntes();
-            List<String> opcions = null;
-
-            //Si és una pregunta amb opcions (NoOrdenada o Ordenada)
-            if (p instanceof PreguntaNoOrdenada) {
-                opcions = ((PreguntaNoOrdenada) p).getOpcions().stream().toList();
-            } else if (p instanceof PreguntaOrdenada) {
-                opcions = ((PreguntaOrdenada) p).getOpcions();
-            }
-
-            PreguntaDTO dto = new PreguntaDTO(
-                    p.getIdPregunta(),
-                    p.getQuestion(),
-                    p.getObligatori(),
-                    tipus,
-                    opcions
-            );
+            PreguntaDTO dto = dtoconverter.preguntaToDTO(p);
             Resposta<?> resposta;
             if(respostaController.existeixResposta(us.getUsername(), p.getIdPregunta(), en.getId())) {
                 try {

@@ -93,7 +93,8 @@ public class CtrlEnquesta {
         novaenq.addRol(rolcreador);
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
-        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+        int id = ctrlPersistencia.guardarEnquesta(novaenq);
+        novaenq.setId(id);
         ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
         enquestaActual = novaenq;
     }
@@ -115,7 +116,8 @@ public class CtrlEnquesta {
         novaenq.addRol(rolcreador);
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
-        ctrlPersistencia.guardarEnquesta( novaenq.getId(), novaenq);
+        int id = ctrlPersistencia.guardarEnquesta(novaenq);
+        novaenq.setId(id);
         ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
         enquestaActual = novaenq;
     }
@@ -440,9 +442,14 @@ public class CtrlEnquesta {
                         for (Resposta<?> resposta : c.getCentroid()) {
                             if (resposta instanceof RespostaOrdenada) {
                                 ArrayList<Pregunta> preguntes = enquestaActual.getPreguntes();
-                                PreguntaOrdenada po = (PreguntaOrdenada) preguntes.get(resposta.getPregunta().getIdPregunta());
-                                PreguntaOrdenada pregCentroid = ((RespostaOrdenada) resposta).getPreguntaOrdenada();
-                                pregCentroid.setOpcions(po.getOpcions());
+                                for (Pregunta po : preguntes) {
+                                    if (po.getIdPregunta() == resposta.getPregunta().getIdPregunta()) {
+                                        PreguntaOrdenada pregCentroid = ((RespostaOrdenada) resposta).getPreguntaOrdenada();
+                                        pregCentroid.setOpcions(((PreguntaOrdenada)po).getOpcions());
+                                        break;
+                                    }
+                                }
+
                             }
                         }
                     }
