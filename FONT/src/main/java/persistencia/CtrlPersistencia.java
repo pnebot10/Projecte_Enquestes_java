@@ -425,4 +425,16 @@ public class CtrlPersistencia {
             throw new IOException("Error llegint els arixus.", e);
         }
     }
+
+    /**
+     * Comprova si un usuari te un rol especific en una enquesta determinada.
+     *
+     * @param usnm Nom d'usuari que volem consultar.
+     * @param trol Tipus de rol que volem consultar.
+     * @param encid Identificador de l'enquesta.
+     * @return true si l'usuari te el rol en l'enquesta, false en cas contrari.
+     */
+    public boolean existeixRol(String usnm, tipusRol trol, int encid) {
+        return persistenciaUsuari.existeixRol(usnm, trol, encid);
+    }
 }

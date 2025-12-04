@@ -165,6 +165,7 @@ public class CtrlDomini {
      *
      */
     public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat, EnquestaNoExisteix, ErrorEnFitxers {
+        if(!ctrlPersistencia.existeixRol(usrol, tipusRol.CREADOR, enq.getId())) throw new UsuariNoTePermis("creador");
         usuariController.assignarRol(usrol, rolSeleccionat, enq);
     }
 
@@ -176,6 +177,7 @@ public class CtrlDomini {
      * @param enq Enquesta en la que se li desassigna el rol a l'usuari usrol.
      */
     public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix, ErrorEnFitxers {
+        if(!ctrlPersistencia.existeixRol(usrol, tipusRol.CREADOR, enq.getId())) throw new UsuariNoTePermis("creador");
         usuariController.desassignarRol(usrol, rolSeleccionat, enq);
     }
 

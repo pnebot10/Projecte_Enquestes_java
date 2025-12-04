@@ -137,7 +137,6 @@ public class PersistenciaUsuari {
     public void desassignarRol(String usnm, int encid, tipusRol trol) throws UsuariNoExisteix, UsuariNoTePermis, IOException {
         if (!existeixUsuari(usnm)) throw new UsuariNoExisteix(usnm);
         if (!existeixRol(usnm, trol, encid)) throw new UsuariNoTePermis(trol.toString());
-
         try {
             Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm +"."+ trol+"." + encid + ".json");
             Files.delete(fitxer);
@@ -154,7 +153,7 @@ public class PersistenciaUsuari {
      * @param encid Identificador de l'enquesta.
      * @return true si l'usuari te el rol en l'enquesta, false en cas contrari.
      */
-    private boolean existeixRol(String usnm, tipusRol trol, int encid) {
+    public boolean existeixRol(String usnm, tipusRol trol, int encid) {
         Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm + "." + trol + "." + encid + ".json");
         return Files.exists(fitxer);
     }
