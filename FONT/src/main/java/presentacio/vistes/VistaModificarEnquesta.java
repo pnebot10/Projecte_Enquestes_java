@@ -781,6 +781,7 @@ public class VistaModificarEnquesta extends JFrame {
                 ctrlVista.esborrarPreguntaPulsat(pregunta.getIdPregunta(),pregunta.getQuestion());
 
             }
+            mostrarCard(CARD_ESBORRAR_PREGUNTA);
         });
 
         JPanel panelBotoWrapper = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 30));
