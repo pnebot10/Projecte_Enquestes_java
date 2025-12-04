@@ -21,7 +21,7 @@ public class CtrlResposta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    private CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
+    private CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
 
 
     /**

@@ -23,7 +23,10 @@ public class PersistenciaEnquesta {
     private static PersistenciaEnquesta persistenciaEnquesta;
     private PersistenciaEnquesta(){}
 
-    public static PersistenciaEnquesta getInstance(){
+    private static String BASE_PATH;
+
+    public static PersistenciaEnquesta getInstance(String basePath){
+        BASE_PATH = basePath;
         if(persistenciaEnquesta == null){
             persistenciaEnquesta = new PersistenciaEnquesta();
         }
@@ -65,7 +68,7 @@ public class PersistenciaEnquesta {
     public void guardarEnquesta(Integer idenquesta, Enquesta e) throws IOException {
         try {
             //directori carpeta de l'enquesta
-            Path base = Paths.get("src/main/java/persistencia/dades/enquesta");
+            Path base = Paths.get(BASE_PATH,"enquesta");
             Path carpetaEnquesta = base.resolve(idenquesta.toString());
             Files.createDirectories(carpetaEnquesta); //si no existeix la carpeta la creem
 
@@ -94,7 +97,7 @@ public class PersistenciaEnquesta {
     public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
 
-        File baseUsuaris = new File("src/main/java/persistencia/dades/usuari");
+        File baseUsuaris = new File(BASE_PATH+"/usuari");
         File[] carpetesUsuaris = baseUsuaris.listFiles(File::isDirectory);
         String sufix = idEnquesta + ".json";
         if (carpetesUsuaris == null) return; // no hi ha usuaris
@@ -116,7 +119,7 @@ public class PersistenciaEnquesta {
      * @return true si l'enquesta existeix, false en cas contrari.
      */
     public boolean existeixEnquesta(int idEnquesta) {
-        Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta/", String.valueOf(idEnquesta), "info.json");
+        Path carpeta = Paths.get(BASE_PATH , "enquesta/", String.valueOf(idEnquesta), "info.json");
         return Files.exists(carpeta);
     }
 
@@ -124,7 +127,7 @@ public class PersistenciaEnquesta {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
 
         String json;
-        Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta), "info.json");
+        Path fitxer = Paths.get(BASE_PATH , "enquesta", Integer.toString(idEnquesta), "info.json");
         try {
             json = Files.readString(fitxer, StandardCharsets.UTF_8);
         } catch (Exception e) {
@@ -143,7 +146,7 @@ public class PersistenciaEnquesta {
         // Fitxer específic de l'anàlisi
         try {
             Gson gson = new GsonBuilder().registerTypeAdapter(Resposta.class, new RespostaAdapter()).create();
-            Path fitxerAnalisi = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta), "analisi.json");
+            Path fitxerAnalisi = Paths.get(BASE_PATH,"enquesta", Integer.toString(idEnquesta), "analisi.json");
             String json = gson.toJson(analisi, AnalisiEnquesta.class);
             Files.writeString(fitxerAnalisi, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException e) {
@@ -154,7 +157,7 @@ public class PersistenciaEnquesta {
     public AnalisiEnquesta getAnalisiEnquesta(int idEnquesta) throws  EnquestaNoExisteix, AnalisiNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
 
-        Path fitxerAnalisi = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta), "analisi.json");
+        Path fitxerAnalisi = Paths.get(BASE_PATH ,"enquesta", Integer.toString(idEnquesta), "analisi.json");
 
         // Fitxer específic de l'anàlisi
         if (!Files.exists(fitxerAnalisi)) {

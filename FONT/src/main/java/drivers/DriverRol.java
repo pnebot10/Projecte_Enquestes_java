@@ -20,7 +20,7 @@ public class DriverRol {
     /**Instància del controlador de domini, per poder cridar els metodes*/
     private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
     /**Instància del controlador de persistència, per poder cridar els metodes*/
-    private static CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
+    private static CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
     /**Scanner per llegir les entrades de la terminal*/
     private Scanner s = new Scanner(System.in);
 

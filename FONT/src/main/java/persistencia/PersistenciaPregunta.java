@@ -19,7 +19,10 @@ public class PersistenciaPregunta {
     private static PersistenciaPregunta persistenciaPregunta;
     private PersistenciaPregunta(){}
 
-    public static PersistenciaPregunta getInstance(){
+    private static String BASE_PATH;
+
+    public static PersistenciaPregunta getInstance(String basePath) {
+        BASE_PATH = basePath;
         if(persistenciaPregunta == null){
             persistenciaPregunta = new PersistenciaPregunta();
         }
@@ -35,7 +38,7 @@ public class PersistenciaPregunta {
      */
     public int guardarPregunta(int idEnquesta, Pregunta pregunta) throws IOException {
         int idPregunta = pregunta.getIdPregunta();
-        Path carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta), String.valueOf(idPregunta));
+        Path carpetaPregunta = Paths.get(BASE_PATH ,"enquesta", Integer.toString(idEnquesta), String.valueOf(idPregunta));
         try {
             // Crear directorio de la pregunta si no existe
             Files.createDirectories(carpetaPregunta);
@@ -66,7 +69,7 @@ public class PersistenciaPregunta {
      * @return true si la pregunta existeix en l'enquesta, false en cas contrari.
      */
     public boolean existeixPregunta(int idPregunta, int idEnquesta) {
-        Path carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta",Integer.toString(idEnquesta),Integer.toString(idPregunta), "info.json");
+        Path carpetaPregunta = Paths.get(BASE_PATH,"enquesta",Integer.toString(idEnquesta),Integer.toString(idPregunta), "info.json");
         return Files.exists(carpetaPregunta);
     }
 
@@ -80,7 +83,7 @@ public class PersistenciaPregunta {
     public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, IOException {
         if (!existeixPregunta(idPregunta, idEnquesta)) throw new PreguntaNoExisteix(idPregunta);
         try {
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta),"info.json");
+            Path fitxer = Paths.get(BASE_PATH, "enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta),"info.json");
             String json = Files.readString(fitxer, StandardCharsets.UTF_8);
             Gson gson = new Gson();
             PreguntaDTO dto = gson.fromJson(json, PreguntaDTO.class);
@@ -94,7 +97,7 @@ public class PersistenciaPregunta {
     public ArrayList<Pregunta> getPreguntes(int idEnquesta) throws  PreguntaNoExisteix, IOException {
 
         ArrayList<Pregunta> preg = new ArrayList<>();
-        File carpetaPregunta = new File("src/main/java/persistencia/dades/enquesta/" + idEnquesta);
+        File carpetaPregunta = new File(BASE_PATH,"/enquesta/" + idEnquesta);
         File[] preguntes = carpetaPregunta.listFiles();
 
         if (preguntes != null) {
@@ -126,7 +129,7 @@ public class PersistenciaPregunta {
         if (existeixResposta(username, idPregunta, idEnquesta)) throw new UsuariJaHaRespostPregunta(String.valueOf(idPregunta));
         try {
             // Ruta de la pregunta
-            Path carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta));
+            Path carpetaPregunta = Paths.get(BASE_PATH,"/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta));
 
             // Fitxer de la resposta, nom: username.json
             Path fitxerResposta = carpetaPregunta.resolve(username + ".json");
@@ -157,7 +160,7 @@ public class PersistenciaPregunta {
         if (!existeixResposta(username, idPregunta, idEnquesta)) throw new UsuariNoHaRespost(String.valueOf(idPregunta));
 
         try {
-            Path carpetaUsuari = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta));
+            Path carpetaUsuari = Paths.get(BASE_PATH,"enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta));
             Path info = carpetaUsuari.resolve(username + ".json");
             Files.deleteIfExists(info);
         } catch (Exception e) {
@@ -173,7 +176,7 @@ public class PersistenciaPregunta {
      * @return true si existeix una resposta per a la pregunta i enquesta especificades per l'usuari donat, false en cas contrari.
      */
     public boolean existeixResposta (String username,int idPregunta, int idEnquesta) {
-        Path arxiuResposta = Paths.get("src/main/java/persistencia/dades/enquesta",Integer.toString(idEnquesta),Integer.toString(idPregunta),username+".json");
+        Path arxiuResposta = Paths.get(BASE_PATH,"enquesta",Integer.toString(idEnquesta),Integer.toString(idPregunta),username+".json");
         return Files.exists(arxiuResposta);
     }
 
@@ -193,7 +196,7 @@ public class PersistenciaPregunta {
     public Resposta<?> getResposta (String username,int idPregunta, int idEnquesta) throws IOException, PreguntaNoExisteix, UsuariNoHaRespost {
         if (!existeixResposta(username, idPregunta, idEnquesta)) throw new UsuariNoHaRespost(String.valueOf(idPregunta));
         try {
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta), username + ".json");
+            Path fitxer = Paths.get(BASE_PATH,"enquesta",String.valueOf(idEnquesta),String.valueOf(idPregunta), username + ".json");
             String json = Files.readString(fitxer, StandardCharsets.UTF_8);
 
             Gson gson = new Gson();
@@ -213,7 +216,7 @@ public class PersistenciaPregunta {
         int idPregunta = p.getIdPregunta();
         if (!existeixPregunta(idPregunta, idEnquesta)) throw new PreguntaNoExisteix(idPregunta);
 
-        File carpetaPregunta = Paths.get("src/main/java/persistencia/dades/enquesta", String.valueOf(idEnquesta), String.valueOf(idPregunta)).toFile();
+        File carpetaPregunta = Paths.get(BASE_PATH,"enquesta", String.valueOf(idEnquesta), String.valueOf(idPregunta)).toFile();
         File[] respostesPregunta = carpetaPregunta.listFiles();
         if (respostesPregunta == null) return new ArrayList<>(); // Retorna llista buida si no hi ha respostes
 

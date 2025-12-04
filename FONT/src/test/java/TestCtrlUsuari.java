@@ -19,7 +19,7 @@ public class TestCtrlUsuari {
 
     @Before
     public void setUp() {
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance("src/test/java/dades");
         ctrlUsuari = CtrlUsuari.getInstance();
         ctrlDomini = CtrlDomini.getInstance();
     }

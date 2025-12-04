@@ -85,7 +85,7 @@ public class CtrlDomini {
         enquestaController = CtrlEnquesta.getInstance();
         respostaController = CtrlResposta.getInstance();
         preguntaController = CtrlPregunta.getInstance();
-        if (ctrlPersistencia == null) ctrlPersistencia = CtrlPersistencia.getInstance();
+        if (ctrlPersistencia == null) ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
         Enquesta.setIdMax(ctrlPersistencia.getIdMaxEnquesta());
         // Inicialitza altres atributs si cal
     }
@@ -444,6 +444,7 @@ public class CtrlDomini {
                             i = i + 4 + numOpNoU;
                             break;
                         default:
+
                             throw new NoExisteixTipusPregunta(tipuspregunta);
                     }
 

@@ -40,7 +40,7 @@ public class CtrlEnquesta {
      * Constructora per defecte de CtrlEnquesta. S'encarrega d'inicialitzar els atributs.
      */
     private CtrlEnquesta() {
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
         this.plantilles = new ArrayList<>();
         iniciarPlantilles();

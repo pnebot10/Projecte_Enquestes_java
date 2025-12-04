@@ -34,7 +34,7 @@ public class CtrlPregunta {
     CtrlPersistencia ctrlPersistencia;
 
     private CtrlPregunta() {
-        this.ctrlPersistencia = CtrlPersistencia.getInstance();
+        this.ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
     };
 
 

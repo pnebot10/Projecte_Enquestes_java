@@ -22,7 +22,7 @@ public class TestCtrlDomini {
     @BeforeClass
     public static void setUp() {
         ctrlDomini = CtrlDomini.getInstance();
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance("src/test/java/dades");
         ctrlDomini.crearUsuari("anna", "anna");
         ctrlDomini.iniciarSessio("anna", "anna");
         ctrlDomini.crearEnquestaBuida("hola", "hola");

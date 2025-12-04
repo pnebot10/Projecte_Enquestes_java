@@ -19,7 +19,7 @@ public class testCtrlPersistencia {
 
     @Before
     public void setUp() {
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance("src/test/java/dades");
     }
 
     @After

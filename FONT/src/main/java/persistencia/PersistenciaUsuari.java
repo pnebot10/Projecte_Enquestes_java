@@ -17,9 +17,13 @@ import java.nio.file.StandardOpenOption;
 public class PersistenciaUsuari {
     private static PersistenciaUsuari persistenciaUsuari;
 
+    private static String BASE_PATH;
+
+
     private PersistenciaUsuari(){}
 
-    public static PersistenciaUsuari getInstance(){
+    public static PersistenciaUsuari getInstance(String basePath){
+        BASE_PATH = basePath;
         if(persistenciaUsuari == null){
             persistenciaUsuari = new PersistenciaUsuari();
         }
@@ -33,7 +37,7 @@ public class PersistenciaUsuari {
      */
     public boolean existeixUsuari(String username) {
         if (username == null || username.trim().isEmpty()) return false;
-        Path usuari = Paths.get("src/main/java/persistencia/dades/usuari", username, username + ".json");
+        Path usuari = Paths.get(BASE_PATH + "/usuari", username, username + ".json");
         return Files.exists(usuari);
     }
 
@@ -51,7 +55,7 @@ public class PersistenciaUsuari {
         }
         if (!existeixUsuari(username)) {
             //Creem la carpeta de l'usuari
-            Path pathUsuari = Paths.get("src/main/java/persistencia/dades/usuari", username);
+            Path pathUsuari = Paths.get(BASE_PATH + "/usuari", username);
 
             try {
                 Files.createDirectories(pathUsuari);
@@ -89,7 +93,7 @@ public class PersistenciaUsuari {
         //Aqui ja sabem que existeix l'usuari, per tant, llegim el seu fitxer. En cas de qualsevol error -> IOException
         String json;
         try {
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", username, username + ".json");
+            Path fitxer = Paths.get(BASE_PATH + "/usuari",username, username + ".json");
             json = Files.readString(fitxer, StandardCharsets.UTF_8);
         } catch (Exception e) {
             throw new IOException("Error al llegir el fitxer de l'usuari.", e);
@@ -120,7 +124,7 @@ public class PersistenciaUsuari {
         try {
             Gson gson = new Gson();
             String rolJson = gson.toJson(rDTO);
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm+ "." + trol + "." + encid + ".json");
+            Path fitxer = Paths.get(BASE_PATH + "/usuari", usnm, usnm+ "." + trol + "." + encid + ".json");
             Files.writeString(fitxer, rolJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
         } catch (Exception ex) {
             throw new IOException("Error creant el fitxer del rol: ", ex);
@@ -138,7 +142,7 @@ public class PersistenciaUsuari {
         if (!existeixUsuari(usnm)) throw new UsuariNoExisteix(usnm);
         if (!existeixRol(usnm, trol, encid)) throw new UsuariNoTePermis(trol.toString());
         try {
-            Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm +"."+ trol+"." + encid + ".json");
+            Path fitxer = Paths.get(BASE_PATH + "/usuari",usnm, usnm +"."+ trol+"." + encid + ".json");
             Files.delete(fitxer);
         } catch (Exception e) {
             throw new IOException("Error eliminant el fitxer del rol: ", e);
@@ -154,7 +158,7 @@ public class PersistenciaUsuari {
      * @return true si l'usuari te el rol en l'enquesta, false en cas contrari.
      */
     public boolean existeixRol(String usnm, tipusRol trol, int encid) {
-        Path fitxer = Paths.get("src/main/java/persistencia/dades/usuari", usnm, usnm + "." + trol + "." + encid + ".json");
+        Path fitxer = Paths.get(BASE_PATH + "/usuari", usnm, usnm + "." + trol + "." + encid + ".json");
         return Files.exists(fitxer);
     }
 }

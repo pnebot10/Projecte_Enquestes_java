@@ -33,7 +33,7 @@ public class CtrlUsuari {
     public static CtrlUsuari getInstance(){
         if (singletonObject == null) {
             singletonObject = new CtrlUsuari();
-            ctrlPersistencia = CtrlPersistencia.getInstance();
+            ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
         }
         return singletonObject;
     }

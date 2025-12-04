@@ -18,7 +18,7 @@ public class TestCtrlEnquesta {
     @Before
     public void setUp() {
         ctrlEnquesta = CtrlEnquesta.getInstance();
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance("src/test/java/dades");
         u = mock(Usuari.class);
     }
 
