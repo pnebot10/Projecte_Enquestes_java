@@ -16,7 +16,7 @@ import java.util.Scanner;
 
 public class DriverUsuari {
     /**Instància del controlador de domini, per poder cridar els metodes*/
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades");
     /**Scanner per llegir les entrades de la terminal*/
     private Scanner s = new Scanner(System.in);
 

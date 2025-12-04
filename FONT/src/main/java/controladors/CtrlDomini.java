@@ -58,6 +58,8 @@ public class CtrlDomini {
      */
     private CtrlPersistencia ctrlPersistencia;
 
+    private static String BASE_PATH;
+
     /**
      * Constructora per defecte de CtrlDomini. S'encarrega d'inicialitzar els atributs.
      */
@@ -70,7 +72,8 @@ public class CtrlDomini {
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlDomini.
      * @return La instància única de CtrlDomini.
      */
-    public static CtrlDomini getInstance() {
+    public static CtrlDomini getInstance(String basePath) {
+        BASE_PATH = basePath;
         if (singletonObject == null) {
             singletonObject = new CtrlDomini();
         }
@@ -81,11 +84,12 @@ public class CtrlDomini {
      * Inicialitza tots els controladors i la persistència necessària.
      */
     public void inicialitzar() {
-        usuariController = CtrlUsuari.getInstance();
-        enquestaController = CtrlEnquesta.getInstance();
-        respostaController = CtrlResposta.getInstance();
-        preguntaController = CtrlPregunta.getInstance();
-        if (ctrlPersistencia == null) ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
+        usuariController = CtrlUsuari.getInstance(BASE_PATH);
+        enquestaController = CtrlEnquesta.getInstance(BASE_PATH);
+        respostaController = CtrlResposta.getInstance(BASE_PATH);
+        preguntaController = CtrlPregunta.getInstance(BASE_PATH);
+        /*if (ctrlPersistencia == null) */
+        ctrlPersistencia = CtrlPersistencia.getInstance(BASE_PATH);
         Enquesta.setIdMax(ctrlPersistencia.getIdMaxEnquesta());
         // Inicialitza altres atributs si cal
     }
@@ -165,7 +169,7 @@ public class CtrlDomini {
      *
      */
     public void assignarRol (String usrol, tipusRol rolSeleccionat, EnquestaDTO enq) throws IllegalArgumentException, UsuariNoExisteix, RolJaAssociat, EnquestaNoExisteix, ErrorEnFitxers {
-        if(!ctrlPersistencia.existeixRol(usrol, tipusRol.CREADOR, enq.getId())) throw new UsuariNoTePermis("creador");
+        if(!ctrlPersistencia.existeixRol(getNomusuariActual(), tipusRol.CREADOR, enq.getId())) throw new UsuariNoTePermis("creador");
         usuariController.assignarRol(usrol, rolSeleccionat, enq);
     }
 
@@ -177,7 +181,7 @@ public class CtrlDomini {
      * @param enq Enquesta en la que se li desassigna el rol a l'usuari usrol.
      */
     public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix, ErrorEnFitxers {
-        if(!ctrlPersistencia.existeixRol(usrol, tipusRol.CREADOR, enq.getId())) throw new UsuariNoTePermis("creador");
+        if(!ctrlPersistencia.existeixRol(getNomusuariActual(), tipusRol.CREADOR, enq.getId())) throw new UsuariNoTePermis("creador");
         usuariController.desassignarRol(usrol, rolSeleccionat, enq);
     }
 
@@ -570,7 +574,7 @@ public class CtrlDomini {
         //hem d'esborrar directament des de peristencia
         Enquesta e = enquestaController.getEnquestaActual();
         try {
-            preguntaController.esborrarPregunta(e, question, id_question);
+            preguntaController.esborrarPregunta(e, id_question);
         } catch (IOException ex) {
             throw new ErrorEnFitxers(ex.getMessage());
         }

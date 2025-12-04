@@ -22,7 +22,7 @@ public class CtrlEnquesta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    private CtrlPersistencia ctrlPersistencia;
+    private static CtrlPersistencia ctrlPersistencia;
     /**
      * Estratègia de clustering utilitzada per l'anàlisi d'enquestes.
      */
@@ -52,10 +52,11 @@ public class CtrlEnquesta {
      *
      * @return Instància única de CtrlEnquesta.
      */
-    public static CtrlEnquesta getInstance() {
+    public static CtrlEnquesta getInstance(String basePath) {
         if (singletonObject == null) {
             singletonObject = new CtrlEnquesta();
         }
+        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
         return singletonObject;
     }
 

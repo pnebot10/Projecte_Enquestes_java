@@ -31,11 +31,10 @@ public class CtrlPregunta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    CtrlPersistencia ctrlPersistencia;
+    private static CtrlPersistencia ctrlPersistencia;
 
-    private CtrlPregunta() {
-        this.ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
-    };
+
+    private CtrlPregunta() {}
 
 
     /** Constructora de CtrlPregunta per fer la prova unitaria.
@@ -51,10 +50,11 @@ public class CtrlPregunta {
      *
      * @return la instància singleton del controlador de preguntes.
      */
-    public static CtrlPregunta getInstance() {
+    public static CtrlPregunta getInstance(String basePath) {
         if (singletonObject == null) {
             singletonObject = new CtrlPregunta();
         }
+        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
         return singletonObject;
     }
 
@@ -94,14 +94,13 @@ public class CtrlPregunta {
      * entre la pregunta, l’enquesta i les respostes associades.</p>
      *
      * @param e l’enquesta a la qual pertany la pregunta.
-     * @param question la pregunta que es vol esborrar
      * @param id_question l'id de la pregunta que es vol esborrar
      * @throws IllegalArgumentException si la pregunta és {@code null}.
      * @throws PreguntaNoExisteix si la pregunta no existeix a persistència.
      * @throws PreguntaNoExisteix si la pregunta no existeix en l'enquesta.
      */
-    public void esborrarPregunta(Enquesta e, String question, int id_question) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
-        preguntaActual = e.getPregunta(question, id_question);
+    public void esborrarPregunta(Enquesta e, int id_question) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
+        preguntaActual = e.getPregunta(id_question);
         ctrlPersistencia.esborrarPregunta(preguntaActual.getIdPregunta(), e.getId());
         //borra associacions amb enquesta
         e.eliminarPregunta(preguntaActual);

@@ -150,19 +150,18 @@ public class Enquesta {
      * El mètode cerca dins la llista de preguntes de l'enquesta una instància concreta de pregunta
      * identificada pels valors que es passen per paràmetre.
      *
-     * @param question el text de la pregunta que es vol buscar.
      * @param id l'identificador de la pregunta que es vol cercar.
      *
      * @return Retorna la pregunta identificada pels paràmetres.
      * @exception PreguntaNoExisteix si no existeix cap pregunta amb els valors passats per paràmetre.
      */
-    public Pregunta getPregunta(String question, int id) throws PreguntaNoExisteix{
+    public Pregunta getPregunta(int id) throws PreguntaNoExisteix{
         for(Pregunta p: preguntes){
-            if(p.getQuestion().equals(question) && p.getIdPregunta() == id){
+            if(p.getIdPregunta() == id){
                 return p;
             }
         }
-        throw new PreguntaNoExisteix(question,id);
+        throw new PreguntaNoExisteix(id);
     }
 
     //MÈTODES PER ESBORRAR LES RELACIONS DE L'ENQUESTA
