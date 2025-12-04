@@ -21,7 +21,8 @@ public class TestCtrlResposta {
         persistenciaMock = mock(CtrlPersistencia.class);
 
         // 2. Obtenim la instància (real) del controlador
-        ctrlResposta = CtrlResposta.getInstance();
+        String baseTestPath = "src/test/java/dades";
+        ctrlResposta = CtrlResposta.getInstance(baseTestPath);
 
         // 3. INJECTEM el nostre mock a la instància
         // Gràcies al mètode que hem afegit, podem substituir
@@ -33,8 +34,12 @@ public class TestCtrlResposta {
 
     @Test
     public void testEsborrarResposta() {
-        ctrlResposta.esborrarResposta("user", 1, 1);
-        verify(persistenciaMock, times(1)).eliminarResposta("user", 1, 1);
+        try {
+            ctrlResposta.esborrarResposta("user", 1, 1);
+            verify(persistenciaMock, times(1)).eliminarResposta("user", 1, 1);
+        } catch (Exception e) {
+            fail();
+        }
     }
 
     @Test
@@ -53,35 +58,38 @@ public class TestCtrlResposta {
 
     @Test
     public void testGetResposta() {
+        try {
+            RespostaText respostaTextFalsa = mock(RespostaText.class);
+            doReturn(respostaTextFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
 
-        RespostaText respostaTextFalsa = mock(RespostaText.class);
-        doReturn(respostaTextFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
+            RespostaText respostaTextObtinguda = (RespostaText) ctrlResposta.getResposta("userGet", 3, 30);
+            assertSame(respostaTextFalsa, respostaTextObtinguda);
 
-        RespostaText respostaTextObtinguda = (RespostaText) ctrlResposta.getResposta("userGet", 3, 30);
-        assertSame(respostaTextFalsa, respostaTextObtinguda);
+            RespostaNumeric respostaNumericFalsa = mock(RespostaNumeric.class);
+            doReturn(respostaNumericFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
 
-        RespostaNumeric respostaNumericFalsa = mock(RespostaNumeric.class);
-        doReturn(respostaNumericFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
+            RespostaNumeric respostaNumericObtinguda = (RespostaNumeric) ctrlResposta.getResposta("userGet", 3, 30);
+            assertSame(respostaNumericFalsa, respostaNumericObtinguda);
 
-        RespostaNumeric respostaNumericObtinguda = (RespostaNumeric) ctrlResposta.getResposta("userGet", 3, 30);
-        assertSame(respostaNumericFalsa, respostaNumericObtinguda);
+            RespostaOrdenada respostaOrdenadaFalsa = mock(RespostaOrdenada.class);
+            doReturn(respostaOrdenadaFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
 
-        RespostaOrdenada respostaOrdenadaFalsa = mock(RespostaOrdenada.class);
-        doReturn(respostaOrdenadaFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
+            RespostaOrdenada respostaOrdenadaObtinguda = (RespostaOrdenada) ctrlResposta.getResposta("userGet", 3, 30);
+            assertSame(respostaOrdenadaFalsa, respostaOrdenadaObtinguda);
 
-        RespostaOrdenada respostaOrdenadaObtinguda = (RespostaOrdenada) ctrlResposta.getResposta("userGet", 3, 30);
-        assertSame(respostaOrdenadaFalsa, respostaOrdenadaObtinguda);
+            RespostaNoOrdenadaMultiple respostaNoOrdenadaMultipleFalsa = mock(RespostaNoOrdenadaMultiple.class);
+            doReturn(respostaNoOrdenadaMultipleFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
 
-        RespostaNoOrdenadaMultiple respostaNoOrdenadaMultipleFalsa = mock(RespostaNoOrdenadaMultiple.class);
-        doReturn(respostaNoOrdenadaMultipleFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
+            RespostaNoOrdenadaMultiple respostaNoOrdenadaMultipleObtinguda = (RespostaNoOrdenadaMultiple) ctrlResposta.getResposta("userGet", 3, 30);
+            assertSame(respostaNoOrdenadaMultipleFalsa, respostaNoOrdenadaMultipleObtinguda);
 
-        RespostaNoOrdenadaMultiple respostaNoOrdenadaMultipleObtinguda = (RespostaNoOrdenadaMultiple) ctrlResposta.getResposta("userGet", 3, 30);
-        assertSame(respostaNoOrdenadaMultipleFalsa, respostaNoOrdenadaMultipleObtinguda);
+            RespostaNoOrdenadaUnica respostaNoOrdenadaUnicaFalsa = mock(RespostaNoOrdenadaUnica.class);
+            doReturn(respostaNoOrdenadaUnicaFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
 
-        RespostaNoOrdenadaUnica respostaNoOrdenadaUnicaFalsa = mock(RespostaNoOrdenadaUnica.class);
-        doReturn(respostaNoOrdenadaUnicaFalsa).when(persistenciaMock).getResposta("userGet", 3, 30);
-
-        RespostaNoOrdenadaUnica respostaNoOrdenadaUnicaObtinguda = (RespostaNoOrdenadaUnica) ctrlResposta.getResposta("userGet", 3, 30);
-        assertSame(respostaNoOrdenadaUnicaFalsa, respostaNoOrdenadaUnicaObtinguda);
+            RespostaNoOrdenadaUnica respostaNoOrdenadaUnicaObtinguda = (RespostaNoOrdenadaUnica) ctrlResposta.getResposta("userGet", 3, 30);
+            assertSame(respostaNoOrdenadaUnicaFalsa, respostaNoOrdenadaUnicaObtinguda);
+        } catch (Exception e) {
+            fail();
+        }
     }
 }

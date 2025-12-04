@@ -21,23 +21,24 @@ public class CtrlResposta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    private CtrlPersistencia ctrlPersistencia = CtrlPersistencia.getInstance();
+    private static CtrlPersistencia ctrlPersistencia;
 
 
     /**
      * Constructor per defecte privat per evitar la creació externa d'instàncies.
      */
-    private CtrlResposta() {};
+    private CtrlResposta() {}
 
     /**
      * Retorna la instància única de  CtrlResposta i si no hi ha la crea.
      *
      * @return la instància singleton del controlador de respostes.
      */
-    public static CtrlResposta getInstance() {
+    public static CtrlResposta getInstance(String basePath) {
         if (singletonObject == null) {
             singletonObject = new CtrlResposta();
         }
+        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
         return singletonObject;
     }
 

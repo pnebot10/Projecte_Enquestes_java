@@ -22,7 +22,7 @@ public class CtrlEnquesta {
     /**
      * Instància del controlador de persistència encarregat de guardar dades.
      */
-    private CtrlPersistencia ctrlPersistencia;
+    private static CtrlPersistencia ctrlPersistencia;
     /**
      * Estratègia de clustering utilitzada per l'anàlisi d'enquestes.
      */
@@ -40,7 +40,7 @@ public class CtrlEnquesta {
      * Constructora per defecte de CtrlEnquesta. S'encarrega d'inicialitzar els atributs.
      */
     private CtrlEnquesta() {
-        ctrlPersistencia = CtrlPersistencia.getInstance();
+        ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
         this.plantilles = new ArrayList<>();
         iniciarPlantilles();
@@ -52,10 +52,11 @@ public class CtrlEnquesta {
      *
      * @return Instància única de CtrlEnquesta.
      */
-    public static CtrlEnquesta getInstance() {
+    public static CtrlEnquesta getInstance(String basePath) {
         if (singletonObject == null) {
             singletonObject = new CtrlEnquesta();
         }
+        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
         return singletonObject;
     }
 

@@ -22,7 +22,7 @@ import dto.RespostaDTO;
 
 public class DriverEnquesta {
     /** Instància del controlador de domini per poder cirdar els metodes de les operacions relacionades amb les enquestes. */
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades");
     /** Scanner per llegir les entrades de l'usuari des de la terminal. */
     private Scanner s = new Scanner(System.in);
 

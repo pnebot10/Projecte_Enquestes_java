@@ -23,6 +23,7 @@ public class CtrlPersistencia {
     private static PersistenciaEnquesta persistenciaEnquesta;
     private static PersistenciaPregunta persistenciaPregunta;
 
+    private static String BASE_PATH;
     /**
      * Constructor privat de CtrlPersistencia.
      */
@@ -33,16 +34,16 @@ public class CtrlPersistencia {
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlPersistencia.
      * @return La instància única de CtrlPersistencia.
      */
-    public static CtrlPersistencia getInstance() {
+    public static CtrlPersistencia getInstance(String base) {
         if (singletonObject == null) {
             singletonObject = new CtrlPersistencia();
-            persistenciaUsuari = PersistenciaUsuari.getInstance();
-            persistenciaEnquesta = PersistenciaEnquesta.getInstance();
-            persistenciaPregunta = PersistenciaPregunta.getInstance();
+            persistenciaUsuari = PersistenciaUsuari.getInstance(base);
+            persistenciaEnquesta = PersistenciaEnquesta.getInstance(base);
+            persistenciaPregunta = PersistenciaPregunta.getInstance(base);
         }
+        BASE_PATH = base;
         return singletonObject;
     }
-
 
     //USUARI
     /**
@@ -96,7 +97,7 @@ public class CtrlPersistencia {
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException, EnquestaNoExisteix {
         Usuari u = persistenciaUsuari.getUsuari(username);
-        File usuarisCarpeta = new File("src/main/java/persistencia/dades/usuari/" + username);
+        File usuarisCarpeta = new File(BASE_PATH+"/usuari/" + username);
         File[] rols = usuarisCarpeta.listFiles();
         if (rols != null && rols.length > 1) {
             for (File rol : rols) {
@@ -196,7 +197,7 @@ public class CtrlPersistencia {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         try {
             persistenciaEnquesta.esborrarEnquesta(idEnquesta);
-            Path carpeta = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
+            Path carpeta = Paths.get(BASE_PATH+"/enquesta", Integer.toString(idEnquesta));
             borrarCarpeta(carpeta);
         }catch (IOException ex) {
             throw new IOException("Error esborrant l'enquesta.", ex);
@@ -354,7 +355,7 @@ public class CtrlPersistencia {
         if (!existeixPregunta(idPregunta, idEnquesta)) throw new PreguntaNoExisteix(idPregunta);
 
         try {
-            borrarCarpeta(Paths.get("src/main/java/persistencia/dades/enquesta", String.valueOf(idEnquesta), String.valueOf(idPregunta)));
+            borrarCarpeta(Paths.get(BASE_PATH+"/enquesta", String.valueOf(idEnquesta), String.valueOf(idPregunta)));
         } catch (IOException e) {
             throw new IOException("Error esborrant la pregunta i les seves respostes.", e);
         }
@@ -387,7 +388,7 @@ public class CtrlPersistencia {
     }
 
     public int getIdMaxEnquesta() {
-        Path carpetaBase = Paths.get("src/main/java/persistencia/dades/enquesta");
+        Path carpetaBase = Paths.get(BASE_PATH+"/enquesta");
         if (!Files.exists(carpetaBase) || !Files.isDirectory(carpetaBase)) return 0; // No hi ha enquestes
         try {
             return getmaxId(carpetaBase);
@@ -397,7 +398,7 @@ public class CtrlPersistencia {
     }
 
     private int getNextIdPregunta(int idEnquesta) throws EnquestaNoExisteix, IOException {
-        Path carpetaBase = Paths.get("src/main/java/persistencia/dades/enquesta", Integer.toString(idEnquesta));
+        Path carpetaBase = Paths.get(BASE_PATH+"/enquesta", Integer.toString(idEnquesta));
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
         return getmaxId(carpetaBase);
     }

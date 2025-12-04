@@ -25,23 +25,24 @@ public class CtrlUsuari {
      */
     private Usuari usuariActual;
 
+
     /**
      * Retorna la instància única de CtrlUsuari. Si encara no s'ha creat, la inicialitza.
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlUsuari.
      * @return La instància única de CtrlUsuari.
      */
-    public static CtrlUsuari getInstance(){
+    public static CtrlUsuari getInstance(String basePath){
         if (singletonObject == null) {
             singletonObject = new CtrlUsuari();
-            ctrlPersistencia = CtrlPersistencia.getInstance();
         }
+        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
         return singletonObject;
     }
 
     /**
      * Constructor privat de CtrlUsuari.
      */
-    private CtrlUsuari(){};
+    private CtrlUsuari(){}
 
     /**
      * Retorna l'usuari que està utilitzant el sistema i té la sessió iniciada.

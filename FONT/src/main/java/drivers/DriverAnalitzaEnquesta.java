@@ -17,7 +17,7 @@ import dto.RespostaDTO;
 
 public class DriverAnalitzaEnquesta {
     /** Instància del controlador de domini */
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance();
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades");
     /** Scanner per llegir l'entrada de l'usuari */
     private Scanner s = new Scanner(System.in);
 
