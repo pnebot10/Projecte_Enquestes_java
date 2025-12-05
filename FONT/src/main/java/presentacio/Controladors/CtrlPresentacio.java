@@ -203,6 +203,12 @@ public class CtrlPresentacio {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
         }
+        JOptionPane.showMessageDialog(
+                null,
+                "S'ha exportat correctament l'enquesta \"" + nomenq + "\" a \"" + path + nomfitxer + "\"",
+                "Enquesta creada",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     public void importarEnquesta(File fitxer) throws NoExisteixTipusPregunta, IllegalArgumentException,
@@ -216,14 +222,27 @@ public class CtrlPresentacio {
             contingut = "";
         }
 
-        ctrlDomini.importarEnquesta(contingut);
+        Enquesta e = ctrlDomini.importarEnquesta(contingut);
+        JOptionPane.showMessageDialog(
+                null,
+                "S'ha importat correctament l'enquesta \"" +  e.getNom() + "\"",
+                "Enquesta importada correctemant",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     public void esborrarenquesta(String nomenq, int id) {
         ctrlDomini.seleccionarEnquesta(id);
         ctrlDomini.esborrarEnquesta(id + "." + nomenq);
+        JOptionPane.showMessageDialog(
+                null,
+                "S'ha esborrat l'enquesta \"" + nomenq + "\" correctament.",
+                "Enquesta esborrada",
+                JOptionPane.INFORMATION_MESSAGE
+        );
         ctrlVistaEnquestes.ocultar();
         mostrarVistaModificarEnquesta();
+
     }
 
     public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
@@ -358,6 +377,23 @@ public class CtrlPresentacio {
     // Aquest mètode el segueix necessitant la nova vista d'anàlisi
     public AnalisiEnquesta getAnalisiEnquestaActual() {
         return ctrlDomini.getAnalisiEnquestaActual();
+    }
+
+    public ArrayList<EnquestaDTO> getPlantillesUsuari() throws NoTeCapPlantilla {
+        return ctrlDomini.getPlantillesUsuari();
+    }
+
+    public void crearEnquestaplantilla(int idPlantilla) {
+        Enquesta novaEnquesta = ctrlDomini.crearEnquestaplantilla(idPlantilla);
+        ctrlDomini.seleccionarEnquesta(novaEnquesta.getId());
+        JOptionPane.showMessageDialog(
+                null,
+                "S'ha creat l'enquesta \"" + novaEnquesta.getNom() + "\" correctament.",
+                "Enquesta creada",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+        ctrlVistaEnquestes.ocultar();
+        ctrlVistaEnquestes.arrancar();
     }
 
 }

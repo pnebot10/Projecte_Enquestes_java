@@ -70,6 +70,6 @@ public class CtrlVistaMenu  {
         ocultar();
         ctrlPresentacio.tancasessio();
         ctrlPresentacio.mostrarVistaPantInicial();
-        JOptionPane.showMessageDialog(vistaMenu, "Sesión cerrada correctamente.", "Cierre de Sesión", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(vistaMenu, "Sessió tancada correctament.", "Tancament de sessió", JOptionPane.INFORMATION_MESSAGE);
     }
 }

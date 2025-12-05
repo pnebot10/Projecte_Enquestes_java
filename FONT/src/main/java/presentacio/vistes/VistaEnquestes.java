@@ -7,6 +7,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import dto.EnquestaDTO;
@@ -25,12 +26,14 @@ public class VistaEnquestes extends JFrame {
     private JPanel panelImportacio;          // Mode Importació
     private JPanel panelMenuCreacio;         // Mode Menú Creació
     private JPanel panelAssignarNom;         // NOU PANELL: Mode Assignar Nom i Descripció
+    private JPanel panelSeleccionarPlantilla;
+
 
     // Components de control global (SUD)
     private final RoundJButton btnCrearNova = new RoundJButton("Crear Nova Enquesta", new Dimension(200, 45));
     private final RoundJButton btnCrearPlantilla = new RoundJButton("Crear des de Plantilla", new Dimension(200, 45));
     private final RoundJButton btnImportar = new RoundJButton("Importar Enquesta", new Dimension(200, 45));
-    private final RoundJButtonRed btnTornarEnrere = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 45));
+    private final RoundJButtonRed btnTornarEnrere = new RoundJButtonRed("Tornar a menú principal", new Dimension(200, 45));
 
     // Títol i Layout Manager
     private JLabel lblTitol;
@@ -51,6 +54,7 @@ public class VistaEnquestes extends JFrame {
     private static final String CARD_IMPORTACIO = "IMPORTACIO";
     private static final String CARD_MENU_CREACIO = "MENU_CREACIO";
     private static final String CARD_ASSIGNAR_NOM = "ASSIGNAR_NOM"; // NOVA TARGETA
+    private static final String CARD_SELECCIONAR_PLANTILLA = "SELECT_PLANTILLA";
 
     /**
      * Constructor.
@@ -120,6 +124,11 @@ public class VistaEnquestes extends JFrame {
         panelAssignarNom = new JPanel(new BorderLayout());
         panelAssignarNom.setBackground(Color.WHITE);
         panelCards.add(panelAssignarNom, CARD_ASSIGNAR_NOM);
+
+        // 6. Panell seleccionar plantilla
+        panelSeleccionarPlantilla = new JPanel(new BorderLayout());
+        panelSeleccionarPlantilla.setBackground(Color.WHITE);
+        panelCards.add(panelSeleccionarPlantilla, CARD_SELECCIONAR_PLANTILLA);
 
         panelPrincipal.add(panelCards, BorderLayout.CENTER);
 
@@ -586,6 +595,124 @@ public class VistaEnquestes extends JFrame {
             btnConfirmarImportar.setEnabled(true);
         }
     }
+
+    public void activarModeSeleccionarPlantilla(List<EnquestaDTO> plantilles) {
+        // Amaguem botons globals
+        btnCrearNova.setVisible(false);
+        btnCrearPlantilla.setVisible(false);
+        btnImportar.setVisible(false);
+
+        lblTitol.setText("Seleccionar Plantilla");
+
+        carregarVistaSeleccionarPlantilla(plantilles);
+        cardLayout.show(panelCards, CARD_SELECCIONAR_PLANTILLA);
+
+        pack();
+    }
+
+    private void carregarVistaSeleccionarPlantilla(List<EnquestaDTO> plantilles) {
+        panelSeleccionarPlantilla.removeAll();
+
+        JPanel llista = new JPanel();
+        llista.setLayout(new BoxLayout(llista, BoxLayout.Y_AXIS));
+        llista.setBackground(Color.WHITE);
+        llista.setBorder(new EmptyBorder(15, 15, 15, 15));
+
+        if (plantilles.isEmpty()) {
+            JLabel lbl = new JLabel("No hi ha plantilles disponibles.", SwingConstants.CENTER);
+            lbl.setFont(new Font("SansSerif", Font.ITALIC, 16));
+            lbl.setForeground(new Color(150, 150, 150));
+            JPanel wrap = new JPanel(new GridBagLayout());
+            wrap.setBackground(Color.WHITE);
+            wrap.add(lbl);
+            llista.add(wrap);
+        } else {
+            for (EnquestaDTO plantilla : plantilles) {
+                llista.add(crearPanelPlantilla(plantilla));
+            }
+        }
+
+        llista.add(Box.createVerticalGlue());
+
+        JScrollPane scroll = new JScrollPane(llista);
+        scroll.setBorder(BorderFactory.createLineBorder(new Color(180, 180, 180), 1));
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+
+        panelSeleccionarPlantilla.setLayout(new BorderLayout());
+        panelSeleccionarPlantilla.add(scroll, BorderLayout.CENTER);
+
+        // Botó tornar a la llista
+        JPanel panelSud = new JPanel(new FlowLayout(FlowLayout.CENTER, 40, 20));
+        panelSud.setOpaque(false);
+        RoundJButtonRed btnTornar = new RoundJButtonRed("Tornar enrere", new Dimension(200, 45));
+        btnTornar.setFont(new Font("SansSerif", Font.BOLD, 14));
+        btnTornar.addActionListener(e -> activarModeLlista());
+        panelSud.add(btnTornar);
+
+        panelSeleccionarPlantilla.add(panelSud, BorderLayout.SOUTH);
+
+        panelSeleccionarPlantilla.revalidate();
+        panelSeleccionarPlantilla.repaint();
+    }
+
+    private JPanel crearPanelPlantilla(EnquestaDTO plantilla) {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setOpaque(false);
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                new EmptyBorder(5, 0, 5, 0),
+                BorderFactory.createLineBorder(new Color(200, 200, 200), 1)
+        ));
+        panel.setMaximumSize(new Dimension(850, 140));
+
+        // Esquerra: títol i preguntes
+        JPanel panelText = new JPanel();
+        panelText.setLayout(new BoxLayout(panelText, BoxLayout.Y_AXIS));
+        panelText.setOpaque(false);
+        panelText.setBorder(new EmptyBorder(10, 10, 10, 10));
+
+        JLabel lblNom = new JLabel(plantilla.getNom());
+        lblNom.setFont(new Font("SansSerif", Font.BOLD, 16));
+
+        // Recuperem les preguntes de la plantilla
+        List<dto.PreguntaDTO> preguntes = plantilla.getPreguntes();
+        StringBuilder sb = new StringBuilder("<html>");
+        int idx = 1;
+        for (dto.PreguntaDTO p : preguntes) {
+            sb.append(idx++).append(". ").append(p.toString()).append("<br>");
+        }
+        if (preguntes.isEmpty()) {
+            sb.append("<i>(Aquesta plantilla no té preguntes)</i>");
+        }
+        sb.append("</html>");
+
+        JLabel lblPreguntes = new JLabel(sb.toString());
+        lblPreguntes.setFont(new Font("SansSerif", Font.PLAIN, 12));
+
+        panelText.add(lblNom);
+        panelText.add(Box.createRigidArea(new Dimension(0, 5)));
+        panelText.add(lblPreguntes);
+
+        panel.add(panelText, BorderLayout.CENTER);
+
+        // Dreta: botó Utilitzar
+        JPanel panelBotons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        panelBotons.setOpaque(false);
+
+        RoundJButton btnUsar = new RoundJButton("Utilitzar Plantilla", new Dimension(170, 40));
+        btnUsar.setFont(new Font("SansSerif", Font.BOLD, 13));
+        btnUsar.addActionListener(e -> ctrlVista.plantillaSeleccionadaPulsat(plantilla.getId()));
+
+        panelBotons.add(btnUsar);
+        panel.add(panelBotons, BorderLayout.EAST);
+
+        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        wrapper.setOpaque(false);
+        wrapper.add(panel);
+
+        return wrapper;
+    }
+
+
 
     // =========================================================
     // MODE: DETALL EXPORTACIÓ

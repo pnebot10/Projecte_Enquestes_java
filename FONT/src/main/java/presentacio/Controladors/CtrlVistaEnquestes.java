@@ -1,6 +1,7 @@
 package presentacio.Controladors;
 
 import Excepcions.NoExisteixTipusPregunta;
+import Excepcions.NoTeCapPlantilla;
 import Excepcions.PreguntaIncompleta;
 import Excepcions.PreguntaJaExisteix;
 import domini.tipusRol;
@@ -11,6 +12,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import dto.PreguntaDTO;
+import javax.swing.JOptionPane;
 
 public class CtrlVistaEnquestes {
     private CtrlPresentacio ctrlPresentacio;
@@ -78,6 +81,17 @@ public class CtrlVistaEnquestes {
     }
 
     public void crearDesDePlantillaPulsat() {
+        try {
+            ArrayList<EnquestaDTO> plantilles = ctrlPresentacio.getPlantillesUsuari();
+            vistaEnquestes.activarModeSeleccionarPlantilla(plantilles);
+        } catch (NoTeCapPlantilla e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No tens cap plantilla disponible.",
+                    "Informació",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
     }
 
     public void importarEnquestaPulsat(File fitxer)throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, IOException {
@@ -86,6 +100,9 @@ public class CtrlVistaEnquestes {
 
     public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {
         ctrlPresentacio.exportarEnquesta(id, nom, directori, fitxer);
+    }
+    public void plantillaSeleccionadaPulsat(int idEnquesta){
+        ctrlPresentacio.crearEnquestaplantilla(idEnquesta);
     }
 
     public void crearNovaEnquesta(String nom, String descripcio) {

@@ -96,6 +96,9 @@ public class CtrlEnquesta {
         int id = ctrlPersistencia.guardarEnquesta(novaenq);
         novaenq.setId(id);
         ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
+        for(Pregunta preg: preguntes) {
+            ctrlPersistencia.guardarPregunta(novaenq.getId(), preg);
+        }
         enquestaActual = novaenq;
     }
     /**
@@ -299,13 +302,30 @@ public class CtrlEnquesta {
      */
     public void iniciarPlantilles() {
         ArrayList<Pregunta> preguntes = new ArrayList<>();
-        preguntes.add(new PreguntaText("Com et dius",true));
+
+        //PLANTILLA 1
+        preguntes.add(new PreguntaText("Com et dius?",false));
         preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
-        plantilles.add(new Plantilla(0,preguntes,"Predeterminat"));
-        preguntes.clear();
+        ArrayList<String> op = new ArrayList<>();
+        op.add("Vic");
+        op.add("Tona");
+        op.add("Berga");
+        preguntes.add(new PreguntaNoOrdenadaUnica("Quin centre has assistit?",true, op));
+        preguntes.add(new PreguntaText("Qui t'ha ates?", true));
+        op = new ArrayList<>();
+        op.add("Dolent");
+        op.add("Be");
+        op.add("Molt be");
+        preguntes.add(new PreguntaOrdenada("Com valoraries el tracte?", true, op));
+        plantilles.add(new Plantilla(0,preguntes,"Valoracio de satisfaccio", "L'enquesta consta d'un seguit de preguntes que valoren el tracte ofert."));
+
+        //PLANTILLA 2
+        preguntes = new ArrayList<>();
+        preguntes.add(new PreguntaText("Quin es el teu DNI?",true));
         preguntes.add(new PreguntaText("On vius?",true));
-        preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de credit", true));
-       plantilles.add(new Plantilla(1,preguntes,"EnquestaEstafa"));
+        preguntes.add(new PreguntaNumeric("Quin es el teu numero de telefon?", true));
+        preguntes.add(new PreguntaNumeric("Quin es el num de la teva targeta de credit?", true));
+       plantilles.add(new Plantilla(1,preguntes,"Introduccio de dades personals", "Enquesta on es demanen dades per sonals per poder fer tramits"));
     }
 
     public ArrayList<Plantilla> getPlantilles() {

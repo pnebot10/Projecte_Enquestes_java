@@ -16,6 +16,8 @@ public class Plantilla {
     private int idPlantilla;
     /** Nom de la plantilla.*/
     private String nomPlantilla;
+    /** Descripcio de la plantilla.*/
+    private String descripcioPlantilla;
 
     /** Llista de preguntes associades a la plantilla.*/
     private ArrayList<Pregunta> preguntes;
@@ -34,9 +36,10 @@ public class Plantilla {
      *
      * @param idPlantilla L'identificador únic de la plantilla.
      */
-    public Plantilla(int idPlantilla, String nomPlantilla) {
+    public Plantilla(int idPlantilla, String nomPlantilla, String descripcioPlantilla) {
         this.idPlantilla = idPlantilla;
         this.nomPlantilla = nomPlantilla;
+        this.descripcioPlantilla = descripcioPlantilla;
         this.preguntes = new ArrayList<>();
     }
 
@@ -46,9 +49,10 @@ public class Plantilla {
      * @param idPlantilla L'identificador únic de la plantilla.
      * @param preguntes La llista de preguntes que formen part de la plantilla.
      */
-    public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes, String nomPlantilla) {
+    public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes, String nomPlantilla, String descripcioPlantilla) {
         this.idPlantilla = idPlantilla;
         this.preguntes = preguntes;
+        this.descripcioPlantilla = descripcioPlantilla;
         this.nomPlantilla =  nomPlantilla;
     }
 
@@ -68,6 +72,15 @@ public class Plantilla {
     public String getNomPlantilla() {
         return nomPlantilla;
     }
+
+    /**
+     * Retorna la descripcio de la plantilla.
+     * @return la descripcio de la plantilla.
+     */
+    public String getDescripcioPlantilla() {
+        return descripcioPlantilla;
+    }
+
     /**
      * Retorna totes les preguntes associades a la plantilla.
      * @return Una llista amb totes les preguntes que formen part de la plantilla.

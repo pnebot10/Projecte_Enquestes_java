@@ -44,7 +44,7 @@ public class VistaModificarEnquesta extends JFrame {
     private final RoundJButton btnCanviarDescripcio = new RoundJButton("Canviar Descripció", new Dimension(300, 50));
     private final RoundJButton btnAssignarRol = new RoundJButton("Assignar Rol", new Dimension(300, 50));
     private final RoundJButton btnDesassignarRol = new RoundJButton("Desassignar Rol", new Dimension(300, 50));
-    private final RoundJButtonRed btnTornarEnrerePrincipal = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 45));
+    private final RoundJButtonRed btnTornarEnrerePrincipal = new RoundJButtonRed("Tornar a menú principal", new Dimension(200, 45));
 
     // Components de la CARD_ASSIGNAR_ROL (Importats de VistaAssignarRol)
 
@@ -631,10 +631,10 @@ public class VistaModificarEnquesta extends JFrame {
     // =========================================================================
 
     private JPanel crearPanelEsborrarPregunta() {
-        JPanel panelWrapper = new JPanel(new BorderLayout());
+        JPanel panelWrapper = new JPanel(new BorderLayout(10,10));
         panelWrapper.setOpaque(false);
         panelWrapper.setBorder(new EmptyBorder(10, 50, 10, 50));
-
+        panelWrapper.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
         JPanel panelContingut = new JPanel(new BorderLayout());
         panelContingut.setOpaque(false);
 
@@ -1066,6 +1066,7 @@ public class VistaModificarEnquesta extends JFrame {
      * Fa visible la vista.
      */
     public void ferVisible() {
+        setTitle("Modificar Enquesta: " + ctrlVista.getEnquestaNom());
         setVisible(true);
     }
 

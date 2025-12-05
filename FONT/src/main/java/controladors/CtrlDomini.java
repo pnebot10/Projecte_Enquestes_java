@@ -262,18 +262,16 @@ public class CtrlDomini {
      *Crear una nova enquesta amb les preguntes d'una plantilla
      * Deleguem al controlador d'enquesta
      *
-     *
-     * @param titol El titol que volem que tingui la nova instància d'enquesta
-     * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @return retorna l'enquesta actual.
      * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
-    public Enquesta crearEnquestaplantilla(String titol,String desc, int seleccio) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, PlantillaNoExistent, ErrorEnFitxers {
+    public Enquesta crearEnquestaplantilla( int seleccio) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, PlantillaNoExistent, ErrorEnFitxers {
         Usuari us = getUsuariActual();
         plantillaActual = enquestaController.getPlantilla(seleccio);
         if (plantillaActual == null) throw new PlantillaNoExistent(seleccio);
         try {
-            enquestaController.crearEnquestaplant(titol, desc, us, plantillaActual.getPreguntes());
+            //enquestaController.crearEnquestaplant(titol, desc, us, plantillaActual.getPreguntes());
+            enquestaController.crearEnquestaplant(plantillaActual.getNomPlantilla(), plantillaActual.getDescripcioPlantilla(), us, plantillaActual.getPreguntes());
         }  catch (IOException e) {
             throw new ErrorEnFitxers(e.getMessage());
         }

@@ -108,7 +108,7 @@ public class DriverEnquesta {
                         String descenq = d.s.nextLine();
                         if (titolenq.isBlank())
                             throw new IllegalArgumentException("El nom d'enquesta no pot estar buit.");
-                        Enquesta enq = ctrlDomini.crearEnquestaplantilla(titolenq, descenq, seleccio);
+                        Enquesta enq = ctrlDomini.crearEnquestaplantilla(seleccio);
                         System.out.println(enq.enquestaToString(false,""));
                     } catch (PlantillaNoExistent e) {
                         System.out.println(e.getMessage());
