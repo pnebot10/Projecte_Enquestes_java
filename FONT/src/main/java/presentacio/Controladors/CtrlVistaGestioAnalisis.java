@@ -9,47 +9,54 @@ import java.text.DecimalFormat;
 import java.util.List;
 
 /**
- * Controlador unificat per a la gestió d'anàlisis:
- * - Menú d'anàlisi
- * - Selecció d'enquesta
- * - Configuració d'anàlisi
- * - Visualització de resultats
- *
- * Combina la lògica de:
- *  - CtrlVistaMenuAnalisi
- *  - CtrlVistaSeleccionarEnquestaAnalitzar
- *  - CtrlVistaCrearAnalisi
- *  - CtrlVistaMostrarAnalisi
+ * Controlador de la vista {@link VistaGestioAnalisis}.
+ * Centralitza totes les accions relacionades amb la gestió d'anàlisis de
+ * clustering sobre una enquesta determinada.
  */
 public class CtrlVistaGestioAnalisis {
-
+    /** Referència al controlador de presentació principal. */
     private final CtrlPresentacio ctrlPresentacio;
+    /** Vista associada a aquest controlador. */
     private VistaGestioAnalisis vista;
-
-    // Estat intern
-    // modeSeleccion = 0 -> veure anàlisi existent
-    // modeSeleccion = 1 -> crear anàlisi nou
+    /**
+     * Mode actual de selecció:
+     * <ul>
+     *     <li>0 – Veure un anàlisi existent.</li>
+     *     <li>1 – Crear un anàlisi nou.</li>
+     * </ul>
+     */
     private int modeSeleccion = 0;
-
+    /** Id de l'enquesta actual que es tracta*/
     private int idEnquestaActual;
+    /** Id de l'enquesta actual que es tracta*/
     private String nomEnquestaActual;
-
-    // Cache de dades d'anàlisi (abans a CtrlVistaMostrarAnalisi)
-    private List<List<String>> membresCache;
-    private List<List<String>> perfilsCache;
-    private List<String> representantsCache;
-    private double qualitatCache;
-
+    /** Membres de cada clúster (llista de llistes d'identificadors d'usuari). */
+    private List<List<String>> membresC;
+    /** Perfils descriptius de cada clúster. */
+    private List<List<String>> perfilsC;
+    /** Usuari representatiu de cada clúster. */
+    private List<String> representantsC;
+    /** Indicador numèric de la qualitat del clustering */
+    private double qualitatC;
+    /** Format numèric per mostrar la qualitat del clustering. */
     private static final DecimalFormat DF = new DecimalFormat("#.###");
 
+    /**
+     * Crea una nova instància del controlador d'anàlisi.
+     *
+     * @param ctrlPresentacio controlador de presentació principal
+     */
     public CtrlVistaGestioAnalisis(CtrlPresentacio ctrlPresentacio) {
         this.ctrlPresentacio = ctrlPresentacio;
         this.vista = new VistaGestioAnalisis(this);
     }
 
-    // =========================================================
-    // CICLE DE VIDA
-    // =========================================================
+    //arrencar i ocultar vista
+
+    /**
+     * Inicialitza i mostra la vista de gestió d'anàlisis.
+     * Crida el menú principal de la vista i la fa visible.
+     */
     public void arrancar() {
         if (vista == null) {
             vista = new VistaGestioAnalisis(this);
@@ -58,30 +65,50 @@ public class CtrlVistaGestioAnalisis {
         vista.ferVisible();
     }
 
+    /**
+     * Oculta la vista actual de gestió d'anàlisis.
+     */
     public void ocultar() {
         if (vista != null) {
             vista.ferInvisible();
         }
     }
 
-    // =========================================================
-    // ACCIONS MENÚ
-    // =========================================================
+    //accions del menu
+    /**
+     * Acció associada al botó "Tornar a pàgina principal" del menú d'anàlisi.
+     * Oculta la vista i torna al menú principal de l'aplicació.
+     */
     public void menuTornarPremut() {
         ocultar();
         ctrlPresentacio.mostrarVistaMenu();
     }
 
+    /**
+     * Acció del menú per iniciar la creació d'un nou anàlisi.
+     * Estableix el mode de selecció a "crear" i envia l'usuari a seleccionar
+     * l'enquesta sobre la qual es farà el clustering.
+     */
     public void menuCrearAnalisiPremut() {
         this.modeSeleccion = 1; // crear
         carregarEnquestesIAnarASeleccio();
     }
 
+    /**
+     * Acció per consultar un anàlisi ja existent.
+     * Estableix el mode de selecció a "veure" i envia l'usuari a seleccionar
+     * l'enquesta de la qual es vol veure l'anàlisi.
+     */
     public void menuVeureAnalisisPremut() {
         this.modeSeleccion = 0; // veure
         carregarEnquestesIAnarASeleccio();
     }
 
+    /**
+     * Carrega les enquestes del creador actual (rol {@code CREADOR}) des del domini
+     * i mostra la pantalla de selecció d'enquesta a la vista.
+     * També es selecciona l'enquesta.
+     */
     private void carregarEnquestesIAnarASeleccio() {
         try {
             List<EnquestaDTO> enquestes = ctrlPresentacio.obtenirenquestesxrol(domini.tipusRol.CREADOR);
@@ -97,19 +124,31 @@ public class CtrlVistaGestioAnalisis {
         }
     }
 
-    // =========================================================
-    // ACCIONS SELECCIÓ ENQUESTA
-    // =========================================================
+    /**
+     * Acció del botó "Tornar enrere" de la pantalla de selecció d'enquesta.
+     * Retorna al menú principal d'anàlisi.
+     */
     public void seleccioTornarEnrerePremut() {
         vista.mostrarMenu();
     }
 
+    /**
+     * Acció quan l'usuari selecciona una enquesta de la llista.
+     * <p>
+     * Segons el mode:
+     * <ul>
+     *     <li>Si el mode és "veure", comprova si existeix un anàlisi i
+     *         en cas afirmatiu mostra els resultats.</li>
+     *     <li>Si el mode és "crear", passa a la pantalla de configuració
+     *         d'un nou anàlisi.</li>
+     * </ul>
+     *
+     * @param enquestaId  identificador de l'enquesta seleccionada
+     * @param enquestaNom nom de l'enquesta seleccionada
+     */
     public void enquestaSeleccionadaPremut(int enquestaId, String enquestaNom) {
         this.idEnquestaActual = enquestaId;
         this.nomEnquestaActual = enquestaNom;
-
-        System.out.println("[CtrlGestioAnalisis] Enquesta seleccionada: " + enquestaNom);
-
         if (modeSeleccion == 0) {
             // Veure anàlisi existent
             comprovarAnalisiIAnarAResultats();
@@ -119,6 +158,15 @@ public class CtrlVistaGestioAnalisis {
         }
     }
 
+    /**
+     * Comprova si l'enquesta actual té un anàlisi de clustering associat.
+     * <ul>
+     *     <li>Si no en té, mostra un missatge informatiu i es queda a la
+     *         pantalla de selecció.</li>
+     *     <li>Si n'hi ha, carrega les dades de l'anàlisi i mostra la
+     *         pantalla de resultats.</li>
+     * </ul>
+     */
     private void comprovarAnalisiIAnarAResultats() {
         AnalisiEnquesta act = new AnalisiEnquesta();
         try {
@@ -146,19 +194,32 @@ public class CtrlVistaGestioAnalisis {
         }
     }
 
+    //configuracions analisi
+
+    /**
+     * Mostra la pantalla de configuració d'un nou anàlisi de clustering
+     * per a l'enquesta actual.
+     */
     private void anarAConfigAnalisi() {
         vista.actualitzarTitolConfig(nomEnquestaActual);
         vista.mostrarConfigAnalisi();
     }
 
-    // =========================================================
-    // ACCIONS CONFIGURACIÓ ANÀLISI
-    // =========================================================
+    /**
+     * Acció de "Tornar enrere" des de la pantalla de configuració d'anàlisi.
+     * Torna a mostrar la pantalla de selecció d'enquestes.
+     */
     public void configTornarEnrerePremut() {
-        // Tornem a la selecció d'enquestes
         carregarEnquestesIAnarASeleccio();
     }
 
+    /**
+     * Crea un anàlisi de clustering amb la configuració indicada.
+     *
+     * @param metrica mètrica de distància a utilitzar.
+     * @param criteriClusters criteri de selecció del nombre de clústers
+     * @param numClusters nombre de clústers desitjat.
+     */
     public void crearAnalisiPremut(String metrica, String criteriClusters, Integer numClusters) {
         System.out.println("[CtrlGestioAnalisis] Creant anàlisi per a " + nomEnquestaActual);
         System.out.println("  -> Mètrica: " + metrica);
@@ -166,7 +227,6 @@ public class CtrlVistaGestioAnalisis {
         if (numClusters != null) {
             System.out.println("  -> #Clusters: " + numClusters);
         }
-
         if ("nombre de clusters específic".equals(criteriClusters) && numClusters == null) {
             JOptionPane.showMessageDialog(null,
                     "Heu de seleccionar un número de clústers vàlid.",
@@ -175,7 +235,6 @@ public class CtrlVistaGestioAnalisis {
             return;
         }
 
-        // Deleguem al domini (mateix que CtrlVistaCrearAnalisi)
         try {
             ctrlPresentacio.crearclustering(idEnquestaActual, metrica, criteriClusters, numClusters);
             carregarDadesAnalisi();
@@ -189,22 +248,22 @@ public class CtrlVistaGestioAnalisis {
                     JOptionPane.ERROR_MESSAGE
             );
         }
-
-
     }
 
-    // =========================================================
-    // CARREGA DE DADES D'ANÀLISI (abans a CtrlVistaMostrarAnalisi)
-    // =========================================================
+    /**
+     * Carrega les dades de l'anàlisi actual des del domini i les guarda
+     * a ({@code membresC}, {@code perfilsC},
+     * {@code representantsC}, {@code qualitatC}).
+     * <p>
+     * Un cop carregades, actualitza la vista de resultats mostrant l'anàlisi complet.
+     */
     private void carregarDadesAnalisi() {
         System.out.println("[CtrlGestioAnalisis] Carregant dades de l'anàlisi.");
         try {
-            this.membresCache = ctrlPresentacio.obtenirMembresXCluster();
-            this.perfilsCache = ctrlPresentacio.obtenirPerfilsXCluster();
-            this.representantsCache = ctrlPresentacio.representantsXCluster();
-            this.qualitatCache = ctrlPresentacio.qualitatClustering();
-
-            // Per defecte, anàlisi complet
+            this.membresC = ctrlPresentacio.obtenirMembresXCluster();
+            this.perfilsC = ctrlPresentacio.obtenirPerfilsXCluster();
+            this.representantsC = ctrlPresentacio.representantsXCluster();
+            this.qualitatC = ctrlPresentacio.qualitatClustering();
             actualitzarVistaResultats(VistaGestioAnalisis.OPCIO_ANALISI_COMPLET);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
@@ -216,15 +275,23 @@ public class CtrlVistaGestioAnalisis {
         }
     }
 
-    // =========================================================
-    // ACCIONS RESULTATS
-    // =========================================================
+    /**
+     * Acció cridada quan l'usuari canvia el tipus de visualització.
+     *
+     * @param opcioSeleccionada identifica l'opció escollida.
+     */
     public void opcioVisualitzacioCanviada(String opcioSeleccionada) {
         actualitzarVistaResultats(opcioSeleccionada);
     }
 
+    /**
+     * Actualitza el text de resultats mostrat a la vista segons
+     * el tipus de visualització seleccionat.
+     *
+     * @param opcioSeleccionada opció actual de visualització
+     */
     private void actualitzarVistaResultats(String opcioSeleccionada) {
-        if (membresCache == null || membresCache.isEmpty()) {
+        if (membresC == null || membresC.isEmpty()) {
             vista.mostrarResultat("Error: Les dades de l'anàlisi no estan disponibles o el clustering està buit.");
             return;
         }
@@ -253,6 +320,12 @@ public class CtrlVistaGestioAnalisis {
         vista.mostrarResultat(resultat);
     }
 
+    /**
+     * Genera una sortida textual amb totes les parts de l'anàlisi:
+     * membres, perfils, representants i qualitat.
+     *
+     * @return cadena amb l'anàlisi complet.
+     */
     private String generarOutputComplet() {
         StringBuilder sb = new StringBuilder();
         sb.append(generarOutputMembres()).append("\n");
@@ -265,45 +338,72 @@ public class CtrlVistaGestioAnalisis {
         return sb.toString();
     }
 
+    /**
+     * Genera la part de la sortida textual corresponent als membres
+     * de cada clúster.
+     *
+     * @return cadena amb la llista de membres per clúster
+     */
     private String generarOutputMembres() {
         StringBuilder sb = new StringBuilder();
         sb.append("--- MEMBRES DELS CLUSTERS ---\n\n");
-        for (int i = 0; i < membresCache.size(); i++) {
+        for (int i = 0; i < membresC.size(); i++) {
             sb.append("Cluster ").append(i + 1).append(":\n");
-            sb.append("  Membres (").append(membresCache.get(i).size()).append("): ")
-                    .append(String.join(", ", membresCache.get(i))).append("\n\n");
+            sb.append("  Membres (").append(membresC.get(i).size()).append("): ")
+                    .append(String.join(", ", membresC.get(i))).append("\n\n");
         }
         return sb.toString();
     }
 
+    /**
+     * Genera la part de la sortida textual que mostra l'usuari
+     * representant de cada clúster.
+     *
+     * @return cadena amb el representant de cada clúster
+     */
     private String generarOutputRepresentants() {
         StringBuilder sb = new StringBuilder();
         sb.append("--- USUARIS REPRESENTATIUS DE CADA CLUSTER ---\n\n");
-        for (int i = 0; i < representantsCache.size(); i++) {
+        for (int i = 0; i < representantsC.size(); i++) {
             sb.append("Cluster ").append(i + 1).append(":\n");
-            sb.append("  Representant: ").append(representantsCache.get(i)).append("\n\n");
+            sb.append("  Representant: ").append(representantsC.get(i)).append("\n\n");
         }
         return sb.toString();
     }
 
+    /**
+     * Genera la part de la sortida textual corresponent al perfil
+     * descriptiu de cada clúster.
+     *
+     * @return cadena amb els perfils de cada clúster
+     */
     private String generarOutputPerfils() {
         StringBuilder sb = new StringBuilder();
         sb.append("--- PERFILS DELS CLUSTERS ---\n\n");
-        for (int i = 0; i < perfilsCache.size(); i++) {
+        for (int i = 0; i < perfilsC.size(); i++) {
             sb.append("Cluster ").append(i + 1).append(":\n");
-            sb.append("  Perfil: ").append(String.join("; ", perfilsCache.get(i))).append("\n\n");
+            sb.append("  Perfil: ").append(String.join("; ", perfilsC.get(i))).append("\n\n");
         }
         return sb.toString();
     }
 
+    /**
+     * Genera la part de la sortida textual que mostra la qualitat
+     * numèrica del clustering.
+     *
+     * @return la qualitat del clustering en format String.
+     */
     private String generarOutputQualitat() {
         return "--- QUALITAT DEL CLUSTERING ---\n\n" +
-                "  Qualitat (Índex de Silueta Simulat): " + DF.format(qualitatCache) + "\n" +
+                "  Qualitat (Índex de Silueta Simulat): " + DF.format(qualitatC) + "\n" +
                 "  (La qualitat ideal s'aproxima a 1.0)";
     }
 
+    /**
+     * Acció del botó "Tornar enrere" de la pantalla de resultats.
+     * Torna al menú principal d'anàlisi.
+     */
     public void resultatsTornarEnrerePremut() {
-        // Des de resultats tornem al menú d'anàlisi
         vista.mostrarMenu();
     }
 }
