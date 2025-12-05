@@ -33,6 +33,13 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
         this.opcions = op;
     }
 
+    /**
+     * Constructora amb paràmetres de la classe PreguntaNoOrdenada.
+     * @param id identificador de la pregunta
+     * @param pregunta el text de la pregunta
+     * @param obligatori indica si la pregunta és obligatòria ({@code true}) o opcional ({@code false})
+     * @param op el conjunt d'opcions de resposta disponibles per a aquesta pregunta
+     */
     public PreguntaNoOrdenada(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
         super(id,pregunta, obligatori);
         this.opcions = op;

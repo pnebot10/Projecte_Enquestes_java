@@ -1,52 +1,63 @@
 package dto;
 
-import domini.Enquesta;
-import domini.Rol;
-import domini.Usuari;
+
 import domini.tipusRol;
-
+/**
+ * Classe RolDTO que representa un Data Transfer Object (DTO) per a la classe Rol.
+ * Aquesta classe s'utilitza per transferir dades relacionades amb els rols dels usuaris en enquestes.
+ */
 public class RolDTO {
-
+    /** Indica el tipus de rol */
     private tipusRol tRol;
+    /** Identificador de l'usuari associat al rol */
     private String idUsuari;
+    /** Identificador de l'enquesta associada al rol */
     private int idEnquesta;
-
+    /**
+     * Constructor per defecte de la classe RolDTO.
+     * Crea una instància amb els atributs.
+     */
     public RolDTO(tipusRol tRol, String idUsuari, int idEnquesta) {
         this.tRol = tRol;
         this.idUsuari = idUsuari;
         this.idEnquesta = idEnquesta;
     }
 
-    public RolDTO(Rol r) {
-        this.tRol = r.gettRol();
-        this.idUsuari = r.getUsuari().getUsername();
-        this.idEnquesta = r.getEnquesta().getId();
-    }
-
-
+    /**
+     * Mètode per establir el tipus de rol.
+     */
     public void settRol(tipusRol tRol) {
         this.tRol = tRol;
     }
+    /**
+     * Mètode per establir l'identificador de l'usuari.
+     */
     public void setIdUsuari(String idUsuari) {
         this.idUsuari = idUsuari;
     }
+    /**
+     * Mètode per establir l'identificador de l'enquesta.
+     */
     public void setIdEnquesta(int idEnquesta) {
         this.idEnquesta = idEnquesta;
     }
 
-
+    /**
+     * Mètode per obtenir el tipus de rol.
+     */
     public tipusRol gettRol() {
         return tRol;
     }
+    /**
+     * Mètode per obtenir l'identificador de l'usuari.
+     */
     public String getIdUsuari() {
         return idUsuari;
     }
+    /**
+     * Mètode per obtenir l'identificador de l'enquesta.
+     */
     public int getIdEnquesta() {
         return idEnquesta;
     }
-
-    public Rol DTOtoRol(Usuari u, Enquesta e) {
-        return new Rol(this.gettRol(), u, e);
-    }
-
 }

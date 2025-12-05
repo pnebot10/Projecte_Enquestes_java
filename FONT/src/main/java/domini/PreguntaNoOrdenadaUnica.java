@@ -33,6 +33,13 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         this.respostesUnica = new ArrayList<>();
     }
 
+    /**
+     * Constructor amb paràmetres.
+     * @param id Identificador de la pregunta.
+     * @param pregunta El text de la pregunta.
+     * @param obligatori Indica si la pregunta és obligatòria.
+     * @param op Les opcions disponibles per a la pregunta.
+     */
     public PreguntaNoOrdenadaUnica(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
         super(id,pregunta, obligatori, op);
         this.respostesUnica = new ArrayList<>();

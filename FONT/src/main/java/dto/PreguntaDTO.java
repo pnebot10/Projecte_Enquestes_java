@@ -7,12 +7,19 @@ import java.util.List;
  * entre la capa de domini i la capa de presentació.
  */
 public class PreguntaDTO {
+
+    /** Identificador únic de la pregunta. */
     private int idPregunta;
+     /** Enunciat o text de la pregunta. */
     private String question;
+     /** Indica si la pregunta és obligatòria. */
     private boolean obligatoria;
+     /** Tipus de la pregunta. */
     private String tipus;          // Ex: "TEXT", "NUMERIC", "ORDENADA", "NOORDENADAUNICA", etc.
+   /** Llista d'opcions de resposta (si escau). */
     private List<String> opcions;  // Només aplicable a preguntes amb opcions (pot ser null)
-    private String respostaUsuari; // Per guardar la resposta donada per l'usuari (opcional)
+    /** Resposta donada per l'usuari (pot ser null si no ha respost). */
+     private String respostaUsuari; // Per guardar la resposta donada per l'usuari (opcional)
 
     /**
      * Constructora completa de PreguntaDTO.

@@ -18,12 +18,17 @@ import java.nio.file.*;
  *
  */
 public class CtrlPersistencia {
+    /** Instància única de CtrlPersistencia. */
     private static CtrlPersistencia singletonObject;
+    /** Instància del controlador de persistència d'usuaris. */
     private static PersistenciaUsuari persistenciaUsuari;
+    /** Instància del controlador de persistència d'enquestes. */
     private static PersistenciaEnquesta persistenciaEnquesta;
+    /** Instància del controlador de persistència de preguntes. */
     private static PersistenciaPregunta persistenciaPregunta;
-
+    /** Ruta base per a l'emmagatzematge de dades. */
     private static String BASE_PATH;
+
     /**
      * Constructor privat de CtrlPersistencia.
      */
@@ -116,6 +121,13 @@ public class CtrlPersistencia {
         return u;
     }
 
+    /**
+     * Retorna una enquesta buida (sense preguntes ni respostes) pel seu identificador.
+     *
+     * @param idEnquesta Identificador de l'enquesta que es vol retornar.
+     * @return La instància d'enquesta buida però amb els atributs de id, nom i desc.
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     */
     public Enquesta getEnquestaBuida(int idEnquesta) throws IOException, EnquestaNoExisteix {
         return persistenciaEnquesta.getEnquestaBuida(idEnquesta);
     }
@@ -207,7 +219,13 @@ public class CtrlPersistencia {
         }
     }
 
-
+    /**
+     * Mètode auxiliar privat per eliminar una carpeta i tot el seu contingut de manera recursiva.
+     * Elimina una carpeta i tot el seu contingut de manera recursiva.
+     *
+     * @param carpeta La ruta de la carpeta que es vol eliminar.
+     * @throws IOException Si hi ha un error durant l'eliminació.
+     */
     private void borrarCarpeta(Path carpeta) throws IOException {
         File fitxer = carpeta.toFile();
         if (!fitxer.exists()) return;
@@ -282,7 +300,13 @@ public class CtrlPersistencia {
     }
 
     /**
-     *
+     * Retorna totes les respostes d'una pregunta específica dins d'una enquesta.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @param p La pregunta de la qual es volen obtenir les respostes.
+     * @throws IOException Si hi ha un error de lectura.
+     * @throws EnquestaNoExisteix Si l’enquesta no existeix.
+     * @throws PreguntaNoExisteix Si la pregunta no existeix.
+     * @return Llista de respostes trobades.
      */
     public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, Pregunta p) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -343,6 +367,11 @@ public class CtrlPersistencia {
         return persistenciaPregunta.getPregunta(idPregunta, idEnquesta);
     }
 
+    /**
+     * Retorna totes les preguntes d'una enquesta específica.
+     * @param idEnquesta L'identificador de l'enquesta de la qual es volen obtenir les preguntes.
+     * @return Llista de preguntes trobades.
+     */
     public ArrayList<Pregunta> getPreguntes(int idEnquesta) throws  PreguntaNoExisteix, EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         return persistenciaPregunta.getPreguntes(idEnquesta);
@@ -382,15 +411,33 @@ public class CtrlPersistencia {
         return persistenciaEnquesta.getEnquesta(idEnquesta);
     }*/
 
+    /**
+     * Guarda l'anàlisi d'una enquesta específica a persistència.
+     *
+     * @param idEnquesta Identificador de l'enquesta a la qual s'associa l'anàlisi.
+     * @param analisi L'objecte AnalisiEnquesta que es vol guardar al sistema de persistència.
+     */
     public void guardarAnalisiEnquesta(int idEnquesta, AnalisiEnquesta analisi) throws IOException, EnquestaNoExisteix {
         persistenciaEnquesta.guardarAnalisiEnquesta(idEnquesta, analisi);
     }
 
+    /**
+     * Retorna l'anàlisi d'una enquesta específica des de persistència.
+     *
+     * @param idEnquesta Identificador de l'enquesta de la qual es vol obtenir l'anàlisi.
+     * @return L'objecte AnalisiEnquesta associat a l'enquesta.
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     * @throws AnalisiNoExisteix Si l'anàlisi no existeix.
+     */
     public AnalisiEnquesta getAnalisiEnquesta(int idEnquesta) throws  EnquestaNoExisteix, AnalisiNoExisteix,IOException {
         return persistenciaEnquesta.getAnalisiEnquesta(idEnquesta);
     }
 
-    public int getNextIdEnquesta() {
+    /** Mètode privat per obtenir el següent identificador d'enquesta disponible.
+     *
+     * @return El següent identificador d'enquesta disponible.
+     */
+    private int getNextIdEnquesta() {
         Path carpetaBase = Paths.get(BASE_PATH+"/enquesta");
         if (!Files.exists(carpetaBase) || !Files.isDirectory(carpetaBase)) return 0; // No hi ha enquestes
         try {
@@ -400,12 +447,25 @@ public class CtrlPersistencia {
         }
     }
 
+    /** Mètode privat per obtenir el següent identificador de pregunta disponible dins d'una enquesta.
+     *
+     * @param idEnquesta Identificador de l'enquesta.
+     * @return El següent identificador de pregunta disponible dins de l'enquesta.
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     * @throws IOException Si hi ha un error llegint els arxius.
+     */
     private int getNextIdPregunta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         Path carpetaBase = Paths.get(BASE_PATH+"/enquesta", Integer.toString(idEnquesta));
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
         return getmaxId(carpetaBase);
     }
 
+    /** Mètode privat per obtenir el màxim identificador numèric de les carpetes dins d'una ruta donada.
+     *
+     * @param p Ruta on buscar les carpetes.
+     * @return El màxim identificador numèric trobat entre les carpetes dins de la ruta.
+     * @throws IOException Si hi ha un error llegint els arxius.
+     */
     private int getmaxId(Path p) throws  IOException {
         try {
             int maxId = -1;

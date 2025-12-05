@@ -33,7 +33,9 @@ public class CtrlEnquesta {
      */
     private Enquesta enquestaActual;
 
-
+    /**
+     * Llistat de plantilles d'enquestes disponibles.
+     */
     private ArrayList<Plantilla> plantilles;
 
     /**
@@ -328,10 +330,21 @@ public class CtrlEnquesta {
        plantilles.add(new Plantilla(1,preguntes,"Introduccio de dades personals", "Enquesta on es demanen dades per sonals per poder fer tramits"));
     }
 
+    /**
+     * Retorna el llistat de plantilles disponibles.
+     *
+     * @return Llistat de plantilles.
+     */
     public ArrayList<Plantilla> getPlantilles() {
         return plantilles;
     }
 
+    /**
+     * Retorna la plantilla amb l'identificador especificat.
+     *
+     * @param idPlantilla Identificador de la plantilla.
+     * @return Plantilla amb l'identificador especificat, o null si no existeix.
+     */
     public Plantilla getPlantilla(int idPlantilla) {
         for (Plantilla plantilla : plantilles) {
             if (plantilla.getIdPlantilla() == idPlantilla) {

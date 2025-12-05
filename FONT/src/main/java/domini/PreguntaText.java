@@ -29,6 +29,11 @@ public class PreguntaText extends Pregunta {
         this.respostesText = new ArrayList<>();
     }
 
+    /** Constructor de la classe PreguntaText.
+     * @param id Identificador únic de la pregunta dintre de l'enquesta.
+     * @param pregunta El text de la pregunta.
+     * @param obligatori Indica si la pregunta és obligatòria.
+     */
     public PreguntaText(int id,String pregunta, boolean obligatori) {
         super(id,pregunta, obligatori); //constructor classe Pregunta
         this.respostesText = new ArrayList<>();

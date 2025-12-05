@@ -10,11 +10,18 @@ import java.util.List;
  * entre la capa de domini i la capa de presentació (drivers o UI).
  */
 public class EnquestaDTO {
-    private int id;
-    private String nom;
-    private String desc;
-    private List<PreguntaDTO> preguntes;
 
+    /** Identificador únic de l'enquesta */
+    private int id;
+    /** Nom de l'enquesta */
+    private String nom;
+    /** Descripció de l'enquesta */
+    private String desc;
+    /** Llistat de preguntes associades a l'enquesta */
+    private List<PreguntaDTO> preguntes;
+    /**
+     * Constructora per defecte que crea una enquesta buida.
+     */
     public EnquestaDTO(){
 
     }

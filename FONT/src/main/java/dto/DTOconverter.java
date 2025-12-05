@@ -5,20 +5,34 @@ import domini.*;
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * Classe singleton que proporciona mètodes per convertir entre entitats del domini i els seus corresponents DTOs.
+ * Permet la conversió de Plantilla a EnquestaDTO, Pregunta a PreguntaDTO, Enquesta a EnquestaDTO,
+ * així com la construcció d'entitats del domini a partir dels DTOs.
+ */
 public class DTOconverter {
+    /** Instància singleton de la classe DTOconverter. */
     private static DTOconverter dtoconverter;
-
+    /** Constructor privat per evitar la instanciació externa. */
     private DTOconverter() {}
-
+    /** Mètode estàtic per obtenir l'instància singleton de DTOconverter. */
     public static DTOconverter getInstance() {
         if (dtoconverter == null) dtoconverter = new DTOconverter();
         return dtoconverter;
     }
-
+    /**
+     * Mètode per convertir una Plantilla a un EnquestaDTO.
+     * @param p Plantilla a convertir.
+     * @return EnquestaDTO corresponent.
+     */
     public EnquestaDTO plantillaToDTOEnquesta(Plantilla p) {
         return new EnquestaDTO(p.getIdPlantilla(), p.getNomPlantilla(), null, preguntesToDTOs(p.getPreguntes()));
     }
-
+    /**
+     * Mètode per convertir una llista de Pregunta a una llista de PreguntaDTO.
+     * @param preguntas Llista de preguntes a convertir.
+     * @return Llista de PreguntaDTO corresponent.
+     * */
     public ArrayList<PreguntaDTO> preguntesToDTOs(ArrayList<Pregunta> preguntas) {
         ArrayList<PreguntaDTO> preguntaDTO = new ArrayList<>();
         for (Pregunta p : preguntas) {
@@ -27,6 +41,11 @@ public class DTOconverter {
         return preguntaDTO;
     }
 
+    /**
+     * Mètode per convertir una Pregunta a un PreguntaDTO.
+     * @param p Pregunta a convertir.
+     * @return PreguntaDTO corresponent.
+     */
     public PreguntaDTO preguntaToDTO(Pregunta p) {
         String tipus = p.getClass().getSimpleName().replace("Pregunta", "").toUpperCase();
         List<String> opcions = null;
@@ -38,15 +57,29 @@ public class DTOconverter {
 
         return new PreguntaDTO (p.getIdPregunta(), p.getQuestion(), p.getObligatori(), tipus, opcions);
     }
-
+    /**
+     * Mètode per convertir els atributs bàsics d'una Enquesta a un EnquestaDTO.
+     * @param e Enquesta a convertir.
+     * @return EnquestaDTO amb els atributs bàsics (id, nom i desc).
+     */
     public EnquestaDTO atributsEnquestaToDTO(Enquesta e) {
         return new EnquestaDTO(e.getId(), e.getNom(), e.getDesc());
     }
-
+    /**
+     * Mètode per convertir un EnquestaDTO a una Enquesta buida (sense preguntes).
+     * @param edto EnquestaDTO a convertir.
+     * @return Enquesta buida amb els atributs corresponents.
+     */
     public Enquesta dtoToEnquestaBuida(EnquestaDTO edto) {
         return new Enquesta(edto.getId(), edto.getNom(), edto.getDesc());
     }
 
+    /**
+     * Mètode per construir una Pregunta a partir d'un PreguntaDTO.
+     * @param dto PreguntaDTO a convertir.
+     * @return Pregunta corresponent.
+     * @throws IOException Si el tipus de pregunta és desconegut.
+     */
     public Pregunta construirPreguntaDesdeDTO(PreguntaDTO dto) throws IOException {
 
         String tipus = dto.getTipus().toUpperCase();
@@ -103,11 +136,25 @@ public class DTOconverter {
         }
     }
 
+    /**
+     * Mètode per convertir una Resposta a un RespostaDTO.
+     * @param r Resposta a convertir.
+     * @param username Nom d'usuari associat a la resposta.
+     * @param idPregunta Identificador de la pregunta associada a la resposta.
+     * @return RespostaDTO corresponent.
+     */
     public RespostaDTO respostaToDTO(Resposta<?> r, String username, int idPregunta) {
         String tipusResposta = r.getClass().getSimpleName().replace("Resposta", "").toUpperCase();
         return new RespostaDTO(idPregunta, tipusResposta , r.answerToString(), username);
     }
 
+    /**
+     * Mètode per construir una Resposta a partir d'un RespostaDTO i una Pregunta.
+     * @param rdto RespostaDTO a convertir.
+     * @param p Pregunta associada a la resposta.
+     * @return Resposta corresponent.
+     * @throws IOException Si hi ha un error en la construcció de la resposta.
+     */
     public Resposta<?> construirRespostaDesDeString(RespostaDTO rdto, Pregunta p) throws IOException {
         String valor = rdto.getResposta();
         try {
@@ -142,10 +189,20 @@ public class DTOconverter {
         throw  new IOException("Tipus de pregunta desconegut.");
     }
 
+    /**
+     * Mètode per convertir un UsuariDTO a un Usuari.
+     * @param udto UsuariDTO a convertir.
+     * @return Usuari corresponent.
+     */
     public Usuari dtoToUsuari(UsuariDTO udto) {
         return new Usuari(udto.getUsername(), udto.getPassword());
     }
 
+    /**
+     * Mètode per convertir una Enquesta a un EnquestaDTO.
+     * @param e Enquesta a convertir.
+     * @return EnquestaDTO corresponent amb id, nom, desc, i preguntes.
+     */
     public EnquestaDTO enquestaToDTO(Enquesta e) {
         return new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), dtoconverter.preguntesToDTOs(e.getPreguntes()));
     }

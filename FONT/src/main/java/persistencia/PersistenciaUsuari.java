@@ -17,15 +17,24 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
+/**
+ * Classe encarregada de la persistència d'usuaris.
+ */
 public class PersistenciaUsuari {
+    /** Instància singleton de la classe. */
     private static PersistenciaUsuari persistenciaUsuari;
+    /** Conversor entre dominis i DTOs. */
     private static DTOconverter dtoConverter;
-
+    /** Ruta base per a l'emmagatzematge dels usuaris. */
     private static String BASE_PATH;
 
-
+    /** Constructor privat per evitar instanciació externa. */
     private PersistenciaUsuari(){}
-
+    /**
+     * Retorna la instància singleton de la classe.
+     * @param basePath Ruta base per a l'emmagatzematge dels usuaris.
+     * @return Instància singleton de PersistenciaUsuari.
+     */
     public static PersistenciaUsuari getInstance(String basePath){
         BASE_PATH = basePath;
         if(persistenciaUsuari == null){
