@@ -7,9 +7,24 @@ import dto.RespostaDTO;
 import java.lang.reflect.Type;
 import java.util.Set;
 
+/**
+ * Adaptador per serialitzar i deserialitzar objectes de tipus Resposta amb Gson.
+ * Per a guardar un anàlisi necessitem guardar les respostes de les preguntes que estan
+ * com un arraylist de Resposta<?>, però com que Resposta és una classe abstracta,
+ * cal un adaptador per a que Gson pugui serialitzar i deserialitzar correctament.
+ */
 public class RespostaAdapter implements JsonSerializer<Resposta<?>>, JsonDeserializer<Resposta<?>> {
+    /** Instància de Gson per a la serialització i deserialització */
     private final Gson gson = new Gson();
-
+    /**
+     * Deserialitza un element JSON en un objecte Resposta.
+     *
+     * @param json      L'element JSON a deserialitzar.
+     * @param typeOfT   El tipus de l'objecte a deserialitzar.
+     * @param context   El context de deserialització.
+     * @return L'objecte Resposta deserialitzat.
+     * @throws JsonParseException Si hi ha un error durant la deserialització.
+     */
     @Override
     public Resposta<?> deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
         RespostaDTO dto = context.deserialize(json, RespostaDTO.class);
@@ -59,7 +74,14 @@ public class RespostaAdapter implements JsonSerializer<Resposta<?>>, JsonDeseria
         }
         return r;
     }
-
+    /**
+     * Serialitza un objecte Resposta en un element JSON.
+     *
+     * @param src       L'objecte Resposta a serialitzar.
+     * @param typeOfSrc El tipus de l'objecte a serialitzar.
+     * @param context   El context de serialització.
+     * @return L'element JSON serialitzat.
+     */
     @Override
     public JsonElement serialize(Resposta<?> src, Type typeOfSrc, JsonSerializationContext context) {
         int idPregunta = -1;

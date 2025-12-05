@@ -37,6 +37,13 @@ public abstract class Pregunta {
         this.idPregunta = -1;
     }
 
+    /**
+     * La constructora crea i inicialitza una pregunta amb els paràmetres indicats.
+     *
+     * @param id l'identificador únic de la pregunta dins l'enquesta.
+     * @param question el contingut textual de la pregunta.
+     * @param obligatori indica si la pregunta és obligatòria o no.
+     */
     public Pregunta(int id,String question,boolean obligatori){
         this.idPregunta = id;
         this.question = question;

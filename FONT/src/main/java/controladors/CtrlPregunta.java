@@ -33,7 +33,9 @@ public class CtrlPregunta {
      */
     private static CtrlPersistencia ctrlPersistencia;
 
-
+    /**
+    * Constructora privada per evitar la creació externa d'instàncies.
+    */
     private CtrlPregunta() {}
 
 
@@ -58,6 +60,11 @@ public class CtrlPregunta {
         return singletonObject;
     }
 
+    /**
+     * Retorna la pregunta actual que s’està gestionant.
+     *
+     * @return l’objecte {@link Pregunta} actual.
+     */
     public Pregunta getPreguntaActual(){
         return preguntaActual;
     }

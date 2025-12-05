@@ -16,13 +16,26 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.*;
 
+/**
+ * Classe que gestiona la persistència de les preguntes i respostes al sistema.
+ */
 public class PersistenciaPregunta {
+    /** Singleton de la classe PersistenciaPregunta.
+     */
     private static PersistenciaPregunta persistenciaPregunta;
+    /** Singleton del DTOconverter.
+     */
     private static DTOconverter dtoconverter;
+    /** Constructor privat per implementar el patró Singleton.
+     */
     private PersistenciaPregunta(){}
-
+    /** Ruta base per a la persistència.
+     */
     private static String BASE_PATH;
-
+    /** Mètode per obtenir la instància singleton de PersistenciaPregunta.
+     * @param basePath La ruta base per a la persistència.
+     * @return La instància singleton de PersistenciaPregunta.
+     */
     public static PersistenciaPregunta getInstance(String basePath) {
         BASE_PATH = basePath;
         if(persistenciaPregunta == null){
@@ -90,7 +103,11 @@ public class PersistenciaPregunta {
             throw new IOException("Error llegint info.json", e);
         }
     }
-
+    /**
+     * Retorna totes les preguntes d'una enquesta especifica.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertanyen les preguntes.
+     * @return Llista amb totes les preguntes de l'enquesta.
+     */
     //Pre: existeix la enquesta
     public ArrayList<Pregunta> getPreguntes(int idEnquesta) throws  PreguntaNoExisteix, IOException {
 
@@ -206,6 +223,10 @@ public class PersistenciaPregunta {
     }
 
     /**
+     * Mètode que retorna totes les respostes d'una pregunta d'una enquesta específica.
+     * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @param p La pregunta de la qual es volen obtenir les respostes.
+     * @return Llista amb totes les respostes de la pregunta.
      * Pre: L'enquesta existeix.
      */
     public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, Pregunta p) throws IOException, PreguntaNoExisteix {

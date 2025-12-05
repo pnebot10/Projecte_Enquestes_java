@@ -5,9 +5,21 @@ package dto;
  * És genèric perquè pot representar respostes de diferents tipus de preguntes.
  */
 public class RespostaDTO {
+    /**
+     * Identificador de la resposta.
+     */
     private int idPregunta;       // Per identificar la pregunta a la qual pertany
+    /**
+     * Tipus de la pregunta associada a la resposta.
+     */
     private String tipus;         // Tipus de pregunta: TEXT, NUMERIC, ORDENADA, etc.
+    /**
+     * Resposta donada en format String.
+     */
     private String resposta;      // La resposta en format String (unificada)
+    /**
+     * Nom de l'usuari que ha respost (opcional).
+     */
     private String usuari;        // Nom d'usuari que ha respost (opcional, pot ser null)
 
     /**

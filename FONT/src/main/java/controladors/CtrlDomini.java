@@ -23,14 +23,18 @@ public class CtrlDomini {
     /**
      * Controlador encarregat de la gestió dels usuaris.
      */
+
     /** Constructora de CtrlPregunta per fer la prova unitaria.
      *
-
-     @param ctrlPersistencia el controlador de persistència a utilitzar.*/
+     * @param ctrlPersistencia el controlador de persistència a utilitzar.
+     */
     public CtrlDomini(CtrlPersistencia ctrlPersistencia) {
         this.ctrlPersistencia = ctrlPersistencia;
     }
 
+    /**
+     * Controlador encarregat de la gestió dels usuaris.
+     */
     private CtrlUsuari usuariController;
     /**
      * Controlador encarregat de la gestió de les enquestes.
@@ -48,7 +52,9 @@ public class CtrlDomini {
      * Instància única del controlador de domini (patró Singleton).
      */
     private static CtrlDomini singletonObject;
-
+    /**
+     * Conversor entre objectes de domini i objectes DTO.
+     */
     private static DTOconverter dtoconverter;
 
     /**
@@ -60,7 +66,9 @@ public class CtrlDomini {
      * Instància del controlador de persistència encarregat de guardar dades.
      */
     private CtrlPersistencia ctrlPersistencia;
-
+    /**
+     * Ruta base per a la persistència de dades.
+     */
     private static String BASE_PATH;
 
     /**
@@ -876,10 +884,15 @@ public class CtrlDomini {
         return enquestaController.representantsXCluster();
     }
 
+    /**
+     * Mètode per establir la distància euclidea a utilitzar en el KMeans
+     */
     public void setKMeansDistanciaEuclidea() {
         enquestaController.setKMeansDistanciaEuclidea();
     }
-
+    /**
+     * Mètode per establir la distància manhattan a utilitzar en el KMeans
+     */
     public void setKMeansDistanciaManhattan() {
         enquestaController.setKMeansDistanciaManhattan();
     }
@@ -935,6 +948,11 @@ public class CtrlDomini {
         return preguntesDTO;
     }
 
+    /**
+     * Funció que retorna l'anàlisi de l'enquestaActual
+     *
+     * @return Analisi de l'enquestaActual
+     */
     public AnalisiEnquesta getAnalisiEnquestaActual() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
         try {
             Enquesta en = enquestaController.getEnquestaActual();

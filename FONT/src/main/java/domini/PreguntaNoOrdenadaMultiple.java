@@ -31,6 +31,13 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
         this.respostes = new ArrayList<>();
     }
 
+    /**
+     * Constructor amb paràmetres.
+     * @param id Identificador únic de la pregunta dins l'enquesta.
+     * @param pregunta El text de la pregunta.
+     * @param obligatori Indica si la pregunta és obligatòria.
+     * @param op Les opcions disponibles per a la pregunta.
+     */
     public PreguntaNoOrdenadaMultiple(int id, String pregunta, boolean obligatori, ArrayList<String> op) {
         super(id, pregunta, obligatori, op);
         this.respostes = new ArrayList<>();

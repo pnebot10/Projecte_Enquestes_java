@@ -19,14 +19,25 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
-
+/**
+ * Classe responsable de la persistència de les enquestes.
+ * Proporciona mètodes per guardar, actualitzar i eliminar enquestes,
+ * així com per comprovar l'existència d'una enquesta i obtenir-ne una còpia buida.
+ */
 public class PersistenciaEnquesta {
+    /** Instància singleton de la classe PersistenciaEnquesta */
     private static PersistenciaEnquesta persistenciaEnquesta;
+    /** Instància singleton del convertidor DTO */
     private static DTOconverter dtoConverter;
+    /** Constructor privat per evitar la creació d'instàncies externes */
     private PersistenciaEnquesta(){}
-
+    /** Ruta base per a la persistència de dades */
     private static String BASE_PATH;
-
+    /**
+     * Retorna la instància singleton de PersistenciaEnquesta.
+     * @param basePath Ruta base per a la persistència de dades.
+     * @return Instància singleton de PersistenciaEnquesta.
+     */
     public static PersistenciaEnquesta getInstance(String basePath){
         BASE_PATH = basePath;
         if(persistenciaEnquesta == null){
@@ -129,6 +140,11 @@ public class PersistenciaEnquesta {
         return Files.exists(carpeta);
     }
 
+    /**
+     * Retorna una còpia buida de l'enquesta amb l'identificador donat.
+     * @param idEnquesta identificador de l'enquesta que es vol retornar.
+     * @return la instància d'enquesta buida amb els atributs id, desc i nom.
+     */
     public Enquesta getEnquestaBuida(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
 
@@ -146,6 +162,14 @@ public class PersistenciaEnquesta {
         return dtoConverter.dtoToEnquestaBuida(eDTO);
     }
 
+    /**
+     * Guarda l'anàlisi d'una enquesta al sistema de persistència.
+     *
+     * @param idEnquesta L'identificador unic de l'enquesta.
+     * @param analisi L'objecte AnalisiEnquesta que es vol guardar.
+     * @throws IOException Si hi ha un error en la creació dels fitxers o directoris.
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     */
     public void guardarAnalisiEnquesta(int idEnquesta, AnalisiEnquesta analisi) throws IOException, EnquestaNoExisteix {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
 
@@ -160,6 +184,15 @@ public class PersistenciaEnquesta {
         }
     }
 
+    /**
+     * Retorna l'anàlisi d'una enquesta amb l'identificador donat.
+     *
+     * @param idEnquesta identificador de l'enquesta que es vol retornar.
+     * @return la instància d'AnalisiEnquesta.
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     * @throws AnalisiNoExisteix Si l'anàlisi no existeix.
+     * @throws IOException Si hi ha un error en la lectura del fitxer.
+     */
     public AnalisiEnquesta getAnalisiEnquesta(int idEnquesta) throws  EnquestaNoExisteix, AnalisiNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(Integer.toString(idEnquesta));
 
