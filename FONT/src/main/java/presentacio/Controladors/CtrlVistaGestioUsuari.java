@@ -53,7 +53,8 @@ public class CtrlVistaGestioUsuari {
      * <p>
      * Canvia la pantalla actual de {@link VistaGestioUsuari} a la pantalla
      * de login, on l'usuari pot introduir credencials.
-     */    public void botoAnarALogin() {
+     */
+    public void botoAnarALogin() {
         vista.mostrarPantallaLogin();
     }
 

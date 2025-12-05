@@ -38,6 +38,11 @@ public class AnalisiEnquesta {
     private transient IntClustering intClustering;
 
     /**
+     * Constructor per defecte de la classe AnalisiEnquesta
+     */
+    public AnalisiEnquesta() {}
+
+    /**
      * Constructor de la classe AnalisiEnquesta
      * @param enquesta Enquesta que volem analitzar
      * @param intClustering Metode d'avaluacio de clustering que volem utilitzar
