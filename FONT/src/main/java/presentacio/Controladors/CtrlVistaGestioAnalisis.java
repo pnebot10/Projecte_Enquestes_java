@@ -83,9 +83,18 @@ public class CtrlVistaGestioAnalisis {
     }
 
     private void carregarEnquestesIAnarASeleccio() {
-        List<EnquestaDTO> enquestes = ctrlPresentacio.obtenirenquestesxrol(domini.tipusRol.CREADOR);
-        vista.mostrarEnquestes(enquestes);
-        vista.mostrarSeleccioEnquesta();
+        try {
+            List<EnquestaDTO> enquestes = ctrlPresentacio.obtenirenquestesxrol(domini.tipusRol.CREADOR);
+            vista.mostrarEnquestes(enquestes);
+            vista.mostrarSeleccioEnquesta();
+        }catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    e.getMessage(),
+                    "Error en carregar enquestes",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
     // =========================================================
@@ -111,8 +120,18 @@ public class CtrlVistaGestioAnalisis {
     }
 
     private void comprovarAnalisiIAnarAResultats() {
-        ctrlPresentacio.assignarEnquestaActual(idEnquestaActual);
-        AnalisiEnquesta act = ctrlPresentacio.getAnalisiEnquestaActual();
+        AnalisiEnquesta act = new AnalisiEnquesta();
+        try {
+            ctrlPresentacio.assignarEnquestaActual(idEnquestaActual);
+             act = ctrlPresentacio.getAnalisiEnquestaActual();
+        }catch (Exception e) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        e.getMessage(),
+                        "Error en obtenir analisi actual",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
         if (act == null) {
             JOptionPane.showMessageDialog(null,
                     "L'enquesta seleccionada no té cap anàlisi fet.",
@@ -157,12 +176,21 @@ public class CtrlVistaGestioAnalisis {
         }
 
         // Deleguem al domini (mateix que CtrlVistaCrearAnalisi)
-        ctrlPresentacio.crearclustering(idEnquestaActual, metrica, criteriClusters, numClusters);
+        try {
+            ctrlPresentacio.crearclustering(idEnquestaActual, metrica, criteriClusters, numClusters);
+            carregarDadesAnalisi();
+            vista.actualitzarTitolResultats(nomEnquestaActual);
+            vista.mostrarResultatsAnalisi();
+        }catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    e.getMessage(),
+                    "Error en crear clustering",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
 
-        // Un cop creat l'anàlisi, carreguem resultats
-        carregarDadesAnalisi();
-        vista.actualitzarTitolResultats(nomEnquestaActual);
-        vista.mostrarResultatsAnalisi();
+
     }
 
     // =========================================================
@@ -179,8 +207,12 @@ public class CtrlVistaGestioAnalisis {
             // Per defecte, anàlisi complet
             actualitzarVistaResultats(VistaGestioAnalisis.OPCIO_ANALISI_COMPLET);
         } catch (Exception e) {
-            vista.mostrarResultat("Error en carregar les dades de l'anàlisi: " + e.getMessage());
-            e.printStackTrace();
+            JOptionPane.showMessageDialog(
+                    null,
+                    e.getMessage(),
+                    "Error en carregar les dades de l'anàlisi: ",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
