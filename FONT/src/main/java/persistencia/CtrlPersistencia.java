@@ -188,13 +188,7 @@ public class CtrlPersistencia {
         persistenciaEnquesta.guardarEnquesta(idEnquesta, e);
         return idEnquesta;
     }
-/*
-    public int guardarPregunta(int idEnquesta, Pregunta pregunta) throws EnquestaNoExisteix, IOException {
-        if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        int idPregunta = getNextIdPregunta(idEnquesta);
-        pregunta.setIdPregunta(idPregunta);
-        return persistenciaPregunta.guardarPregunta(idEnquesta, pregunta);
-    }*/
+
 
     /**
      * Elimina l'enquesta especificada i tots els elements associats a ella (preguntes, respostes i rol).
