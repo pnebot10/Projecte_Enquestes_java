@@ -16,7 +16,7 @@ public class DTOconverter {
     }
 
     public EnquestaDTO plantillaToDTOEnquesta(Plantilla p) {
-        return new EnquestaDTO(p.getIdPlantilla(), p.getNomPlantilla(), null, null);
+        return new EnquestaDTO(p.getIdPlantilla(), p.getNomPlantilla(), null, preguntesToDTOs(p.getPreguntes()));
     }
 
     public ArrayList<PreguntaDTO> preguntesToDTOs(ArrayList<Pregunta> preguntas) {
