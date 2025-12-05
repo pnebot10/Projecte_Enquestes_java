@@ -184,7 +184,7 @@ public class PreguntaOrdenada extends Pregunta {
     public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
         Integer respostaint = Integer.valueOf(String.valueOf(resp));
         if(respostaint < 1 || respostaint > opcions.size()) {
-            throw new FormatRespostaIncorrecte("L'opció triada: "+resp+" no és vàlida per a aquesta pregunta: "+getQuestion());
+            throw new FormatRespostaIncorrecte("L'opció triada no és vàlida per a aquesta pregunta ordenada: "+getQuestion()+"\nLes opcions son: "+getOpcions());
         }
         return true;
     }

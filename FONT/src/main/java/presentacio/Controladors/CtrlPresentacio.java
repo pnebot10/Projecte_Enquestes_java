@@ -28,12 +28,6 @@ public class CtrlPresentacio {
     private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
     private CtrlVistaAssignarRol ctrlVistaAssignarRol;
     private CtrlVistaDesassignarRol ctrlVistaDesassignarRol;
-    private CtrlVistaRespondrePregunta ctrlVistaRespondrePregunta;
-    private CtrlVistaSeleccionarEnquestaResp ctrlVistaSeleccionarEnquestaResp;
-    private CtrlVistaEsborrarResposta ctrlVistaEsborrarResposta;
-    private CtrlVistaModificarResposta ctrlVistaModificarResposta;
-    private CtrlVistaImportarResposta ctrlVistaImportarResposta;
-    private CtrlVistaExportarResposta ctrlVistaExportarResposta;
     private CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
 
     private static DTOconverter dtoConverter = DTOconverter.getInstance();
@@ -46,12 +40,6 @@ public class CtrlPresentacio {
         this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquesta(this, null, 0, null);
         this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this, 0, null);
         this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this, 0, null);
-        this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
-        this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
-        this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
-        this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
-        this.ctrlVistaImportarResposta = new CtrlVistaImportarResposta(this);
-        this.ctrlVistaExportarResposta = new CtrlVistaExportarResposta(this);
         this.ctrlVistaGestioAnalisis = new CtrlVistaGestioAnalisis(this);
     }
 
@@ -70,10 +58,7 @@ public class CtrlPresentacio {
     public void mostrarVistaPantInicial() {
         ctrlVistaGestioUsuaris.arrancar();
     }
-
-    public void mostrarVistaEnquestes() {
-        ctrlVistaMenu.ocultar();
-    }
+    
 
     public void mostrarVistaModificarEnquesta() {
         ctrlVistaEnquestes.arrancar();
@@ -89,37 +74,6 @@ public class CtrlPresentacio {
     public void mostrarVistaRespostes() {
         ctrlVistaMenu.ocultar();
         ctrlVistaRespostes.arrancar();
-    }
-
-    public void mostrarVistaEsborrarResposta() {
-        ctrlVistaRespostes.ocultar();
-        ctrlVistaEsborrarResposta.arrancar();
-    }
-
-    public void mostrarVistaImportarResposta() {
-        ctrlVistaRespostes.ocultar();
-        ctrlVistaImportarResposta.arrancar();
-    }
-
-    public void mostrarVistaExportarResposta() {
-        ctrlVistaRespostes.ocultar();
-        ctrlVistaExportarResposta.arrancar();
-    }
-
-    public void mostrarVistaRespondrePregunta(int idenq, String nomenq) {
-        ctrlVistaRespostes.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenq);
-        ctrlVistaRespondrePregunta.arrancar();
-    }
-
-    public void mostrarVistaSeleccionarEnquestaRespondre() {
-        ctrlVistaRespostes.ocultar();
-        ctrlVistaSeleccionarEnquestaResp.arrancar();
-    }
-
-    public void mostrarVistaModificarResposta() {
-        ctrlVistaRespostes.ocultar();
-        ctrlVistaModificarResposta.arrancar();
     }
 
     //Vista analisi enquesta
@@ -286,15 +240,10 @@ public class CtrlPresentacio {
     // =========================================================
     // Respostes
     // =========================================================
-    public void registrarResposta(int idPregunta, String tipus, String resp) {
+    public void registrarResposta(int idPregunta, String tipus, String resp) throws IllegalStateException, ErrorEnFitxers, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta{
         ctrlDomini.seleccionarPregunta(idPregunta);
         RespostaDTO res = new RespostaDTO(idPregunta, tipus, resp);
         ctrlDomini.respondrePregunta(res);
-    }
-
-    public void finalitzarSessioResposta() {
-        ctrlVistaRespondrePregunta.ocultar();
-        mostrarVistaRespostes();
     }
 
     public void esborrarResposta(int idPregunta) throws IllegalArgumentException {

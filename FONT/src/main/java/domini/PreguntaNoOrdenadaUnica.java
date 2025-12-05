@@ -149,7 +149,8 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         ArrayList<String> opcions = getOpcions();
 
         if(!opcions.contains(String.valueOf(resp))) {
-            throw new FormatRespostaIncorrecte("La opcio resposta :"+resp+" no es valida per a la pregunta : "+getQuestion());
+            throw new FormatRespostaIncorrecte("La opcio resposta :"+resp+" no es valida per a la pregunta : "+getQuestion()+
+                    "\nLes opcions son: "+getOpcions());
         }
         return true;
     }

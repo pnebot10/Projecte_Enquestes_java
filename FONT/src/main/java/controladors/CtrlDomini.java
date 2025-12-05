@@ -686,7 +686,11 @@ public class CtrlDomini {
         //COMPROVEM PRIMER SI LA IMPORTACIÓ ES CORRECTA
         for(int i = 0; i < parts.length; i += 2){
 
-            idPregunta = Integer.parseInt(parts[i]);
+            try{
+                idPregunta = Integer.parseInt(parts[i]);
+            }catch (Exception e){
+                throw new FormatRespostaIncorrecte("Has de posar un ID de pregunta vàlid.\nHas posat: "+parts[i]);
+            }
             if(!preguntaController.existeixPregunta(idPregunta, idEnquesta)){
                 throw new FormatRespostaIncorrecte ("La pregunta amb ID " + idPregunta + " no existeix a l'enquesta amb ID " + idEnquesta + ".");
             }
