@@ -1,4 +1,5 @@
 package presentacio.Controladors;
+
 import Excepcions.*;
 import controladors.CtrlDomini;
 import domini.AnalisiEnquesta;
@@ -21,9 +22,8 @@ public class CtrlPresentacio {
 
     private CtrlVistaGestioUsuari ctrlVistaGestioUsuaris;
     private CtrlVistaMenu ctrlVistaMenu;
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades"); // Nuevo: Referencia al controlador de Dominio
+    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades");
     private CtrlVistaRespostes ctrlVistaRespostes;
-    //private CtrlVistaModificarResposta ctrlVistaModificarResposta;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
     private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
     private CtrlVistaAssignarRol ctrlVistaAssignarRol;
@@ -34,42 +34,31 @@ public class CtrlPresentacio {
     private CtrlVistaModificarResposta ctrlVistaModificarResposta;
     private CtrlVistaImportarResposta ctrlVistaImportarResposta;
     private CtrlVistaExportarResposta ctrlVistaExportarResposta;
-    private CtrlVistaMenuAnalisi ctrlVistaMenuAnalisi;
-    private CtrlVistaSeleccionarEnquestaAnalitzar ctrlVistaSeleccionarEnquestaAnalitzar;
-    private CtrlVistaCrearAnalisi ctrlVistaCrearAnalisi;
-    private CtrlVistaMostrarAnalisi ctrlVistaMostrarAnalisi;
+    private CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
 
     private static DTOconverter dtoConverter = DTOconverter.getInstance();
 
     public CtrlPresentacio() {
-        // Inicializar todos los controladores de vista
-        // Creamos la instancia, pasándole una referencia de sí mismo (this)
-        //this.ctrlDomini = new CtrlDomini(); // Nuevo: Inicializar el controlador de Dominio
         this.ctrlVistaGestioUsuaris = new CtrlVistaGestioUsuari(this);
         this.ctrlVistaMenu = new CtrlVistaMenu(this);
         this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
-        //this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
-        this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquesta(this,null,0,null);
-        this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this,0,null);
-        this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this,0,null);
+        this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquesta(this, null, 0, null);
+        this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this, 0, null);
+        this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this, 0, null);
         this.ctrlVistaRespondrePregunta = new CtrlVistaRespondrePregunta(this);
         this.ctrlVistaSeleccionarEnquestaResp = new CtrlVistaSeleccionarEnquestaResp(this);
         this.ctrlVistaEsborrarResposta = new CtrlVistaEsborrarResposta(this);
         this.ctrlVistaModificarResposta = new CtrlVistaModificarResposta(this);
         this.ctrlVistaImportarResposta = new CtrlVistaImportarResposta(this);
         this.ctrlVistaExportarResposta = new CtrlVistaExportarResposta(this);
-        this.ctrlVistaMenuAnalisi = new CtrlVistaMenuAnalisi(this);
-        this.ctrlVistaSeleccionarEnquestaAnalitzar = new CtrlVistaSeleccionarEnquestaAnalitzar(this);
-        this. ctrlVistaCrearAnalisi = new CtrlVistaCrearAnalisi(this, 0, null);
-        this.ctrlVistaMostrarAnalisi = new CtrlVistaMostrarAnalisi(this, null);
+        this.ctrlVistaGestioAnalisis = new CtrlVistaGestioAnalisis(this);
     }
 
     /**
      * Inicia la aplicación mostrando la vista inicial.
      */
     public void arrancarAplicacion() {
-        // Delega la responsabilidad de arrancar la vista a su controlador específico
         ctrlVistaGestioUsuaris.arrancar();
     }
 
@@ -77,86 +66,75 @@ public class CtrlPresentacio {
         ctrlVistaGestioUsuaris.ocultar();
         ctrlVistaMenu.arrancar();
     }
-    // -----------------------------------------------------------------
-    // Métodos de Navegación (Transiciones entre Vistas)
-    // -----------------------------------------------------------------
-    public void mostrarVistaPantInicial(){
+
+    public void mostrarVistaPantInicial() {
         ctrlVistaGestioUsuaris.arrancar();
     }
 
     public void mostrarVistaEnquestes() {
         ctrlVistaMenu.ocultar();
-    //   ctrlVistaEnquestes.arrancar();
     }
 
     public void mostrarVistaModificarEnquesta() {
         ctrlVistaEnquestes.arrancar();
     }
 
-
-    public void  mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta, String desc) {
+    public void mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta, String desc) {
         ctrlVistaEnquestes.ocultar();
         ctrlDomini.seleccionarEnquesta(idenquesta);
-        ctrlVistaModificarEnquestaMenu.arrancar(nomenq,idenquesta,desc);
+        ctrlVistaModificarEnquestaMenu.arrancar(nomenq, idenquesta, desc);
     }
 
-
-
-    //Vista Respostes
-    public void mostrarVistaRespostes(){
+    // Vista Respostes
+    public void mostrarVistaRespostes() {
         ctrlVistaMenu.ocultar();
         ctrlVistaRespostes.arrancar();
     }
+
     public void mostrarVistaEsborrarResposta() {
         ctrlVistaRespostes.ocultar();
         ctrlVistaEsborrarResposta.arrancar();
     }
 
-    public void mostrarVistaImportarResposta(){
+    public void mostrarVistaImportarResposta() {
         ctrlVistaRespostes.ocultar();
         ctrlVistaImportarResposta.arrancar();
     }
-    public void mostrarVistaExportarResposta(){
+
+    public void mostrarVistaExportarResposta() {
         ctrlVistaRespostes.ocultar();
         ctrlVistaExportarResposta.arrancar();
     }
-    public void mostrarVistaRespondrePregunta(int idenq,String nomenq) {
+
+    public void mostrarVistaRespondrePregunta(int idenq, String nomenq) {
         ctrlVistaRespostes.ocultar();
         ctrlDomini.seleccionarEnquesta(idenq);
         ctrlVistaRespondrePregunta.arrancar();
-
     }
+
     public void mostrarVistaSeleccionarEnquestaRespondre() {
         ctrlVistaRespostes.ocultar();
         ctrlVistaSeleccionarEnquestaResp.arrancar();
     }
-    public void mostrarVistaModificarResposta() {
 
+    public void mostrarVistaModificarResposta() {
         ctrlVistaRespostes.ocultar();
         ctrlVistaModificarResposta.arrancar();
-
     }
-    public void mostrarVistaMenuAnalisi() {
+
+    //Vista analisi enquesta
+    /**
+     * Crida aquest mètode des del menú principal quan l'usuari vulgui
+     * gestionar anàlisis d'enquestes.
+     */
+    public void mostrarVistaGestioAnalisis() {
         ctrlVistaMenu.ocultar();
-        ctrlVistaMenuAnalisi.arrancar();
-    }
-    public void mostrarVistaSeleccionarEnquestaAnalitzar() {
-        ctrlVistaMenuAnalisi.ocultar();
-        ctrlVistaSeleccionarEnquestaAnalitzar.arrancar(1);
-    }
-    public void mostrarVistaSeleccionarEnquestajaAnalitzada() {
-        ctrlVistaMenuAnalisi.ocultar();
-        ctrlVistaSeleccionarEnquestaAnalitzar.arrancar(0);
+        ctrlVistaGestioAnalisis.arrancar();
     }
 
-    public void mostarVistaCrearAnalisi(int idenquesta, String nomenq) {
-        ctrlVistaCrearAnalisi.arrancar(nomenq,idenquesta);
-    }
-
-    public void mostrarVistaMostrarAnalisi(String nomenq, int idenquesta) {
-        ctrlVistaCrearAnalisi.ocultar();
-        ctrlVistaMostrarAnalisi.arrancar(nomenq);
-    }
+    // =========================================================
+    // Domini: usuaris i enquestes
+    // =========================================================
 
     public void crearUsuari(String nomUsuari, String contrasenya) {
         ctrlDomini.crearUsuari(nomUsuari, contrasenya);
@@ -165,6 +143,7 @@ public class CtrlPresentacio {
     public void iniciarsessio(String nomUsuari, String contrasenya) {
         ctrlDomini.iniciarSessio(nomUsuari, contrasenya);
     }
+
     public void tancasessio() {
         ctrlDomini.tancarSessio();
     }
@@ -173,113 +152,121 @@ public class CtrlPresentacio {
         ctrlDomini.crearEnquestaBuida(nom, descripcio);
     }
 
-    public void crearpregunta (String tipus, String textPregunta, ArrayList<String> opcions, boolean esObligatoria) {
+    public void crearpregunta(String tipus, String textPregunta, ArrayList<String> opcions, boolean esObligatoria) {
         switch (tipus) {
             case "PreguntaText":
-                try{
-                    ctrlDomini.crearPreguntaText(textPregunta,esObligatoria);
-                }
-                catch(Exception e){
-                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                try {
+                    ctrlDomini.crearPreguntaText(textPregunta, esObligatoria);
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
-            case "PreguntaNumerica" :
-                try{
-                    ctrlDomini.crearPreguntaNumeric(textPregunta,esObligatoria);
-                }
-                catch(Exception e){
-                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+            case "PreguntaNumerica":
+                try {
+                    ctrlDomini.crearPreguntaNumeric(textPregunta, esObligatoria);
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaOrdenada":
-                try{
-                    ctrlDomini.crearPreguntaOrdenada(textPregunta,esObligatoria,opcions);
-                }
-                catch(Exception e){
-                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                try {
+                    ctrlDomini.crearPreguntaOrdenada(textPregunta, esObligatoria, opcions);
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaNoOrdenadaUnica":
-                try{
-                    ctrlDomini.crearPreguntaNoOrdenadaUnica(textPregunta,esObligatoria,opcions);
-                }
-                catch(Exception e){
-                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                try {
+                    ctrlDomini.crearPreguntaNoOrdenadaUnica(textPregunta, esObligatoria, opcions);
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaNoOrdenadaMultiple":
-                try{
-                    ctrlDomini.crearPreguntaNoOrdenadaMultiple(textPregunta,esObligatoria,opcions);
-                }
-                catch(Exception e){
-                    JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+                try {
+                    ctrlDomini.crearPreguntaNoOrdenadaMultiple(textPregunta, esObligatoria, opcions);
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
         }
     }
+
     public List<EnquestaDTO> obtenirenquestesxrol(tipusRol trol) {
-        List <EnquestaDTO> x = ctrlDomini.getEnquestesPerRol(trol);
-        return x;
+        return ctrlDomini.getEnquestesPerRol(trol);
     }
-    public void exportarEnquesta(int id,String nomenq, String path, String nomfitxer) {
+
+    public void exportarEnquesta(int id, String nomenq, String path, String nomfitxer) {
         try {
             ctrlDomini.seleccionarEnquesta(id);
-            ctrlDomini.exportarEnquesta(id + "." + nomenq,path, nomfitxer);
-
-        }catch(Exception e){
-            JOptionPane.showMessageDialog(null,e.getMessage(),"ERROR",JOptionPane.ERROR_MESSAGE);
+            ctrlDomini.exportarEnquesta(id + "." + nomenq, path, nomfitxer);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
         }
     }
-    public void importarEnquesta(File fitxer)throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, IOException  {
+
+    public void importarEnquesta(File fitxer) throws NoExisteixTipusPregunta, IllegalArgumentException,
+            PreguntaIncompleta, PreguntaJaExisteix, IOException {
         String contingut = "";
 
-        BufferedReader br = new java.io.BufferedReader(new FileReader(fitxer));
-
-        // LLegim la línia (el format acordat és tot en una línia)
+        BufferedReader br = new BufferedReader(new FileReader(fitxer));
         contingut = br.readLine();
 
         if (contingut == null) {
-            contingut = ""; // Per evitar nulls si el fitxer fos buit
+            contingut = "";
         }
 
         ctrlDomini.importarEnquesta(contingut);
     }
-    public void esborrarenquesta(String nomenq,int id) {
+
+    public void esborrarenquesta(String nomenq, int id) {
         ctrlDomini.seleccionarEnquesta(id);
-        ctrlDomini.esborrarEnquesta(id + "."+ nomenq);
+        ctrlDomini.esborrarEnquesta(id + "." + nomenq);
         ctrlVistaEnquestes.ocultar();
         mostrarVistaModificarEnquesta();
     }
+
     public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
         return ctrlDomini.getPreguntesDeEnquestaActual();
     }
+
     public void esborrarpregunta(String question, int idpreg) {
         ctrlDomini.esborrarPregunta(question, idpreg);
     }
+
     public void modificarTitol(String titol) {
         ctrlDomini.setTitol(titol);
     }
+
     public void modificarDesc(String desc) {
         ctrlDomini.setDescripcio(desc);
     }
 
     public void assignarRol(String username, String rolSeleccionat, int enquestaId) {
         tipusRol trol = null;
-        if (rolSeleccionat.equals("RESPONENT")) {trol = tipusRol.RESPONENT;}
-        else if (rolSeleccionat.equals("MODIFICADOR")) {trol = tipusRol.MODIFICADOR;}
+        if (rolSeleccionat.equals("RESPONENT")) {
+            trol = tipusRol.RESPONENT;
+        } else if (rolSeleccionat.equals("MODIFICADOR")) {
+            trol = tipusRol.MODIFICADOR;
+        }
         Enquesta e = ctrlDomini.getEnquestaActual();
         ctrlDomini.assignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
     }
 
     public void desassignarRol(String username, String rolSeleccionat, int enquestaId) {
         tipusRol trol = null;
-        if (rolSeleccionat.equals("RESPONENT")) {trol = tipusRol.RESPONENT;}
-        else if (rolSeleccionat.equals("MODIFICADOR")) {trol = tipusRol.MODIFICADOR;}
+        if (rolSeleccionat.equals("RESPONENT")) {
+            trol = tipusRol.RESPONENT;
+        } else if (rolSeleccionat.equals("MODIFICADOR")) {
+            trol = tipusRol.MODIFICADOR;
+        }
         Enquesta e = ctrlDomini.getEnquestaActual();
         ctrlDomini.desassignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
     }
 
-
+    // =========================================================
+    // Respostes
+    // =========================================================
     public void registrarResposta(int idPregunta, String tipus, String resp) {
         ctrlDomini.seleccionarPregunta(idPregunta);
         RespostaDTO res = new RespostaDTO(idPregunta, tipus, resp);
@@ -290,42 +277,42 @@ public class CtrlPresentacio {
         ctrlVistaRespondrePregunta.ocultar();
         mostrarVistaRespostes();
     }
-    public void esborrarResposta(int idPregunta)throws IllegalArgumentException{
 
+    public void esborrarResposta(int idPregunta) throws IllegalArgumentException {
         ctrlDomini.seleccionarPregunta(idPregunta);
-
         ctrlDomini.eliminarRespostaActual();
-
     }
-    public void modificarResposta(int idPregunta, String answer)throws NumberFormatException, FormatRespostaIncorrecte{
-        ctrlDomini.seleccionarPregunta(idPregunta);
 
+    public void modificarResposta(int idPregunta, String answer) throws NumberFormatException, FormatRespostaIncorrecte {
+        ctrlDomini.seleccionarPregunta(idPregunta);
         ctrlDomini.modificarResposta(answer);
     }
-    public void importarResposta(File fitxer) throws FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix, IOException {
+
+    public void importarResposta(File fitxer) throws FormatRespostaIncorrecte, NumberFormatException,
+            PreguntaNoExisteix, IOException {
         String contingut = "";
 
-        BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(fitxer));
-
-        // LLegim la línia (el format acordat és tot en una línia)
+        BufferedReader br = new BufferedReader(new FileReader(fitxer));
         contingut = br.readLine();
 
         if (contingut == null) {
-            contingut = ""; // Per evitar nulls si el fitxer fos buit
+            contingut = "";
         }
 
         ctrlDomini.importarRespostes(contingut);
-
     }
-    public void exportarResposta(String ruta, String nomF)throws IOException {
+
+    public void exportarResposta(String ruta, String nomF) throws IOException {
         ctrlDomini.exportarRespostes(ruta, nomF);
     }
-    public void assignarEnquestaActual(int idenquesta){
 
+    public void assignarEnquestaActual(int idenquesta) {
         ctrlDomini.seleccionarEnquesta(idenquesta);
-
     }
 
+    // =========================================================
+    // Anàlisi (domini) – usat per CtrlVistaGestioAnalisis
+    // =========================================================
     public void crearclustering(int idEnquestaActual, String tipusDistancia, String tipusAnalisi, Integer numClusters) {
         ctrlDomini.seleccionarEnquesta(idEnquestaActual);
         switch (tipusDistancia) {
@@ -335,11 +322,9 @@ public class CtrlPresentacio {
             case "distancia manhattan":
                 ctrlDomini.setKMeansDistanciaManhattan();
                 break;
-
         }
         switch (tipusAnalisi) {
             case "nombre de clusters específic":
-
                 ctrlDomini.analitzaEnquestaAmbKClusters(numClusters);
                 break;
             case "nombre optim de clusters":
@@ -349,10 +334,9 @@ public class CtrlPresentacio {
                 ctrlDomini.analitzaEnquestaMaximaQualitat();
                 break;
             default:
-                System.out.println("Selecció d'analisi no valid.");
+                System.out.println("Selecció d'analisi no válida.");
                 break;
         }
-
     }
 
     public List<List<String>> obtenirMembresXCluster() {
@@ -371,21 +355,9 @@ public class CtrlPresentacio {
         return ctrlDomini.qualitatClustering();
     }
 
-    /*public void getAnalisiFet(int enquestaId) {
-        ctrlDomini.seleccionarEnquesta(enquestaId);
-        AnalisiEnquesta analisiEnquesta = ctrlDomini.getAnalisiEnquestaActual();
-    }*/
-
-    public void comprovarAnalisi(int enquestaId) {
-        ctrlDomini.seleccionarEnquesta(enquestaId);
-        AnalisiEnquesta act = ctrlDomini.getAnalisiEnquestaActual();
-        if (act == null) {
-            JOptionPane.showMessageDialog(null,"L'enquesta no te cap analisi fet");
-
-        }
-        else {
-            ctrlVistaMostrarAnalisi.arrancar(ctrlDomini.getEnquestaActual().getNom());
-        }
+    // Aquest mètode el segueix necessitant la nova vista d'anàlisi
+    public AnalisiEnquesta getAnalisiEnquestaActual() {
+        return ctrlDomini.getAnalisiEnquestaActual();
     }
 
 }

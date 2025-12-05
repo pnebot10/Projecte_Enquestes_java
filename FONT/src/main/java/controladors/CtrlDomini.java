@@ -194,6 +194,7 @@ public class CtrlDomini {
     public void tancarSessio() {
         usuariController.tancarSessio();
     }
+
     //PLANTILLA
 
     /**
@@ -218,7 +219,6 @@ public class CtrlDomini {
      *
      */
     public ArrayList<EnquestaDTO> getPlantillesUsuari() throws NoTeCapPlantilla {
-
         ArrayList<EnquestaDTO> plant = new ArrayList<>();
         ArrayList<Plantilla> plantilles = enquestaController.getPlantilles();
         for (Plantilla p : plantilles) {
@@ -484,10 +484,10 @@ public class CtrlDomini {
     public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
         PreguntaOrdenada p;
         try {
-             p = preguntaController.crearPreguntaOrdenada(pregunta, esObligatoria, enquestaController.getEnquestaActual(), op);
-         } catch (IOException e) {
-             throw new ErrorEnFitxers(e.getMessage());
-         }
+            p = preguntaController.crearPreguntaOrdenada(pregunta, esObligatoria, enquestaController.getEnquestaActual(), op);
+        } catch (IOException e) {
+            throw new ErrorEnFitxers(e.getMessage());
+        }
         return p;
     }
 
@@ -521,11 +521,11 @@ public class CtrlDomini {
      *
      */
     public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta,  boolean esObligatoria, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
-       try {
+        try {
             return preguntaController.crearPreguntaNoOrdenadaMultiple(pregunta, esObligatoria, enquestaController.getEnquestaActual(), op);
-       } catch (IOException e){
-           throw new ErrorEnFitxers(e.getMessage());
-       }
+        } catch (IOException e){
+            throw new ErrorEnFitxers(e.getMessage());
+        }
     }
 
     /**
@@ -646,16 +646,16 @@ public class CtrlDomini {
         pr.isRespostaValida(resposta);
         Resposta<?> respostaModificada = pr.crearResposta(resposta, us);
 
-       try {
-           try {
-               ctrlPersistencia.eliminarResposta(us.getUsername(), pr.getIdPregunta(), en.getId());
-           } catch (UsuariNoHaRespost e) {
-               //
-           }
-           ctrlPersistencia.guardarResposta(us.getUsername(), pr.getIdPregunta(), en.getId(), respostaModificada);
+        try {
+            try {
+                ctrlPersistencia.eliminarResposta(us.getUsername(), pr.getIdPregunta(), en.getId());
+            } catch (UsuariNoHaRespost e) {
+                //
+            }
+            ctrlPersistencia.guardarResposta(us.getUsername(), pr.getIdPregunta(), en.getId(), respostaModificada);
         } catch (IOException e) {
-           throw new ErrorEnFitxers(e.getMessage());
-       }
+            throw new ErrorEnFitxers(e.getMessage());
+        }
 
     }
 
@@ -782,10 +782,10 @@ public class CtrlDomini {
                 info += p.getIdPregunta() + "/_/" + r.answerToString() + "/_/";
             }
         }
-            if(info.isEmpty()){
-                throw new ErrorEnFitxers("L'usuari no te respostes a l'enquesta seleccionada.");
-            }
-            info = info.substring(0, info.length() - 3); //ELIMINEM L'ULTIM /_/
+        if(info.isEmpty()){
+            throw new ErrorEnFitxers("L'usuari no te respostes a l'enquesta seleccionada.");
+        }
+        info = info.substring(0, info.length() - 3); //ELIMINEM L'ULTIM /_/
 
         try {
             ctrlPersistencia.exportar(path, nomFitxer, info);
@@ -925,7 +925,7 @@ public class CtrlDomini {
                 } catch (IOException e) {
                     throw new ErrorEnFitxers(e.getMessage());
                 }
-                 dto.setRespostaUsuari(resposta.answerToString());
+                dto.setRespostaUsuari(resposta.answerToString());
             }
             preguntesDTO.add(dto);
         }

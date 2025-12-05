@@ -59,24 +59,17 @@ public class CtrlVistaMenu  {
     public void menuRespostesPulsat() {
         // Lógica para mostrar la vista de gestión de respuestas
         ctrlPresentacio.mostrarVistaRespostes();
-        //JOptionPane.showMessageDialog(vistaMenu, "Acceso a Gestión de Respostes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public void menuAnalisiPulsat() {
         // Lógica para mostrar la vista de análisis de encuestas
-        ctrlPresentacio.mostrarVistaMenuAnalisi();
-        //JOptionPane.showMessageDialog(vistaMenu, "Acceso a Anàlisi d'enquestes (Pendiente de implementar)", "Navegación", JOptionPane.INFORMATION_MESSAGE);
+        ctrlPresentacio.mostrarVistaGestioAnalisis();
     }
 
     public void tancarSessio() {
-        // 1. Lógica de dominio para cerrar sesión (si es necesario)
-        // ctrlPresentacio.tancarSessio();
-
-        // 2. Ocultar la vista actual y mostrar la vista de inicio/login
         ocultar();
         ctrlPresentacio.tancasessio();
         ctrlPresentacio.mostrarVistaPantInicial();
-
         JOptionPane.showMessageDialog(vistaMenu, "Sesión cerrada correctamente.", "Cierre de Sesión", JOptionPane.INFORMATION_MESSAGE);
     }
 }
