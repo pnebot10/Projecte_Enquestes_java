@@ -2,6 +2,7 @@ package presentacio.vistes;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +45,7 @@ public class VistaModificarEnquesta extends JFrame {
     private final RoundJButton btnCanviarDescripcio = new RoundJButton("Canviar Descripció", new Dimension(300, 50));
     private final RoundJButton btnAssignarRol = new RoundJButton("Assignar Rol", new Dimension(300, 50));
     private final RoundJButton btnDesassignarRol = new RoundJButton("Desassignar Rol", new Dimension(300, 50));
-    private final RoundJButtonRed btnTornarEnrerePrincipal = new RoundJButtonRed("Tornar a menú principal", new Dimension(200, 45));
+    private final RoundJButtonRed btnTornarEnrerePrincipal = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 45));
 
     // Components de la CARD_ASSIGNAR_ROL (Importats de VistaAssignarRol)
 
@@ -536,6 +537,20 @@ public class VistaModificarEnquesta extends JFrame {
         cmbTipusPregunta.setPreferredSize(new Dimension(250, 35));
         panelSeleccio.add(cmbTipusPregunta);
 
+        // Listener to switch between simple and options panel
+        cmbTipusPregunta.addActionListener(e -> {
+            String t = (String) cmbTipusPregunta.getSelectedItem();
+            boolean showOpts = t.equals("PreguntaOrdenada")
+                    || t.equals("PreguntaNoOrdenadaUnica")
+                    || t.equals("PreguntaNoOrdenadaMultiple");
+            if (showOpts) {
+                cardLayoutCreacio.show(panelCardsCreacio, "Opcions");
+            } else {
+                cardLayoutCreacio.show(panelCardsCreacio, "Simple");
+            }
+        });
+
+
         chkObligatoria.setFont(new Font("SansSerif", Font.PLAIN, 14));
         chkObligatoria.setOpaque(false);
         panelSeleccio.add(chkObligatoria);
@@ -600,20 +615,55 @@ public class VistaModificarEnquesta extends JFrame {
     // Mètodes de Creació de Pregunta (Falsos, per no trencar la compilació si el codi fos complet)
     private JPanel crearPanelSimple() { return new JPanel(); }
     private JPanel crearPanelOpcions() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setOpaque(false);
+        panel.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(new Color(52, 152, 219)),
+                "Generador d'Opcions",
+                TitledBorder.LEFT,
+                TitledBorder.TOP,
+                new Font("SansSerif", Font.BOLD, 14),
+                new Color(52, 152, 219)
+        ));
+
+        // Panell que contindrà la llista d'opcions (vertical)
         panelLlistaOpcions = new JPanel();
         panelLlistaOpcions.setLayout(new BoxLayout(panelLlistaOpcions, BoxLayout.Y_AXIS));
-        panelLlistaOpcions.setOpaque(false);
-        return panelLlistaOpcions;
+        panelLlistaOpcions.setBackground(new Color(245, 245, 245));
+
+        JScrollPane scrollOpcions = new JScrollPane(panelLlistaOpcions);
+        scrollOpcions.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollOpcions.setBorder(BorderFactory.createEmptyBorder());
+
+        panel.add(scrollOpcions, BorderLayout.CENTER);
+        RoundJButton btnAfegirOpcio = new RoundJButton("afegir",new Dimension(150, 30));
+        // Panell inferior per al botó d'afegir opció
+        JPanel panelAfegir = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        panelAfegir.setOpaque(false);
+        btnAfegirOpcio.setFont(new Font("SansSerif", Font.BOLD, 12));
+        btnAfegirOpcio.setPreferredSize(new Dimension(150, 30));
+        panelAfegir.add(btnAfegirOpcio);
+
+        panel.add(panelAfegir, BorderLayout.SOUTH);
+        afegirOpcioUI("Opció 1",false);
+        afegirOpcioUI("Opció 2",true);
+        btnAfegirOpcio.addActionListener(e -> afegirOpcioUI("NOVA Opcio",false));
+
+        // Les opcions inicials s'afegiran a `netejarCamps()` o al final de `inicialitzarComponents()`
+
+        return panel;
     }
     private void actualitzarCardLayoutCreacio() {
         // Implementació buida
     }
     private void afegirOpcioUI(String textInicial, boolean esInicial) {
+        // Contenedor de la fila (texto + botón borrar)
         JPanel filaOpcio = new JPanel(new BorderLayout(5, 0));
         filaOpcio.setOpaque(false);
         filaOpcio.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         filaOpcio.setBorder(new EmptyBorder(5, 5, 5, 5));
 
+        // Campo de texto
         JTextField txtOpcio = new JTextField(textInicial);
         txtOpcio.setFont(new Font("SansSerif", Font.PLAIN, 14));
         txtOpcio.setBorder(BorderFactory.createCompoundBorder(
@@ -621,8 +671,26 @@ public class VistaModificarEnquesta extends JFrame {
                 BorderFactory.createEmptyBorder(5, 10, 5, 10)
         ));
 
+        // Botón borrar (igual que en VistaCrearPregunta)
+        JButton btnEsborrar = new RoundJButtonRed("BORRAR", new Dimension(30, 30));
+                btnEsborrar.setFont(new Font("SansSerif", Font.BOLD, 16));
+                        btnEsborrar.setPreferredSize(new Dimension(30, 30));
+        btnEsborrar.setMargin(new Insets(0, 0, 0, 0));
+
+        // Listener para borrar la fila completa
+        btnEsborrar.addActionListener(e -> {
+            panelLlistaOpcions.remove(filaOpcio);
+            panelLlistaOpcions.revalidate();
+            panelLlistaOpcions.repaint();
+        });
+
+        // Añadimos elementos
         filaOpcio.add(txtOpcio, BorderLayout.CENTER);
+        filaOpcio.add(btnEsborrar, BorderLayout.EAST);
+
         panelLlistaOpcions.add(filaOpcio);
+        panelLlistaOpcions.revalidate();
+        panelLlistaOpcions.repaint();
     }
     // Fi Mètodes de Creació de Pregunta
 
@@ -631,10 +699,10 @@ public class VistaModificarEnquesta extends JFrame {
     // =========================================================================
 
     private JPanel crearPanelEsborrarPregunta() {
-        JPanel panelWrapper = new JPanel(new BorderLayout(10,10));
+        JPanel panelWrapper = new JPanel(new BorderLayout());
         panelWrapper.setOpaque(false);
         panelWrapper.setBorder(new EmptyBorder(10, 50, 10, 50));
-        panelWrapper.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
+
         JPanel panelContingut = new JPanel(new BorderLayout());
         panelContingut.setOpaque(false);
 
@@ -1066,7 +1134,6 @@ public class VistaModificarEnquesta extends JFrame {
      * Fa visible la vista.
      */
     public void ferVisible() {
-        setTitle("Modificar Enquesta: " + ctrlVista.getEnquestaNom());
         setVisible(true);
     }
 

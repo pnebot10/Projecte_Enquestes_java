@@ -26,8 +26,7 @@ public class CtrlPresentacio {
     private CtrlVistaRespostes ctrlVistaRespostes;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
     private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
-    private CtrlVistaAssignarRol ctrlVistaAssignarRol;
-    private CtrlVistaDesassignarRol ctrlVistaDesassignarRol;
+
     private CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
 
     private static DTOconverter dtoConverter = DTOconverter.getInstance();
@@ -38,8 +37,7 @@ public class CtrlPresentacio {
         this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
         this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquesta(this, null, 0, null);
-        this.ctrlVistaAssignarRol = new CtrlVistaAssignarRol(this, 0, null);
-        this.ctrlVistaDesassignarRol = new CtrlVistaDesassignarRol(this, 0, null);
+
         this.ctrlVistaGestioAnalisis = new CtrlVistaGestioAnalisis(this);
     }
 
