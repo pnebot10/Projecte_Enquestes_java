@@ -19,6 +19,15 @@ public class CtrlVistaEnquestes {
     private CtrlPresentacio ctrlPresentacio;
     private VistaEnquestes vistaEnquestes;
 
+    /**
+
+     Controlador de la VistaEnquestes.
+
+     Gestiona les interaccions de l'usuari amb la llista d'enquestes, incloent-hi la visualització,
+
+     selecció per a modificació, esborrament, importació, exportació i creació de noves enquestes.
+     */
+
     public CtrlVistaEnquestes(CtrlPresentacio ctrlPresentacio) {
         this.ctrlPresentacio = ctrlPresentacio;
         // La vista recibe 'this' (el controlador) para gestionar sus acciones
@@ -27,7 +36,8 @@ public class CtrlVistaEnquestes {
 
 
     /**
-     * Hace visible la vista.
+
+     Fa visible la vista de gestió d'enquestes.
      */
     public void arrancar() {
         // Inicializa la vista si no existe y se pasa a sí mismo como controlador
@@ -46,13 +56,44 @@ public class CtrlVistaEnquestes {
             this.vistaEnquestes.ferInvisible();
         }
     }
+
+    /**
+
+     Gestiona l'acció de prémer el botó 'Tornar Enrere'.
+
+     Oculta la vista actual i mostra la vista del menú principal.
+     */
+
     public void tornarEnrerePulsat() {
         this.ocultar();
         ctrlPresentacio.mostrarVistaMenu();
     }
+
+    /**
+
+     Gestiona la selecció d'una enquesta per a la seva modificació.
+
+     Obre la vista de modificació detallada de l'enquesta.
+
+     @param idenq L'identificador de l'enquesta seleccionada.
+
+     @param nomenq El nom de l'enquesta seleccionada.
+
+     @param desc La descripció de l'enquesta seleccionada.
+     */
+
     public void enquestaSeleccionadaPulsat(int idenq, String nomenq, String desc) {
         ctrlPresentacio.mostrarVistaModificarEnquestaMenu(nomenq, idenq,desc);
     }
+
+    /**
+
+     Obté la llista d'enquestes on l'usuari actual té rol de MODIFICADOR o superior.
+
+     Aquesta llista s'utilitza per a la visualització i selecció a la vista.
+
+     @return Una llista d'objectes EnquestaDTO. Retorna una llista buida en cas d'error.
+     */
     public List<EnquestaDTO> obtenirEnquestesPerSeleccio() {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
@@ -67,19 +108,28 @@ public class CtrlVistaEnquestes {
     return new ArrayList<>();
     }
 
-    public void enquestaExportarPulsat(int id, String nom) {
 
-    }
+    /**
+
+     Gestiona l'acció d'esborrar una enquesta.
+
+     @param id L'identificador de l'enquesta a esborrar.
+
+     @param nom El nom de l'enquesta a esborrar.
+     */
 
     public void enquestaEsborrarPulsat(int id, String nom) {
         ctrlPresentacio.esborrarenquesta(nom, id);
 
     }
 
-    public void crearNovaEnquestaPulsat() {
-        vistaEnquestes.activarModeMenuCreacio();
-    }
 
+    /**
+
+     Inicia el flux per crear una nova enquesta a partir d'una plantilla.
+
+     Obté les plantilles disponibles de l'usuari i canvia el mode de la vista.
+     */
     public void crearDesDePlantillaPulsat() {
         try {
             ArrayList<EnquestaDTO> plantilles = ctrlPresentacio.getPlantillesUsuari();
@@ -94,17 +144,62 @@ public class CtrlVistaEnquestes {
         }
     }
 
+    /**
+
+     Gestiona la importació d'una enquesta des d'un fitxer.
+
+     @param fitxer El fitxer que conté l'enquesta a importar.
+
+     @throws NoExisteixTipusPregunta Si el tipus de pregunta al fitxer no existeix.
+
+     @throws IllegalArgumentException Si el format del fitxer és incorrecte.
+
+     @throws PreguntaIncompleta Si la pregunta al fitxer és incompleta.
+
+     @throws PreguntaJaExisteix Si la pregunta ja existeix a l'enquesta.
+
+     @throws IOException Si hi ha un error de lectura/escriptura.
+     */
+
     public void importarEnquestaPulsat(File fitxer)throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, IOException {
         ctrlPresentacio.importarEnquesta(fitxer);
     }
 
+    /**
+
+     Gestiona l'exportació de l'enquesta seleccionada a un fitxer.
+
+     @param id L'identificador de l'enquesta a exportar.
+
+     @param nom El nom de l'enquesta.
+
+     @param directori El directori de destí.
+
+     @param fitxer El nom del fitxer de sortida.
+     */
     public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {
         ctrlPresentacio.exportarEnquesta(id, nom, directori, fitxer);
     }
+
+    /**
+
+     Gestiona la selecció d'una plantilla per crear una nova enquesta.
+
+     @param idEnquesta L'identificador de la plantilla seleccionada.
+     */
+
     public void plantillaSeleccionadaPulsat(int idEnquesta){
         ctrlPresentacio.crearEnquestaplantilla(idEnquesta);
     }
 
+    /**
+
+     Gestiona la creació d'una enquesta completament nova i buida.
+
+     @param nom El nom de la nova enquesta.
+
+     @param descripcio La descripció de la nova enquesta.
+     */
     public void crearNovaEnquesta(String nom, String descripcio) {
         ctrlPresentacio.crearenquestanova(nom, descripcio);
     }

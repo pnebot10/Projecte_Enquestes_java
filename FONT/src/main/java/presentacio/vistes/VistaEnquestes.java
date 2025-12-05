@@ -71,6 +71,10 @@ public class VistaEnquestes extends JFrame {
         pack();
         setLocationRelativeTo(null);
     }
+    /**
+
+     Inicialitza i configura tots els components de la interfície d'usuari.
+     */
 
     private void inicialitzarComponents() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
@@ -78,17 +82,13 @@ public class VistaEnquestes extends JFrame {
         panelPrincipal.setPreferredSize(new Dimension(950, 600));
         panelPrincipal.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-        // ---------------------------------------------
-        // NORD: Títol
-        // ---------------------------------------------
+
         lblTitol = new JLabel("Gestió d'Enquestes i Plantilles", SwingConstants.CENTER);
         lblTitol.setFont(new Font("SansSerif", Font.BOLD, 28));
         lblTitol.setForeground(new Color(52, 152, 219));
         panelPrincipal.add(lblTitol, BorderLayout.NORTH);
 
-        // ---------------------------------------------
-        // CENTRE: CardLayout per alternar vistes
-        // ---------------------------------------------
+
         cardLayout = new CardLayout();
         panelCards = new JPanel(cardLayout);
         panelCards.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
@@ -132,9 +132,7 @@ public class VistaEnquestes extends JFrame {
 
         panelPrincipal.add(panelCards, BorderLayout.CENTER);
 
-        // ---------------------------------------------
-        // SUD: Botons d'Accions Globals
-        // ---------------------------------------------
+
         JPanel panelSud = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 20));
         panelSud.setOpaque(false);
 
@@ -156,9 +154,7 @@ public class VistaEnquestes extends JFrame {
 
         panelPrincipal.add(panelSud, BorderLayout.SOUTH);
 
-        // ---------------------------------------------
-        // Assignar Listeners Globals
-        // ---------------------------------------------
+
         asignarListeners();
 
         this.setContentPane(panelPrincipal);
@@ -205,6 +201,10 @@ public class VistaEnquestes extends JFrame {
         panelLlistaEnquestes.revalidate();
         panelLlistaEnquestes.repaint();
     }
+    /**
+
+     Crea el botó per a una enquesta.
+     */
 
     private void crearBotoEnquesta(EnquestaDTO enquesta) {
         JPanel panelEnquesta = new JPanel(new BorderLayout(15, 0));
@@ -279,9 +279,11 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
-    // =========================================================
-    // MODE: MENÚ DE CREACIÓ
-    // =========================================================
+    /**
+
+     Métode per mostar el menú de creació
+     */
+
 
     public void activarModeMenuCreacio() {
         btnCrearNova.setVisible(false);
@@ -295,6 +297,12 @@ public class VistaEnquestes extends JFrame {
 
         pack();
     }
+
+    /**
+
+     Genera la vista menú creació
+     */
+
 
     private void carregarVistaMenuCreacio() {
         panelMenuCreacio.removeAll();
@@ -345,9 +353,6 @@ public class VistaEnquestes extends JFrame {
         panelMenuCreacio.repaint();
     }
 
-    // =========================================================
-    // NOU MODE: ASSIGNAR NOM I DESCRIPCIÓ
-    // =========================================================
 
     /**
      * Activa el mode d'Assignació de Nom i Descripció per a una nova enquesta.
@@ -461,14 +466,16 @@ public class VistaEnquestes extends JFrame {
         panelAssignarNom.repaint();
     }
 
+    /**
+
+     Comprova si el text és vàlid
+     */
+
     private void validarFormulariAssignarNom(JTextField txtNom, RoundJButton btnConfirmar) {
         boolean hiHaNom = !txtNom.getText().trim().isEmpty();
         btnConfirmar.setEnabled(hiHaNom);
     }
 
-    // =========================================================
-    // MODE: IMPORTACIÓ
-    // =========================================================
 
     /**
      * Activa el mode d'Importació d'Enquesta.
@@ -579,6 +586,10 @@ public class VistaEnquestes extends JFrame {
         panelImportacio.revalidate();
         panelImportacio.repaint();
     }
+    /**
+
+     Obre una finestra per seleccionar el fitxer per importar
+     */
 
     private void obrirSelectorDeFitxerImport() {
         JFileChooser fileChooser = new JFileChooser();
@@ -595,7 +606,9 @@ public class VistaEnquestes extends JFrame {
             btnConfirmarImportar.setEnabled(true);
         }
     }
-
+    /**
+     * Activa el mode de selecció de plantilla.
+     */
     public void activarModeSeleccionarPlantilla(List<EnquestaDTO> plantilles) {
         // Amaguem botons globals
         btnCrearNova.setVisible(false);
@@ -610,6 +623,9 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
+    /**
+     * Genera la vista de selecció de plantilla
+     */
     private void carregarVistaSeleccionarPlantilla(List<EnquestaDTO> plantilles) {
         panelSeleccionarPlantilla.removeAll();
 
@@ -655,6 +671,10 @@ public class VistaEnquestes extends JFrame {
         panelSeleccionarPlantilla.repaint();
     }
 
+    /**
+     * Crea el panel per cada plantilla
+     * @return Panel generat
+     */
     private JPanel crearPanelPlantilla(EnquestaDTO plantilla) {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setOpaque(false);
@@ -714,9 +734,9 @@ public class VistaEnquestes extends JFrame {
 
 
 
-    // =========================================================
-    // MODE: DETALL EXPORTACIÓ
-    // =========================================================
+    /**
+     * Activa el mode dels detalls d'exportació d'Enquesta.
+     */
 
     private void activarModeDetallExportacio(int enquestaid, String nom) {
         btnCrearNova.setVisible(false);
@@ -731,6 +751,9 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
+    /**
+     * Genera la vista de detall exportació
+     */
     private void carregarVistaDetallExportacio(int enquestaid, String nom) {
         panelDetallExportacio.removeAll();
         panelDetallExportacio.setLayout(new BorderLayout());
@@ -827,6 +850,9 @@ public class VistaEnquestes extends JFrame {
         panelDetallExportacio.repaint();
     }
 
+    /**
+     * Obre el selector de directoris
+     */
     private void obrirSelectorDeDirectoris() {
         JFileChooser dirChooser = new JFileChooser();
         dirChooser.setDialogTitle("Selecciona la carpeta de destí");
@@ -856,21 +882,27 @@ public class VistaEnquestes extends JFrame {
         }
     }
 
+    /**
+     * Comprova si un formulari d'exportació és vàliid
+     */
     private void validarFormulariExportacio(JTextField txtNom) {
         boolean hiHaDirectori = (directoriExportacioSeleccionat != null);
         boolean hiHaNom = !txtNom.getText().trim().isEmpty();
         btnConfirmarExportar.setEnabled(hiHaDirectori && hiHaNom);
     }
 
-    // =========================================================
-    // MÈTODES DE VISIBILITAT
-    // =========================================================
+    /**
+     * Fa visible la vista
+     */
 
     public void ferVisible() {
         activarModeLlista();
         setVisible(true);
     }
 
+    /**
+     * Fa invisible la vista
+     */
     public void ferInvisible() {
         setVisible(false);
     }

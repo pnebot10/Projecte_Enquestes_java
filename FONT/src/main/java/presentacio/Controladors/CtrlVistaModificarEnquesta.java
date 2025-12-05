@@ -17,10 +17,16 @@ public class CtrlVistaModificarEnquesta {
     private String desc;// Nom de l'enquesta
     private VistaModificarEnquesta vistaModificarEnquestaMenu;
     /**
-     * Constructor.
-     * @param ctrlPresentacio El controlador de presentació principal.
 
-     * @param enquestaNom El nom de l'enquesta a modificar (per mostrar al títol).
+     Constructor.
+
+     @param ctrlPresentacio El controlador de presentació principal.
+
+     @param enquestaNom El nom de l'enquesta a modificar (per mostrar al títol).
+
+     @param idenquesta L'identificador únic de l'enquesta.
+
+     @param desc La descripció actual de l'enquesta.
      */
     public CtrlVistaModificarEnquesta(CtrlPresentacio ctrlPresentacio, String enquestaNom, int idenquesta, String desc) {
         this.ctrlPresentacio = ctrlPresentacio;
@@ -29,6 +35,16 @@ public class CtrlVistaModificarEnquesta {
         this.vistaModificarEnquestaMenu = new VistaModificarEnquesta(this);
         this.desc = desc;
     }
+    /**
+
+     Inicialitza i fa visible la vista de modificació de l'enquesta.
+
+     @param nomenq El nom de l'enquesta.
+
+     @param idenq L'identificador de l'enquesta.
+
+     @param desc La descripció de l'enquesta.
+     */
 
     public void arrancar(String nomenq, int idenq, String desc) {
         // Inicializa la vista si no existe y se pasa a sí mismo como controlador
@@ -50,16 +66,39 @@ public class CtrlVistaModificarEnquesta {
             this.vistaModificarEnquestaMenu.ferInvisible();
         }
     }
+    /**
+
+     Gestiona l'acció de prémer el botó 'Tornar Enrere'.
+
+     Oculta la vista actual i torna a la vista de llista d'enquestes.
+     */
+
     public void tornarEnrerePulsat() {
         this.ocultar();
         ctrlPresentacio.mostrarVistaModificarEnquesta();
     }
-    // --- Getters per a la Vista ---
 
+
+    /**
+
+     Retorna el nom actual de l'enquesta que s'està modificant.
+
+     @return El nom de l'enquesta.
+     */
     public String getEnquestaNom() {
         return enquestaNom;
     }
 
+    /**
+
+     Gestiona l'acció de prémer el botó per assignar un rol a un usuari per a l'enquesta actual.
+
+     Realitza validacions i crida al controlador de presentació.
+
+     @param txtUsername El nom d'usuari a qui assignar el rol.
+
+     @param cmbRol El rol a assignar (Lector, Editor, Propietari).
+     */
     public void assignarRolPulsat(String txtUsername, String cmbRol) {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
@@ -90,6 +129,18 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+    /**
+
+     Gestiona l'acció de prémer el botó per desassignar un rol a un usuari per a l'enquesta actual.
+
+     Realitza validacions i crida al controlador de presentació.
+
+     @param username El nom d'usuari a qui desassignar el rol.
+
+     @param rol El rol a desassignar.
+     */
+
+
     public void desassignarRolPulsat(String username, String rol) {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
@@ -127,12 +178,37 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+    /**
+
+     Gestiona l'acció de prémer el botó per crear una nova pregunta.
+
+     Crida al controlador de presentació per afegir la pregunta a l'enquesta actual.
+
+     @param tipus El tipus de pregunta (Ex: TEXT, OPCIO_MULTIPLE, etc.).
+
+     @param textPregunta El text de la pregunta.
+
+     @param opcions La llista d'opcions (buit si el tipus no ho requereix).
+
+     @param esObligatoria Indica si la pregunta és obligatòria.
+     */
 
     public void crearPreguntaPulsat(String tipus, String textPregunta, ArrayList<String> opcions,boolean esObligatoria) {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
         ctrlPresentacio.crearpregunta(tipus,textPregunta,opcions,esObligatoria);
     }
+
+    /**
+
+     Gestiona l'acció de prémer el botó per esborrar una pregunta de l'enquesta actual.
+
+     Crida al controlador de presentació per eliminar la pregunta i recarrega la vista de detall.
+
+     @param preguntaId L'identificador de la pregunta a esborrar.
+
+     @param question El text de la pregunta a esborrar (per identificació).
+     */
     public void esborrarPreguntaPulsat(int preguntaId, String question) {
         // En una aplicació real, aquí es faria la crida al Domini:
         // ctrlPresentacio.getCtrlDomini().esborrarPregunta(enquestaId, preguntaId);
@@ -155,6 +231,14 @@ public class CtrlVistaModificarEnquesta {
 
     }
 
+    /**
+
+     Gestiona l'acció de prémer el botó per modificar el títol de l'enquesta.
+
+     Crida al controlador de presentació per persistir el canvi i recarrega la vista de detall.
+
+     @param nouTitol El nou títol de l'enquesta.
+     */
     public void modificarNomEnquestaPulsat(String nouTitol) {
         if (nouTitol == null || nouTitol.trim().isEmpty()) {
             JOptionPane.showMessageDialog(null,
@@ -173,10 +257,25 @@ public class CtrlVistaModificarEnquesta {
         ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, idenquesta,desc);
     }
 
+    /**
+
+     Retorna la descripció actual de l'enquesta.
+
+     @return La descripció de l'enquesta.
+     */
+
     public String getDescripcioActual() {
         return desc;
     }
 
+    /**
+
+     Gestiona l'acció de prémer el botó per aplicar el canvi de descripció de l'enquesta.
+
+     Crida al controlador de presentació per persistir el canvi i actualitza la variable local 'desc'.
+
+     @param text La nova descripció de l'enquesta.
+     */
     public void aplicarCanviDescripcioPulsat(String text) {
         if (text == null || text.trim().isEmpty()) {
             JOptionPane.showMessageDialog(null,

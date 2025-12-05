@@ -48,24 +48,50 @@ public class CtrlVistaMenu  {
             this.vistaMenu.ferInvisible();
         }
     }
-    // --- Métodos llamados directamente por la VistaMenu ---
 
+    /**
+
+     Gestiona l'acció de prémer el botó 'Enquestes'.
+
+     Oculta la vista actual i mostra la vista de gestió d'enquestes.
+     */
     public void menuEnquestesPulsat() {
         // Lógica para mostrar la vista de gestión de encuestas
         ocultar();
         ctrlPresentacio.mostrarVistaModificarEnquesta();
     }
 
+    /**
+
+     Gestiona l'acció de prémer el botó 'Respostes'.
+
+     Mostra la vista de gestió de respostes.
+     */
     public void menuRespostesPulsat() {
         // Lógica para mostrar la vista de gestión de respuestas
         ctrlPresentacio.mostrarVistaRespostes();
     }
+
+    /**
+
+     Gestiona l'acció de prémer el botó 'Anàlisi'.
+
+     Mostra la vista d'anàlisi d'enquestes.
+     */
 
     public void menuAnalisiPulsat() {
         // Lógica para mostrar la vista de análisis de encuestas
         ctrlPresentacio.mostrarVistaGestioAnalisis();
     }
 
+    /**
+
+     Gestiona l'acció de tancar la sessió de l'usuari actual.
+
+     Oculta la vista, notifica al controlador de presentació per tancar la sessió
+
+     i mostra la vista d'inici de pantalla.
+     */
     public void tancarSessio() {
         ocultar();
         ctrlPresentacio.tancasessio();

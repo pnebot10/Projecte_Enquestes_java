@@ -4,10 +4,6 @@ import presentacio.Controladors.CtrlVistaMenu;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.awt.event.ActionListener;
-// Ya no es necesario importar estas clases si están en RoundButtonBase
-// import java.awt.geom.RoundRectangle2D;
-// import java.awt.Shape;
 
 public class VistaMenu extends JFrame {
 
@@ -19,21 +15,29 @@ public class VistaMenu extends JFrame {
     private RoundJButton btnAnalisi;
     private RoundJButtonRed btnTancaSessio; // Usamos Red para la acción de cerrar sesión
 
-    // Constructor que recibe el controlador de vista
+    /**
+
+     Constructor de la vista que rep el controlador de la vista.
+
+     @param ctrl El controlador de la vista de menú per gestionar les accions de l'usuari.
+     */
     public VistaMenu(CtrlVistaMenu ctrl) {
         this.ctrlVistaMenu = ctrl;
 
         // Configuración básica de la ventana
         setTitle("Menú Principal");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(true); // Permitimos redimensionar el menú principal
+        setResizable(true);
 
         inicialitzarComponents();
 
         pack();
         setLocationRelativeTo(null); // Centra la ventana
     }
+    /**
 
+     Inicialitza i configura tots els components de la interfície d'usuari.
+     */
     private void inicialitzarComponents() {
         JPanel panelPrincipal = new JPanel();
         panelPrincipal.setLayout(new BorderLayout());
@@ -141,6 +145,12 @@ public class VistaMenu extends JFrame {
         this.setContentPane(panelPrincipal);
         asignarListeners();
     }
+    /**
+
+     Assigna els escoltadors (listeners) d'esdeveniments per als botons
+
+     i els enllaça als mètodes corresponents del controlador de la vista.
+     */
 
     private void asignarListeners() {
         // Enlazamos las acciones de los botones a los métodos del controlador.
@@ -150,11 +160,18 @@ public class VistaMenu extends JFrame {
         btnTancaSessio.addActionListener(e -> ctrlVistaMenu.tancarSessio());
     }
 
+    /**
 
-    // Métodos de visibilidad
+     Fa visible la vista.
+     */
+
     public void ferVisible() {
         setVisible(true);
     }
+    /**
+
+     Oculta la vista.
+     */
 
     public void ferInvisible() {
         setVisible(false);

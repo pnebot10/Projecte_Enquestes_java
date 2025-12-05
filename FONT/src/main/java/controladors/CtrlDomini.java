@@ -762,7 +762,7 @@ public class CtrlDomini {
      *
      * @param path Ruta on es vol guardar el fitxer.
      * @param nomFitxer Nom del fitxer de sortida.
-     * @throws IOException Si no hi ha respostes a exportar o hi ha un error d'escriptura.
+     * @throws ErrorEnFitxers Si hi ha un error en fitxers
      */
     public void exportarRespostes(String path, String nomFitxer) throws ErrorEnFitxers {
         //FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2...

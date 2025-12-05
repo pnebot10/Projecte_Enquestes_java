@@ -137,10 +137,9 @@ public class VistaModificarEnquesta extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    // =========================================================================
-    // 1. Inicialització de Components i Layout
-    // =========================================================================
-
+    /**
+     * Inicialitza i configura tots els components de la interfície d'usuari.
+     */
     private void inicialitzarComponents() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
         panelPrincipal.setBackground(new Color(240, 245, 250));
@@ -182,7 +181,7 @@ public class VistaModificarEnquesta extends JFrame {
         JPanel panelDesassignarRol = crearPanelDesassignarRol();
         panelCards.add(panelDesassignarRol, CARD_DESASSIGNAR_ROL);
 
-        panelPrincipal.add(crearPanelNord(), BorderLayout.NORTH);
+        panelPrincipal.add(crearpaneltitol(), BorderLayout.NORTH);
 
         // Panell SUD per als missatges d'estat
         JPanel panelSud = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -202,8 +201,9 @@ public class VistaModificarEnquesta extends JFrame {
         afegirOpcioUI("Opció 2", true);
     }
 
-    // Panell Nord (Títol Fix)
-    private JPanel crearPanelNord() {
+    /**Crea el panel amb un titol informatiu de que és la interfície
+     * @return JPanel del titol*/
+    private JPanel crearpaneltitol() {
         JPanel panelNord = new JPanel(new BorderLayout());
         panelNord.setOpaque(false);
 
@@ -234,10 +234,11 @@ public class VistaModificarEnquesta extends JFrame {
         return panelNord;
     }
 
-    // =========================================================================
-    // 2. Creació de la CARD_ACCIONS (Panell d'accions)
-    // =========================================================================
-
+    /**
+     * Crea i retorna el panell principal d'accions.
+     *
+     * @return El panell amb els botons d'accions principals.
+     */
     private JPanel crearPanelAccions() {
         JPanel panelWrapper = new JPanel(new BorderLayout());
         panelWrapper.setOpaque(false);
@@ -292,7 +293,9 @@ public class VistaModificarEnquesta extends JFrame {
         return panelWrapper;
     }
     /**
-     * Crea el panell per a la funcionalitat d'assignació de rol. (NOU)
+     * Crea el panell per a la funcionalitat d'assignació de rol.
+     *
+     * @return El panell per a la funcionalitat
      */
     private JPanel crearPanelAssignarRol() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
@@ -370,10 +373,11 @@ public class VistaModificarEnquesta extends JFrame {
         return panelPrincipal;
     }
 
-    // =========================================================================
-    // 3. Creació de la CARD_CANVIAR_TITOL
-    // =========================================================================
-
+    /**
+     * Crea i retorna el panell per al canvi de titol.
+     *
+     * @return El panell de canvi de titol.
+     */
     private JPanel crearPanelCanviarTitol() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
         panelPrincipal.setOpaque(false);
@@ -433,10 +437,11 @@ public class VistaModificarEnquesta extends JFrame {
         return panelPrincipal;
     }
 
-    // =========================================================================
-    // 4. Creació de la CARD_CANVIAR_DESCRIPCIO (NOVA)
-    // BASAT EN EL CODI DE VistaCanviarDescripcio
-    // =========================================================================
+    /**
+     * Crea i retorna el panell per al canvi de titol.
+     *
+     * @return El panell de creació de preguntes.
+     */
 
     private JPanel crearPanelCanviarDescripcio() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
@@ -503,10 +508,11 @@ public class VistaModificarEnquesta extends JFrame {
     }
 
 
-    // =========================================================================
-    // 5. Creació de la CARD_CREAR_PREGUNTA
-    // (Mantenim el codi anterior per Creació, afegint els mètodes de panell)
-    // =========================================================================
+    /**
+     * Crea i retorna el panell per a la creació de preguntes.
+     *
+     * @return El panell de creació de preguntes.
+     */
 
     private JPanel crearPanelCrearPregunta() {
         // ... (el mateix codi de creació de pregunta) ...
@@ -612,8 +618,18 @@ public class VistaModificarEnquesta extends JFrame {
         return panelWrapper;
     }
 
-    // Mètodes de Creació de Pregunta (Falsos, per no trencar la compilació si el codi fos complet)
+    /**
+     * Crea i retorna el panell buit
+     *
+     * @return El panell nou
+     */
     private JPanel crearPanelSimple() { return new JPanel(); }
+
+    /**
+     * Crea i retorna el panell per a les opcions de la creació de preguntes.
+     *
+     * @return El panell d'opcions.
+     */
     private JPanel crearPanelOpcions() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setOpaque(false);
@@ -653,9 +669,20 @@ public class VistaModificarEnquesta extends JFrame {
 
         return panel;
     }
+
+    /**
+     * Canvia la "card" visible del sub-panell de creació de preguntes basant-se en el tipus seleccionat.
+     */
     private void actualitzarCardLayoutCreacio() {
         // Implementació buida
     }
+
+    /**
+     * Afegeix un camp de text a la llista d'opcions de la UI.
+     *
+     * @param textInicial El text inicial del camp (pot ser buit).
+     * @param esInicial Indica si és una opció que es carrega a l'inici (per defecte).
+     */
     private void afegirOpcioUI(String textInicial, boolean esInicial) {
         // Contenedor de la fila (texto + botón borrar)
         JPanel filaOpcio = new JPanel(new BorderLayout(5, 0));
@@ -692,12 +719,12 @@ public class VistaModificarEnquesta extends JFrame {
         panelLlistaOpcions.revalidate();
         panelLlistaOpcions.repaint();
     }
-    // Fi Mètodes de Creació de Pregunta
 
-    // =========================================================================
-    // 6. Creació de la CARD_ESBORRAR_PREGUNTA
-    // =========================================================================
-
+    /**
+     * Crea i retorna el panell per a l'esborrament de preguntes.
+     *
+     * @return El panell d'esborrament de preguntes.
+     */
     private JPanel crearPanelEsborrarPregunta() {
         JPanel panelWrapper = new JPanel(new BorderLayout());
         panelWrapper.setOpaque(false);
@@ -739,11 +766,6 @@ public class VistaModificarEnquesta extends JFrame {
         return panelWrapper;
     }
 
-
-    // =========================================================================
-    // 7. Mètodes de Suport (Canvi de Títol i Descripció)
-    // =========================================================================
-
     /**
      * Actualitza totes les referències al nom de l'enquesta a la vista,
      * incloent el títol de la finestra i les etiquetes internes.
@@ -768,11 +790,6 @@ public class VistaModificarEnquesta extends JFrame {
         mostrarMissatgeConfirmacio("Descripció de l'enquesta actualitzada correctament.");
         mostrarCard(CARD_ACCIONS);
     }
-
-
-    // =========================================================================
-    // 8. Mètodes de Suport (Esborrar Pregunta)
-    // =========================================================================
 
     /**
      * Carrega la llista de preguntes al panell d'esborrament.
@@ -864,6 +881,12 @@ public class VistaModificarEnquesta extends JFrame {
 
         panelLlistaPreguntesEsborrar.add(wrapper);
     }
+
+    /**
+     * Crea i retorna el panell per desassignar un rol a un usuari a l'enquesta.
+     *
+     * @return El panell desassignació de rol.
+     */
     private JPanel crearPanelDesassignarRol() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
         panelPrincipal.setBackground(new Color(240, 245, 250));
@@ -941,9 +964,6 @@ public class VistaModificarEnquesta extends JFrame {
     }
 
 
-    // =========================================================================
-    // 9. Mètodes de Suport Generals i Listeners
-    // =========================================================================
 
     /**
      * Assigna els listeners als components.
@@ -968,13 +988,24 @@ public class VistaModificarEnquesta extends JFrame {
 
         // CARD_CANVIAR_TITOL
         btnTornarEnrereTitol.addActionListener(e -> mostrarCard(CARD_ACCIONS));
-        btnAplicarCanviTitol.addActionListener(e -> modificarNomEnquestaPulsat(txtNouTitol.getText()));
+        btnAplicarCanviTitol.addActionListener(e -> {
+            ctrlVista.modificarNomEnquestaPulsat(txtNouTitol.getText());
+            actualitzarNomEnquesta(txtNouTitol.getText());
+        });
 
         // CARD_CANVIAR_DESCRIPCIO (NOUS LISTENERS)
         btnTornarEnrereDescripcio.addActionListener(e -> mostrarCard(CARD_ACCIONS));
-        btnAplicarCanviDescripcio.addActionListener(e -> aplicarCanviDescripcioPulsat(txtNovaDescripcio.getText()));
+        btnAplicarCanviDescripcio.addActionListener(e -> {
+            ctrlVista.aplicarCanviDescripcioPulsat(txtNovaDescripcio.getText());
+            actualitzarDescripcioEnquesta(txtNovaDescripcio.getText());
+            txtNovaDescripcio.setText(txtNovaDescripcio.getText());
+            lblDescripcioActualDescripcioCard.setText("Descripció actual: " + txtNovaDescripcio.getText());
+
+
+        });
         btnAplicarCanviRol.addActionListener(e -> { // Listener per al NOU botó
-            btnAplicarCanviRol(txtUsername.getText(),cmbRol.getSelectedItem().toString());
+            ctrlVista.assignarRolPulsat(txtUsername.getText(), cmbRol.getSelectedItem().toString());
+            mostrarCard(CARD_ACCIONS);
         });
         // CARD_ESBORRAR_PREGUNTA
         btnTornarEnrereEsborrar.addActionListener(e -> mostrarCard(CARD_ACCIONS));
@@ -1013,14 +1044,9 @@ public class VistaModificarEnquesta extends JFrame {
         btnTornarDesassignar.addActionListener(e -> mostrarCard(CARD_ACCIONS));
     }
 
-    private void btnAplicarCanviRol(String txtUsername, String cmbRol) {
-
-        ctrlVista.assignarRolPulsat(txtUsername, cmbRol);
-        mostrarCard(CARD_ACCIONS);
-
-    }
     /**
      * Recull les opcions de text del panell dinàmic (per a la Card Creació).
+     * @return ArrayList amb les opcions
      */
     private ArrayList<String> obtenirOpcions() {
         ArrayList<String> opcions = new ArrayList<>();
@@ -1040,20 +1066,6 @@ public class VistaModificarEnquesta extends JFrame {
             }
         }
         return opcions;
-    }
-    private void modificarNomEnquestaPulsat(String text) {
-        ctrlVista.modificarNomEnquestaPulsat(text);
-        actualitzarNomEnquesta(text);
-
-
-    }
-
-    private void aplicarCanviDescripcioPulsat(String text) {
-        ctrlVista.aplicarCanviDescripcioPulsat(text);
-        actualitzarDescripcioEnquesta(text);
-        txtNovaDescripcio.setText(text);
-        lblDescripcioActualDescripcioCard.setText("Descripció actual: " + text);
-
     }
 
 
