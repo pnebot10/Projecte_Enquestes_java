@@ -45,7 +45,7 @@ public class CtrlEnquesta {
         ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
         this.plantilles = new ArrayList<>();
-        iniciarPlantilles();
+        //iniciarPlantilles();
     }
 
     /**
@@ -328,6 +328,7 @@ public class CtrlEnquesta {
         preguntes.add(new PreguntaNumeric("Quin es el teu numero de telefon?", true));
         preguntes.add(new PreguntaNumeric("Quin es el num de la teva targeta de credit?", true));
        plantilles.add(new Plantilla(1,preguntes,"Introduccio de dades personals", "Enquesta on es demanen dades per sonals per poder fer tramits"));
+
     }
 
     /**
@@ -336,6 +337,9 @@ public class CtrlEnquesta {
      * @return Llistat de plantilles.
      */
     public ArrayList<Plantilla> getPlantilles() {
+        if(plantilles.isEmpty()){
+            plantilles  = ctrlPersistencia.getPlantilles();
+        }
         return plantilles;
     }
 

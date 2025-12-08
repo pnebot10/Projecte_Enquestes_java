@@ -206,4 +206,66 @@ public class DTOconverter {
     public EnquestaDTO enquestaToDTO(Enquesta e) {
         return new EnquestaDTO(e.getId(), e.getNom(), e.getDesc(), dtoconverter.preguntesToDTOs(e.getPreguntes()));
     }
+
+    /** Construeix una PlantillaDTO a partir d'una Plantilla
+     * @param p objecte de la plantilla que es vol passar a PlantillaDTO
+     * @return PlantillaDTO
+     */
+    public PlantillaDTO plantillaToDTO(Plantilla p) {
+        List<PreguntaDTO> preguntesDTO = new ArrayList<>();
+        if (p.getPreguntes() != null) {
+            for (Pregunta preg : p.getPreguntes()) {
+                preguntesDTO.add(preguntaToDTO(preg));
+            }
+        }
+        return new PlantillaDTO(p.getIdPlantilla(), p.getNomPlantilla(), p.getDescripcioPlantilla(), preguntesDTO);
+    }
+
+    /** Construeix una Plantilla de domini a partir d'una PlantillaDTO.
+     * @param dto Plantilla que es vol passar a PlantillaDTO
+     * @return Plantilla
+     */
+    public Plantilla construirPlantillaDesdeDTO(PlantillaDTO dto) {
+        ArrayList<Pregunta> preguntesDomini = new ArrayList<>();
+        try {
+            if (dto.getPreguntes() != null) {
+                for (PreguntaDTO pDto : dto.getPreguntes()) {
+                    Pregunta p = construirPreguntaDesdeDTO(pDto);
+                    preguntesDomini.add(p);
+                }
+            }
+        }catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        return new Plantilla(dto.getId(), preguntesDomini, dto.getNom(), dto.getDescripcio());
+    }
+
+    /** Converteix una llista de Plantilla de domini a llista de PlantillaDTO.
+     * @param plantillesDomini llista de plantilla domini que es vol passar a PlantillaDTO.
+     * @return ArrayList de PlantillaDTO
+     */
+    public ArrayList<PlantillaDTO> plantillesToDTO(List<Plantilla> plantillesDomini) {
+        ArrayList<PlantillaDTO> result = new ArrayList<>();
+        if (plantillesDomini == null) return result;
+
+        for (Plantilla p : plantillesDomini) {
+            result.add(plantillaToDTO(p));
+        }
+        return result;
+    }
+
+    /** Converteix una llista de PlantillaDTO a llista de Plantilla de domini.
+     * @param plantillesDTO llista de PlantillaDTO que es vol passar a llista de Plantilla de domini
+     * @return ArrayList de Plantilla
+     */
+    public ArrayList<Plantilla> plantillesFromDTO(List<PlantillaDTO> plantillesDTO) {
+        ArrayList<Plantilla> result = new ArrayList<>();
+        if (plantillesDTO == null) return result;
+
+        for (PlantillaDTO dto : plantillesDTO) {
+            result.add(construirPlantillaDesdeDTO(dto));
+        }
+        return result;
+    }
+
 }

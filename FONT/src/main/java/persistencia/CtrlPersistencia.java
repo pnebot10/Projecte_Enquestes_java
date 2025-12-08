@@ -4,7 +4,13 @@ import java.io.File;
 import java.util.*;
 
 import Excepcions.*;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
 import domini.*;
+import dto.DTOconverter;
+import dto.PlantillaDTO;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -28,6 +34,8 @@ public class CtrlPersistencia {
     private static PersistenciaPregunta persistenciaPregunta;
     /** Ruta base per a l'emmagatzematge de dades. */
     private static String BASE_PATH;
+    /** Instància singleton del convertidor DTO */
+    private static DTOconverter dtoConverter;
 
     /**
      * Constructor privat de CtrlPersistencia.
@@ -45,6 +53,7 @@ public class CtrlPersistencia {
             persistenciaUsuari = PersistenciaUsuari.getInstance(base);
             persistenciaEnquesta = PersistenciaEnquesta.getInstance(base);
             persistenciaPregunta = PersistenciaPregunta.getInstance(base);
+            dtoConverter = dtoConverter.getInstance();
         }
         BASE_PATH = base;
         return singletonObject;
@@ -501,4 +510,63 @@ public class CtrlPersistencia {
     public boolean existeixRol(String usnm, tipusRol trol, int encid) {
         return persistenciaUsuari.existeixRol(usnm, trol, encid);
     }
+
+/**
+ * Llegeix totes les plantilles d'enquesta emmagatzemades a persistència en format PlantillaDTO
+ * i les converteix a objectes de domini {@link Plantilla}.
+ * */
+    public ArrayList<Plantilla> getPlantilles() {
+        Path fitxer = Paths.get(BASE_PATH + "/plantilles.json");
+        ArrayList<Plantilla> plantilles = new ArrayList<>();
+        if (!Files.exists(fitxer)) {
+            System.out.println("No se encontro el plantilla.");
+            return new ArrayList<>();
+        }
+        try{
+        String json = Files.readString(fitxer, StandardCharsets.UTF_8).trim();
+        if (json.isEmpty()) {
+            return new ArrayList<>();
+        }
+        Gson gson = new Gson();
+        Type listType = new TypeToken<ArrayList<PlantillaDTO>>() {}.getType();
+        ArrayList<PlantillaDTO> plantillesDTO = gson.fromJson(json, listType);
+        System.out.println("plantillesDTO: " + plantillesDTO.size());
+        if (plantillesDTO == null) plantillesDTO = new ArrayList<>();
+        plantilles = dtoConverter.plantillesFromDTO(plantillesDTO);
+        System.out.println("plantilles: " + plantilles.size());
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        // Convertim de DTO a domini amb el converter
+        return plantilles;
+    }
+
+/**
+ * Desa la llista de plantilles de domini a persistència,
+ * en format JSON de l'objecte plantillaDTO.
+ */
+    public void setPlantilles(ArrayList<Plantilla> plantilles){
+        ArrayList<PlantillaDTO> plantillesDTO = dtoConverter.plantillesToDTO(plantilles);
+        try {
+            Path fitxer = Paths.get(BASE_PATH+"/plantilles.json");
+            Path carpeta = fitxer.getParent();
+            if (carpeta != null && !Files.exists(carpeta)) {
+                Files.createDirectories(carpeta);
+            }
+            Gson gson = new Gson();
+            String json = gson.toJson(plantillesDTO);
+            Files.writeString(
+                    fitxer,
+                    json,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING
+            );
+
+        } catch (Exception e) {
+            System.out.println("Error al guardar les plantilles.");
+        }
+
+    }
+
 }
