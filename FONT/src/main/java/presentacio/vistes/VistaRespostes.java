@@ -15,89 +15,147 @@ import dto.PreguntaDTO;
 import presentacio.Controladors.CtrlVistaRespostes;
 
 /**
- * Vista unificada per a la gestió de Respostes.
- * Estil basat en VistaEnquestes: Llista directa sense menú previ.
+ * Vista unificada per a la gestió de Respostes d'enquestes.
+ * <p>
+ * Aquesta classe gestiona totes les operacions relacionades amb les respostes mitjançant un sistema de targetes (CardLayout):
+ * <ul>
+ * <li>Respondre una enquesta de forma seqüencial.</li>
+ * <li>Modificar respostes existents.</li>
+ * <li>Esborrar respostes.</li>
+ * <li>Importar respostes des d'un fitxer de text.</li>
+ * <li>Exportar respostes a un fitxer de text.</li>
+ * </ul>
  */
 public class VistaRespostes extends JFrame {
 
+    /** Controlador de la vista de respostes. */
     private final CtrlVistaRespostes ctrlVista;
 
     // --- GESTIÓ DE PANTALLES (CardLayout) ---
+    /** Gestor de disposició per intercanviar les diferents pantalles de la vista. */
     private CardLayout cardLayout;
+    /** Panell principal que conté totes les targetes (pantalles). */
     private JPanel panelContenidor;
 
     // TARGETES (CARDS)
-    private static final String CARD_LLISTA = "LLISTA"; // Pantalla Principal
-    private static final String CARD_SELECCIO_PREGUNTA = "SELECCIO_PREGUNTA"; // Per Modificar/Esborrar respostes concretes
-    private static final String CARD_EDICIO_MODIFICAR = "EDICIO_MODIFICAR";   // Edició puntual d'una resposta
-    private static final String CARD_RESPONDRE_SEQ = "RESPONDRE_SEQ";         // Respondre enquesta seqüencialment
+    /** Identificador de la targeta de la llista principal d'enquestes. */
+    private static final String CARD_LLISTA = "LLISTA";
+    /** Identificador de la targeta de selecció de preguntes (per modificar/esborrar). */
+    private static final String CARD_SELECCIO_PREGUNTA = "SELECCIO_PREGUNTA";
+    /** Identificador de la targeta d'edició d'una resposta concreta. */
+    private static final String CARD_EDICIO_MODIFICAR = "EDICIO_MODIFICAR";
+    /** Identificador de la targeta per respondre seqüencialment. */
+    private static final String CARD_RESPONDRE_SEQ = "RESPONDRE_SEQ";
+    /** Identificador de la targeta d'importació. */
     private static final String CARD_IMPORT = "IMPORT";
+    /** Identificador de la targeta d'exportació. */
     private static final String CARD_EXPORT = "EXPORT";
 
     // --- ESTAT DE LA VISTA ---
+    /** Modes d'operació possibles dins de la vista. */
     private enum ModeOperacio {
         RESPONDRE, MODIFICAR, ESBORRAR, IMPORTAR, EXPORTAR
     }
-    private ModeOperacio modeActual; // Per saber si estem modificant o esborrant a la llista de preguntes
+    /** Mode actual seleccionat per l'usuari. */
+    private ModeOperacio modeActual;
+    /** ID de l'enquesta actualment seleccionada. */
     private int idEnquestaSeleccionada = -1;
+    /** Nom de l'enquesta actualment seleccionada. */
     private String nomEnquestaSeleccionada = "";
 
     // Dades per Respondre Seqüencialment
+    /** Llista de preguntes carregades per a la sessió de resposta actual. */
     private List<PreguntaDTO> preguntesSessio;
+    /** Índex de la pregunta actual en el mode seqüencial. */
     private int indexPreguntaActual = 0;
 
     // Dades per Modificar
+    /** Pregunta que s'està editant actualment en el mode de modificació. */
     private PreguntaDTO preguntaEnEdicio;
 
     // --- COMPONENTS UI ---
 
     // 1. LLISTA PRINCIPAL
-    private JPanel panelLlistaEnquestes; // Contenidor del scroll
-    private JPanel panelLlistaEnquestesItems; // Contenidor intern dels items
+    /** Panell contenidor de la llista d'enquestes (scrollable). */
+    private JPanel panelLlistaEnquestes;
+    /** Panell intern on s'afegeixen els elements de la llista d'enquestes. */
+    private JPanel panelLlistaEnquestesItems;
+    /** Etiqueta del títol principal de la finestra. */
     private JLabel lblTitol;
 
     // 2. SELECCIÓ PREGUNTA (Modificar/Esborrar)
+    /** Panell principal de selecció de preguntes. */
     private JPanel panelSeleccioPregunta;
+    /** Panell intern on s'afegeixen els elements de la llista de preguntes. */
     private JPanel panelLlistaPreguntesItems;
+    /** Subtítol de la pantalla de selecció de preguntes. */
     private JLabel lblSubtitolPregunta;
 
     // 3. EDICIÓ PUNTUAL (Modificar)
+    /** Panell principal d'edició d'una resposta. */
     private JPanel panelEdicioModificar;
+    /** Panell contenidor dels components d'entrada dinàmics per modificar. */
     private JPanel panelInputModificar;
+    /** Etiqueta amb l'enunciat de la pregunta a modificar. */
     private JLabel lblEnunciatModificar;
 
     // 4. RESPONDRE SEQÜENCIAL
+    /** Panell principal per respondre seqüencialment. */
     private JPanel panelRespondreSeq;
+    /** Etiqueta de progrés (Ex: Pregunta 1 de 5). */
     private JLabel lblProgresSeq;
+    /** Etiqueta amb l'enunciat de la pregunta actual. */
     private JLabel lblEnunciatSeq;
+    /** Panell contenidor dels components d'entrada dinàmics per respondre. */
     private JPanel panelInputSeq;
+    /** Botó per anar a la següent pregunta. */
     private RoundJButton btnSeguentSeq;
+    /** Botó per tornar a la pregunta anterior. */
     private RoundJButtonRed btnAnteriorSeq;
 
     // 5. IMPORTAR
+    /** Panell principal d'importació. */
     private JPanel panelImport;
+    /** Subtítol que indica l'enquesta destí de la importació. */
     private JLabel lblSubtitolImport;
+    /** Etiqueta que mostra el nom del fitxer seleccionat. */
     private JLabel lblFitxerImport;
+    /** Botó per confirmar la importació. */
     private RoundJButton btnConfirmarImport;
+    /** Fitxer seleccionat per importar. */
     private File fitxerSeleccionatImport;
 
     // 6. EXPORTAR
+    /** Panell principal d'exportació. */
     private JPanel panelExport;
+    /** Subtítol que indica l'enquesta origen de l'exportació. */
     private JLabel lblSubtitolExport;
+    /** Camp de text per al nom del fitxer de sortida. */
     private JTextField txtNomFitxerExport;
+    /** Etiqueta que mostra el directori de destí seleccionat. */
     private JLabel lblDirectoriExport;
+    /** Botó per confirmar l'exportació. */
     private RoundJButton btnConfirmarExport;
+    /** Directori seleccionat per exportar. */
     private File directoriSeleccionatExport;
 
     // REFERÈNCIES ALS INPUTS DINÀMICS (Reutilitzats)
+    /** Referència a l'àrea de text (si la pregunta és de tipus Text). */
     private JTextArea inputAreaText;
+    /** Referència al camp de text (si la pregunta és de tipus Numèric). */
     private JTextField inputCampText;
+    /** Referència al grup de botons d'opció (si la pregunta és de Selecció Única). */
     private ButtonGroup inputGrupRadios;
+    /** Referència a la llista de caselles de verificació (si la pregunta és de Selecció Múltiple). */
     private List<JCheckBox> inputLlistaChecks;
 
-    // Botó Global
+    /** Botó global per tornar enrere. */
     private final RoundJButtonRed btnTornarEnrereGlobal = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 45));
 
+    /**
+     * Constructor de la vista.
+     * @param ctrl El controlador de presentació.
+     */
     public VistaRespostes(CtrlVistaRespostes ctrl) {
         this.ctrlVista = ctrl;
 
@@ -112,6 +170,9 @@ public class VistaRespostes extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    /**
+     * Inicialitza els components de la interfície i configura el CardLayout.
+     */
     private void inicialitzarComponents() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
         panelPrincipal.setBackground(new Color(240, 245, 250));
@@ -131,10 +192,10 @@ public class VistaRespostes extends JFrame {
         // Inicialització de panells
         inicialitzarPanelLlistaEnquestes();
         inicialitzarPanelSeleccioPregunta();
-        inicialitzarPanelEdicioModificar();
-        inicialitzarPanelRespondreSequencial();
-        inicialitzarPanelImport();
-        inicialitzarPanelExport();
+        inicialitzarPanellModificar();
+        inicialitzarPanellRespondreEnquesta();
+        inicialitzarPanellImportar();
+        inicialitzarPanellExportar();
 
         // Afegir cards
         panelContenidor.add(panelLlistaEnquestes, CARD_LLISTA);
@@ -158,7 +219,7 @@ public class VistaRespostes extends JFrame {
     }
 
     /**
-     * Gestió del botó "Tornar Enrere" global.
+     * Gestiona l'acció del botó "Tornar Enrere" global segons la pantalla visible.
      */
     private void accioTornarEnrereGlobal() {
         // Si estem al panell de la llista principal, sortim al menú principal
@@ -171,13 +232,17 @@ public class VistaRespostes extends JFrame {
         }
         // En qualsevol altre cas (Respondre, Importar, Exportar, Llista Preguntes), tornem a la llista d'enquestes
         else {
-            activarModeLlista();
+            panellLlistaEnquestes();
         }
     }
 
     // =================================================================================
     // 1. PANELL LLISTA ENQUESTES (PANTALLA PRINCIPAL)
     // =================================================================================
+
+    /**
+     * Inicialitza el panell de la llista d'enquestes.
+     */
     private void inicialitzarPanelLlistaEnquestes() {
         panelLlistaEnquestesItems = new JPanel();
         panelLlistaEnquestesItems.setLayout(new BoxLayout(panelLlistaEnquestesItems, BoxLayout.Y_AXIS));
@@ -192,12 +257,18 @@ public class VistaRespostes extends JFrame {
         panelLlistaEnquestes.add(scrollPane, BorderLayout.CENTER);
     }
 
-    public void activarModeLlista() {
+    /**
+     * Activa i mostra el mode de llista d'enquestes (pantalla principal de la vista).
+     */
+    public void panellLlistaEnquestes() {
         lblTitol.setText("Gestió de Respostes");
         carregarLlistaEnquestes();
         cardLayout.show(panelContenidor, CARD_LLISTA);
     }
 
+    /**
+     * Carrega les enquestes des del controlador i les mostra a la llista.
+     */
     private void carregarLlistaEnquestes() {
         panelLlistaEnquestesItems.removeAll();
         List<EnquestaDTO> enquestes = ctrlVista.obtenirEnquestesPerSeleccio();
@@ -213,7 +284,7 @@ public class VistaRespostes extends JFrame {
             panelLlistaEnquestesItems.add(wrapper);
         } else {
             for (EnquestaDTO e : enquestes) {
-                crearItemEnquesta(e);
+                itemEnquesta(e);
             }
         }
         panelLlistaEnquestesItems.add(Box.createVerticalGlue());
@@ -221,7 +292,11 @@ public class VistaRespostes extends JFrame {
         panelLlistaEnquestesItems.repaint();
     }
 
-    private void crearItemEnquesta(EnquestaDTO enquesta) {
+    /**
+     * Crea un item visual per a una enquesta a la llista, amb els seus botons d'acció.
+     * @param enquesta Dades de l'enquesta.
+     */
+    private void itemEnquesta(EnquestaDTO enquesta) {
         JPanel panelItem = new JPanel(new BorderLayout(15, 0));
         panelItem.setOpaque(false);
         panelItem.setMaximumSize(new Dimension(1000, 85));
@@ -248,33 +323,33 @@ public class VistaRespostes extends JFrame {
         RoundJButton btnRespondre = new RoundJButton("Respondre", dimBoto);
         btnRespondre.setFont(fontBoto);
         btnRespondre.setBackground(new Color(46, 204, 113)); // Verd
-        btnRespondre.addActionListener(e -> prepararRespondreEnquesta(enquesta));
+        btnRespondre.addActionListener(e -> pantallaRespondreEnquesta(enquesta));
         panelBotons.add(btnRespondre);
 
         // 2. MODIFICAR
         RoundJButton btnModificar = new RoundJButton("Modificar", dimBoto);
         btnModificar.setFont(fontBoto);
-        btnModificar.addActionListener(e -> prepararSeleccioPregunta(enquesta, ModeOperacio.MODIFICAR));
+        btnModificar.addActionListener(e -> pantallaSeleccioPregunta(enquesta, ModeOperacio.MODIFICAR));
         panelBotons.add(btnModificar);
 
         // 3. IMPORTAR
         RoundJButton btnImportar = new RoundJButton("Importar", dimBoto);
         btnImportar.setFont(fontBoto);
         btnImportar.setBackground(new Color(155, 89, 182)); // Lila
-        btnImportar.addActionListener(e -> prepararPantallaImport(enquesta));
+        btnImportar.addActionListener(e -> pantallaImportar(enquesta));
         panelBotons.add(btnImportar);
 
         // 4. EXPORTAR
         RoundJButton btnExportar = new RoundJButton("Exportar", dimBoto);
         btnExportar.setFont(fontBoto);
         btnExportar.setBackground(new Color(243, 156, 18)); // Taronja
-        btnExportar.addActionListener(e -> prepararPantallaExport(enquesta));
+        btnExportar.addActionListener(e -> pantallaExportar(enquesta));
         panelBotons.add(btnExportar);
 
         // 5. ESBORRAR (MOUT AL FINAL)
         RoundJButtonRed btnEsborrar = new RoundJButtonRed("Esborrar", dimBoto);
         btnEsborrar.setFont(fontBoto);
-        btnEsborrar.addActionListener(e -> prepararSeleccioPregunta(enquesta, ModeOperacio.ESBORRAR));
+        btnEsborrar.addActionListener(e -> pantallaSeleccioPregunta(enquesta, ModeOperacio.ESBORRAR));
         panelBotons.add(btnEsborrar);
 
         panelItem.add(panelBotons, BorderLayout.CENTER);
@@ -284,7 +359,11 @@ public class VistaRespostes extends JFrame {
     // =================================================================================
     // 2. RESPONDRE SEQÜENCIAL
     // =================================================================================
-    private void inicialitzarPanelRespondreSequencial() {
+
+    /**
+     * Inicialitza el panell per respondre l'enquesta seqüencialment.
+     */
+    private void inicialitzarPanellRespondreEnquesta() {
         panelRespondreSeq = new JPanel(new BorderLayout());
         panelRespondreSeq.setBackground(Color.WHITE);
         panelRespondreSeq.setBorder(new EmptyBorder(20, 50, 20, 50));
@@ -321,7 +400,12 @@ public class VistaRespostes extends JFrame {
         panelRespondreSeq.add(navPanel, BorderLayout.SOUTH);
     }
 
-    private void prepararRespondreEnquesta(EnquestaDTO enquesta) {
+    /**
+     * Prepara la pantalla per respondre una enquesta.
+     * Verifica primer si ja ha estat resposta.
+     * @param enquesta L'enquesta a respondre.
+     */
+    private void pantallaRespondreEnquesta(EnquestaDTO enquesta) {
         this.idEnquestaSeleccionada = enquesta.getId();
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = ModeOperacio.RESPONDRE;
@@ -347,22 +431,29 @@ public class VistaRespostes extends JFrame {
         this.indexPreguntaActual = 0;
 
         lblTitol.setText("Respondre: " + nomEnquestaSeleccionada);
-        cargarPreguntaSequencial();
+        carregarPreguntaSequencial();
         cardLayout.show(panelContenidor, CARD_RESPONDRE_SEQ);
     }
 
-    private void cargarPreguntaSequencial() {
+    /**
+     * Carrega la pregunta actual en la pantalla de resposta seqüencial.
+     */
+    private void carregarPreguntaSequencial() {
         PreguntaDTO p = preguntesSessio.get(indexPreguntaActual);
         lblProgresSeq.setText("Pregunta " + (indexPreguntaActual + 1) + " de " + preguntesSessio.size());
         lblEnunciatSeq.setText("<html><center>" + p.getQuestion() + "</center></html>");
-        generarComponentsInput(panelInputSeq, p);
+        componentsPregunta(panelInputSeq, p);
 
         btnAnteriorSeq.setEnabled(indexPreguntaActual > 0);
         btnSeguentSeq.setText(indexPreguntaActual == preguntesSessio.size() - 1 ? "Finalitzar" : "Següent");
     }
 
+    /**
+     * Navega cap a la pregunta anterior o següent, guardant la resposta actual.
+     * @param direccio 1 per següent, -1 per anterior.
+     */
     private void navegarPregunta(int direccio) {
-        String resp = llegirInputDinamic();
+        String resp = llegirResposta();
         PreguntaDTO pActual = preguntesSessio.get(indexPreguntaActual);
 
         // --- VALIDACIONS (només si anem endavant) ---
@@ -387,18 +478,21 @@ public class VistaRespostes extends JFrame {
         pActual.setRespostaUsuari(resp);
 
         if (direccio > 0 && indexPreguntaActual == preguntesSessio.size() - 1) {
-            finalitzarEnquesta();
+            finalitzarEnquestaResposta();
         } else {
             indexPreguntaActual += direccio;
-            cargarPreguntaSequencial();
+            carregarPreguntaSequencial();
         }
     }
 
-    private void finalitzarEnquesta() {
+    /**
+     * Finalitza la sessió de resposta i guarda les dades.
+     */
+    private void finalitzarEnquestaResposta() {
         try {
             ctrlVista.guardarRespostesEnquesta(idEnquestaSeleccionada, preguntesSessio);
             JOptionPane.showMessageDialog(this, "Respostes guardades correctament!");
-            activarModeLlista();
+            panellLlistaEnquestes();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error en guardar: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -407,6 +501,10 @@ public class VistaRespostes extends JFrame {
     // =================================================================================
     // 3. SELECCIÓ PREGUNTA (MODIFICAR / ESBORRAR)
     // =================================================================================
+
+    /**
+     * Inicialitza el panell de selecció de preguntes.
+     */
     private void inicialitzarPanelSeleccioPregunta() {
         panelSeleccioPregunta = new JPanel(new BorderLayout());
         panelSeleccioPregunta.setBackground(Color.WHITE);
@@ -426,7 +524,12 @@ public class VistaRespostes extends JFrame {
         panelSeleccioPregunta.add(scroll, BorderLayout.CENTER);
     }
 
-    private void prepararSeleccioPregunta(EnquestaDTO enquesta, ModeOperacio mode) {
+    /**
+     * Prepara la pantalla de selecció de preguntes.
+     * @param enquesta Enquesta seleccionada.
+     * @param mode Mode d'operació (MODIFICAR o ESBORRAR).
+     */
+    private void pantallaSeleccioPregunta(EnquestaDTO enquesta, ModeOperacio mode) {
         this.idEnquestaSeleccionada = enquesta.getId();
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = mode;
@@ -450,7 +553,7 @@ public class VistaRespostes extends JFrame {
                     if (!teResposta) continue; // Saltem aquesta pregunta
                 }
 
-                crearItemPregunta(p);
+                itemPregunta(p);
                 hiHaItemsVisibles = true;
             }
 
@@ -472,7 +575,11 @@ public class VistaRespostes extends JFrame {
         cardLayout.show(panelContenidor, CARD_SELECCIO_PREGUNTA);
     }
 
-    private void crearItemPregunta(PreguntaDTO p) {
+    /**
+     * Crea un item visual per a una pregunta a la llista de selecció.
+     * @param p PreguntaDTO a mostrar.
+     */
+    private void itemPregunta(PreguntaDTO p) {
         JPanel panelItem = new JPanel(new BorderLayout(15, 0));
         panelItem.setOpaque(false);
         panelItem.setMaximumSize(new Dimension(900, 100));
@@ -496,11 +603,11 @@ public class VistaRespostes extends JFrame {
 
         if (modeActual == ModeOperacio.MODIFICAR) {
             RoundJButton btnMod = new RoundJButton("Modificar", new Dimension(100, 35));
-            btnMod.addActionListener(e -> prepararEdicioModificar(p));
+            btnMod.addActionListener(e -> pantallaModificar(p));
             btnWrapper.add(btnMod);
         } else if (modeActual == ModeOperacio.ESBORRAR) {
             RoundJButtonRed btnDel = new RoundJButtonRed("Esborrar", new Dimension(100, 35));
-            btnDel.addActionListener(e -> accioEsborrarResposta(p));
+            btnDel.addActionListener(e -> esborrarResposta(p));
             btnWrapper.add(btnDel);
         }
 
@@ -511,7 +618,11 @@ public class VistaRespostes extends JFrame {
     // =================================================================================
     // 4. EDICIÓ PUNTUAL (MODIFICAR)
     // =================================================================================
-    private void inicialitzarPanelEdicioModificar() {
+
+    /**
+     * Inicialitza el panell d'edició puntual.
+     */
+    private void inicialitzarPanellModificar() {
         panelEdicioModificar = new JPanel(new BorderLayout());
         panelEdicioModificar.setBackground(Color.WHITE);
         panelEdicioModificar.setBorder(new EmptyBorder(20, 50, 20, 50));
@@ -528,20 +639,27 @@ public class VistaRespostes extends JFrame {
         JPanel panelSud = new JPanel(new FlowLayout(FlowLayout.CENTER));
         panelSud.setOpaque(false);
         RoundJButton btnGuardar = new RoundJButton("Guardar Canvis", new Dimension(200, 45));
-        btnGuardar.addActionListener(e -> accioGuardarModificacio());
+        btnGuardar.addActionListener(e -> modificarResposta());
         panelSud.add(btnGuardar);
         panelEdicioModificar.add(panelSud, BorderLayout.SOUTH);
     }
 
-    private void prepararEdicioModificar(PreguntaDTO p) {
+    /**
+     * Prepara la pantalla per modificar una resposta específica.
+     * @param p PreguntaDTO a modificar.
+     */
+    private void pantallaModificar(PreguntaDTO p) {
         this.preguntaEnEdicio = p;
         lblEnunciatModificar.setText(p.getQuestion());
-        generarComponentsInput(panelInputModificar, p);
+        componentsPregunta(panelInputModificar, p);
         cardLayout.show(panelContenidor, CARD_EDICIO_MODIFICAR);
     }
 
-    private void accioGuardarModificacio() {
-        String resp = llegirInputDinamic();
+    /**
+     * Guarda els canvis fets a una resposta.
+     */
+    private void modificarResposta() {
+        String resp = llegirResposta();
         if (preguntaEnEdicio.isObligatoria() && resp.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Aquesta pregunta és obligatòria.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
@@ -550,18 +668,22 @@ public class VistaRespostes extends JFrame {
             ctrlVista.guardarModificacioResposta(idEnquestaSeleccionada, preguntaEnEdicio.getIdPregunta(), resp);
             JOptionPane.showMessageDialog(this, "Modificat correctament.");
             // Recarregar llista per veure canvis
-            prepararSeleccioPregunta(new EnquestaDTO(idEnquestaSeleccionada, nomEnquestaSeleccionada, ""), ModeOperacio.MODIFICAR);
+            pantallaSeleccioPregunta(new EnquestaDTO(idEnquestaSeleccionada, nomEnquestaSeleccionada, ""), ModeOperacio.MODIFICAR);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
     }
 
-    private void accioEsborrarResposta(PreguntaDTO p) {
+    /**
+     * Esborra una resposta.
+     * @param p PreguntaDTO a esborrar.
+     */
+    private void esborrarResposta(PreguntaDTO p) {
         if (JOptionPane.showConfirmDialog(this, "Segur que vols esborrar la resposta?", "Confirmar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
             try {
                 ctrlVista.esborrarResposta(idEnquestaSeleccionada, p.getIdPregunta());
                 // Recarregar
-                prepararSeleccioPregunta(new EnquestaDTO(idEnquestaSeleccionada, nomEnquestaSeleccionada, ""), ModeOperacio.ESBORRAR);
+                pantallaSeleccioPregunta(new EnquestaDTO(idEnquestaSeleccionada, nomEnquestaSeleccionada, ""), ModeOperacio.ESBORRAR);
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(this, e.getMessage());
             }
@@ -571,7 +693,11 @@ public class VistaRespostes extends JFrame {
     // =================================================================================
     // 5. IMPORTAR
     // =================================================================================
-    private void inicialitzarPanelImport() {
+
+    /**
+     * Inicialitza el panell d'importació.
+     */
+    private void inicialitzarPanellImportar() {
         panelImport = new JPanel(new BorderLayout());
         panelImport.setBackground(new Color(240, 245, 250)); // Fons suau
         panelImport.setBorder(new EmptyBorder(25, 25, 25, 25));
@@ -611,7 +737,7 @@ public class VistaRespostes extends JFrame {
         // Botó "Triar Fitxer"
         gbc.gridy++;
         RoundJButton btnTriarFitxer = new RoundJButton("Triar Fitxer...", new Dimension(200, 45));
-        btnTriarFitxer.addActionListener(e -> obrirFileChooserImport());
+        btnTriarFitxer.addActionListener(e -> seleccionadorFitxers());
         panelCentral.add(btnTriarFitxer, gbc);
 
         // Label per mostrar el nom del fitxer
@@ -630,14 +756,18 @@ public class VistaRespostes extends JFrame {
         // Botó Importar (Inicialment desactivat)
         btnConfirmarImport = new RoundJButton("Importar Dades", new Dimension(200, 45));
         btnConfirmarImport.setEnabled(false); // Desactivat fins que es triï fitxer
-        btnConfirmarImport.addActionListener(e -> executarImport());
+        btnConfirmarImport.addActionListener(e -> executarImportar());
 
         panelBtns.add(btnConfirmarImport);
 
         panelImport.add(panelBtns, BorderLayout.SOUTH);
     }
 
-    private void prepararPantallaImport(EnquestaDTO enquesta) {
+    /**
+     * Prepara la pantalla d'importació.
+     * @param enquesta Enquesta destí.
+     */
+    private void pantallaImportar(EnquestaDTO enquesta) {
         this.idEnquestaSeleccionada = enquesta.getId();
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = ModeOperacio.IMPORTAR;
@@ -654,7 +784,10 @@ public class VistaRespostes extends JFrame {
         cardLayout.show(panelContenidor, CARD_IMPORT);
     }
 
-    private void obrirFileChooserImport() {
+    /**
+     * Obre un selector de fitxers per triar el fitxer a importar.
+     */
+    private void seleccionadorFitxers() {
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Fitxers de text (*.txt)", "txt"));
         if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
@@ -665,7 +798,10 @@ public class VistaRespostes extends JFrame {
         }
     }
 
-    private void executarImport() {
+    /**
+     * Executa la importació.
+     */
+    private void executarImportar() {
         try {
             // Comprovació d'extensió (NOVA MODIFICACIÓ)
             if (fitxerSeleccionatImport != null && !fitxerSeleccionatImport.getName().toLowerCase().endsWith(".txt")) {
@@ -674,7 +810,7 @@ public class VistaRespostes extends JFrame {
 
             ctrlVista.importarRespostes(idEnquestaSeleccionada, fitxerSeleccionatImport);
             JOptionPane.showMessageDialog(this, "Importació correcta.");
-            activarModeLlista();
+            panellLlistaEnquestes();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "FORMAT: idPregunta1/_/resposta1/_/idPregunta2/_/resposta2/_/idPregunta3/_/resposta3... \nError: " + e.getMessage());
         }
@@ -683,7 +819,11 @@ public class VistaRespostes extends JFrame {
     // =================================================================================
     // 6. EXPORTAR
     // =================================================================================
-    private void inicialitzarPanelExport() {
+
+    /**
+     * Inicialitza el panell d'exportació.
+     */
+    private void inicialitzarPanellExportar() {
         panelExport = new JPanel(new BorderLayout());
         panelExport.setBackground(new Color(240, 245, 250)); // Fons suau
         panelExport.setBorder(new EmptyBorder(25, 25, 25, 25));
@@ -725,9 +865,9 @@ public class VistaRespostes extends JFrame {
         txtNomFitxerExport.setFont(new Font("SansSerif", Font.PLAIN, 14));
         // Validació per habilitar botó
         txtNomFitxerExport.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-            public void changedUpdate(javax.swing.event.DocumentEvent e) { validarFormulariExport(); }
-            public void removeUpdate(javax.swing.event.DocumentEvent e) { validarFormulariExport(); }
-            public void insertUpdate(javax.swing.event.DocumentEvent e) { validarFormulariExport(); }
+            public void changedUpdate(javax.swing.event.DocumentEvent e) { validarExportar(); }
+            public void removeUpdate(javax.swing.event.DocumentEvent e) { validarExportar(); }
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { validarExportar(); }
         });
         panelCentral.add(txtNomFitxerExport, gbc);
 
@@ -751,7 +891,7 @@ public class VistaRespostes extends JFrame {
         lblDirectoriExport.setPreferredSize(new Dimension(300, 35));
 
         RoundJButton btnTriar = new RoundJButton("Triar Carpeta...", new Dimension(150, 35));
-        btnTriar.addActionListener(e -> obrirDirChooserExport());
+        btnTriar.addActionListener(e -> seleccionadorDirectoris());
 
         panelPath.add(lblDirectoriExport, BorderLayout.CENTER);
         panelPath.add(btnTriar, BorderLayout.EAST);
@@ -766,13 +906,17 @@ public class VistaRespostes extends JFrame {
 
         btnConfirmarExport = new RoundJButton("Exportar Dades", new Dimension(200, 45));
         btnConfirmarExport.setEnabled(false);
-        btnConfirmarExport.addActionListener(e -> executarExport());
+        btnConfirmarExport.addActionListener(e -> executarExportar());
 
         panelBtns.add(btnConfirmarExport);
         panelExport.add(panelBtns, BorderLayout.SOUTH);
     }
 
-    private void prepararPantallaExport(EnquestaDTO enquesta) {
+    /**
+     * Prepara la pantalla d'exportació.
+     * @param enquesta Enquesta a exportar.
+     */
+    private void pantallaExportar(EnquestaDTO enquesta) {
         this.idEnquestaSeleccionada = enquesta.getId();
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = ModeOperacio.EXPORTAR;
@@ -788,24 +932,33 @@ public class VistaRespostes extends JFrame {
         cardLayout.show(panelContenidor, CARD_EXPORT);
     }
 
-    private void obrirDirChooserExport() {
+    /**
+     * Obre un selector de directoris.
+     */
+    private void seleccionadorDirectoris() {
         JFileChooser fc = new JFileChooser();
         fc.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             directoriSeleccionatExport = fc.getSelectedFile();
             lblDirectoriExport.setText(directoriSeleccionatExport.getAbsolutePath());
             lblDirectoriExport.setForeground(new Color(44, 62, 80));
-            validarFormulariExport();
+            validarExportar();
         }
     }
 
-    private void validarFormulariExport() {
+    /**
+     * Valida els camps d'exportació.
+     */
+    private void validarExportar() {
         boolean hasName = !txtNomFitxerExport.getText().trim().isEmpty();
         boolean hasDir = directoriSeleccionatExport != null;
         btnConfirmarExport.setEnabled(hasName && hasDir);
     }
 
-    private void executarExport() {
+    /**
+     * Executa l'exportació.
+     */
+    private void executarExportar() {
         if (directoriSeleccionatExport == null || txtNomFitxerExport.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Falten dades.");
             return;
@@ -813,7 +966,7 @@ public class VistaRespostes extends JFrame {
         try {
             ctrlVista.exportarRespostes(idEnquestaSeleccionada, directoriSeleccionatExport.getAbsolutePath(), txtNomFitxerExport.getText());
             JOptionPane.showMessageDialog(this, "Exportació correcta.");
-            activarModeLlista();
+            panellLlistaEnquestes();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
         }
@@ -822,7 +975,13 @@ public class VistaRespostes extends JFrame {
     // =================================================================================
     // HELPERS INPUT DINÀMIC
     // =================================================================================
-    private void generarComponentsInput(JPanel container, PreguntaDTO p) {
+
+    /**
+     * Genera els components visuals d'entrada segons el tipus de pregunta.
+     * @param container Panell on afegir els components.
+     * @param p PreguntaDTO a renderitzar.
+     */
+    private void componentsPregunta(JPanel container, PreguntaDTO p) {
         container.removeAll();
         inputAreaText = null; inputCampText = null; inputGrupRadios = null; inputLlistaChecks = null;
 
@@ -845,9 +1004,11 @@ public class VistaRespostes extends JFrame {
                     String opcio = p.getOpcions().get(i);
                     JRadioButton rb = new JRadioButton(opcio);
 
-                    if (opcio.equals(valorActual)) rb.setSelected(true);
-                    if (String.valueOf(i + 1).equals(valorActual)) rb.setSelected(true);
-
+                    if (tipus.equals("ORDENADA")) {
+                        if (String.valueOf(i + 1).equals(valorActual)) rb.setSelected(true);
+                    } else {
+                        if (opcio.equals(valorActual)) rb.setSelected(true);
+                    }
                     inputGrupRadios.add(rb);
                     container.add(rb);
                 }
@@ -868,7 +1029,11 @@ public class VistaRespostes extends JFrame {
         container.repaint();
     }
 
-    private String llegirInputDinamic() {
+    /**
+     * Llegeix la resposta introduïda per l'usuari als components dinàmics.
+     * @return Resposta en format String.
+     */
+    private String llegirResposta() {
         if (inputAreaText != null) return inputAreaText.getText().trim();
         if (inputCampText != null) return inputCampText.getText().trim();
         if (inputGrupRadios != null) {
@@ -897,11 +1062,17 @@ public class VistaRespostes extends JFrame {
         return "";
     }
 
+    /**
+     * Fa visible la finestra de gestió de respostes.
+     */
     public void ferVisible() {
-        activarModeLlista();
+        panellLlistaEnquestes();
         setVisible(true);
     }
 
+    /**
+     * Oculta la finestra de gestió de respostes.
+     */
     public void ferInvisible() {
         setVisible(false);
     }
