@@ -1004,11 +1004,27 @@ public class VistaRespostes extends JFrame {
                     String opcio = p.getOpcions().get(i);
                     JRadioButton rb = new JRadioButton(opcio);
 
-                    if (tipus.equals("ORDENADA")) {
+                    // Lògica per desseleccionar en tornar a clicar
+                    rb.addMouseListener(new java.awt.event.MouseAdapter() {
+                        private boolean estavaSeleccionat = false;
+
+                        @Override
+                        public void mousePressed(java.awt.event.MouseEvent e) {
+                            estavaSeleccionat = rb.isSelected();
+                        }
+
+                        @Override
+                        public void mouseReleased(java.awt.event.MouseEvent e) {
+                            if (estavaSeleccionat && rb.contains(e.getPoint())) {
+                                inputGrupRadios.clearSelection();
+                            }
+                        }
+                    });
+
                         if (String.valueOf(i + 1).equals(valorActual)) rb.setSelected(true);
-                    } else {
+
                         if (opcio.equals(valorActual)) rb.setSelected(true);
-                    }
+
                     inputGrupRadios.add(rb);
                     container.add(rb);
                 }

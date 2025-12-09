@@ -190,6 +190,10 @@ public class VistaGestioUsuari extends JFrame {
                 )
         );
         btnTornarLogin.addActionListener(e -> ctrl.botoTornarAPantallaInicial());
+
+
+        txtNomUsuariLogin.addActionListener(e -> btnLogin.doClick());
+        txtContrasenyaLogin.addActionListener(e -> btnLogin.doClick());
     }
 
     /**
@@ -205,6 +209,10 @@ public class VistaGestioUsuari extends JFrame {
                 )
         );
         btnTornarCrear.addActionListener(e -> ctrl.botoTornarAPantallaInicial());
+
+
+        txtNomUsuariCrear.addActionListener(e -> btnCrearCompte.doClick());
+        txtContrasenyaCrear.addActionListener(e -> btnCrearCompte.doClick());
     }
 
     /**

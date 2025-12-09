@@ -109,7 +109,10 @@ public class CtrlVistaRespostes {
      */
     public void guardarModificacioResposta(int idEnq, int idPreg, String novaRes) throws NumberFormatException, FormatRespostaIncorrecte {
         ctrlPresentacio.assignarEnquestaActual(idEnq);
-        ctrlPresentacio.modificarResposta(idPreg, novaRes);
+        if(novaRes.isBlank()){
+            ctrlPresentacio.esborrarResposta(idPreg);
+        }
+        else ctrlPresentacio.modificarResposta(idPreg, novaRes);
     }
 
     /**
