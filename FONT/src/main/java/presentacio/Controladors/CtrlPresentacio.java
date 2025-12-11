@@ -28,7 +28,6 @@ public class CtrlPresentacio {
 
     private CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
 
-    private static DTOconverter dtoConverter = DTOconverter.getInstance();
 
 
     /**
@@ -381,7 +380,7 @@ public class CtrlPresentacio {
             trol = tipusRol.MODIFICADOR;
         }
         Enquesta e = CtrlDomini.getInstance("src/main/java/persistencia/dades").getEnquestaActual();
-        CtrlDomini.getInstance("src/main/java/persistencia/dades").assignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").assignarRol(username,trol, DTOconverter.getInstance().atributsEnquestaToDTO(e));
     }
 
     /**
@@ -403,7 +402,7 @@ public class CtrlPresentacio {
             trol = tipusRol.MODIFICADOR;
         }
         Enquesta e = CtrlDomini.getInstance("src/main/java/persistencia/dades").getEnquestaActual();
-        CtrlDomini.getInstance("src/main/java/persistencia/dades").desassignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").desassignarRol(username,trol,DTOconverter.getInstance().atributsEnquestaToDTO(e));
     }
 
     /**
