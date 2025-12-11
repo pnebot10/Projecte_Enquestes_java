@@ -50,12 +50,30 @@ public class PreguntaOrdenadaTest {
     @Test
     public void testConstructorComplet() {
         ArrayList<String> opcions = new ArrayList<>();
-        opcions.add("Opcio 1");
-        opcions.add("Opcio 2");
+
         PreguntaOrdenada p = new PreguntaOrdenada("Pregunta de prova", true, opcions);
         assertEquals("Pregunta de prova", p.getQuestion());
         assertTrue(p.getObligatori());
         assertEquals(opcions, p.getOpcions());
+
+        p = new PreguntaOrdenada(10, "Pregunta de prova", true, opcions);
+        assertEquals("Pregunta de prova", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(10, p.getIdPregunta());
+
+        opcions.add("Opcio 1");
+        opcions.add("Opcio 2");
+        p = new PreguntaOrdenada("Pregunta de prova", true, opcions);
+        assertEquals("Pregunta de prova", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+
+        p = new PreguntaOrdenada(10, "Pregunta de prova", true, opcions);
+        assertEquals("Pregunta de prova", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(10, p.getIdPregunta());
     }
 
     @Test

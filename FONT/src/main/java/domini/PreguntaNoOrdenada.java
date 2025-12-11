@@ -16,7 +16,10 @@ public abstract class PreguntaNoOrdenada extends Pregunta {
      * Constructora buida de la classe PreguntaNoOrdenada.
      * Es crea una instància sense inicialitzar cap atribut.
      */
-    public PreguntaNoOrdenada() {}
+    public PreguntaNoOrdenada() {
+        super();
+        this.opcions = new ArrayList<>();
+    }
 
     /**
     * Constructora amb paràmetres de la classe PreguntaNoOrdenada.

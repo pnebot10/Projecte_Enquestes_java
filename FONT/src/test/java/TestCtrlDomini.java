@@ -25,6 +25,7 @@ public class TestCtrlDomini {
 
     @BeforeClass
     public static void setUp() {
+        borrarCarpeta(Paths.get(baseTestPath));
         ctrlDomini = CtrlDomini.getInstance(baseTestPath);
         ctrlPersistencia = CtrlPersistencia.getInstance(baseTestPath);
         ctrlDomini.crearUsuari("anna", "anna");

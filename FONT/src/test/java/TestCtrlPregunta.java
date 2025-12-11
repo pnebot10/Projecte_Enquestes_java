@@ -12,6 +12,7 @@ import domini.*;
 import persistencia.CtrlPersistencia;
 
 import java.io.File;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -30,34 +31,28 @@ public class TestCtrlPregunta {
     private CtrlPersistencia ctrlPersistencia;
     private static String baseTestPath = "src/test/java/dades";
 
-    private static boolean borrarCarpeta(Path carpeta) {
-        File fitxer = carpeta.toFile();
-        if (!fitxer.exists()) return false;
-
-        if (fitxer.isDirectory()) {
-            File[] fitxers = fitxer.listFiles();
-            if (fitxers == null) return false;
-            for (File f : fitxers) {
-                borrarCarpeta(f.toPath());
-            }
-        }
-       return fitxer.delete();
-    }
-
     @Before
     public void setUp() {
-        ctrlPersistencia = mock(CtrlPersistencia.class);
-        ctrlPregunta = new CtrlPregunta(ctrlPersistencia);
+
+        Field campSingleton;
+        try {
+            CtrlPersistencia persistenciaMock = mock(CtrlPersistencia.class);
+            campSingleton = CtrlPersistencia.class.getDeclaredField("singletonObject");
+            campSingleton.setAccessible(true);
+            campSingleton.set(null, persistenciaMock);
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+
+        //when(CtrlPersistencia.getInstance(baseTestPath)).thenReturn(mock(CtrlPersistencia.class));
+        ctrlPersistencia = CtrlPersistencia.getInstance(baseTestPath);
+        ctrlPregunta = CtrlPregunta.getInstance(baseTestPath);
+       // ctrlPregunta = new CtrlPregunta(ctrlPersistencia);
         pn = mock(PreguntaNumeric.class);
         pt = mock(PreguntaText.class);
         po = mock(PreguntaOrdenada.class);
         pnom = mock(PreguntaNoOrdenadaMultiple.class);
         pnou = mock(PreguntaNoOrdenadaUnica.class);
-    }
-
-    @AfterClass
-    public static void deleteAfter() {
-        borrarCarpeta(Paths.get(baseTestPath));
     }
 
     @Test
@@ -71,6 +66,7 @@ public class TestCtrlPregunta {
     @Test (expected = PreguntaNoExisteix.class)
     public void testGetPregunta() {
         try {
+            when(ctrlPersistencia.existeixEnquesta(1)).thenReturn(true);
             when(ctrlPersistencia.getPregunta(1, 1)).thenReturn(pn);
             when(ctrlPersistencia.getPregunta(2, 1)).thenReturn(pt);
             when(ctrlPersistencia.getPregunta(3, 1)).thenReturn(po);
@@ -131,7 +127,6 @@ public class TestCtrlPregunta {
             enq.afegirPregunta(pt);
             ctrlPregunta.esborrarPregunta(enq,idPregunta);
             verify(ctrlPersistencia, times(1)).esborrarPregunta(1, 1);
-            assertTrue(borrarCarpeta(carpetaPregunta));
         } catch (Exception e) {
             fail();
         }

@@ -1,8 +1,14 @@
 import domini.*;
 import controladors.CtrlResposta;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import persistencia.CtrlPersistencia;
+
+import java.io.File;
+import java.lang.reflect.Field;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
@@ -15,22 +21,29 @@ public class TestCtrlResposta {
     // La classe que provem
     private CtrlResposta ctrlResposta;
 
+    private static String baseTestPath = "src/test/java/dades";
+
+
     @Before
     public void setUp() {
-        // 1. Creem el mock
+
+
         persistenciaMock = mock(CtrlPersistencia.class);
 
-        // 2. Obtenim la instància (real) del controlador
-        String baseTestPath = "src/test/java/dades";
+        // Accedim al camp privat static "singletonObject" de la classe CtrlPersistencia i li assignem el mock de persistencia
+        Field campSingleton;
+        try {
+            campSingleton = CtrlPersistencia.class.getDeclaredField("singletonObject");
+            campSingleton.setAccessible(true);
+            campSingleton.set(null, persistenciaMock);
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+
         ctrlResposta = CtrlResposta.getInstance(baseTestPath);
 
-        // 3. INJECTEM el nostre mock a la instància
-        // Gràcies al mètode que hem afegit, podem substituir
-        // la persistència real per la nostra falsa.
-        ctrlResposta.setCtrlPersistenciaPerTest(persistenciaMock);
     }
 
-    // Ja NO necessitem el mètode @After
 
     @Test
     public void testEsborrarResposta() {

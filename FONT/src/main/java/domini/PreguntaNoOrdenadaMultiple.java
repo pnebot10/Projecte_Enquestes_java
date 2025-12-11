@@ -16,6 +16,7 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      * Constructor per defecte.
      */
     public PreguntaNoOrdenadaMultiple () {
+        super();
         this.respostes = new ArrayList<>();
     }
 
@@ -144,9 +145,8 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      */
     public Resposta<?> crearResposta(Object resp, Usuari u) throws IllegalArgumentException {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
-
+        if (!(resp instanceof  String)) throw new IllegalArgumentException("Format invalid a " + this.getClass().getName() + ", s'esperava String.");
         String contingut = ((String) resp);
-
         String[] parts = contingut.split("&");
 
 
@@ -165,20 +165,18 @@ public class PreguntaNoOrdenadaMultiple extends PreguntaNoOrdenada {
      * @throws FormatRespostaIncorrecte si la resposta no compleix els requisits específics de format.
      */
     public boolean isRespostaValida(Object resp)throws FormatRespostaIncorrecte, NumberFormatException {
-        ArrayList<String> respostesUsuari = new ArrayList<String>();
+        if (!(resp instanceof  String)) throw new FormatRespostaIncorrecte("Format invalid a " + this.getClass().getName() + ", s'esperava String.");
+        String contingut = ((String) resp);
 
+        String[] parts = contingut.split("&");
+        ArrayList<String> respostesUsuari = new ArrayList<>(Arrays.asList(parts));
 
-            String contingut = ((String) resp);
+        ArrayList<String> opcions = getOpcions();
 
-            String[] parts = contingut.split("&");
-            respostesUsuari = new ArrayList<String>(Arrays.asList(parts));
-
-            ArrayList<String> opcions = getOpcions();
-
-            if (!opcions.containsAll(respostesUsuari)) {
-                throw new FormatRespostaIncorrecte("Alguna de les respostes NO és una opció valida per a la pregunta: " + getQuestion()+
-                        "\nLes opcions son: "+getOpcions()+"\nFormat Resposta: opt1&opt2 (separar amb char '&')");
-            }
+        if (!opcions.containsAll(respostesUsuari)) {
+            throw new FormatRespostaIncorrecte("Alguna de les respostes NO és una opció valida per a la pregunta: " + getQuestion()+
+                    "\nLes opcions son: "+getOpcions()+"\nFormat Resposta: opt1&opt2 (separar amb char '&')");
+        }
 
         return true;
     }

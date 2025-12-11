@@ -12,11 +12,11 @@ package domini;
  */
 public class Rol {
     /** Tipus de rol assignat a l'usuari per a l'enquesta. */
-    tipusRol tRol;
+    private tipusRol tRol;
     /** Usuari associat al rol. */
-    Usuari usuari;
+    private Usuari usuari;
     /** Enquesta associada al rol. */
-    Enquesta enquesta;
+    private Enquesta enquesta;
 
     /**
      * Creadora per defecte que crea una rol sense cap valor associat.

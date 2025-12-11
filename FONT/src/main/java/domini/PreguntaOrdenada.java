@@ -18,7 +18,11 @@ public class PreguntaOrdenada extends Pregunta {
     /**
      * Constructor per defecte
      */
-    public PreguntaOrdenada() { this.respostesOrdenades = new ArrayList<>(); }
+    public PreguntaOrdenada() {
+        super();
+        this.respostesOrdenades = new ArrayList<>();
+        this.opcions = new ArrayList<>();
+    }
 
     /**
      * Constructor amb parametres

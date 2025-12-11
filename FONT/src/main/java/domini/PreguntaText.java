@@ -17,6 +17,7 @@ public class PreguntaText extends Pregunta {
      * Constructor per defecte.
      */
     public PreguntaText() {
+        super();
         this.respostesText = new ArrayList<>();
     }
 

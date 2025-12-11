@@ -1,3 +1,4 @@
+import Excepcions.FormatRespostaIncorrecte;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -43,13 +44,35 @@ public class PreguntaNoOrdenadaUnicaTest {
     @Test
     public void testConstructorComplet() {
         ArrayList<String> opcions = new ArrayList<String>();
-        opcions.add("Opció 1");
-        opcions.add("Opció 2");
+
 
         PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica("Pregunta Test", true, opcions);
         assertEquals("Pregunta Test", p.getQuestion());
         assertTrue(p.getObligatori());
         assertEquals(opcions, p.getOpcions());
+        assertEquals(-1, p.getIdPregunta());
+
+        p = new PreguntaNoOrdenadaUnica(10, "Pregunta Test", true, opcions);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(10, p.getIdPregunta());
+
+        opcions.add("Opció 1");
+        opcions.add("Opció 2");
+        opcions.add(null);
+
+        p = new PreguntaNoOrdenadaUnica("Pregunta Test", true, opcions);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(-1, p.getIdPregunta());
+
+        p = new PreguntaNoOrdenadaUnica(10, "Pregunta Test", true, opcions);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(10, p.getIdPregunta());
     }
 
     @Test
@@ -178,5 +201,86 @@ public class PreguntaNoOrdenadaUnicaTest {
         assertNotNull(resposta);
         assertTrue(resposta instanceof RespostaNoOrdenadaUnica);
         assertEquals("Blau", ((RespostaNoOrdenadaUnica) resposta).getAnswer());
+    }
+
+    @Test
+    public void esborrarPreguntaTest() {
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica();
+        p.associarResposta(r1);
+        p.associarResposta(r2);
+        assertEquals(2, p.getRespostes().size());
+        p.esborrarPregunta();
+        assertEquals(0, p.getRespostes().size());
+        p.esborrarPregunta();
+        assertEquals(0, p.getRespostes().size());
+
+    }
+
+    @Test
+    public void formatRespostaTest() {
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica();
+        p.setOpcio("Vermell");
+        p.setOpcio("Verd");
+        String ans = "Vermell";
+        assertTrue(p.isRespostaValida(ans));
+    }
+
+    @Test (expected = FormatRespostaIncorrecte.class)
+    public void formatRespostaTestInvalid() {
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica();
+        p.setOpcio("Vermell");
+        p.setOpcio("Verd");
+        String ans = "Vermell&VerdAWDAWD";
+        assertTrue(p.isRespostaValida(ans));
+    }
+
+    @Test
+    public void desassociarRespostaTest() {
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica();
+        p.associarResposta(r1);
+        p.associarResposta(r2);
+        assertEquals(2, p.getRespostes().size());
+        p.desassociarResposta(r1);
+        assertEquals(1, p.getRespostes().size());
+        p.desassociarResposta(r1);
+        assertEquals(1, p.getRespostes().size());
+        p.desassociarResposta(r2);
+        assertEquals(0, p.getRespostes().size());
+        p.desassociarResposta(r2);
+        assertEquals(0, p.getRespostes().size());
+        p.desassociarResposta(null);
+        assertEquals(0, p.getRespostes().size());
+        RespostaText rt = mock(RespostaText.class);
+        p.desassociarResposta(rt);
+        assertEquals(0, p.getRespostes().size());
+    }
+
+    @Test
+    public void associarRespostaTest() {
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica();
+        p.associarResposta(r1);
+        p.associarResposta(r2);
+        p.associarResposta(null);
+        RespostaText rt = mock(RespostaText.class);
+        p.associarResposta(rt);
+        assertEquals(2, p.getRespostes().size());
+    }
+
+    @Test
+    public void testPreguntaToString() {
+        ArrayList<String> opcions = new ArrayList<>();
+        opcions.add("Opció 1");
+        opcions.add("Opció 2");
+        PreguntaNoOrdenadaUnica p = new PreguntaNoOrdenadaUnica("Pregunta de prova", true, opcions);
+        String expected = "idPregunta = -1 pregunta: Pregunta de prova obligatoria: true opcions: Opció 1 Opció 2 ";
+        assertEquals(expected, p.preguntaToString(true, "u1"));
+        Usuari u1 = mock(Usuari.class);
+        when(r1.getUsuari()).thenReturn(u1);
+        when(u1.getUsername()).thenReturn("u1");
+        when(r1.answerToString()).thenReturn("Blau&Verd");
+        p.associarResposta(r1);
+        expected += "la resposta es Blau&Verd";
+        assertEquals(expected, p.preguntaToString(true, "u1"));
+
     }
 }

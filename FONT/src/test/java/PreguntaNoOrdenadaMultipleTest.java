@@ -1,3 +1,4 @@
+import Excepcions.FormatRespostaIncorrecte;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -6,6 +7,7 @@ import static org.mockito.Mockito.*;
 import domini.*;
 
 import java.util.ArrayList;
+import java.util.FormatFlagsConversionMismatchException;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -42,14 +44,32 @@ public class PreguntaNoOrdenadaMultipleTest {
 
     @Test
     public void testConstructorComplet() {
-        ArrayList<String> opcions = new ArrayList<String>();
-        opcions.add("Opció 1");
-        opcions.add("Opció 2");
-
+        ArrayList<String> opcions = new ArrayList<>();
         PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple("Pregunta Test", true, opcions);
         assertEquals("Pregunta Test", p.getQuestion());
         assertTrue(p.getObligatori());
         assertEquals(opcions, p.getOpcions());
+        assertEquals(-1, p.getIdPregunta());
+        p = new PreguntaNoOrdenadaMultiple(10,"Pregunta Test", true, opcions);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(10, p.getIdPregunta());
+
+        opcions.add("Opció 1");
+        opcions.add("Opció 2");
+        opcions.add(null);
+
+        p = new PreguntaNoOrdenadaMultiple("Pregunta Test", true, opcions);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+
+        p = new PreguntaNoOrdenadaMultiple(10,"Pregunta Test", true, opcions);
+        assertEquals("Pregunta Test", p.getQuestion());
+        assertTrue(p.getObligatori());
+        assertEquals(opcions, p.getOpcions());
+        assertEquals(10, p.getIdPregunta());
     }
 
     @Test
@@ -209,7 +229,7 @@ public class PreguntaNoOrdenadaMultipleTest {
     @Test
     public void testCrearResposta() {
         //Format per respondre una pregunta no ordenada multiple: [1, 2, ...](posar nombre opcions en ordre creixent)
-        ArrayList<String> opcions = new ArrayList<String>();
+        ArrayList<String> opcions = new ArrayList<>();
         opcions.add("Blau");
         opcions.add("Vermell");
         opcions.add("Verd");
@@ -224,4 +244,96 @@ public class PreguntaNoOrdenadaMultipleTest {
         assertTrue(resposta instanceof RespostaNoOrdenadaMultiple);
         //no cal mirar que es crei be, aixo es comprovat a RespostaNoOrdenadaMultipleTest
     }
+
+    @Test (expected = IllegalArgumentException.class)
+    public void testCrearRepostaMalament() {
+        pregunta.crearResposta(null, null);
+    }
+
+    @Test (expected = IllegalArgumentException.class)
+    public void testCrearRepostaMalament2() {
+        pregunta.crearResposta(2123.0, null);
+    }
+
+    @Test
+    public void esborrarPreguntaTest() {
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple();
+        p.associarResposta(r1);
+        p.associarResposta(r2);
+        assertEquals(2, p.getRespostes().size());
+        p.esborrarPregunta();
+        assertEquals(0, p.getRespostes().size());
+        p.esborrarPregunta();
+        assertEquals(0, p.getRespostes().size());
+
+    }
+
+    @Test
+    public void formatRespostaTest() {
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple();
+        p.setOpcio("Vermell");
+        p.setOpcio("Verd");
+        String ans = "Vermell&Verd";
+        assertTrue(p.isRespostaValida(ans));
+    }
+
+    @Test (expected = FormatRespostaIncorrecte.class)
+    public void formatRespostaTestInvalid() {
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple();
+        p.setOpcio("Vermell");
+        p.setOpcio("Verd");
+        String ans = "Vermell&VerdAWDAWD";
+        assertTrue(p.isRespostaValida(ans));
+    }
+
+    @Test
+    public void desassociarRespostaTest() {
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple();
+        p.associarResposta(r1);
+        p.associarResposta(r2);
+        assertEquals(2, p.getRespostes().size());
+        p.desassociarResposta(r1);
+        assertEquals(1, p.getRespostes().size());
+        p.desassociarResposta(r1);
+        assertEquals(1, p.getRespostes().size());
+        p.desassociarResposta(r2);
+        assertEquals(0, p.getRespostes().size());
+        p.desassociarResposta(r2);
+        assertEquals(0, p.getRespostes().size());
+        p.desassociarResposta(null);
+        assertEquals(0, p.getRespostes().size());
+        RespostaText rt = mock(RespostaText.class);
+        p.desassociarResposta(rt);
+        assertEquals(0, p.getRespostes().size());
+    }
+
+    @Test
+    public void associarRespostaTest() {
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple();
+        p.associarResposta(r1);
+        p.associarResposta(r2);
+        p.associarResposta(null);
+        RespostaText rt = mock(RespostaText.class);
+        p.associarResposta(rt);
+        assertEquals(2, p.getRespostes().size());
+    }
+
+    @Test
+    public void testPreguntaToString() {
+        ArrayList<String> opcions = new ArrayList<>();
+        opcions.add("Opció 1");
+        opcions.add("Opció 2");
+        PreguntaNoOrdenadaMultiple p = new PreguntaNoOrdenadaMultiple("Pregunta de prova", true, opcions);
+        String expected = "idPregunta = -1 pregunta: Pregunta de prova obligatoria: true opcions: Opció 1 Opció 2 ";
+        assertEquals(expected, p.preguntaToString(true, "u1"));
+        Usuari u1 = mock(Usuari.class);
+        when(r1.getUsuari()).thenReturn(u1);
+        when(u1.getUsername()).thenReturn("u1");
+        when(r1.answerToString()).thenReturn("Blau&Verd");
+        p.associarResposta(r1);
+        expected += "la resposta es Blau&Verd";
+        assertEquals(expected, p.preguntaToString(true, "u1"));
+
+    }
+
 }

@@ -190,4 +190,54 @@ public class PreguntaNumericTest {
         assertEquals(21.0, pregunta.getvMin(), 0.0001);
         assertEquals(55.0, pregunta.getvMax(), 0.0001);
     }
+
+    @Test
+    public void testDesassociarResposta() {
+        Usuari u = mock(Usuari.class);
+        Resposta<?> ra = pregunta.crearResposta(55.0, u);
+        Resposta<?> rab = pregunta.crearResposta(1000.0, u);
+        Resposta<?> rac = pregunta.crearResposta(0.0, u);
+        assertNotNull(ra);
+        assertTrue(ra instanceof RespostaNumeric);
+        assertEquals(Double.valueOf(55.0), ((RespostaNumeric) ra).getAnswer());
+        assertEquals(1000.0, pregunta.getvMax(), 0.0001);
+        assertEquals(0.0, pregunta.getvMin(), 0.0001);
+        pregunta.desassociarResposta(rab);
+        assertEquals(55.0, pregunta.getvMax(), 0.0001);
+        assertEquals(0.0, pregunta.getvMin(), 0.0001);
+        pregunta.desassociarResposta(rac);
+        assertEquals(55.0, pregunta.getvMax(), 0.0001);
+        assertEquals(55.0, pregunta.getvMin(), 0.0001);
+        pregunta.desassociarResposta(ra);
+        assertNull(pregunta.getvMax());
+        assertNull(pregunta.getvMin());
+    }
+
+    @Test
+    public void getInfoExportarTest() {
+        PreguntaNumeric p = new PreguntaNumeric("Pregunta Test", true);
+        p.setvMin(10.0);
+        p.setvMax(100.0);
+        String infoExportar = p.getInfoExportar();
+        String expected = "/_/PreguntaNumeric/_/Pregunta Test/_/true";
+        assertEquals(expected, infoExportar);
+    }
+
+    @Test
+    public void testPreguntaToString() {
+        ArrayList<String> opcions = new ArrayList<>();
+        opcions.add("Opció 1");
+        opcions.add("Opció 2");
+        PreguntaNumeric p = new PreguntaNumeric("Pregunta de prova", true);
+        String expected = "idPregunta = -1 pregunta: Pregunta de prova obligatoria: true";
+        assertEquals(expected, p.preguntaToString(true, "u1"));
+        Usuari u1 = mock(Usuari.class);
+        when(r1.getUsuari()).thenReturn(u1);
+        when(u1.getUsername()).thenReturn("u1");
+        when(r1.answerToString()).thenReturn(String.valueOf(134.0));
+        p.associarResposta(r1);
+        expected += " la resposta es 134.0";
+        assertEquals(expected, p.preguntaToString(true, "u1"));
+
+    }
 }

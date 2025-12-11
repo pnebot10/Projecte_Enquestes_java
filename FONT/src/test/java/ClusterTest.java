@@ -1,6 +1,7 @@
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.mockito.Mockito.*;
 import domini.*;
 
@@ -18,7 +19,6 @@ public class ClusterTest {
     private String U2;
 
     @Before
-    @SuppressWarnings("unchecked")
     public void setUp() {
         // Inicialitzem
 
@@ -52,6 +52,18 @@ public class ClusterTest {
     }
 
     @Test
+    public void testCreadoraClusterAmbCentroidNull() {
+        ArrayList<Resposta<?>> centroid = new ArrayList<>();
+        centroid.add(null);
+        centroid.add(null);
+
+        clusterTest = new Cluster(centroid);
+        assertEquals(2, clusterTest.getCentroid().size());
+        assertEquals(0, clusterTest.getMembres().size());
+        assertEquals(centroid, clusterTest.getCentroid());
+    }
+
+    @Test
     public void testAfegirMembre() {
         clusterTest = new Cluster();
         clusterTest.afegirMembre(U1);
@@ -61,6 +73,22 @@ public class ClusterTest {
         assertEquals(2, clusterTest.getMembres().size());
         assertEquals(U1, clusterTest.getMembres().get(0));
         assertEquals(U2, clusterTest.getMembres().get(1));
+    }
+
+    @Test
+    public void testAfegirMembreNull() {
+        clusterTest = new Cluster();
+        clusterTest.afegirMembre(null);
+        assertNull(clusterTest.getMembres().getFirst());
+        assertEquals(1, clusterTest.getMembres().size());
+        clusterTest.afegirMembre(null);
+        assertEquals(2, clusterTest.getMembres().size());
+        assertNull(clusterTest.getMembres().get(0));
+        assertNull(clusterTest.getMembres().get(1));
+        clusterTest.afegirMembre(U1);
+        assertEquals(U1, clusterTest.getMembres().get(2));
+
+
     }
 
     @Test

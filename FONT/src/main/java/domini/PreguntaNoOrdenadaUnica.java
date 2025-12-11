@@ -19,6 +19,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
      * Constructor per defecte.
      */
     public PreguntaNoOrdenadaUnica () {
+        super();
         this.respostesUnica = new ArrayList<>();
     }
 
