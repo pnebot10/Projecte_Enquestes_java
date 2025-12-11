@@ -23,9 +23,6 @@ public class PersistenciaPregunta {
     /** Singleton de la classe PersistenciaPregunta.
      */
     private static PersistenciaPregunta persistenciaPregunta;
-    /** Singleton del DTOconverter.
-     */
-    private static DTOconverter dtoconverter;
     /** Constructor privat per implementar el patró Singleton.
      */
     private PersistenciaPregunta(){}
@@ -41,7 +38,6 @@ public class PersistenciaPregunta {
         if(persistenciaPregunta == null){
             persistenciaPregunta = new PersistenciaPregunta();
         }
-        dtoconverter = DTOconverter.getInstance();
         return persistenciaPregunta;
     }
 
@@ -59,7 +55,7 @@ public class PersistenciaPregunta {
             // Crear directorio de la pregunta si no existe
             Files.createDirectories(carpetaPregunta);
 
-            PreguntaDTO dto = dtoconverter.preguntaToDTO(pregunta);
+            PreguntaDTO dto = DTOconverter.getInstance().preguntaToDTO(pregunta);
 
             Gson gson = new Gson();
             String json = gson.toJson(dto);
@@ -98,7 +94,7 @@ public class PersistenciaPregunta {
             String json = Files.readString(fitxer, StandardCharsets.UTF_8);
             Gson gson = new Gson();
             PreguntaDTO dto = gson.fromJson(json, PreguntaDTO.class);
-            return dtoconverter.construirPreguntaDesdeDTO(dto);
+            return DTOconverter.getInstance().construirPreguntaDesdeDTO(dto);
         } catch (IOException e) {
             throw new IOException("Error llegint info.json", e);
         }
@@ -151,7 +147,7 @@ public class PersistenciaPregunta {
 
             // Convertim només el valor de la resposta
             // aquí només hi va el valor de la resposta
-            RespostaDTO dto = dtoconverter.respostaToDTO(r, username, idPregunta);
+            RespostaDTO dto = DTOconverter.getInstance().respostaToDTO(r, username, idPregunta);
             Gson gson = new Gson();
             String json = gson.toJson(dto);
             Files.writeString(fitxerResposta,json, StandardCharsets.UTF_8, StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING);
@@ -215,7 +211,7 @@ public class PersistenciaPregunta {
             Gson gson = new Gson();
             RespostaDTO dto = gson.fromJson(json, RespostaDTO.class);
             Pregunta p = getPregunta(idPregunta, idEnquesta);
-            return dtoconverter.construirRespostaDesDeString(dto, p);
+            return DTOconverter.getInstance().construirRespostaDesDeString(dto, p);
 
         } catch (Exception e) {
             throw new IOException("Error llegint la resposta.", e);
@@ -247,7 +243,7 @@ public class PersistenciaPregunta {
                     String json = Files.readString(resposta.toPath(), StandardCharsets.UTF_8);
                     RespostaDTO dto = gson.fromJson(json, RespostaDTO.class);
 
-                    Resposta<?> r = dtoconverter.construirRespostaDesDeString(dto, p);
+                    Resposta<?> r = DTOconverter.getInstance().construirRespostaDesDeString(dto, p);
                     r.setUsuari(new Usuari(username, ""));
                     respostes.add(r);
 

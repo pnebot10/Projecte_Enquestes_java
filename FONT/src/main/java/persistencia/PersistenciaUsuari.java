@@ -23,8 +23,6 @@ import java.nio.file.StandardOpenOption;
 public class PersistenciaUsuari {
     /** Instància singleton de la classe. */
     private static PersistenciaUsuari persistenciaUsuari;
-    /** Conversor entre dominis i DTOs. */
-    private static DTOconverter dtoConverter;
     /** Ruta base per a l'emmagatzematge dels usuaris. */
     private static String BASE_PATH;
 
@@ -40,7 +38,6 @@ public class PersistenciaUsuari {
         if(persistenciaUsuari == null){
             persistenciaUsuari = new PersistenciaUsuari();
         }
-        dtoConverter = DTOconverter.getInstance();
         return persistenciaUsuari;
     }
 
@@ -114,7 +111,7 @@ public class PersistenciaUsuari {
         }
         Gson gson = new Gson();
         UsuariDTO u = gson.fromJson(json, UsuariDTO.class);
-        return dtoConverter.dtoToUsuari(u);
+        return DTOconverter.getInstance().dtoToUsuari(u);
     }
 
     /**

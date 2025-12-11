@@ -22,7 +22,6 @@ public class CtrlPresentacio {
 
     private CtrlVistaGestioUsuari ctrlVistaGestioUsuaris;
     private CtrlVistaMenu ctrlVistaMenu;
-    private static CtrlDomini ctrlDomini = CtrlDomini.getInstance("src/main/java/persistencia/dades");
     private CtrlVistaRespostes ctrlVistaRespostes;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
     private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
@@ -96,7 +95,7 @@ public class CtrlPresentacio {
      */
     public void mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta, String desc) {
         ctrlVistaEnquestes.ocultar();
-        ctrlDomini.seleccionarEnquesta(idenquesta);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarEnquesta(idenquesta);
         ctrlVistaModificarEnquestaMenu.arrancar(nomenq, idenquesta, desc);
     }
 
@@ -128,7 +127,7 @@ public class CtrlPresentacio {
      @param contrasenya La contrasenya del nou compte.
      */
     public void crearUsuari(String nomUsuari, String contrasenya) {
-        ctrlDomini.crearUsuari(nomUsuari, contrasenya);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").crearUsuari(nomUsuari, contrasenya);
     }
 
     /**
@@ -140,7 +139,7 @@ public class CtrlPresentacio {
      @param contrasenya La contrasenya.
      */
     public void iniciarsessio(String nomUsuari, String contrasenya) {
-        ctrlDomini.iniciarSessio(nomUsuari, contrasenya);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").iniciarSessio(nomUsuari, contrasenya);
     }
 
     /**
@@ -149,7 +148,7 @@ public class CtrlPresentacio {
      */
 
     public void tancasessio() {
-        ctrlDomini.tancarSessio();
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").tancarSessio();
     }
 
     /**
@@ -161,7 +160,7 @@ public class CtrlPresentacio {
      @param descripcio La descripció de la nova enquesta.
      */
     public void crearenquestanova(String nom, String descripcio) {
-        ctrlDomini.crearEnquestaBuida(nom, descripcio);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").crearEnquestaBuida(nom, descripcio);
     }
 
     /**
@@ -182,35 +181,35 @@ public class CtrlPresentacio {
         switch (tipus) {
             case "PreguntaText":
                 try {
-                    ctrlDomini.crearPreguntaText(textPregunta, esObligatoria);
+                    CtrlDomini.getInstance("src/main/java/persistencia/dades").crearPreguntaText(textPregunta, esObligatoria);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaNumerica":
                 try {
-                    ctrlDomini.crearPreguntaNumeric(textPregunta, esObligatoria);
+                    CtrlDomini.getInstance("src/main/java/persistencia/dades").crearPreguntaNumeric(textPregunta, esObligatoria);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaOrdenada":
                 try {
-                    ctrlDomini.crearPreguntaOrdenada(textPregunta, esObligatoria, opcions);
+                    CtrlDomini.getInstance("src/main/java/persistencia/dades").crearPreguntaOrdenada(textPregunta, esObligatoria, opcions);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaNoOrdenadaUnica":
                 try {
-                    ctrlDomini.crearPreguntaNoOrdenadaUnica(textPregunta, esObligatoria, opcions);
+                    CtrlDomini.getInstance("src/main/java/persistencia/dades").crearPreguntaNoOrdenadaUnica(textPregunta, esObligatoria, opcions);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
                 break;
             case "PreguntaNoOrdenadaMultiple":
                 try {
-                    ctrlDomini.crearPreguntaNoOrdenadaMultiple(textPregunta, esObligatoria, opcions);
+                    CtrlDomini.getInstance("src/main/java/persistencia/dades").crearPreguntaNoOrdenadaMultiple(textPregunta, esObligatoria, opcions);
                 } catch (Exception e) {
                     JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
@@ -228,7 +227,7 @@ public class CtrlPresentacio {
      */
 
     public List<EnquestaDTO> obtenirenquestesxrol(tipusRol trol) {
-        return ctrlDomini.getEnquestesPerRol(trol);
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").getEnquestesPerRol(trol);
     }
 
     /**
@@ -246,8 +245,8 @@ public class CtrlPresentacio {
 
     public void exportarEnquesta(int id, String nomenq, String path, String nomfitxer) {
         try {
-            ctrlDomini.seleccionarEnquesta(id);
-            ctrlDomini.exportarEnquesta(id + "." + nomenq, path, nomfitxer);
+            CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarEnquesta(id);
+            CtrlDomini.getInstance("src/main/java/persistencia/dades").exportarEnquesta(id + "." + nomenq, path, nomfitxer);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
         }
@@ -287,7 +286,7 @@ public class CtrlPresentacio {
             contingut = "";
         }
 
-        Enquesta e = ctrlDomini.importarEnquesta(contingut);
+        Enquesta e = CtrlDomini.getInstance("src/main/java/persistencia/dades").importarEnquesta(contingut);
         JOptionPane.showMessageDialog(
                 null,
                 "S'ha importat correctament l'enquesta \"" +  e.getNom() + "\"",
@@ -306,8 +305,8 @@ public class CtrlPresentacio {
      */
 
     public void esborrarenquesta(String nomenq, int id) {
-        ctrlDomini.seleccionarEnquesta(id);
-        ctrlDomini.esborrarEnquesta(id + "." + nomenq);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarEnquesta(id);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").esborrarEnquesta(id + "." + nomenq);
         JOptionPane.showMessageDialog(
                 null,
                 "S'ha esborrat l'enquesta \"" + nomenq + "\" correctament.",
@@ -326,7 +325,7 @@ public class CtrlPresentacio {
      @return Una llista d'objectes PreguntaDTO.
      */
     public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
-        return ctrlDomini.getPreguntesDeEnquestaActual();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").getPreguntesDeEnquestaActual();
     }
 
     /**
@@ -339,7 +338,7 @@ public class CtrlPresentacio {
      */
 
     public void esborrarpregunta(String question, int idpreg) {
-        ctrlDomini.esborrarPregunta(question, idpreg);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").esborrarPregunta(question, idpreg);
     }
 
     /**
@@ -350,7 +349,7 @@ public class CtrlPresentacio {
      */
 
     public void modificarTitol(String titol) {
-        ctrlDomini.setTitol(titol);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").setTitol(titol);
     }
 
     /**
@@ -360,7 +359,7 @@ public class CtrlPresentacio {
      @param desc La nova descripció de l'enquesta.
      */
     public void modificarDesc(String desc) {
-        ctrlDomini.setDescripcio(desc);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").setDescripcio(desc);
     }
 
     /**
@@ -381,8 +380,8 @@ public class CtrlPresentacio {
         } else if (rolSeleccionat.equals("MODIFICADOR")) {
             trol = tipusRol.MODIFICADOR;
         }
-        Enquesta e = ctrlDomini.getEnquestaActual();
-        ctrlDomini.assignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
+        Enquesta e = CtrlDomini.getInstance("src/main/java/persistencia/dades").getEnquestaActual();
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").assignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
     }
 
     /**
@@ -403,8 +402,8 @@ public class CtrlPresentacio {
         } else if (rolSeleccionat.equals("MODIFICADOR")) {
             trol = tipusRol.MODIFICADOR;
         }
-        Enquesta e = ctrlDomini.getEnquestaActual();
-        ctrlDomini.desassignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
+        Enquesta e = CtrlDomini.getInstance("src/main/java/persistencia/dades").getEnquestaActual();
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").desassignarRol(username,trol,dtoConverter.atributsEnquestaToDTO(e));
     }
 
     /**
@@ -435,9 +434,9 @@ public class CtrlPresentacio {
      */
 
     public void registrarResposta(int idPregunta, String tipus, String resp) throws IllegalStateException, ErrorEnFitxers, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta{
-        ctrlDomini.seleccionarPregunta(idPregunta);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarPregunta(idPregunta);
         RespostaDTO res = new RespostaDTO(idPregunta, tipus, resp);
-        ctrlDomini.respondrePregunta(res);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").respondrePregunta(res);
     }
 
     /**
@@ -449,8 +448,8 @@ public class CtrlPresentacio {
      @throws IllegalArgumentException Si no hi ha resposta per esborrar.
      */
     public void esborrarResposta(int idPregunta) throws IllegalArgumentException {
-        ctrlDomini.seleccionarPregunta(idPregunta);
-        ctrlDomini.eliminarRespostaActual();
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarPregunta(idPregunta);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").eliminarRespostaActual();
     }
 
     /**
@@ -467,8 +466,8 @@ public class CtrlPresentacio {
      */
 
     public void modificarResposta(int idPregunta, String answer) throws NumberFormatException, FormatRespostaIncorrecte {
-        ctrlDomini.seleccionarPregunta(idPregunta);
-        ctrlDomini.modificarResposta(answer);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarPregunta(idPregunta);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").modificarResposta(answer);
     }
 
     /**
@@ -497,7 +496,7 @@ public class CtrlPresentacio {
             contingut = "";
         }
 
-        ctrlDomini.importarRespostes(contingut);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").importarRespostes(contingut);
     }
 
     /**
@@ -512,7 +511,7 @@ public class CtrlPresentacio {
      */
 
     public void exportarResposta(String ruta, String nomF) throws IOException {
-        ctrlDomini.exportarRespostes(ruta, nomF);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").exportarRespostes(ruta, nomF);
     }
 
     /**
@@ -522,7 +521,7 @@ public class CtrlPresentacio {
      @param idenquesta L'identificador de l'enquesta a seleccionar.
      */
     public void assignarEnquestaActual(int idenquesta) {
-        ctrlDomini.seleccionarEnquesta(idenquesta);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarEnquesta(idenquesta);
     }
 
     /**
@@ -538,24 +537,24 @@ public class CtrlPresentacio {
      @param numClusters El nombre de clusters desitjat (només si tipusAnalisi és "nombre de clusters específic").
      */
     public void crearclustering(int idEnquestaActual, String tipusDistancia, String tipusAnalisi, Integer numClusters) {
-        ctrlDomini.seleccionarEnquesta(idEnquestaActual);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarEnquesta(idEnquestaActual);
         switch (tipusDistancia) {
             case "distancia euclediana":
-                ctrlDomini.setKMeansDistanciaEuclidea();
+                CtrlDomini.getInstance("src/main/java/persistencia/dades").setKMeansDistanciaEuclidea();
                 break;
             case "distancia manhattan":
-                ctrlDomini.setKMeansDistanciaManhattan();
+                CtrlDomini.getInstance("src/main/java/persistencia/dades").setKMeansDistanciaManhattan();
                 break;
         }
         switch (tipusAnalisi) {
             case "nombre de clusters específic":
-                ctrlDomini.analitzaEnquestaAmbKClusters(numClusters);
+                CtrlDomini.getInstance("src/main/java/persistencia/dades").analitzaEnquestaAmbKClusters(numClusters);
                 break;
             case "nombre optim de clusters":
-                ctrlDomini.analitzaEnquesta();
+                CtrlDomini.getInstance("src/main/java/persistencia/dades").analitzaEnquesta();
                 break;
             case "nombre de clusters amb millor qualitat":
-                ctrlDomini.analitzaEnquestaMaximaQualitat();
+                CtrlDomini.getInstance("src/main/java/persistencia/dades").analitzaEnquestaMaximaQualitat();
                 break;
             default:
                 System.out.println("Selecció d'analisi no válida.");
@@ -571,7 +570,7 @@ public class CtrlPresentacio {
      */
 
     public List<List<String>> obtenirMembresXCluster() {
-        return ctrlDomini.obtenirMembresXCluster();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").obtenirMembresXCluster();
     }
 
     /**
@@ -582,7 +581,7 @@ public class CtrlPresentacio {
      */
 
     public List<List<String>> obtenirPerfilsXCluster() {
-        return ctrlDomini.obtenirPerfilsXCluster();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").obtenirPerfilsXCluster();
     }
 
     /**
@@ -592,7 +591,7 @@ public class CtrlPresentacio {
      @return Una llista de noms d'usuari, un per cada cluster.
      */
     public List<String> representantsXCluster() {
-        return ctrlDomini.representantsXCluster();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").representantsXCluster();
     }
 
     /**
@@ -602,7 +601,7 @@ public class CtrlPresentacio {
      @return El valor de la qualitat del clustering.
      */
     public double qualitatClustering() {
-        return ctrlDomini.qualitatClustering();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").qualitatClustering();
     }
 
     /**
@@ -613,7 +612,7 @@ public class CtrlPresentacio {
      */
 
     public AnalisiEnquesta getAnalisiEnquestaActual() {
-        return ctrlDomini.getAnalisiEnquestaActual();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").getAnalisiEnquestaActual();
     }
 
     /**
@@ -626,7 +625,7 @@ public class CtrlPresentacio {
      */
 
     public ArrayList<EnquestaDTO> getPlantillesUsuari() throws NoTeCapPlantilla {
-        return ctrlDomini.getPlantillesUsuari();
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").getPlantillesUsuari();
     }
 
     /**
@@ -637,8 +636,8 @@ public class CtrlPresentacio {
      */
 
     public void crearEnquestaplantilla(int idPlantilla) {
-        Enquesta novaEnquesta = ctrlDomini.crearEnquestaplantilla(idPlantilla);
-        ctrlDomini.seleccionarEnquesta(novaEnquesta.getId());
+        Enquesta novaEnquesta = CtrlDomini.getInstance("src/main/java/persistencia/dades").crearEnquestaplantilla(idPlantilla);
+        CtrlDomini.getInstance("src/main/java/persistencia/dades").seleccionarEnquesta(novaEnquesta.getId());
         JOptionPane.showMessageDialog(
                 null,
                 "S'ha creat l'enquesta \"" + novaEnquesta.getNom() + "\" correctament.",

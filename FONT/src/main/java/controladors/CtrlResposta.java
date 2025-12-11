@@ -18,10 +18,7 @@ public class CtrlResposta {
      */
     private static CtrlResposta singletonObject;
 
-    /**
-     * Instància del controlador de persistència encarregat de guardar dades.
-     */
-    private static CtrlPersistencia ctrlPersistencia;
+    private static String basePath;
 
 
     /**
@@ -38,18 +35,9 @@ public class CtrlResposta {
         if (singletonObject == null) {
             singletonObject = new CtrlResposta();
         }
-        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
+        CtrlResposta.basePath = basePath;
         return singletonObject;
     }
-
-    /**
-     * Mètode per a injecció de dependències en tests.
-     * @param persistencia la instancia de persistencia
-     */
-    public void setCtrlPersistenciaPerTest(CtrlPersistencia persistencia) {
-        this.ctrlPersistencia = persistencia;
-    }
-
 
     /**
      * Elimina una resposta de la capa de persistència.
@@ -59,7 +47,7 @@ public class CtrlResposta {
      * @param idEnquesta l’identificador de l’enquesta a la qual pertany la resposta.
      */
     public void esborrarResposta(String username, int idPregunta, int idEnquesta) throws UsuariNoExisteix, EnquestaNoExisteix, UsuariNoHaRespost, PreguntaNoExisteix, IOException {
-        ctrlPersistencia.eliminarResposta(username, idPregunta, idEnquesta);
+        CtrlPersistencia.getInstance(basePath).eliminarResposta(username, idPregunta, idEnquesta);
 
     }
 
@@ -73,7 +61,7 @@ public class CtrlResposta {
      * @return true si la resposta existeix, false altrament.
      */
     public boolean existeixResposta(String username, int idPregunta, int idEnquesta) {
-        return ctrlPersistencia.existeixResposta(username, idPregunta, idEnquesta);
+        return CtrlPersistencia.getInstance(basePath).existeixResposta(username, idPregunta, idEnquesta);
     }
     /**
      * Recupera una resposta específica des de la capa de persistència.
@@ -84,7 +72,7 @@ public class CtrlResposta {
      * @return un objecte {@link Resposta} corresponent als identificadors indicats.
      */
     public Resposta<?> getResposta(String username, int idPregunta, int idEnquesta) throws IOException, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariNoHaRespost {
-        return ctrlPersistencia.getResposta(username, idPregunta, idEnquesta);
+        return CtrlPersistencia.getInstance(basePath).getResposta(username, idPregunta, idEnquesta);
     }
 
 }

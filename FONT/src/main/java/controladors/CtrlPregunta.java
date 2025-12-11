@@ -28,24 +28,12 @@ public class CtrlPregunta {
      */
     private Pregunta preguntaActual;
 
-    /**
-     * Instància del controlador de persistència encarregat de guardar dades.
-     */
-    private static CtrlPersistencia ctrlPersistencia;
+    private static String basePath;
 
     /**
     * Constructora privada per evitar la creació externa d'instàncies.
     */
     private CtrlPregunta() {}
-
-
-    /** Constructora de CtrlPregunta per fer la prova unitaria.
-     *
-     * @param ctrlPersistencia el controlador de persistència a utilitzar.
-     */
-    public CtrlPregunta(CtrlPersistencia ctrlPersistencia) {
-        this.ctrlPersistencia = ctrlPersistencia;
-    }
 
     /**
      * Retorna la instància única de CtrlPregunta i si no existeix la crea.
@@ -56,7 +44,7 @@ public class CtrlPregunta {
         if (singletonObject == null) {
             singletonObject = new CtrlPregunta();
         }
-        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
+        CtrlPregunta.basePath = basePath;
         return singletonObject;
     }
 
@@ -79,7 +67,7 @@ public class CtrlPregunta {
 
     public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, IOException
     {
-        return ctrlPersistencia.getPregunta(idPregunta, idEnquesta);
+        return CtrlPersistencia.getInstance(basePath).getPregunta(idPregunta, idEnquesta);
     }
 
 
@@ -91,7 +79,7 @@ public class CtrlPregunta {
      * @return true si la pregunta existeix, false altrament.
      */
     public boolean existeixPregunta(int idPregunta, int idEnquesta) {
-        return ctrlPersistencia.existeixPregunta(idPregunta, idEnquesta);
+        return CtrlPersistencia.getInstance(basePath).existeixPregunta(idPregunta, idEnquesta);
     }
 
     /**
@@ -108,7 +96,7 @@ public class CtrlPregunta {
      */
     public void esborrarPregunta(Enquesta e, int id_question) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
         preguntaActual = e.getPregunta(id_question);
-        ctrlPersistencia.esborrarPregunta(preguntaActual.getIdPregunta(), e.getId());
+        CtrlPersistencia.getInstance(basePath).esborrarPregunta(preguntaActual.getIdPregunta(), e.getId());
         //borra associacions amb enquesta
         e.eliminarPregunta(preguntaActual);
         //borra associacions amb resposta
@@ -146,7 +134,7 @@ public class CtrlPregunta {
     public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNoOrdenadaMultiple novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
-        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        int id = CtrlPersistencia.getInstance(basePath).guardarPregunta(e.getId(), novaPregunta);
         novaPregunta.setIdPregunta(id);
         return novaPregunta;
     }
@@ -165,7 +153,7 @@ public class CtrlPregunta {
     public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNoOrdenadaUnica novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
-        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        int id = CtrlPersistencia.getInstance(basePath).guardarPregunta(e.getId(), novaPregunta);
         novaPregunta.setIdPregunta(id);
         return novaPregunta;
     }
@@ -182,7 +170,7 @@ public class CtrlPregunta {
     public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaOrdenada novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
         e.afegirPregunta(novaPregunta);
-        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        int id = CtrlPersistencia.getInstance(basePath).guardarPregunta(e.getId(), novaPregunta);
         novaPregunta.setIdPregunta(id);
         return novaPregunta;
     }
@@ -200,7 +188,7 @@ public class CtrlPregunta {
     public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNumeric novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
-        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        int id = CtrlPersistencia.getInstance(basePath).guardarPregunta(e.getId(), novaPregunta);
         novaPregunta.setIdPregunta(id);
         return novaPregunta;
     }
@@ -218,7 +206,7 @@ public class CtrlPregunta {
     public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaText novaPregunta = new PreguntaText(pregunta, esObligatoria);
         e.afegirPregunta(novaPregunta);
-        int id = ctrlPersistencia.guardarPregunta(e.getId(), novaPregunta);
+        int id = CtrlPersistencia.getInstance(basePath).guardarPregunta(e.getId(), novaPregunta);
         novaPregunta.setIdPregunta(id);
         return novaPregunta;
     }

@@ -27,8 +27,6 @@ import java.nio.file.StandardOpenOption;
 public class PersistenciaEnquesta {
     /** Instància singleton de la classe PersistenciaEnquesta */
     private static PersistenciaEnquesta persistenciaEnquesta;
-    /** Instància singleton del convertidor DTO */
-    private static DTOconverter dtoConverter;
     /** Constructor privat per evitar la creació d'instàncies externes */
     private PersistenciaEnquesta(){}
     /** Ruta base per a la persistència de dades */
@@ -43,7 +41,6 @@ public class PersistenciaEnquesta {
         if(persistenciaEnquesta == null){
             persistenciaEnquesta = new PersistenciaEnquesta();
         }
-        dtoConverter = dto.DTOconverter.getInstance();
         return persistenciaEnquesta;
     }
 
@@ -87,7 +84,7 @@ public class PersistenciaEnquesta {
             Files.createDirectories(carpetaEnquesta); //si no existeix la carpeta la creem
 
             Path fitxerJson = carpetaEnquesta.resolve("info.json");
-            EnquestaDTO dto = dtoConverter.atributsEnquestaToDTO(e);
+            EnquestaDTO dto = DTOconverter.getInstance().atributsEnquestaToDTO(e);
             Gson gsonEnquestaSensePregunta = new GsonBuilder()
                     // Apliquem l'estratègia d'exclusió
                     .setExclusionStrategies(new EnquestaExclusionStrat())
@@ -159,7 +156,7 @@ public class PersistenciaEnquesta {
         // Apliquem l'estratègia d'exclusió
         Gson gsonEnquestaSensePregunta = new GsonBuilder().setExclusionStrategies(new EnquestaExclusionStrat()).create();
         EnquestaDTO eDTO = gsonEnquestaSensePregunta.fromJson(json, EnquestaDTO.class);
-        return dtoConverter.dtoToEnquestaBuida(eDTO);
+        return DTOconverter.getInstance().dtoToEnquestaBuida(eDTO);
     }
 
     /**

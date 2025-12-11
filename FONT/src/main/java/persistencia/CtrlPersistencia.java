@@ -34,8 +34,6 @@ public class CtrlPersistencia {
     private static PersistenciaPregunta persistenciaPregunta;
     /** Ruta base per a l'emmagatzematge de dades. */
     private static String BASE_PATH;
-    /** Instància singleton del convertidor DTO */
-    private static DTOconverter dtoConverter;
 
     /**
      * Constructor privat de CtrlPersistencia.
@@ -53,7 +51,6 @@ public class CtrlPersistencia {
             persistenciaUsuari = PersistenciaUsuari.getInstance(base);
             persistenciaEnquesta = PersistenciaEnquesta.getInstance(base);
             persistenciaPregunta = PersistenciaPregunta.getInstance(base);
-            dtoConverter = dtoConverter.getInstance();
         }
         BASE_PATH = base;
         return singletonObject;
@@ -532,7 +529,7 @@ public class CtrlPersistencia {
         ArrayList<PlantillaDTO> plantillesDTO = gson.fromJson(json, listType);
         System.out.println("plantillesDTO: " + plantillesDTO.size());
         if (plantillesDTO == null) plantillesDTO = new ArrayList<>();
-        plantilles = dtoConverter.plantillesFromDTO(plantillesDTO);
+        plantilles = DTOconverter.getInstance().plantillesFromDTO(plantillesDTO);
         System.out.println("plantilles: " + plantilles.size());
         }catch (Exception e){
             System.out.println(e.getMessage());
@@ -546,7 +543,7 @@ public class CtrlPersistencia {
  * en format JSON de l'objecte plantillaDTO.
  */
     public void setPlantilles(ArrayList<Plantilla> plantilles){
-        ArrayList<PlantillaDTO> plantillesDTO = dtoConverter.plantillesToDTO(plantilles);
+        ArrayList<PlantillaDTO> plantillesDTO = DTOconverter.getInstance().plantillesToDTO(plantilles);
         try {
             Path fitxer = Paths.get(BASE_PATH+"/plantilles.json");
             Path carpeta = fitxer.getParent();

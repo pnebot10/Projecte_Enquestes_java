@@ -17,13 +17,11 @@ public class CtrlUsuari {
      */
     private static CtrlUsuari singletonObject;
     /**
-     * Instància del controlador de persistència encarregat de guardar dades.
-     */
-    private static CtrlPersistencia ctrlPersistencia;
-    /**
      * Instància de l'usuari que ha iniciat sessió actualment al sistema.
      */
     private Usuari usuariActual;
+
+    private static String basePath;
 
 
     /**
@@ -31,11 +29,11 @@ public class CtrlUsuari {
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlUsuari.
      * @return La instància única de CtrlUsuari.
      */
-    public static CtrlUsuari getInstance(String basePath){
+    public static CtrlUsuari getInstance(String basePathNou){
         if (singletonObject == null) {
             singletonObject = new CtrlUsuari();
         }
-        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
+        CtrlUsuari.basePath = basePathNou;
         return singletonObject;
     }
 
@@ -69,7 +67,7 @@ public class CtrlUsuari {
 
      */
     public void crearUsuari(String username, String password) throws UsuariJaExisteix, IllegalArgumentException, IOException {
-        ctrlPersistencia.crearUsuari(username, password);
+        CtrlPersistencia.getInstance(basePath).crearUsuari(username, password);
     }
 
     /**
@@ -80,7 +78,7 @@ public class CtrlUsuari {
      * @throws UsuariNoExisteix Si l'usuari no existeix en persistència.
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException, EnquestaNoExisteix {
-        return ctrlPersistencia.getUsuari(username);
+        return CtrlPersistencia.getInstance(basePath).getUsuari(username);
     }
 
     /**
@@ -94,7 +92,7 @@ public class CtrlUsuari {
      * @throws UsuariNoExisteix Si l'usuari no existeix.
      */
     public void iniciarSessio(String username, String password) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte, EnquestaNoExisteix {
-        usuariActual = ctrlPersistencia.getUsuari(username, password);
+        usuariActual = CtrlPersistencia.getInstance(basePath).getUsuari(username, password);
     }
 
     /**
@@ -125,7 +123,7 @@ public class CtrlUsuari {
             throw new EnquestaNoExisteix("");
         }
         try {
-            ctrlPersistencia.assignarRol(usrol, rolSeleccionat, enquestaact.getId());
+            CtrlPersistencia.getInstance(basePath).assignarRol(usrol, rolSeleccionat, enquestaact.getId());
         } catch (IOException e) {
             throw new ErrorEnFitxers(e.getMessage());
         }
@@ -143,7 +141,7 @@ public class CtrlUsuari {
      * @throws UsuariNoExisteix quan l'usuari que es vol desassignar no existeix.
      */
     public void desassignarRol (String usrol,tipusRol rolSeleccionat, EnquestaDTO enq) throws EnquestaNoExisteix, UsuariNoTePermis, UsuariNoExisteix, ErrorEnFitxers {
-        if (!ctrlPersistencia.existeixUsuari(usrol)) throw new UsuariNoExisteix(usrol);
+        if (!CtrlPersistencia.getInstance(basePath).existeixUsuari(usrol)) throw new UsuariNoExisteix(usrol);
         Enquesta enquestaact = null;
         ArrayList<Rol> rolsusuari = usuariActual.getRols();
         for (Rol r : rolsusuari) { //no cal comprovar q sigui creador, es comprova al domini
@@ -157,7 +155,7 @@ public class CtrlUsuari {
         }
 
         try {
-            ctrlPersistencia.desassignarRol(usrol, enq.getId(), rolSeleccionat);
+            CtrlPersistencia.getInstance(basePath).desassignarRol(usrol, enq.getId(), rolSeleccionat);
         } catch (IOException e) {
             throw new ErrorEnFitxers(e.getMessage());
         }

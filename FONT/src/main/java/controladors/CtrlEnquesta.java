@@ -20,10 +20,6 @@ public class CtrlEnquesta {
      */
     private static CtrlEnquesta singletonObject;
     /**
-     * Instància del controlador de persistència encarregat de guardar dades.
-     */
-    private static CtrlPersistencia ctrlPersistencia;
-    /**
      * Estratègia de clustering utilitzada per l'anàlisi d'enquestes.
      */
     private IntClustering clusteringStrategy;
@@ -38,14 +34,13 @@ public class CtrlEnquesta {
      */
     private ArrayList<Plantilla> plantilles;
 
+    private static String basePath;
     /**
      * Constructora per defecte de CtrlEnquesta. S'encarrega d'inicialitzar els atributs.
      */
     private CtrlEnquesta() {
-        ctrlPersistencia = CtrlPersistencia.getInstance("src/main/java/persistencia/dades");
         this.clusteringStrategy = new StrategyKmeans(); // Assigna l'estratègia de clustering per defecte
         this.plantilles = new ArrayList<>();
-        //iniciarPlantilles();
     }
 
     /**
@@ -58,16 +53,10 @@ public class CtrlEnquesta {
         if (singletonObject == null) {
             singletonObject = new CtrlEnquesta();
         }
-        ctrlPersistencia = CtrlPersistencia.getInstance(basePath);
+        CtrlEnquesta.basePath = basePath;
         return singletonObject;
     }
-
-    /** Constructora de CtrlEnquesta per fer la prova unitaria.
-     *
-     * @param ctrlPersistencia el controlador de persistència a utilitzar.*/
-    public CtrlEnquesta(CtrlPersistencia ctrlPersistencia) {
-        this.ctrlPersistencia = ctrlPersistencia;}
-
+    
     /**
      * Retorna l'enquesta que s'està utilitzant el sistema.
      *
@@ -95,11 +84,11 @@ public class CtrlEnquesta {
         novaenq.addRol(rolcreador);
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
-        int id = ctrlPersistencia.guardarEnquesta(novaenq);
+        int id = CtrlPersistencia.getInstance(basePath).guardarEnquesta(novaenq);
         novaenq.setId(id);
-        ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
+        CtrlPersistencia.getInstance(basePath).assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
         for(Pregunta preg: preguntes) {
-            ctrlPersistencia.guardarPregunta(novaenq.getId(), preg);
+            CtrlPersistencia.getInstance(basePath).guardarPregunta(novaenq.getId(), preg);
         }
         enquestaActual = novaenq;
     }
@@ -121,9 +110,9 @@ public class CtrlEnquesta {
         novaenq.addRol(rolcreador);
         // afegim el rol a l'usuari
         UsuariActual.afegirRol(rolcreador);
-        int id = ctrlPersistencia.guardarEnquesta(novaenq);
+        int id = CtrlPersistencia.getInstance(basePath).guardarEnquesta(novaenq);
         novaenq.setId(id);
-        ctrlPersistencia.assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
+        CtrlPersistencia.getInstance(basePath).assignarRol(UsuariActual.getUsername(), tipusRol.CREADOR, novaenq.getId());
         enquestaActual = novaenq;
     }
 
@@ -141,7 +130,7 @@ public class CtrlEnquesta {
         enquestaActual = r.getEnquesta();
         if(enquestaActual == null) throw new EnquestaNoExisteix(idNom);
         enquestaActual.eliminarEnquesta();
-        ctrlPersistencia.esborrarEnquesta(enquestaActual.getId());
+        CtrlPersistencia.getInstance(basePath).esborrarEnquesta(enquestaActual.getId());
 
     }
 
@@ -183,7 +172,7 @@ public class CtrlEnquesta {
         us.associarRespostes(respostaCreada);
 
         try {
-            ctrlPersistencia.guardarResposta(
+            CtrlPersistencia.getInstance(basePath).guardarResposta(
                     us.getUsername(),
                     p.getIdPregunta(),
                     enquestaActual.getId(),
@@ -202,7 +191,7 @@ public class CtrlEnquesta {
      */
     public void setNom(String titol) throws EnquestaNoExisteix, IOException {
         enquestaActual.setNom(titol);
-        ctrlPersistencia.setNom(enquestaActual.getId(),titol);
+        CtrlPersistencia.getInstance(basePath).setNom(enquestaActual.getId(),titol);
     }
     /**
      * Actualitza la descripció de l'enquesta amb l'identificador indicat.
@@ -211,7 +200,7 @@ public class CtrlEnquesta {
      */
     public void setDescripcio(String desc) throws EnquestaNoExisteix, IOException {
         enquestaActual.setDesc(desc);
-        ctrlPersistencia.setDescripcio(enquestaActual.getId(), desc);
+        CtrlPersistencia.getInstance(basePath).setDescripcio(enquestaActual.getId(), desc);
     }
 
     /**
@@ -233,14 +222,14 @@ public class CtrlEnquesta {
     public void analitzaEnquesta() throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
-            ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
+            ArrayList<Resposta<?>> respostesRespostes = CtrlPersistencia.getInstance(basePath).getRespostesPregunta(enquestaActual.getId(), p);
             for (Resposta<?> r : respostesRespostes) {
                 p.associarResposta(r);
             }
         }
         analisi.executaAnalisiEnquestaOptim();
         enquestaActual.setAnalisiEnquesta(analisi);
-        ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
+        CtrlPersistencia.getInstance(basePath).guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
     }
 
     /**
@@ -249,14 +238,14 @@ public class CtrlEnquesta {
     public void analitzaEnquestaMaximaQualitat () throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
-            ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
+            ArrayList<Resposta<?>> respostesRespostes = CtrlPersistencia.getInstance(basePath).getRespostesPregunta(enquestaActual.getId(), p);
             for (Resposta<?> r : respostesRespostes) {
                 p.associarResposta(r);
             }
         }
         analisi.executaAnalisiMaximaQualitat();
         enquestaActual.setAnalisiEnquesta(analisi);
-        ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
+        CtrlPersistencia.getInstance(basePath).guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
     }
 
     /**
@@ -268,14 +257,14 @@ public class CtrlEnquesta {
     public void analitzaEnquestaEnKGrups(int k) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
         for (Pregunta p : enquestaActual.getPreguntes()) {
-            ArrayList<Resposta<?>> respostesRespostes = ctrlPersistencia.getRespostesPregunta(enquestaActual.getId(), p);
+            ArrayList<Resposta<?>> respostesRespostes = CtrlPersistencia.getInstance(basePath).getRespostesPregunta(enquestaActual.getId(), p);
             for (Resposta<?> r : respostesRespostes) {
                 p.associarResposta(r);
             }
         }
         analisi.executaAnalisiEnquestaAmbKClusters(k);
         enquestaActual.setAnalisiEnquesta(analisi);
-        ctrlPersistencia.guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
+        CtrlPersistencia.getInstance(basePath).guardarAnalisiEnquesta(enquestaActual.getId(), analisi);
     }
 
     /**
@@ -289,7 +278,7 @@ public class CtrlEnquesta {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
-                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+                analisi = CtrlPersistencia.getInstance(basePath).getAnalisiEnquesta(enquestaActual.getId());
             } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
             }
@@ -338,7 +327,7 @@ public class CtrlEnquesta {
      */
     public ArrayList<Plantilla> getPlantilles() {
         if(plantilles.isEmpty()){
-            plantilles  = ctrlPersistencia.getPlantilles();
+            plantilles  = CtrlPersistencia.getInstance(basePath).getPlantilles();
         }
         return plantilles;
     }
@@ -378,7 +367,7 @@ public class CtrlEnquesta {
         String info = enquestaActual.getInfoExportar();
         try {
             System.out.println(path);
-            ctrlPersistencia.exportar(path, nomFitxer, info);
+            CtrlPersistencia.getInstance(basePath).exportar(path, nomFitxer, info);
         } catch (IOException e) {
             throw new ErrorEnFitxers(e.getMessage());
         }
@@ -397,7 +386,7 @@ public class CtrlEnquesta {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
-                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+                analisi = CtrlPersistencia.getInstance(basePath).getAnalisiEnquesta(enquestaActual.getId());
             } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
             } catch (IOException io) {
@@ -422,7 +411,7 @@ public class CtrlEnquesta {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
-                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+                analisi = CtrlPersistencia.getInstance(basePath).getAnalisiEnquesta(enquestaActual.getId());
             } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
             } catch (IOException io) {
@@ -446,7 +435,7 @@ public class CtrlEnquesta {
             throw new IllegalStateException("No s'ha seleccionat cap enquesta.");
         } else if (enquestaActual.getAnalisiEnquesta() == null) {
             try {
-                analisi = ctrlPersistencia.getAnalisiEnquesta(enquestaActual.getId());
+                analisi = CtrlPersistencia.getInstance(basePath).getAnalisiEnquesta(enquestaActual.getId());
             } catch (AnalisiNoExisteix e) {
                 throw new IllegalStateException("No s'ha realitzat l'analisi de l'enquesta.");
             } catch (IOException e) {
@@ -472,8 +461,8 @@ public class CtrlEnquesta {
                 enquestaActual = r.getEnquesta();
                 //carregar preguntes de les enquestes
                 try {
-                    enquestaActual.setPreguntes(ctrlPersistencia.getPreguntes(idEnquesta));
-                    AnalisiEnquesta ae = ctrlPersistencia.getAnalisiEnquesta(idEnquesta);
+                    enquestaActual.setPreguntes(CtrlPersistencia.getInstance(basePath).getPreguntes(idEnquesta));
+                    AnalisiEnquesta ae = CtrlPersistencia.getInstance(basePath).getAnalisiEnquesta(idEnquesta);
                     enquestaActual.setAnalisiEnquesta(ae);
                     for (Cluster c : ae.getClusters()) {
                         for (Resposta<?> resposta : c.getCentroid()) {
