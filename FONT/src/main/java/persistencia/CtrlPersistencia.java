@@ -534,7 +534,6 @@ public class CtrlPersistencia {
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
-        // Convertim de DTO a domini amb el converter
         return plantilles;
     }
 

@@ -1,0 +1,10 @@
+En aquest directori es troben els seguents arxius:
+
+ > CtrlPresentacio.java
+ > CtrlVistaEnquestes.java
+ > CtrlVistaGestioAnalisi.java
+ > CtrlVistaGestioUsuari.java
+ > CtrlVistaMenu.java
+ > CtrlVistaModificarEnquesta.java
+ > CtrlVistaRespostes.java
+  > package-info.java: fitxer generat automàticament que conté informació del paquet.

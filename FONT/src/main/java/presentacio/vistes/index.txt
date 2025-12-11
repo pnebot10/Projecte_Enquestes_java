@@ -1,0 +1,10 @@
+En aquest directori es troben els seguents arxius:
+ > RoundJButton.java
+ > RoundJButtonRed.java
+ > VistaEnquestes.java
+ > VistaGestioAnalisis.java
+ > VistaGestioUsuari.java
+ > VistaMenu.java
+ > VistaModificarEnquesta.java
+ > VistaRespostes.java
+ > package-info.java: fitxer generat automàticament que conté informació del paquet.

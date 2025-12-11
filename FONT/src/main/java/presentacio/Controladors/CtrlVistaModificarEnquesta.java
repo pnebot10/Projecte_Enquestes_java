@@ -1,5 +1,6 @@
 package presentacio.Controladors;
 
+import Excepcions.RolJaAssociat;
 import Excepcions.UsuariNoExisteix;
 import Excepcions.UsuariNoTePermis;
 import dto.PreguntaDTO;
@@ -122,9 +123,14 @@ public class CtrlVistaModificarEnquesta {
             ctrlPresentacio.assignarRol(txtUsername,cmbRol,idenquesta);
 //            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
 
-        }catch(Exception e) {
+        }catch(RolJaAssociat e) {
             JOptionPane.showMessageDialog(null,
-                    "ERROR un rol.",
+                    "L'usuari ja té aquest rol",
+                    "Error d'Assignació de Rol",
+                    JOptionPane.ERROR_MESSAGE);
+        } catch(UsuariNoExisteix e) {
+            JOptionPane.showMessageDialog(null,
+                    "L'usuari triat no existeix",
                     "Error d'Assignació de Rol",
                     JOptionPane.ERROR_MESSAGE);
         }
@@ -167,14 +173,14 @@ public class CtrlVistaModificarEnquesta {
         }
         catch(UsuariNoTePermis e){
             JOptionPane.showMessageDialog(null,
-                    "NO TE PERMIS",
-                    "Error d'Assignació de Rol",
+                    "No te aquest rol",
+                    "Error de desassignació de Rol",
                     JOptionPane.ERROR_MESSAGE);
         }
         catch (UsuariNoExisteix e){
             JOptionPane.showMessageDialog(null,
-                    "NO EXISTE",
-                    "Error d'Assignació de Rol",
+                    "No existeix",
+                    "Error de desassignació de Rol",
                     JOptionPane.ERROR_MESSAGE);
         }
     }
