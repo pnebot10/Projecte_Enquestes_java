@@ -98,6 +98,15 @@ public class CtrlVistaGestioUsuari {
             );
             return;
         }
+        if (username.contains("/") || password.contains("/")) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "L'usuari o la contrasenya no poden contenir el caràcter '/'.",
+                    "Caràcter no vàlid",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
 
         try {
             ctrlPresentacio.crearUsuari(username, password);
@@ -133,6 +142,15 @@ public class CtrlVistaGestioUsuari {
                     null,
                     "Cal omplir el nom d'usuari i la contrasenya.",
                     "Error en iniciar sessió",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+        if (username.contains("/") || password.contains("/")) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "L'usuari o la contrasenya no poden contenir el caràcter '/'.",
+                    "Caràcter no vàlid",
                     JOptionPane.ERROR_MESSAGE
             );
             return;
