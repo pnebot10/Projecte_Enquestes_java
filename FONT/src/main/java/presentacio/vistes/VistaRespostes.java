@@ -31,13 +31,13 @@ public class VistaRespostes extends JFrame {
     /** Controlador de la vista de respostes. */
     private final CtrlVistaRespostes ctrlVista;
 
-    // --- GESTIÓ DE PANTALLES (CardLayout) ---
+
     /** Gestor de disposició per intercanviar les diferents pantalles de la vista. */
     private CardLayout cardLayout;
     /** Panell principal que conté totes les targetes (pantalles). */
     private JPanel panelContenidor;
 
-    // TARGETES (CARDS)
+
     /** Identificador de la targeta de la llista principal d'enquestes. */
     private static final String CARD_LLISTA = "LLISTA";
     /** Identificador de la targeta de selecció de preguntes (per modificar/esborrar). */
@@ -51,7 +51,7 @@ public class VistaRespostes extends JFrame {
     /** Identificador de la targeta d'exportació. */
     private static final String CARD_EXPORT = "EXPORT";
 
-    // --- ESTAT DE LA VISTA ---
+
     /** Modes d'operació possibles dins de la vista. */
     private enum ModeOperacio {
         RESPONDRE, MODIFICAR, ESBORRAR, IMPORTAR, EXPORTAR
@@ -63,19 +63,19 @@ public class VistaRespostes extends JFrame {
     /** Nom de l'enquesta actualment seleccionada. */
     private String nomEnquestaSeleccionada = "";
 
-    // Dades per Respondre Seqüencialment
+
     /** Llista de preguntes carregades per a la sessió de resposta actual. */
     private List<PreguntaDTO> preguntesSessio;
     /** Índex de la pregunta actual en el mode seqüencial. */
     private int indexPreguntaActual = 0;
 
-    // Dades per Modificar
+
     /** Pregunta que s'està editant actualment en el mode de modificació. */
     private PreguntaDTO preguntaEnEdicio;
 
-    // --- COMPONENTS UI ---
 
-    // 1. LLISTA PRINCIPAL
+
+
     /** Panell contenidor de la llista d'enquestes (scrollable). */
     private JPanel panelLlistaEnquestes;
     /** Panell intern on s'afegeixen els elements de la llista d'enquestes. */
@@ -83,7 +83,7 @@ public class VistaRespostes extends JFrame {
     /** Etiqueta del títol principal de la finestra. */
     private JLabel lblTitol;
 
-    // 2. SELECCIÓ PREGUNTA (Modificar/Esborrar)
+
     /** Panell principal de selecció de preguntes. */
     private JPanel panelSeleccioPregunta;
     /** Panell intern on s'afegeixen els elements de la llista de preguntes. */
@@ -91,7 +91,7 @@ public class VistaRespostes extends JFrame {
     /** Subtítol de la pantalla de selecció de preguntes. */
     private JLabel lblSubtitolPregunta;
 
-    // 3. EDICIÓ PUNTUAL (Modificar)
+
     /** Panell principal d'edició d'una resposta. */
     private JPanel panelEdicioModificar;
     /** Panell contenidor dels components d'entrada dinàmics per modificar. */
@@ -99,7 +99,7 @@ public class VistaRespostes extends JFrame {
     /** Etiqueta amb l'enunciat de la pregunta a modificar. */
     private JLabel lblEnunciatModificar;
 
-    // 4. RESPONDRE SEQÜENCIAL
+
     /** Panell principal per respondre seqüencialment. */
     private JPanel panelRespondreSeq;
     /** Etiqueta de progrés (Ex: Pregunta 1 de 5). */
@@ -125,7 +125,7 @@ public class VistaRespostes extends JFrame {
     /** Fitxer seleccionat per importar. */
     private File fitxerSeleccionatImport;
 
-    // 6. EXPORTAR
+
     /** Panell principal d'exportació. */
     private JPanel panelExport;
     /** Subtítol que indica l'enquesta origen de l'exportació. */
@@ -139,7 +139,7 @@ public class VistaRespostes extends JFrame {
     /** Directori seleccionat per exportar. */
     private File directoriSeleccionatExport;
 
-    // REFERÈNCIES ALS INPUTS DINÀMICS (Reutilitzats)
+
     /** Referència a l'àrea de text (si la pregunta és de tipus Text). */
     private JTextArea inputAreaText;
     /** Referència al camp de text (si la pregunta és de tipus Numèric). */
@@ -178,13 +178,13 @@ public class VistaRespostes extends JFrame {
         panelPrincipal.setBackground(new Color(240, 245, 250));
         panelPrincipal.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-        // NORD: Títol
+
         lblTitol = new JLabel("Gestió de Respostes", SwingConstants.CENTER);
         lblTitol.setFont(new Font("SansSerif", Font.BOLD, 28));
         lblTitol.setForeground(new Color(52, 152, 219));
         panelPrincipal.add(lblTitol, BorderLayout.NORTH);
 
-        // CENTRE: CardLayout
+
         cardLayout = new CardLayout();
         panelContenidor = new JPanel(cardLayout);
         panelContenidor.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
@@ -207,7 +207,7 @@ public class VistaRespostes extends JFrame {
 
         panelPrincipal.add(panelContenidor, BorderLayout.CENTER);
 
-        // SUD: Botó Global Tornar Enrere
+        // Botó Global Tornar Enrere
         JPanel panelSud = new JPanel(new FlowLayout(FlowLayout.CENTER));
         panelSud.setOpaque(false);
         btnTornarEnrereGlobal.addActionListener(e -> accioTornarEnrereGlobal());
@@ -222,23 +222,19 @@ public class VistaRespostes extends JFrame {
      * Gestiona l'acció del botó "Tornar Enrere" global segons la pantalla visible.
      */
     private void accioTornarEnrereGlobal() {
-        // Si estem al panell de la llista principal, sortim al menú principal
+
         if (panelLlistaEnquestes.isVisible()) {
             ctrlVista.tornarEnrerePulsat();
         }
-        // Si estem editant una resposta concreta, tornem a la llista de preguntes
+
         else if (panelEdicioModificar.isVisible()) {
             cardLayout.show(panelContenidor, CARD_SELECCIO_PREGUNTA);
         }
-        // En qualsevol altre cas (Respondre, Importar, Exportar, Llista Preguntes), tornem a la llista d'enquestes
+
         else {
             panellLlistaEnquestes();
         }
     }
-
-    // =================================================================================
-    // 1. PANELL LLISTA ENQUESTES (PANTALLA PRINCIPAL)
-    // =================================================================================
 
     /**
      * Inicialitza el panell de la llista d'enquestes.
@@ -346,7 +342,7 @@ public class VistaRespostes extends JFrame {
         btnExportar.addActionListener(e -> pantallaExportar(enquesta));
         panelBotons.add(btnExportar);
 
-        // 5. ESBORRAR (MOUT AL FINAL)
+        // 5. ESBORRAR
         RoundJButtonRed btnEsborrar = new RoundJButtonRed("Esborrar", dimBoto);
         btnEsborrar.setFont(fontBoto);
         btnEsborrar.addActionListener(e -> pantallaSeleccioPregunta(enquesta, ModeOperacio.ESBORRAR));
@@ -356,10 +352,6 @@ public class VistaRespostes extends JFrame {
         panelLlistaEnquestesItems.add(panelItem);
     }
 
-    // =================================================================================
-    // 2. RESPONDRE SEQÜENCIAL
-    // =================================================================================
-
     /**
      * Inicialitza el panell per respondre l'enquesta seqüencialment.
      */
@@ -368,7 +360,7 @@ public class VistaRespostes extends JFrame {
         panelRespondreSeq.setBackground(Color.WHITE);
         panelRespondreSeq.setBorder(new EmptyBorder(20, 50, 20, 50));
 
-        // Header
+        // Capçalera
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
         lblProgresSeq = new JLabel("Pregunta X de Y", SwingConstants.CENTER);
@@ -380,13 +372,13 @@ public class VistaRespostes extends JFrame {
         header.add(lblEnunciatSeq, BorderLayout.CENTER);
         panelRespondreSeq.add(header, BorderLayout.NORTH);
 
-        // Input
+        // Input informacio
         panelInputSeq = new JPanel();
         panelInputSeq.setLayout(new BoxLayout(panelInputSeq, BoxLayout.Y_AXIS));
         panelInputSeq.setBackground(Color.WHITE);
         panelRespondreSeq.add(new JScrollPane(panelInputSeq), BorderLayout.CENTER);
 
-        // Nav
+        // Navegacio
         JPanel navPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 20));
         navPanel.setOpaque(false);
         btnAnteriorSeq = new RoundJButtonRed("Anterior", new Dimension(150, 45));
@@ -410,7 +402,7 @@ public class VistaRespostes extends JFrame {
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = ModeOperacio.RESPONDRE;
 
-        // Obtenim les preguntes
+
         List<PreguntaDTO> preguntesTmp = ctrlVista.obtenirPreguntesEnquesta(idEnquestaSeleccionada);
 
         if (preguntesTmp.isEmpty()) {
@@ -418,15 +410,15 @@ public class VistaRespostes extends JFrame {
             return;
         }
 
-        // VALIDACIÓ: Comprovem si alguna pregunta ja té resposta
+        // Comprovem si alguna pregunta ja té resposta
         for (PreguntaDTO p : preguntesTmp) {
             if (p.getRespostaUsuari() != null && !p.getRespostaUsuari().isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Ja s'ha respost l'enquesta prèviament", "Error", JOptionPane.ERROR_MESSAGE);
-                return; // Aturem l'execució, no deixem respondre
+                return;
             }
         }
 
-        // Si tot és correcte, procedim
+
         this.preguntesSessio = preguntesTmp;
         this.indexPreguntaActual = 0;
 
@@ -456,15 +448,15 @@ public class VistaRespostes extends JFrame {
         String resp = llegirResposta();
         PreguntaDTO pActual = preguntesSessio.get(indexPreguntaActual);
 
-        // --- VALIDACIONS (només si anem endavant) ---
+
         if (direccio > 0) {
-            // 1. Validació Obligatorietat
+
             if (pActual.isObligatoria() && resp.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Aquesta pregunta és obligatòria.", "Alerta", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
-            // 2. Validació Format Numèric
+
             if (!resp.isEmpty() && pActual.getTipus().equalsIgnoreCase("NUMERIC")) {
                 try {
                     Double.parseDouble(resp);
@@ -497,10 +489,6 @@ public class VistaRespostes extends JFrame {
             JOptionPane.showMessageDialog(this, "Error en guardar: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
-    // =================================================================================
-    // 3. SELECCIÓ PREGUNTA (MODIFICAR / ESBORRAR)
-    // =================================================================================
 
     /**
      * Inicialitza el panell de selecció de preguntes.
@@ -547,17 +535,17 @@ public class VistaRespostes extends JFrame {
             panelLlistaPreguntesItems.add(new JLabel("Aquesta enquesta no té preguntes."));
         } else {
             for (PreguntaDTO p : preguntes) {
-                // FILTRE: Si estem en mode ESBORRAR, amaguem les que no tenen resposta
+                // Si estem esborrant NO surten preguntes sense resposta
                 if (mode == ModeOperacio.ESBORRAR) {
                     boolean teResposta = (p.getRespostaUsuari() != null && !p.getRespostaUsuari().isEmpty());
-                    if (!teResposta) continue; // Saltem aquesta pregunta
+                    if (!teResposta) continue;
                 }
 
                 itemPregunta(p);
                 hiHaItemsVisibles = true;
             }
 
-            // Si després de filtrar no queda res (per esborrar)
+            // No hi ha cap resposta
             if (!hiHaItemsVisibles && mode == ModeOperacio.ESBORRAR) {
                 JLabel lblNoRespostes = new JLabel("No hi ha cap resposta registrada per esborrar.", SwingConstants.CENTER);
                 lblNoRespostes.setFont(new Font("SansSerif", Font.ITALIC, 16));
@@ -615,10 +603,6 @@ public class VistaRespostes extends JFrame {
         panelLlistaPreguntesItems.add(panelItem);
     }
 
-    // =================================================================================
-    // 4. EDICIÓ PUNTUAL (MODIFICAR)
-    // =================================================================================
-
     /**
      * Inicialitza el panell d'edició puntual.
      */
@@ -667,7 +651,7 @@ public class VistaRespostes extends JFrame {
         try {
             ctrlVista.guardarModificacioResposta(idEnquestaSeleccionada, preguntaEnEdicio.getIdPregunta(), resp);
             JOptionPane.showMessageDialog(this, "Modificat correctament.");
-            // Recarregar llista per veure canvis
+            // Recarregar llista per veure els canvis
             pantallaSeleccioPregunta(new EnquestaDTO(idEnquestaSeleccionada, nomEnquestaSeleccionada, ""), ModeOperacio.MODIFICAR);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
@@ -682,17 +666,13 @@ public class VistaRespostes extends JFrame {
         if (JOptionPane.showConfirmDialog(this, "Segur que vols esborrar la resposta?", "Confirmar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
             try {
                 ctrlVista.esborrarResposta(idEnquestaSeleccionada, p.getIdPregunta());
-                // Recarregar
+                // Recarregar pantalla
                 pantallaSeleccioPregunta(new EnquestaDTO(idEnquestaSeleccionada, nomEnquestaSeleccionada, ""), ModeOperacio.ESBORRAR);
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(this, e.getMessage());
             }
         }
     }
-
-    // =================================================================================
-    // 5. IMPORTAR
-    // =================================================================================
 
     /**
      * Inicialitza el panell d'importació.
@@ -702,7 +682,7 @@ public class VistaRespostes extends JFrame {
         panelImport.setBackground(new Color(240, 245, 250)); // Fons suau
         panelImport.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-        // --- NORD: TÍTOLS ---
+        // Titol
         JLabel lblTitolImp = new JLabel("Importar Fitxer de Respostes", SwingConstants.CENTER);
         lblTitolImp.setFont(new Font("SansSerif", Font.BOLD, 26));
         lblTitolImp.setForeground(new Color(46, 204, 113)); // Verd (Acció constructiva)
@@ -718,7 +698,7 @@ public class VistaRespostes extends JFrame {
         panelCapcalera.add(lblSubtitolImport, BorderLayout.CENTER);
         panelImport.add(panelCapcalera, BorderLayout.NORTH);
 
-        // --- CENTRE: AREA DE SELECCIÓ DE FITXER ---
+        // Area de seleccio de fitxers
         JPanel panelCentral = new JPanel(new GridBagLayout());
         panelCentral.setBackground(Color.WHITE);
         panelCentral.setBorder(BorderFactory.createLineBorder(new Color(200, 200, 200), 1));
@@ -729,7 +709,7 @@ public class VistaRespostes extends JFrame {
         gbc.gridy = 0;
         gbc.anchor = GridBagConstraints.CENTER;
 
-        // Icona o Text informatiu
+        // Text informatiu
         JLabel lblInstruccio = new JLabel("Selecciona un fitxer de text (.txt) amb les respostes:");
         lblInstruccio.setFont(new Font("SansSerif", Font.PLAIN, 16));
         panelCentral.add(lblInstruccio, gbc);
@@ -749,13 +729,13 @@ public class VistaRespostes extends JFrame {
 
         panelImport.add(panelCentral, BorderLayout.CENTER);
 
-        // --- SUD: BOTONS D'ACCIÓ ---
+        // Botons d'accio
         JPanel panelBtns = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 20));
         panelBtns.setOpaque(false);
 
-        // Botó Importar (Inicialment desactivat)
+        // Botó Importar
         btnConfirmarImport = new RoundJButton("Importar Dades", new Dimension(200, 45));
-        btnConfirmarImport.setEnabled(false); // Desactivat fins que es triï fitxer
+        btnConfirmarImport.setEnabled(false); // Desactivat fins que es trii fitxer
         btnConfirmarImport.addActionListener(e -> executarImportar());
 
         panelBtns.add(btnConfirmarImport);
@@ -803,7 +783,7 @@ public class VistaRespostes extends JFrame {
      */
     private void executarImportar() {
         try {
-            // Comprovació d'extensió (NOVA MODIFICACIÓ)
+            // Comprovació d'extensió
             if (fitxerSeleccionatImport != null && !fitxerSeleccionatImport.getName().toLowerCase().endsWith(".txt")) {
                 throw new Exception("El fitxer seleccionat no és un fitxer de text (.txt).");
             }
@@ -816,10 +796,6 @@ public class VistaRespostes extends JFrame {
         }
     }
 
-    // =================================================================================
-    // 6. EXPORTAR
-    // =================================================================================
-
     /**
      * Inicialitza el panell d'exportació.
      */
@@ -828,7 +804,7 @@ public class VistaRespostes extends JFrame {
         panelExport.setBackground(new Color(240, 245, 250)); // Fons suau
         panelExport.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-        // --- NORD: TÍTOLS ---
+        // Titol
         JLabel lblTitolExp = new JLabel("Configuració de l'Exportació", SwingConstants.CENTER);
         lblTitolExp.setFont(new Font("SansSerif", Font.BOLD, 26));
         lblTitolExp.setForeground(new Color(230, 126, 34)); // Taronja
@@ -844,7 +820,7 @@ public class VistaRespostes extends JFrame {
         panelCapcalera.add(lblSubtitolExport, BorderLayout.CENTER);
         panelExport.add(panelCapcalera, BorderLayout.NORTH);
 
-        // --- CENTRE: FORMULARI ---
+        //
         JPanel panelCentral = new JPanel(new GridBagLayout());
         panelCentral.setBackground(Color.WHITE);
         panelCentral.setBorder(BorderFactory.createLineBorder(new Color(200, 200, 200), 1));
@@ -855,7 +831,7 @@ public class VistaRespostes extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = 0;
 
-        // 1. Nom Fitxer
+        // Nom Fitxer
         JLabel lblNom = new JLabel("Nom del fitxer de sortida (sense extensió):");
         lblNom.setFont(new Font("SansSerif", Font.BOLD, 14));
         panelCentral.add(lblNom, gbc);
@@ -863,7 +839,7 @@ public class VistaRespostes extends JFrame {
         gbc.gridy++;
         txtNomFitxerExport = new JTextField(20);
         txtNomFitxerExport.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        // Validació per habilitar botó
+        // Validacio per habilitar boto
         txtNomFitxerExport.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             public void changedUpdate(javax.swing.event.DocumentEvent e) { validarExportar(); }
             public void removeUpdate(javax.swing.event.DocumentEvent e) { validarExportar(); }
@@ -874,7 +850,7 @@ public class VistaRespostes extends JFrame {
         gbc.gridy++;
         panelCentral.add(Box.createVerticalStrut(20), gbc);
 
-        // 2. Carpeta
+        //Carpeta
         gbc.gridy++;
         JLabel lblDir = new JLabel("Carpeta de destí:");
         lblDir.setFont(new Font("SansSerif", Font.BOLD, 14));
@@ -900,7 +876,7 @@ public class VistaRespostes extends JFrame {
 
         panelExport.add(panelCentral, BorderLayout.CENTER);
 
-        // --- SUD: BOTONS ACCIÓ ---
+        // Botons d'accio
         JPanel panelBtns = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 20));
         panelBtns.setOpaque(false);
 
@@ -971,10 +947,6 @@ public class VistaRespostes extends JFrame {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
         }
     }
-
-    // =================================================================================
-    // HELPERS INPUT DINÀMIC
-    // =================================================================================
 
     /**
      * Genera els components visuals d'entrada segons el tipus de pregunta.
