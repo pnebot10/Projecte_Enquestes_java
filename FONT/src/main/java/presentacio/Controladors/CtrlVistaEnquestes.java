@@ -203,5 +203,9 @@ public class CtrlVistaEnquestes {
     public void crearNovaEnquesta(String nom, String descripcio) {
         ctrlPresentacio.crearenquestanova(nom, descripcio);
     }
+
+    public boolean potEsborrarEnquesta(int idE){
+        return ctrlPresentacio.potEsborrarEnquesta(idE);
+    }
 }
 

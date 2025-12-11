@@ -23,7 +23,7 @@ public class CtrlDomini {
     /**
      * Controlador encarregat de la gestió dels usuaris.
      */
-    
+
     /**
      * Instància única del controlador de domini (patró Singleton).
      */
@@ -33,7 +33,7 @@ public class CtrlDomini {
      * Instància de la plantilla que l’usuari està utilitzant o modificant actualment.
      */
     private Plantilla plantillaActual;
-    
+
     /**
      * Ruta base per a la persistència de dades.
      */
@@ -912,6 +912,16 @@ public class CtrlDomini {
         } catch (IOException e) {
             throw new ErrorEnFitxers(e.getMessage());
         }
+    }
+
+    public boolean potEsborrarEnquesta(int idE){
+        Usuari usAux = CtrlUsuari.getInstance(BASE_PATH).getUsuariActual();
+        if (usAux == null) return false;
+        ArrayList<Rol> r = usAux.getRols();
+        for(Rol rr : r){
+            if(rr.getEnquesta().getId() == idE && rr.gettRol().equals(tipusRol.CREADOR) ) return true;
+        }
+        return false;
     }
 
 }

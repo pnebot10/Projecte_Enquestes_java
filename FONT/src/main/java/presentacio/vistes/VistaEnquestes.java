@@ -246,12 +246,14 @@ public class VistaEnquestes extends JFrame {
         panelBotons.add(btnModificar);
 
         // 3. Botó Esborrar
-        RoundJButtonRed btnEsborrar = new RoundJButtonRed("Esborrar", midaBotoAccio);
-        btnEsborrar.setFont(new Font("SansSerif", Font.BOLD, 13));
-        btnEsborrar.addActionListener(e -> {
-            ctrlVista.enquestaEsborrarPulsat(enquesta.getId(), enquesta.getNom());
-        });
-        panelBotons.add(btnEsborrar);
+        if (ctrlVista.potEsborrarEnquesta(enquesta.getId())) {
+            RoundJButtonRed btnEsborrar = new RoundJButtonRed("Esborrar", midaBotoAccio);
+            btnEsborrar.setFont(new Font("SansSerif", Font.BOLD, 13));
+            btnEsborrar.addActionListener(e -> {
+                ctrlVista.enquestaEsborrarPulsat(enquesta.getId(), enquesta.getNom());
+            });
+            panelBotons.add(btnEsborrar);
+        }
 
         panelEnquesta.add(panelBotons, BorderLayout.EAST);
 

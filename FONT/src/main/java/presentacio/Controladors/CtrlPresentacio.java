@@ -25,7 +25,6 @@ public class CtrlPresentacio {
     private CtrlVistaRespostes ctrlVistaRespostes;
     private CtrlVistaEnquestes ctrlVistaEnquestes;
     private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
-
     private CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
 
 
@@ -44,7 +43,6 @@ public class CtrlPresentacio {
         this.ctrlVistaRespostes = new CtrlVistaRespostes(this);
         this.ctrlVistaEnquestes = new CtrlVistaEnquestes(this);
         this.ctrlVistaModificarEnquestaMenu = new CtrlVistaModificarEnquesta(this, null, 0, null);
-
         this.ctrlVistaGestioAnalisis = new CtrlVistaGestioAnalisis(this);
     }
 
@@ -645,6 +643,10 @@ public class CtrlPresentacio {
         );
         ctrlVistaEnquestes.ocultar();
         ctrlVistaEnquestes.arrancar();
+    }
+
+    public boolean potEsborrarEnquesta(int idE){
+        return CtrlDomini.getInstance("src/main/java/persistencia/dades").potEsborrarEnquesta(idE);
     }
 
 }

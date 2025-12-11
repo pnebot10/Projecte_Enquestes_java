@@ -121,10 +121,7 @@ public class VistaModificarEnquesta extends JFrame {
         // Inicialitzem les etiquetes dinàmiques de les cards
         this.lblTitolActualTitolCard = new JLabel("Títol actual: " + ctrlVista.getEnquestaNom(), SwingConstants.LEFT);
         this.lblDescripcioActualDescripcioCard = new JLabel("Descripció actual: " + ctrlVista.getDescripcioActual(), SwingConstants.LEFT);
-
-
         inicialitzarComponents();
-
         pack();
         setLocationRelativeTo(null);
     }
@@ -174,7 +171,7 @@ public class VistaModificarEnquesta extends JFrame {
 
         panelPrincipal.add(crearpaneltitol(), BorderLayout.NORTH);
 
-        // Panell SUD per als missatges d'estat
+
         JPanel panelSud = new JPanel(new FlowLayout(FlowLayout.CENTER));
         panelSud.setOpaque(false);
         lblMissatgeEstat.setFont(new Font("SansSerif", Font.BOLD, 12));
@@ -1122,6 +1119,9 @@ public class VistaModificarEnquesta extends JFrame {
      * Fa visible la vista.
      */
     public void ferVisible() {
+        boolean pot = ctrlVista.potGestionarRols();
+        btnAssignarRol.setVisible(pot);
+        btnDesassignarRol.setVisible(pot);
         setVisible(true);
     }
 

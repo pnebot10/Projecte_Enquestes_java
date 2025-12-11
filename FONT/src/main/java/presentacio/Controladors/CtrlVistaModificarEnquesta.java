@@ -301,5 +301,9 @@ public class CtrlVistaModificarEnquesta {
         }
 
     }
+
+    public boolean potGestionarRols(){
+        return ctrlPresentacio.potEsborrarEnquesta(idenquesta);
+    }
 }
 
