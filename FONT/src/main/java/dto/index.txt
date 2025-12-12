@@ -3,7 +3,12 @@ En aquest directori es troben els seguents codis:
 > EnquestaDTO.java
 > PreguntaDTO.java
 > RespostaDTO.java
+> DTOconverter.java: encapsula totes les funcions per convertir els objectes de DTO a domini i viceversa.
+> PlantillaDTO.java
+> RolDTO.java
+> UsuariDTO.java
 > package-info.java: Fitxer generat automàticament que conté informació del paquet.
 
-Data Transfer Object per a la classe Enquesta, Pregunta i Resposta.
+Data Transfer Object.
  * Serveixen per transportar informació basica d'una enquesta entre la capa de domini i la capa de presentacio.
+ * Serveixen per emmagatzemar en format json les dades a persistència sense guardar dependencies reals.

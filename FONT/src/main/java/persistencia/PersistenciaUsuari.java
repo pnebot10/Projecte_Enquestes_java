@@ -96,6 +96,7 @@ public class PersistenciaUsuari {
      * @param username Nom d’usuari a buscar.
      * @return Instància {@link Usuari} trobada.
      * @throws UsuariNoExisteix Si no existeix cap usuari amb aquest nom.
+     * @throws IOException si hi ha hagut algun error en l'entrada/sortida.
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException {
         if (!existeixUsuari(username)) throw new UsuariNoExisteix(username);

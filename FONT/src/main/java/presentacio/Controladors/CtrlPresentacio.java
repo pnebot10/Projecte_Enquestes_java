@@ -17,7 +17,17 @@ import java.util.ArrayList;
 import java.util.List;
 import domini.tipusRol;
 import dto.RespostaDTO;
-
+/**
+ * Controlador principal de la capa de presentació.
+ * <p>
+ * Aquesta classe actua com a punt central de coordinació entre les diferents
+ * vistes de la interfície gràfica i la capa de domini. S’encarrega de crear
+ * i gestionar les vistes, controlar la navegació entre pantalles i delegar
+ * les accions de l’usuari als controladors de domini corresponents.
+ * <p>
+ * Implementa el patró Singleton per garantir que només existeixi una
+ * instància del controlador de presentació durant l’execució.
+ */
 public class CtrlPresentacio {
     /** Instancia que ens permet fer singleton d'aquest controlador */
     private static CtrlPresentacio ctrlPresentacio;

@@ -7,57 +7,85 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 
 import dto.EnquestaDTO;
 import presentacio.Controladors.CtrlVistaEnquestes;
-
-// NOTA: S'assumeix que RoundJButton i RoundJButtonRed estan definits i són accessibles.
-
+/**
+ * Vista de gestió d'enquestes de la capa de presentació.
+ * <p>
+ * Aquesta finestra permet visualitzar les enquestes disponibles i executar accions com
+ * crear una enquesta nova (des de zero o a partir d'una plantilla), esborrar, modificar, importar una enquesta
+ * des d'un fitxer extern i exportar una enquesta a un directori escollit.
+ * <p>
+ * La navegació de la vista es gestiona mitjançant un {@link CardLayout}, que va aleternant
+ * entre diversos panells segons el mode actual (llista, detall d'exportació, importació,
+ * menú de creació, etc.).
+ */
 public class VistaEnquestes extends JFrame {
-
-
     // Panells per alternar entre modes (Gestió amb CardLayout)
+    /** Contenidor principal que agrupa totes les pantalles de la vista. */
     private JPanel panelCards;
-    private JPanel panelLlistaEnquestes;      // Mode Llista
-    private JPanel panelDetallExportacio;    // Mode Detall Exportació
-    private JPanel panelImportacio;          // Mode Importació
-    private JPanel panelMenuCreacio;         // Mode Menú Creació
-    private JPanel panelAssignarNom;         // NOU PANELL: Mode Assignar Nom i Descripció
+    /** Card del mode llista: mostra totes les enquestes disponibles i les seves accions. */
+    private JPanel panelLlistaEnquestes;
+    /** Card del mode exportació: mostra el detall d'exportació i permet triar el directori de sortida. */
+    private JPanel panelDetallExportacio;
+    /** Card del mode importació: permet seleccionar un fitxer i confirmar la importació. */
+    private JPanel panelImportacio;
+    /** Card del mode menú de creació: ofereix les opcions de crear des de zero o des de plantilla. */
+    private JPanel panelMenuCreacio;
+    /** Card del mode assignar nom: permet introduir el nom i la descripció d'una enquesta abans de crear-la. */
+    private JPanel panelAssignarNom;
+    /** Card del mode seleccionar plantilla: permet escollir una plantilla per crear una enquesta. */
     private JPanel panelSeleccionarPlantilla;
 
 
-    // Components de control global (SUD)
+  //botons
+    /** Botó per iniciar la creació d'una enquesta nova des de zero. */
     private final RoundJButton btnCrearNova = new RoundJButton("Crear Nova Enquesta", new Dimension(200, 45));
+    /** Botó per iniciar la creació d'una enquesta a partir d'una plantilla. */
     private final RoundJButton btnCrearPlantilla = new RoundJButton("Crear des de Plantilla", new Dimension(200, 45));
+    /** Botó per importar una enquesta des d'un fitxer extern. */
     private final RoundJButton btnImportar = new RoundJButton("Importar Enquesta", new Dimension(200, 45));
+    /** Botó per tornar al menú principal de l'aplicació. */
     private final RoundJButtonRed btnTornarEnrere = new RoundJButtonRed("Tornar a menú principal", new Dimension(200, 45));
 
     // Títol i Layout Manager
+    /** Etiqueta de títol principal de la pantalla. */
     private JLabel lblTitol;
+    /** Gestor alternar entre les diferents cards de la vista. */
     private CardLayout cardLayout;
 
     // Variables per a l'EXPORTACIÓ
+    /** Etiqueta que mostra el directori seleccionat per exportar l'enquesta. */
     private JLabel lblDirectoriSeleccionat;
+    /** Botó per confirmar l'exportació un cop s'ha seleccionat el directori. */
     private RoundJButton btnConfirmarExportar;
+    /** Directori seleccionat on s'exportarà l'enquesta (null si encara no s'ha triat). */
     private File directoriExportacioSeleccionat = null;
 
     // Variables per a l'IMPORTACIÓ
+    /** Etiqueta que mostra el fitxer seleccionat per importar l'enquesta. */
     private JLabel lblFitxerImportSeleccionat;
+    /** Botó per confirmar la importació un cop s'ha seleccionat el fitxer. */
     private RoundJButton btnConfirmarImportar;
+    /** Fitxer seleccionat des d'on s'importarà l'enquesta (null si encara no s'ha triat). */
     private File fitxerImportSeleccionat = null;
 
+    /** Identificador de la card de llista d'enquestes. */
     private static final String CARD_LLISTA = "LLISTA";
+    /** Identificador de la card de detall d'exportació. */
     private static final String CARD_DETALL_EXPORTACIO = "DETALL_EXPORTACIO";
+    /** Identificador de la card d'importació. */
     private static final String CARD_IMPORTACIO = "IMPORTACIO";
+    /** Identificador de la card del menú de creació. */
     private static final String CARD_MENU_CREACIO = "MENU_CREACIO";
-    private static final String CARD_ASSIGNAR_NOM = "ASSIGNAR_NOM"; // NOVA TARGETA
+    /** Identificador de la card d'assignació de nom i descripció. */
+    private static final String CARD_ASSIGNAR_NOM = "ASSIGNAR_NOM";
+    /** Identificador de la card de selecció de plantilla. */
     private static final String CARD_SELECCIONAR_PLANTILLA = "SELECT_PLANTILLA";
 
-    /**
-     * Constructor.
-     */
+    /** Constructor per defecte. */
     public VistaEnquestes() {
         setTitle("Gestió d'Enquestes");
         setResizable(true);
@@ -67,23 +95,18 @@ public class VistaEnquestes extends JFrame {
         pack();
         setLocationRelativeTo(null);
     }
-    /**
 
-     Inicialitza i configura tots els components de la interfície d'usuari.
-     */
-
+    /** Inicialitza i configura tots els components de la interfície d'usuari. */
     private void inicialitzarComponents() {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
         panelPrincipal.setBackground(new Color(240, 245, 250));
         panelPrincipal.setPreferredSize(new Dimension(950, 600));
         panelPrincipal.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-
         lblTitol = new JLabel("Gestió d'Enquestes i Plantilles", SwingConstants.CENTER);
         lblTitol.setFont(new Font("SansSerif", Font.BOLD, 28));
         lblTitol.setForeground(new Color(52, 152, 219));
         panelPrincipal.add(lblTitol, BorderLayout.NORTH);
-
 
         cardLayout = new CardLayout();
         panelCards = new JPanel(cardLayout);
@@ -156,9 +179,7 @@ public class VistaEnquestes extends JFrame {
         this.setContentPane(panelPrincipal);
     }
 
-    /**
-     * Assigna els listeners als components globals.
-     */
+    /** Assigna els listeners als components globals. */
     private void asignarListeners() {
         btnTornarEnrere.addActionListener(e -> CtrlVistaEnquestes.getInstance().tornarEnrerePulsat());
 
@@ -170,9 +191,7 @@ public class VistaEnquestes extends JFrame {
         btnImportar.addActionListener(e -> activarModeImportacio());
     }
 
-    /**
-     * Crida al controlador per obtenir les enquestes i crea un botó per a cadascuna.
-     */
+    /** Crida al controlador per obtenir les enquestes i crea un botó per a cadascuna. */
     private void carregarEnquestes() {
         panelLlistaEnquestes.removeAll();
 
@@ -197,11 +216,11 @@ public class VistaEnquestes extends JFrame {
         panelLlistaEnquestes.revalidate();
         panelLlistaEnquestes.repaint();
     }
+
     /**
-
      Crea el botó per a una enquesta.
+     @param enquesta l'enquesta per la qual es fa el botó.
      */
-
     private void crearBotoEnquesta(EnquestaDTO enquesta) {
         JPanel panelEnquesta = new JPanel(new BorderLayout(15, 0));
         panelEnquesta.setOpaque(false);
@@ -260,9 +279,7 @@ public class VistaEnquestes extends JFrame {
         panelLlistaEnquestes.add(wrapper);
     }
 
-    /**
-     * Activa el mode de Llista d'enquestes.
-     */
+    /** Activa el mode de Llista d'enquestes. */
     public void activarModeLlista() {
         carregarEnquestes();
         cardLayout.show(panelCards, CARD_LLISTA);
@@ -278,11 +295,8 @@ public class VistaEnquestes extends JFrame {
     }
 
     /**
-
      Métode per mostar el menú de creació
      */
-
-
     public void activarModeMenuCreacio() {
         btnCrearNova.setVisible(false);
         btnCrearPlantilla.setVisible(false);
@@ -296,12 +310,7 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
-    /**
-
-     Genera la vista menú creació
-     */
-
-
+    /** Genera la vista menú creació */
     private void carregarVistaMenuCreacio() {
         panelMenuCreacio.removeAll();
         panelMenuCreacio.setLayout(new GridBagLayout());
@@ -369,9 +378,7 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
-    /**
-     * Construeix el panell d'assignació de nom i descripció.
-     */
+    /** Construeix el panell d'assignació de nom i descripció. */
     private void carregarVistaAssignarNom() {
         panelAssignarNom.removeAll();
         panelAssignarNom.setLayout(new GridBagLayout());
@@ -465,19 +472,16 @@ public class VistaEnquestes extends JFrame {
     }
 
     /**
-
      Comprova si el text és vàlid
+     @param btnConfirmar botó per confirmar l'assignació del nom.
+     @param txtNom el text del nom.
      */
-
     private void validarFormulariAssignarNom(JTextField txtNom, RoundJButton btnConfirmar) {
         boolean hiHaNom = !txtNom.getText().trim().isEmpty();
         btnConfirmar.setEnabled(hiHaNom);
     }
 
-
-    /**
-     * Activa el mode d'Importació d'Enquesta.
-     */
+    /** Activa el mode d'Importació d'Enquesta. */
     private void activarModeImportacio() {
         // Amagar botons globals
         btnCrearNova.setVisible(false);
@@ -495,9 +499,7 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
-    /**
-     * Construeix el panell d'importació (Selector de fitxer).
-     */
+    /** Construeix el panell d'importació (Selector de fitxer) */
     private void carregarVistaImportacio() {
         panelImportacio.removeAll();
         panelImportacio.setLayout(new BorderLayout());
@@ -584,11 +586,8 @@ public class VistaEnquestes extends JFrame {
         panelImportacio.revalidate();
         panelImportacio.repaint();
     }
-    /**
 
-     Obre una finestra per seleccionar el fitxer per importar
-     */
-
+    /** Obre una finestra per seleccionar el fitxer per importar */
     private void obrirSelectorDeFitxerImport() {
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Selecciona el fitxer d'enquesta");
@@ -604,8 +603,10 @@ public class VistaEnquestes extends JFrame {
             btnConfirmarImportar.setEnabled(true);
         }
     }
+
     /**
      * Activa el mode de selecció de plantilla.
+     * @param plantilles totes les plantilles que es podran seleccionar.
      */
     public void activarModeSeleccionarPlantilla(List<EnquestaDTO> plantilles) {
         // Amaguem botons globals
@@ -623,6 +624,7 @@ public class VistaEnquestes extends JFrame {
 
     /**
      * Genera la vista de selecció de plantilla
+     * @param plantilles totes les plantilles que es podran seleccionar.
      */
     private void carregarVistaSeleccionarPlantilla(List<EnquestaDTO> plantilles) {
         panelSeleccionarPlantilla.removeAll();
@@ -671,6 +673,7 @@ public class VistaEnquestes extends JFrame {
 
     /**
      * Crea el panel per cada plantilla
+     * @param plantilla l'enquestaDTO que forma la plantilla seleccionada
      * @return Panel generat
      */
     private JPanel crearPanelPlantilla(EnquestaDTO plantilla) {
@@ -730,12 +733,11 @@ public class VistaEnquestes extends JFrame {
         return wrapper;
     }
 
-
-
     /**
      * Activa el mode dels detalls d'exportació d'Enquesta.
+     * @param enquestaid l'id de l'enquesta
+     * @param nom el nom de l'enquesta
      */
-
     private void activarModeDetallExportacio(int enquestaid, String nom) {
         btnCrearNova.setVisible(false);
         btnCrearPlantilla.setVisible(false);
@@ -750,7 +752,9 @@ public class VistaEnquestes extends JFrame {
     }
 
     /**
-     * Genera la vista de detall exportació
+     * Genera la vista de detall d'exportació
+     * @param enquestaid l'id de l'enquesta
+     * @param nom el nom de l'enquesta
      */
     private void carregarVistaDetallExportacio(int enquestaid, String nom) {
         panelDetallExportacio.removeAll();
@@ -848,9 +852,7 @@ public class VistaEnquestes extends JFrame {
         panelDetallExportacio.repaint();
     }
 
-    /**
-     * Obre el selector de directoris
-     */
+    /** Obre el selector de directoris*/
     private void obrirSelectorDeDirectoris() {
         JFileChooser dirChooser = new JFileChooser();
         dirChooser.setDialogTitle("Selecciona la carpeta de destí");
@@ -882,6 +884,7 @@ public class VistaEnquestes extends JFrame {
 
     /**
      * Comprova si un formulari d'exportació és vàliid
+     * @param txtNom nom formulari exportació
      */
     private void validarFormulariExportacio(JTextField txtNom) {
         boolean hiHaDirectori = (directoriExportacioSeleccionat != null);
@@ -889,18 +892,13 @@ public class VistaEnquestes extends JFrame {
         btnConfirmarExportar.setEnabled(hiHaDirectori && hiHaNom);
     }
 
-    /**
-     * Fa visible la vista
-     */
-
+    /**Fa visible la vista*/
     public void ferVisible() {
         activarModeLlista();
         setVisible(true);
     }
 
-    /**
-     * Fa invisible la vista
-     */
+    /**Fa invisible la vista*/
     public void ferInvisible() {
         setVisible(false);
     }

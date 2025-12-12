@@ -74,6 +74,10 @@ public class CtrlEnquesta {
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
      * @param preguntes Les preguntes provinents de la plantilla que volem que tingui l'enquesta
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws RolJaAssociat si el rol ja existeix.
+     * @throws UsuariNoExisteix si l'usuari no existeix.
      */
     public void crearEnquestaplant(String titol, String desc, Usuari UsuariActual, ArrayList<Pregunta> preguntes) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         Enquesta novaenq = new Enquesta(desc, titol);
@@ -99,7 +103,11 @@ public class CtrlEnquesta {
      * @param titol El titol que volem que tingui la nova instància d'enquesta
      * @param desc La descripció que volem que tingui la nova instància d'enquesta
      * @param UsuariActual L'usuari que volem asociar com a creador a la nova enquesta
-     * @throws  IllegalArgumentException el titol de l'enquesta no pot ser null.
+     * @throws IllegalArgumentException el titol de l'enquesta no pot ser null.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws UsuariNoExisteix si l'usuari no existeix
+     * @throws RolJaAssociat si el rol ja existeix.
      */
     public void crearEnquesta(String titol, String desc, Usuari UsuariActual) throws IllegalArgumentException, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         if(titol == null) throw new IllegalArgumentException("El titol de l'enquesta no pot ser null");
@@ -125,6 +133,7 @@ public class CtrlEnquesta {
      * @throws IllegalStateException Quan la sessió o l'enquesta no està inicialitzada
      * @throws UsuariNoTePermis Si l'usuari no te permis per esborrar l'enquesta
      * @throws EnquestaNoExisteix Si l'enquesta no existeix
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
      */
     public void esborrarEnquesta(Usuari us, String idNom) throws EnquestaNoExisteix,UsuariNoTePermis,IllegalStateException, IOException {
         if (us == null || enquestaActual == null) throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
@@ -189,8 +198,9 @@ public class CtrlEnquesta {
     /**
      *Guarda a persistència el títol de l'enquesta amb id que li passem
      *
-     *
      * @param titol El títol que volem que tingui l'enquesta
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public void setNom(String titol) throws EnquestaNoExisteix, IOException {
         enquestaActual.setNom(titol);
@@ -200,6 +210,8 @@ public class CtrlEnquesta {
      * Actualitza la descripció de l'enquesta amb l'identificador indicat.
      *
      * @param desc Nova descripció.
+     *  @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     *  @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public void setDescripcio(String desc) throws EnquestaNoExisteix, IOException {
         enquestaActual.setDesc(desc);
@@ -221,6 +233,11 @@ public class CtrlEnquesta {
 
     /**
      * Du a terme l'analisi per l'enquestaActual
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws PreguntaNoExisteix si la pregunta no existeix.
+     * @throws NoHiHaRespostesSuficients si no hi ha respostes suficients per a fer l'anàlisi.
+     * @throws NoTePreguntes si l'enquesta que es vol fer l'anàlisi no té cap pregunta per analitzar.
      */
     public void analitzaEnquesta() throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
@@ -237,6 +254,11 @@ public class CtrlEnquesta {
 
     /**
      *Du a terme l'analisi per l'enquestaActual buscant la maxima qualitat possible
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws PreguntaNoExisteix si la pregunta no existeix.
+     * @throws NoHiHaRespostesSuficients si no hi ha respostes suficients per a fer l'anàlisi.
+     * @throws NoTePreguntes si l'enquesta que es vol fer l'anàlisi no té cap pregunta per analitzar.
      */
     public void analitzaEnquestaMaximaQualitat () throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
@@ -252,10 +274,14 @@ public class CtrlEnquesta {
     }
 
     /**
-     *Du a terme l'analisi per l'enquestaActual i determinem el numero de clusters que volem
-     *
+     *Du a terme l'anàlisi per l'enquestaActual i determinem el número de clusters que volem
      *
      * @param k Número de clusters que volem a l'anàlisi
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws PreguntaNoExisteix si la pregunta no existeix.
+     * @throws NoHiHaRespostesSuficients si no hi ha respostes suficients per a fer l'anàlisi.
+     * @throws NoTePreguntes si l'enquesta que es vol fer l'anàlisi no té cap pregunta per analitzar.
      */
     public void analitzaEnquestaEnKGrups(int k) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
@@ -273,7 +299,10 @@ public class CtrlEnquesta {
     /**
      * Es comprova la qualitat del clustering aplicat a enquestaActual
      * @return double que defineix la qualitat de l'anàlisi
-     *
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws AnalisiNoExisteix si l'analisi de l'enquesta no existeix.
+     * @throws IllegalStateException si no hi ha cap enquesta seleccionada.
      */
     public double qualitatCluster() throws IllegalStateException, EnquestaNoExisteix, AnalisiNoExisteix, IOException {
         AnalisiEnquesta analisi = null;

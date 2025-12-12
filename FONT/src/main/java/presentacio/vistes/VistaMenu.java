@@ -4,17 +4,29 @@ import presentacio.Controladors.CtrlVistaMenu;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-
+/**
+ * Vista principal del menú de l'aplicació.
+ * <p>
+ * Aquesta finestra es mostra un cop l'usuari ha iniciat sessió correctament i
+ * permet accedir a les principals funcionalitats del sistema:
+ * gestió d'enquestes, gestió de respostes, anàlisi d'enquestes i tancament de sessió.
+ * <p>
+ * Cada acció delega la lògica corresponent al controlador
+ * {@link presentacio.Controladors.CtrlVistaMenu}.
+ */
 public class VistaMenu extends JFrame {
 
     // Componentes de la interfaz
+    /** Botó per accedir a la vista de gestió d'enquestes. */
     private RoundJButton btnEnquestes;
+    /** Botó per accedir a la vista de gestió de respostes. */
     private RoundJButton btnRespostes;
+    /** Botó per accedir a la vista d'anàlisi d'enquestes. */
     private RoundJButton btnAnalisi;
-    private RoundJButtonRed btnTancaSessio; // Usamos Red para la acción de cerrar sesión
+    /** Botó per tancar la sessió i tornar a la gestió d'usuaris. */
+    private RoundJButtonRed btnTancaSessio;
 
     /**
-
      Constructor de la vista que rep el controlador de la vista.
      */
     public VistaMenu() {

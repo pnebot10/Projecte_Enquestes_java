@@ -11,6 +11,12 @@ import dto.EnquestaDTO;
  */
 public class EnquestaExclusionStrat implements ExclusionStrategy {
 
+
+    /**
+     * Constructor per defecte de l'estratègia d'exclusió.
+     */
+    public EnquestaExclusionStrat() {}
+
     /** Mètode que determina si un camp ha de ser exclòs durant la serialització/deserialització.
      * @param f Atributs del camp a avaluar.
      * @return true si el camp ha de ser exclòs, false en cas contrari.

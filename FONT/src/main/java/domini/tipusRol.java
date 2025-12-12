@@ -9,7 +9,25 @@ package domini;
 
  */
 public enum tipusRol {
+    /**
+     * Rol de creador de l'enquesta.
+     * <p>
+     * Té control total sobre l'enquesta: pot crear-la, modificar-la,
+     * eliminar-la i gestionar els rols dels altres usuaris.
+     */
     CREADOR,
+    /**
+     * Rol de respondent de l'enquesta.
+     * <p>
+     * Pot visualitzar l'enquesta i respondre les seves preguntes,
+     * però no pot modificar-ne el contingut.
+     */
     RESPONENT,
+    /**
+     * Rol de modificador de l'enquesta.
+     * <p>
+     * Pot modificar el contingut de l'enquesta (preguntes, títol,
+     * descripció, etc.), però no pot eliminar-la ni gestionar rols.
+     */
     MODIFICADOR,
 }

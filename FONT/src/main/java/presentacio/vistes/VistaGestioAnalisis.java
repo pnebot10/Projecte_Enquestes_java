@@ -236,6 +236,7 @@ public class VistaGestioAnalisis extends JFrame {
 
     /**
      * Actualitza la llista de botons d'enquestes.
+     * @param enquestes les enquestes que es volen mostrar
      */
     public void mostrarEnquestes(List<EnquestaDTO> enquestes) {
         // Neteja l'antic contingut

@@ -9,7 +9,17 @@ import presentacio.vistes.VistaModificarEnquesta;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Controlador de la vista de modificació d'enquestes.
+ * <p>
+ * Aquesta classe actua com a intermediària entre la capa de presentació
+ * ({@link VistaModificarEnquesta}) i el controlador de presentació principal.
+ * Gestiona totes les accions relacionades amb la modificació d'una enquesta:
+ * canvi de títol i descripció, creació i esborrar de preguntes,
+ * i assignació o desassignació de rols.
+ * <p>
+ * Implementa el patró Singleton per garantir una única instància activa.
+ */
 public class CtrlVistaModificarEnquesta {
     /** Instància singleton del controlador. */
     private static CtrlVistaModificarEnquesta ctrlVistaModificarEnquesta;

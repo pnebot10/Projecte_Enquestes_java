@@ -9,7 +9,7 @@ import java.text.DecimalFormat;
 import java.util.List;
 
 /**
- * Controlador de la vista {@link VistaGestioAnalisis}.
+ * Controlador de la vista VistaGestioAnalisis.
  * Centralitza totes les accions relacionades amb la gestió d'anàlisis de
  * clustering sobre una enquesta determinada.
  */
@@ -175,6 +175,18 @@ public class CtrlVistaGestioAnalisis {
         try {
             CtrlPresentacio.getInstance().assignarEnquestaActual(idEnquestaActual);
              act =  CtrlPresentacio.getInstance().getAnalisiEnquestaActual();
+            if (act == null) {
+                JOptionPane.showMessageDialog(null,
+                        "L'enquesta seleccionada no té cap anàlisi fet.",
+                        "Sense Anàlisi",
+                        JOptionPane.INFORMATION_MESSAGE);
+                // Ens quedem a selecció
+            } else {
+                // Hi ha anàlisi, anem a resultats
+                carregarDadesAnalisi();
+                vista.actualitzarTitolResultats(nomEnquestaActual);
+                vista.mostrarResultatsAnalisi();
+            }
         }catch (Exception e) {
                 JOptionPane.showMessageDialog(
                         null,
@@ -183,18 +195,6 @@ public class CtrlVistaGestioAnalisis {
                         JOptionPane.ERROR_MESSAGE
                 );
             }
-        if (act == null) {
-            JOptionPane.showMessageDialog(null,
-                    "L'enquesta seleccionada no té cap anàlisi fet.",
-                    "Sense Anàlisi",
-                    JOptionPane.INFORMATION_MESSAGE);
-            // Ens quedem a selecció
-        } else {
-            // Hi ha anàlisi, anem a resultats
-            carregarDadesAnalisi();
-            vista.actualitzarTitolResultats(nomEnquestaActual);
-            vista.mostrarResultatsAnalisi();
-        }
     }
 
     //configuracions analisi

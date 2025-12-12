@@ -1,10 +1,7 @@
 package presentacio.Controladors;
 
-import presentacio.Controladors.CtrlPresentacio;
-import presentacio.vistes.VistaMenu;
 
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import presentacio.vistes.VistaMenu;
 import javax.swing.JOptionPane;
 
 /**

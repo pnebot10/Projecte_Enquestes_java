@@ -95,7 +95,8 @@ public class CtrlPregunta {
      * @param id_question l'id de la pregunta que es vol esborrar
      * @throws IllegalArgumentException si la pregunta és {@code null}.
      * @throws PreguntaNoExisteix si la pregunta no existeix a persistència.
-     * @throws PreguntaNoExisteix si la pregunta no existeix en l'enquesta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public void esborrarPregunta(Enquesta e, int id_question) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
         preguntaActual = e.getPregunta(id_question);
@@ -133,6 +134,8 @@ public class CtrlPregunta {
      * @return La nova pregunta creada de tipus {@link PreguntaNoOrdenadaMultiple}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public PreguntaNoOrdenadaMultiple crearPreguntaNoOrdenadaMultiple(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNoOrdenadaMultiple novaPregunta = new PreguntaNoOrdenadaMultiple(pregunta, esObligatoria, op);
@@ -152,6 +155,8 @@ public class CtrlPregunta {
      * @return La nova pregunta creada de tipus {@link PreguntaNoOrdenadaUnica}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public PreguntaNoOrdenadaUnica crearPreguntaNoOrdenadaUnica(String pregunta, boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNoOrdenadaUnica novaPregunta = new PreguntaNoOrdenadaUnica(pregunta, esObligatoria, op);
@@ -170,6 +175,8 @@ public class CtrlPregunta {
      * @return La nova pregunta creada de tipus {@link PreguntaOrdenada}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public PreguntaOrdenada crearPreguntaOrdenada(String pregunta,  boolean esObligatoria, Enquesta e, ArrayList<String> op) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaOrdenada novaPregunta = new PreguntaOrdenada(pregunta, esObligatoria, op);
@@ -188,6 +195,8 @@ public class CtrlPregunta {
      * @return La nova pregunta creada de tipus {@link PreguntaNumeric}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaNumeric novaPregunta = new PreguntaNumeric(pregunta, esObligatoria);
@@ -206,6 +215,8 @@ public class CtrlPregunta {
      * @return La nova pregunta creada de tipus {@link PreguntaText}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria, Enquesta e) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, IOException {
         PreguntaText novaPregunta = new PreguntaText(pregunta, esObligatoria);

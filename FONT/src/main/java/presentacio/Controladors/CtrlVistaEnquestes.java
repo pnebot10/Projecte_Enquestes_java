@@ -14,6 +14,17 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
+/**
+ * Controlador de la vista de gestió d'enquestes.
+ * <p>
+ * Aquesta classe s'encarrega de gestionar les interaccions entre la
+ * {@link VistaEnquestes} i el controlador de presentació. Controla
+ * les accions relacionades amb la creació, eliminació, modificació, importació, exportació
+ * i visualització d'enquestes.
+ * <p>
+ * Implementa el patró Singleton per garantir que només existeixi
+ * una instància d'aquest controlador durant l'execució de l'aplicació.
+ */
 public class CtrlVistaEnquestes {
     /** Instància de la vista d'enquestes gestionada per aquest controlador. */
     private VistaEnquestes vistaEnquestes;

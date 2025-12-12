@@ -17,6 +17,11 @@ public class RespostaAdapter implements JsonSerializer<Resposta<?>>, JsonDeseria
     /** Instància de Gson per a la serialització i deserialització */
     private final Gson gson = new Gson();
     /**
+     * Constructor per defecte de l'adaptador de respostes.
+     */
+    public RespostaAdapter() {}
+
+    /**
      * Deserialitza un element JSON en un objecte Resposta.
      *
      * @param json      L'element JSON a deserialitzar.

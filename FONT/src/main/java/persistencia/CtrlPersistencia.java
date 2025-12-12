@@ -220,6 +220,7 @@ public class CtrlPersistencia {
      *
      * @param idEnquesta L'identificador de l'enquesta que es vol eliminar.
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
      */
     public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -278,6 +279,11 @@ public class CtrlPersistencia {
      * @param username Nom d'usuari de la persona que ha respost.
      * @param idPregunta L'identificador de la pregunta a la qual pertany la resposta.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws PreguntaNoExisteix si la pregunta no existeix.
+     * @throws UsuariNoExisteix si l'usuari indicat no existeix.
+     * @throws UsuariNoHaRespost si l'usuari no ha respost a la pregunta de l'enquesta.
      */
     public void eliminarResposta (String username,int idPregunta, int idEnquesta) throws  UsuariNoExisteix, EnquestaNoExisteix,UsuariNoHaRespost, PreguntaNoExisteix, IOException {
         if (!existeixUsuari(username)) throw new UsuariNoExisteix(username);
@@ -353,6 +359,8 @@ public class CtrlPersistencia {
      * @param idEnquesta L'identificador de l'enquesta a la qual s'associa la pregunta.
      * @param pregunta L'objecte Pregunta que es vol guardar al sistema de persistència.
      * @return l'id de la pregunta guardada a persistència.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public int guardarPregunta(int idEnquesta, Pregunta pregunta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -389,6 +397,9 @@ public class CtrlPersistencia {
      * Retorna totes les preguntes d'una enquesta específica.
      * @param idEnquesta L'identificador de l'enquesta de la qual es volen obtenir les preguntes.
      * @return Llista de preguntes trobades.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws PreguntaNoExisteix si la pregunta no existeix.
      */
     public ArrayList<Pregunta> getPreguntes(int idEnquesta) throws  PreguntaNoExisteix, EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -399,6 +410,9 @@ public class CtrlPersistencia {
      * Elimina una pregunta específica d'una enquesta i totes les respostes associades a aquesta pregunta.
      * @param idPregunta L'identificador de la pregunta que es vol eliminar.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws PreguntaNoExisteix si la pregunta no existeix.
      */
     public void esborrarPregunta ( int idPregunta, int idEnquesta) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -439,6 +453,7 @@ public class CtrlPersistencia {
      * @return L'objecte AnalisiEnquesta associat a l'enquesta.
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
      * @throws AnalisiNoExisteix Si l'anàlisi no existeix.
+     * @throws IOException si hi ha hagut algun error amb entrada/sortida.
      */
     public AnalisiEnquesta getAnalisiEnquesta(int idEnquesta) throws  EnquestaNoExisteix, AnalisiNoExisteix,IOException {
         return PersistenciaEnquesta.getInstance(BASE_PATH).getAnalisiEnquesta(idEnquesta);

@@ -8,10 +8,13 @@ import javax.swing.SwingUtilities;
  * l’aplicació gràfica utilitzant el controlador de presentació.
  */
 public class Main {
+    /**
+     * Constructor per defecte de la classe Main.
+     */
+    public Main() {}
 
     /**
      * Punt d’entrada de l’aplicació.
-     *
      * @param args arguments de línia de comandes (no utilitzats)
      */
     public static void main(String[] args) {
