@@ -522,18 +522,20 @@ public class VistaRespostes extends JFrame {
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = mode;
 
+
         String accio = (mode == ModeOperacio.MODIFICAR) ? "Modificar" : "Esborrar";
         lblTitol.setText(accio + " Respostes: " + nomEnquestaSeleccionada);
         lblSubtitolPregunta.setText("Selecciona la pregunta");
 
         List<PreguntaDTO> preguntes = ctrlVista.obtenirPreguntesEnquesta(idEnquestaSeleccionada);
+        if (preguntes == null || preguntes.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Aquesta enquesta no té preguntes.", "Informació", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
         panelLlistaPreguntesItems.removeAll();
 
         boolean hiHaItemsVisibles = false;
 
-        if (preguntes == null || preguntes.isEmpty()) {
-            panelLlistaPreguntesItems.add(new JLabel("Aquesta enquesta no té preguntes."));
-        } else {
             for (PreguntaDTO p : preguntes) {
                 // Si estem esborrant NO surten preguntes sense resposta
                 if (mode == ModeOperacio.ESBORRAR) {
@@ -555,7 +557,7 @@ public class VistaRespostes extends JFrame {
                 wrapper.add(lblNoRespostes);
                 panelLlistaPreguntesItems.add(wrapper);
             }
-        }
+
         panelLlistaPreguntesItems.add(Box.createVerticalGlue());
         panelLlistaPreguntesItems.revalidate();
         panelLlistaPreguntesItems.repaint();
@@ -590,7 +592,7 @@ public class VistaRespostes extends JFrame {
         btnWrapper.setOpaque(false);
 
         if (modeActual == ModeOperacio.MODIFICAR) {
-            RoundJButton btnMod = new RoundJButton("Modificar", new Dimension(100, 35));
+            RoundJButton btnMod = new RoundJButton("Modificar", new Dimension(120, 35));
             btnMod.addActionListener(e -> pantallaModificar(p));
             btnWrapper.add(btnMod);
         } else if (modeActual == ModeOperacio.ESBORRAR) {
