@@ -10,7 +10,7 @@ import java.util.Set;
 /**
  * Adaptador per serialitzar i deserialitzar objectes de tipus Resposta amb Gson.
  * Per a guardar un anàlisi necessitem guardar les respostes de les preguntes que estan
- * com un arraylist de Resposta<?>, però com que Resposta és una classe abstracta,
+ * com un arraylist de {@code Resposta<?>}, però com que Resposta és una classe abstracta,
  * cal un adaptador per a que Gson pugui serialitzar i deserialitzar correctament.
  */
 public class RespostaAdapter implements JsonSerializer<Resposta<?>>, JsonDeserializer<Resposta<?>> {

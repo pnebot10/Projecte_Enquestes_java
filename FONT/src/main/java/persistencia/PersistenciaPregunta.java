@@ -47,6 +47,8 @@ public class PersistenciaPregunta {
      * Pre: L'enquesta amb idEnquesta existeix al sistema.
      * @param idEnquesta L'identificador de l'enquesta a la qual s'associa la pregunta.
      * @param pregunta L'objecte Pregunta que es vol guardar al sistema de persistència.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
+     * @return l'identificador de la pregunta
      */
     public int guardarPregunta(int idEnquesta, Pregunta pregunta) throws IOException {
         int idPregunta = pregunta.getIdPregunta();
@@ -86,6 +88,8 @@ public class PersistenciaPregunta {
      * @param idPregunta L'identificador de la pregunta que es vol retornar.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @return la instancia de pregunta.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
+     * @throws PreguntaNoExisteix si la pregunta donada no existeix.
      */
     public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, IOException {
         if (!existeixPregunta(idPregunta, idEnquesta)) throw new PreguntaNoExisteix(idPregunta);
@@ -103,8 +107,9 @@ public class PersistenciaPregunta {
      * Retorna totes les preguntes d'una enquesta especifica.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertanyen les preguntes.
      * @return Llista amb totes les preguntes de l'enquesta.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
+     * @throws PreguntaNoExisteix si la pregunta donada no existeix.
      */
-    //Pre: existeix la enquesta
     public ArrayList<Pregunta> getPreguntes(int idEnquesta) throws  PreguntaNoExisteix, IOException {
 
         ArrayList<Pregunta> preg = new ArrayList<>();
@@ -134,6 +139,9 @@ public class PersistenciaPregunta {
      * @param idPregunta L'identificador de la pregunta a la qual es respon.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @param r L'objecte Resposta que es vol guardar al sistema de persistència.
+     * @throws UsuariJaHaRespostPregunta si l'usuari ja ha respost
+     * @throws PreguntaNoExisteix si la pregunta donada no existeix
+     * @throws IOException si es produeix algun error d'entrada/sortida.
      */
     public void guardarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> r) throws PreguntaNoExisteix, UsuariJaHaRespostPregunta, IOException {
         if (!existeixPregunta(idPregunta, idEnquesta)) throw new PreguntaNoExisteix(idPregunta);
@@ -163,6 +171,9 @@ public class PersistenciaPregunta {
      * @param username Nom d'usuari de la persona que ha respost.
      * @param idPregunta L'identificador de la pregunta a la qual pertany la resposta.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
+     * @throws UsuariNoHaRespost si l'usuari no ha respost
+     * @throws PreguntaNoExisteix si la pregunta donada no existeix
+     * @throws IOException si es produeix algun error d'entrada/sortida.
      */
     public void eliminarResposta (String username, int idPregunta, int idEnquesta) throws UsuariNoHaRespost, PreguntaNoExisteix,IOException {
         if (!existeixPregunta(idPregunta, idEnquesta)) throw new PreguntaNoExisteix(idPregunta);
@@ -223,7 +234,8 @@ public class PersistenciaPregunta {
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @param p La pregunta de la qual es volen obtenir les respostes.
      * @return Llista amb totes les respostes de la pregunta.
-     * Pre: L'enquesta existeix.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
+     * @throws PreguntaNoExisteix si la pregunta seleccionada no existeix.
      */
     public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, Pregunta p) throws IOException, PreguntaNoExisteix {
         int idPregunta = p.getIdPregunta();

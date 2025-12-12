@@ -39,6 +39,17 @@ public class PreguntaNumeric extends Pregunta {
         this.respostesNumeric = new ArrayList<>();
     }
 
+    /**
+     * Crea una nova pregunta de tipus numèric.
+     * <p>
+     * Inicialitza la pregunta amb un identificador, el text de la pregunta
+     * i el caràcter obligatori o opcional. Els valors mínim i màxim
+     * s’inicialitzen a {@code null} i la llista de respostes es crea buida.
+     *
+     * @param id identificador únic de la pregunta
+     * @param pregunta text de la pregunta
+     * @param obligatori indica si la pregunta és obligatòria
+     */
     public PreguntaNumeric(int id, String pregunta, boolean obligatori) {
         super(id,pregunta, obligatori);//constructor classe Pregunta
         this.vMax = null;

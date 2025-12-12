@@ -48,6 +48,9 @@ public class Enquesta {
     /**
      * Creadora per defecte que crea una enquesta amb els valors passats per paràmetre.
      * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
+     * @param desc la descripció de l'enquesta
+     * @param nom el nom de l'enquesta
+     * @param id l'id identificatiu de l'enquesta
      */
     public Enquesta(Integer id, String nom, String desc){
         this.id = id;

@@ -37,6 +37,7 @@ public class CtrlPersistencia {
     /**
      * Retorna la instància única de CtrlPersistencia. Si encara no s'ha creat, la inicialitza.
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlPersistencia.
+     * @param base el path base on està assignada la persistència.
      * @return La instància única de CtrlPersistencia.
      */
     public static CtrlPersistencia getInstance(String base) {
@@ -96,6 +97,8 @@ public class CtrlPersistencia {
      * @param username Nom d’usuari a buscar.
      * @return Instància {@link Usuari} trobada.
      * @throws UsuariNoExisteix Si no existeix cap usuari amb aquest nom.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws EnquestaNoExisteix quan l'enquesta no existeix,
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException, EnquestaNoExisteix {
         Usuari u = PersistenciaUsuari.getInstance(BASE_PATH).getUsuari(username);
@@ -124,6 +127,7 @@ public class CtrlPersistencia {
      * @param idEnquesta Identificador de l'enquesta que es vol retornar.
      * @return La instància d'enquesta buida però amb els atributs de id, nom i desc.
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
      */
     public Enquesta getEnquestaBuida(int idEnquesta) throws IOException, EnquestaNoExisteix {
         return PersistenciaEnquesta.getInstance(BASE_PATH).getEnquestaBuida(idEnquesta);
@@ -141,6 +145,7 @@ public class CtrlPersistencia {
      * @throws IllegalArgumentException Si l'usuari ja tenia el rol assignat.
      * @throws UsuariNoExisteix Si l'usuari no existeix.
      * @throws RolJaAssociat si el rol entre enquesta i usuari ja existeix
+     * @throws IOException si es produeix algun error d’entrada/sortida.
      */
     public void assignarRol(String usnm, tipusRol trol, int encid) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         if (!existeixEnquesta(encid)) throw new EnquestaNoExisteix(String.valueOf(encid));
@@ -155,6 +160,11 @@ public class CtrlPersistencia {
      *
      * @param usnm Nom d'usuari a qui desassignem el rol.
      * @param encid Identificador de l'enquesta.
+     * @param trol el tipus de rol que es vol dessasignar.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
+     * @throws UsuariNoTePermis si l'usuari no té el permis per desassignar el rol.
+     * @throws UsuariNoExisteix si l'usuari indicat no existeix.
      */
     public void desassignarRol(String usnm, int encid, tipusRol trol) throws EnquestaNoExisteix, UsuariNoExisteix, UsuariNoTePermis, IOException {
         if (!existeixEnquesta(encid)) throw new EnquestaNoExisteix(String.valueOf(encid));
@@ -170,6 +180,8 @@ public class CtrlPersistencia {
      *
      * @param id Identificador de l'enquesta.
      * @param nom Nou nom per a l'enquesta.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta indicada no existeix.
      */
     public void setNom(int id, String nom) throws EnquestaNoExisteix, IOException {
         PersistenciaEnquesta.getInstance(BASE_PATH).setNom(id, nom);
@@ -180,6 +192,8 @@ public class CtrlPersistencia {
      *
      * @param id Identificador de l'enquesta.
      * @param desc Nova descripció per a l'enquesta.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta indicada no existeix.
      */
     public void setDescripcio(int id, String desc) throws EnquestaNoExisteix, IOException {
         PersistenciaEnquesta.getInstance(BASE_PATH).setDescripcio(id, desc);
@@ -190,6 +204,8 @@ public class CtrlPersistencia {
      * Guarda una nova enquesta al sistema de persistència.
      *
      * @param e L'objecte Enquesta que es vol guardar al sistema de persistència.
+     * @return l'id de l'enquesta guardada.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
      */
     public int guardarEnquesta(Enquesta e) throws IOException {
         int idEnquesta = getNextIdEnquesta();
@@ -246,6 +262,9 @@ public class CtrlPersistencia {
      * @param idPregunta L'identificador de la pregunta a la qual es respon.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @param r L'objecte Resposta que es vol guardar al sistema de persistència.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws UsuariNoExisteix si l'usuari passat no existeix a persistència.
+     * @throws EnquestaNoExisteix si l'enquesta passada no existeix a persistència.
      */
     public void guardarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> r) throws UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariJaHaRespostPregunta,IOException {
         if (!existeixUsuari(username)) throw new UsuariNoExisteix(username);
@@ -333,6 +352,7 @@ public class CtrlPersistencia {
      *
      * @param idEnquesta L'identificador de l'enquesta a la qual s'associa la pregunta.
      * @param pregunta L'objecte Pregunta que es vol guardar al sistema de persistència.
+     * @return l'id de la pregunta guardada a persistència.
      */
     public int guardarPregunta(int idEnquesta, Pregunta pregunta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -358,6 +378,7 @@ public class CtrlPersistencia {
      * @param idPregunta L'identificador de la pregunta que es vol retornar.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertany la pregunta.
      * @return la instancia de pregunta.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
      */
     public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -405,6 +426,7 @@ public class CtrlPersistencia {
      *
      * @param idEnquesta Identificador de l'enquesta a la qual s'associa l'anàlisi.
      * @param analisi L'objecte AnalisiEnquesta que es vol guardar al sistema de persistència.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
      */
     public void guardarAnalisiEnquesta(int idEnquesta, AnalisiEnquesta analisi) throws IOException, EnquestaNoExisteix {
         PersistenciaEnquesta.getInstance(BASE_PATH).guardarAnalisiEnquesta(idEnquesta, analisi);
@@ -494,6 +516,7 @@ public class CtrlPersistencia {
 /**
  * Llegeix totes les plantilles d'enquesta emmagatzemades a persistència en format PlantillaDTO
  * i les converteix a objectes de domini {@link Plantilla}.
+ * @return el conjunt de plantilles diponibles del sistema.
  * */
     public ArrayList<Plantilla> getPlantilles() {
         Path fitxer = Paths.get(BASE_PATH, "plantilles.json");
@@ -523,6 +546,7 @@ public class CtrlPersistencia {
 /**
  * Desa la llista de plantilles de domini a persistència,
  * en format JSON de l'objecte plantillaDTO.
+ * @param plantilles el conjunt de plantilles que es es volen guardar a persistència.
  */
     public void setPlantilles(ArrayList<Plantilla> plantilles){
         ArrayList<PlantillaDTO> plantillesDTO = DTOconverter.getInstance().plantillesToDTO(plantilles);

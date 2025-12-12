@@ -87,6 +87,7 @@ public abstract class Resposta<T> {
     }
     /**
      * Converteix l'atribut de resposta a String
+     * @return la resposta en format String
      */
     public abstract String answerToString();
     /**

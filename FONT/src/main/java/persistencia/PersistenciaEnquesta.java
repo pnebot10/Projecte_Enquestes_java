@@ -50,6 +50,8 @@ public class PersistenciaEnquesta {
      *
      * @param id Identificador de l'enquesta.
      * @param nom Nou nom per a l'enquesta.
+     * @throws EnquestaNoExisteix si no existeix cap enquesta amb l'id passat.
+     * @throws IOException si hi ha hagut algun problema amb entrada/sortida.
      */
     public void setNom(int id, String nom) throws EnquestaNoExisteix, IOException {
         Enquesta e = getEnquestaBuida(id);
@@ -63,6 +65,8 @@ public class PersistenciaEnquesta {
      *
      * @param id Identificador de l'enquesta.
      * @param desc Nova descripció per a l'enquesta.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
+     * @throws EnquestaNoExisteix si la enquesta donada no existeix.
      */
     public void setDescripcio(int id, String desc) throws EnquestaNoExisteix, IOException {
         Enquesta e = getEnquestaBuida(id);
@@ -75,6 +79,7 @@ public class PersistenciaEnquesta {
      *
      * @param idenquesta L'identificador unic de l'enquesta que es vol guardar.
      * @param e L'objecte Enquesta que es vol guardar al sistema de persistencia.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
      */
     public void guardarEnquesta(Integer idenquesta, Enquesta e) throws IOException {
         try {
@@ -104,6 +109,7 @@ public class PersistenciaEnquesta {
      *
      * @param idEnquesta L'identificador de l'enquesta que es vol eliminar.
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
      */
     public void esborrarRolsEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
@@ -141,6 +147,8 @@ public class PersistenciaEnquesta {
      * Retorna una còpia buida de l'enquesta amb l'identificador donat.
      * @param idEnquesta identificador de l'enquesta que es vol retornar.
      * @return la instància d'enquesta buida amb els atributs id, desc i nom.
+     * @throws IOException si es produeix algun error d'entrada/sortida.
+     * @throws EnquestaNoExisteix si la enquesta donada no existeix.
      */
     public Enquesta getEnquestaBuida(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));

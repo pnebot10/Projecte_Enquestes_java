@@ -15,7 +15,9 @@ public class DTOconverter {
     private static DTOconverter dtoconverter;
     /** Constructor privat per evitar la instanciació externa. */
     private DTOconverter() {}
-    /** Mètode estàtic per obtenir l'instància singleton de DTOconverter. */
+    /** Mètode estàtic per obtenir l'instància singleton de DTOconverter.
+     * @return la instància del DTOconverter.
+     * */
     public static DTOconverter getInstance() {
         if (dtoconverter == null) dtoconverter = new DTOconverter();
         return dtoconverter;

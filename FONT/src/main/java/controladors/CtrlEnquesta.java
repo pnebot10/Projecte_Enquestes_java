@@ -46,7 +46,7 @@ public class CtrlEnquesta {
     /**
      * Retorna la instància única del controlador d'enquestes.
      * Si la instància no existeix, la crea mitjançant el constructor privat de la classe.
-     *
+     * @param basePath el path base on està assignada la persistència.
      * @return Instància única de CtrlEnquesta.
      */
     public static CtrlEnquesta getInstance(String basePath) {
@@ -121,7 +121,10 @@ public class CtrlEnquesta {
      * Elimina de la capa de persistència l'enquesta amb l'identificador especificat.
      *
      * @param us identifica l'usuari del qual volem borrar l'enquesta
-     *
+     * @param idNom el nom de l'usuari
+     * @throws IllegalStateException Quan la sessió o l'enquesta no està inicialitzada
+     * @throws UsuariNoTePermis Si l'usuari no te permis per esborrar l'enquesta
+     * @throws EnquestaNoExisteix Si l'enquesta no existeix
      */
     public void esborrarEnquesta(Usuari us, String idNom) throws EnquestaNoExisteix,UsuariNoTePermis,IllegalStateException, IOException {
         if (us == null || enquestaActual == null) throw new IllegalStateException("Sessio o enquesta no inicialitzada.");
@@ -137,7 +140,7 @@ public class CtrlEnquesta {
     /**
      *Respondre una enquesta. Es comprova si és possible l'acció i es gestiona
      * @param respostaDTO Resposta en formatDTO, conté també l'entrada de l'usuari
-     *
+     * @param us l'usuari que respon la pregunta.
      * @throws IllegalStateException quan la sessio o l'enquesta no estan inicialitzades
      * @throws PreguntaNoExisteix quan la pregunta no existeix
      * @throws UsuariJaHaRespostPregunta si l'usuari ja ha respost la pregunta
@@ -217,7 +220,7 @@ public class CtrlEnquesta {
     }
 
     /**
-     *Du a terme l'analisi per l'enquestaActual
+     * Du a terme l'analisi per l'enquestaActual
      */
     public void analitzaEnquesta() throws IOException, EnquestaNoExisteix, PreguntaNoExisteix, NoHiHaRespostesSuficients, NoTePreguntes {
         AnalisiEnquesta analisi = new AnalisiEnquesta(enquestaActual, clusteringStrategy);
@@ -376,7 +379,9 @@ public class CtrlEnquesta {
 
     /**
      * Es retorna els usuaris que formen part de cada cluster de enquestaActual
-     * @throws ErrorEnFitxers
+     * @throws ErrorEnFitxers si s'ha produit un error amb els fitxers de persistència.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix
+     * @throws AnalisiNoExisteix si l'analisi no existeix
      * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
      * @return Llistat dels usuaris per cluster
      */
@@ -402,8 +407,8 @@ public class CtrlEnquesta {
      * Retorna els centroid de cada cluster de l'anàlisi de enquestaActual
      *
      * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
-     * @throws ErrorEnFitxers
-     * @return Centroid de cada cluster d'un analisi en format List
+     * @throws ErrorEnFitxers si s'ha produit algun error amb els fitxers de persistència.
+     * @return Centroid de cada cluster d'un analisi en format List.
      */
     public List<List<String>> obtenirPerfilsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers {
         AnalisiEnquesta analisi = null;
@@ -426,7 +431,7 @@ public class CtrlEnquesta {
     /**
      * Retorna el representant de cada cluster (usuari mes proper al centroid del seu cluster)
      * @throws IllegalStateException si no s'ha seleccionat cap enquesta o no s'ha realitzat l'anàlisi de l'enquesta.
-     * @throws ErrorEnFitxers
+     * @throws ErrorEnFitxers si s'ha produit algun error amb els fitxers de persistència.
      * @return Per cada cluster d'un anàlisi, el username de l'usuari més proper al centroid del seu cluster
      */
     public List<String> representantsXCluster() throws EnquestaNoExisteix, AnalisiNoExisteix, ErrorEnFitxers, IllegalStateException {
@@ -451,7 +456,7 @@ public class CtrlEnquesta {
      * S'assigna com a enquestaActual una enquesta seleccionada per l'usuari
      * @param us usuari actual que te la sessio iniciada
      * @param idEnquesta id de l'enquesta que volem com a enquestaActual
-     * @throws ErrorEnFitxers
+     * @throws ErrorEnFitxers si s'ha produit algun error amb els fitxers de persistència.
      * @return retorna l'enquesta actual que s'ha seleccionat.
      */
     public Enquesta seleccionarEnquesta(Usuari us, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers{

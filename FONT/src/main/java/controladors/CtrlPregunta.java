@@ -37,7 +37,7 @@ public class CtrlPregunta {
 
     /**
      * Retorna la instància única de CtrlPregunta i si no existeix la crea.
-     *
+     * @param basePath el path base on està assignada la persistència.
      * @return la instància singleton del controlador de preguntes.
      */
     public static CtrlPregunta getInstance(String basePath) {
@@ -63,6 +63,9 @@ public class CtrlPregunta {
      * @param idPregunta l’identificador únic de la pregunta.
      * @param idEnquesta l’identificador de l’enquesta a la qual pertany la pregunta.
      * @return l’objecte {@link Pregunta} associat als identificadors.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws PreguntaNoExisteix si la pregunta no existeix
+     * @throws EnquestaNoExisteix si l'enquesta no existeix
      */
 
     public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, IOException
@@ -163,6 +166,7 @@ public class CtrlPregunta {
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Indica si la pregunta és obligatòria o no a l'enquesta.
      * @param op Llistat de les opcions de resposta per a la pregunta.
+     * @param e l'enquetsa a la qual pertany la pregunta que es vol crear.
      * @return La nova pregunta creada de tipus {@link PreguntaOrdenada}.
      * @throws IllegalArgumentException si els paràmetres són invàlids.
      * @throws PreguntaJaExisteix si la pregunta ja existeix en l'enquesta.

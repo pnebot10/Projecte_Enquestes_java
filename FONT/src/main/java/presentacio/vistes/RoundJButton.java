@@ -5,66 +5,104 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
 /**
- * Componente JButton personalizado para tener esquinas redondeadas
- * y colores de fondo definidos.
+ * Component gràfic personalitzat que extén {@link JButton} per
+ * representar un botó amb cantonades arrodonides i colors propis.
+ * <p>
+ * Aquest botó s’utilitza a la interfície gràfica per mantenir
+ * una estètica consistent a tota l’aplicació.
  */
 public class RoundJButton extends JButton {
 
-    // El radio de las esquinas redondeadas
+    /** Radi de les cantonades arrodonides del botó. */
     private static final int ARC = 15;
+
+    /** Mida preferida del botó. */
     protected Dimension preferredSize;
 
-    // Colores base de la aplicación
-    private static final Color COLOR_PRIMARIO = new Color(52, 152, 219); // Azul brillante
-    private static final Color COLOR_HOVER = new Color(41, 128, 185); // Azul más oscuro
+    /** Color principal del botó. */
+    private static final Color COLOR_PRIMARIO = new Color(52, 152, 219);
 
+    /** Color del botó quan el ratolí passa per sobre o està premut. */
+    private static final Color COLOR_HOVER = new Color(41, 128, 185);
+
+    /** Forma utilitzada per detectar si un punt està dins del botó. */
+    private Shape shape;
+
+    /**
+     * Crea un nou botó amb cantonades arrodonides.
+     *
+     * @param text text que es mostrarà al botó
+     * @param preferredSize mida preferida del botó
+     */
     public RoundJButton(String text, Dimension preferredSize) {
         super(text);
         this.preferredSize = preferredSize;
         setBorderPainted(false);
-        setContentAreaFilled(false); // No usar el fondo por defecto
-        setFocusPainted(false);      // No pintar el borde de foco
-        setForeground(Color.WHITE);  // Texto en blanco para contraste
-        setFont(getFont().deriveFont(Font.BOLD, 14f)); // Fuente negrita
+        setContentAreaFilled(false);
+        setFocusPainted(false);
+        setForeground(Color.WHITE);
+        setFont(getFont().deriveFont(Font.BOLD, 14f));
         setOpaque(false);
     }
 
+    /**
+     * Dibuixa el component amb un fons arrodonit i antialiasing.
+     * <p>
+     * El color del botó canvia quan el ratolí està a sobre
+     * o quan el botó està premut.
+     *
+     * @param g context gràfic utilitzat per pintar el component
+     */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
 
-        // Habilitar anti-aliasing para bordes suaves
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
 
-        // Seleccionar el color: hover si el ratón está encima o está presionado
         Color backgroundColor = COLOR_PRIMARIO;
         if (getModel().isRollover() || getModel().isArmed()) {
             backgroundColor = COLOR_HOVER;
         }
 
         g2.setColor(backgroundColor);
-
-        // Dibujar el rectángulo redondeado
         g2.fill(new RoundRectangle2D.Double(
                 0, 0, getWidth(), getHeight(), ARC, ARC
         ));
 
-        // Pintar el texto y el ícono
         super.paintComponent(g);
         g2.dispose();
     }
 
+    /**
+     * Retorna la mida preferida del botó.
+     *
+     * @return dimensió preferida del component
+     */
+    @Override
     public Dimension getPreferredSize() {
-        // Asegurar un tamaño adecuado, puedes ajustar esto si es necesario.
         return preferredSize;
     }
 
-    private Shape shape;
+    /**
+     * Indica si un punt es troba dins de la forma arrodonida del botó.
+     * <p>
+     * Aquest mètode permet que la detecció de clics
+     * respecti la forma arrodonida.
+     *
+     * @param x coordenada x del punt
+     * @param y coordenada y del punt
+     * @return {@code true} si el punt està dins del botó,
+     *         {@code false} en cas contrari
+     */
     @Override
     public boolean contains(int x, int y) {
         if (shape == null || !shape.getBounds().equals(getBounds())) {
-            shape = new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), ARC, ARC);
+            shape = new RoundRectangle2D.Float(
+                    0, 0, getWidth(), getHeight(), ARC, ARC
+            );
         }
         return shape.contains(x, y);
     }
 }
+

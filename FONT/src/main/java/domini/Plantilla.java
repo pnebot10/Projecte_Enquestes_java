@@ -35,6 +35,8 @@ public class Plantilla {
      * preguntes com a buida.
      *
      * @param idPlantilla L'identificador únic de la plantilla.
+     * @param nomPlantilla el nom de la plantilla
+     * @param descripcioPlantilla la descripcio de la plantilla
      */
     public Plantilla(int idPlantilla, String nomPlantilla, String descripcioPlantilla) {
         this.idPlantilla = idPlantilla;
@@ -48,6 +50,8 @@ public class Plantilla {
      *
      * @param idPlantilla L'identificador únic de la plantilla.
      * @param preguntes La llista de preguntes que formen part de la plantilla.
+     * @param nomPlantilla el nom de la plantilla
+     * @param descripcioPlantilla la descripcio de la plantilla
      */
     public Plantilla(int idPlantilla, ArrayList<Pregunta> preguntes, String nomPlantilla, String descripcioPlantilla) {
         this.idPlantilla = idPlantilla;

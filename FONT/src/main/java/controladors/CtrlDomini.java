@@ -47,6 +47,7 @@ public class CtrlDomini {
     /**
      * Retorna la instància única de CtrlDomini. Si encara no s'ha creat, la inicialitza.
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlDomini.
+     * @param basePath Path base de persistència.
      * @return La instància única de CtrlDomini.
      */
     public static CtrlDomini getInstance(String basePath) {
@@ -222,6 +223,7 @@ public class CtrlDomini {
      *Crear una nova enquesta amb les preguntes d'una plantilla
      * Deleguem al controlador d'enquesta
      *
+     * @param seleccio l'id de la plantilla seleccionada.
      * @return retorna l'enquesta actual.
      * @throws PlantillaNoExistent La plantilla seleccionada no existeix
      */
@@ -312,6 +314,7 @@ public class CtrlDomini {
      * @throws IllegalArgumentException Si hi ha paràmetres invàlids.
      * @throws PreguntaIncompleta Si falta informació de la pregunta.
      * @throws PreguntaJaExisteix Si la pregunta ja existeix.
+     * @return l'enquesta que ha sigut importada
      */
     public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, ErrorEnFitxers, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat {
         String[] parts = infoEnquesta.split("/_/");
@@ -421,6 +424,8 @@ public class CtrlDomini {
      * Es crea un fitxer amb la informació de l'enquesta
      *
      * @param idNom Nom de l'enquesta que exportem
+     * @param path el path on es vol exportar l'enquesta
+     * @param nomFitxer el nom del fitxer on es vol exportar l'enquesta
      *
      */
     public void exportarEnquesta(String idNom,String path, String nomFitxer) throws IllegalStateException, ErrorEnFitxers, UsuariNoTePermis {
@@ -491,8 +496,9 @@ public class CtrlDomini {
      *
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
-     * @throws IllegalArgumentException Si algun paràmetre és invàlid
-     * @throws PreguntaJaExisteix Si la pregunta ja existeix
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid.
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix.
+     * @return La pregunta numerica creada.
      */
     public PreguntaNumeric crearPreguntaNumeric(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
         try {
@@ -507,8 +513,9 @@ public class CtrlDomini {
      *
      * @param pregunta El text de la pregunta que es vol crear.
      * @param esObligatoria Booleà que indica si la pregunta és obligatòria o no a l'enquesta.
-     * @throws IllegalArgumentException Si algun paràmetre és invàlid
-     * @throws PreguntaJaExisteix Si la pregunta ja existeix
+     * @throws IllegalArgumentException Si algun paràmetre és invàlid.
+     * @throws PreguntaJaExisteix Si la pregunta ja existeix.
+     * @return la preguna de text creada.
      */
     public PreguntaText crearPreguntaText(String pregunta,  boolean esObligatoria) throws IllegalArgumentException, PreguntaJaExisteix, EnquestaNoExisteix, ErrorEnFitxers {
         try {

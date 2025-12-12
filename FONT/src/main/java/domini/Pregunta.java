@@ -63,6 +63,7 @@ public abstract class Pregunta {
     /**
      * Assigna un identificador únic a la pregunta.L'identificador es genera automàticament incrementant el valor
      * màxim global d'identificadors de preguntes.
+     * @param id l'id de la pregunta.
      */
     public void setIdPregunta(int id) {
         this.idPregunta = id;
@@ -205,6 +206,7 @@ public abstract class Pregunta {
     /**
      * Retorna el nom de la classe concreta que implementa aquesta pregunta.
      * Per exemple: "PreguntaText", "PreguntaNumeric", etc.
+     * @return el tipus en format string de la pregunta.
      */
     public String getTipus() {
         return this.getClass().getSimpleName();

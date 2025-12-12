@@ -185,7 +185,7 @@ public class VistaGestioUsuari extends JFrame {
         inicialitzarPantallaLogIn("INICIAR SESSIO");
         btnLogin.addActionListener(e ->
                 ctrl.iniciarSessioPulsat(
-                        txtNomUsuariLogin.getText(),
+                        txtNomUsuariLogin.getText().toLowerCase(),
                         new String(txtContrasenyaLogin.getPassword())
                 )
         );
@@ -204,7 +204,7 @@ public class VistaGestioUsuari extends JFrame {
         inicialitzarPantallaCrearUs("CREAR NOU USUARI");
         btnCrearCompte.addActionListener(e ->
                 ctrl.crearUsuariPulsat(
-                        txtNomUsuariCrear.getText(),
+                        txtNomUsuariCrear.getText().toLowerCase(),
                         new String(txtContrasenyaCrear.getPassword())
                 )
         );

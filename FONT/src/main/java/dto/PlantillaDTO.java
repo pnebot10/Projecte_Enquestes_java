@@ -3,9 +3,13 @@ package dto;
 import java.util.List;
 
 /**
- * DTO per representar una plantilla d'enquesta (sense lògica de domini).
- * S'utilitza per guardar/carregar plantilles de persistència (JSON)
- * i per passar-les a la capa de presentació.
+ * Data Transfer Object (DTO) que representa una plantilla d’enquesta.
+ * <p>
+ * Aquesta classe no conté lògica de domini i s’utilitza per:
+ * <ul>
+ *   <li>Guardar i carregar plantilles des de la capa de persistència (JSON).</li>
+ *   <li>Transferir informació de plantilles entre les capes de domini i presentació.</li>
+ * </ul>
  */
 public class PlantillaDTO {
 
@@ -18,9 +22,17 @@ public class PlantillaDTO {
     /** Descripció breu de la plantilla. */
     private String descripcio;
 
-    /** Llista de preguntes de la plantilla. */
+    /** Llista de preguntes que formen la plantilla. */
     private List<PreguntaDTO> preguntes;
 
+    /**
+     * Crea un nou DTO de plantilla amb tota la seva informació.
+     *
+     * @param id identificador únic de la plantilla
+     * @param nom nom de la plantilla
+     * @param descripcio descripció breu de la plantilla
+     * @param preguntes llista de preguntes associades a la plantilla
+     */
     public PlantillaDTO(int id, String nom, String descripcio, List<PreguntaDTO> preguntes) {
         this.id = id;
         this.nom = nom;
@@ -28,20 +40,39 @@ public class PlantillaDTO {
         this.preguntes = preguntes;
     }
 
+    /**
+     * Retorna l’identificador de la plantilla.
+     *
+     * @return identificador de la plantilla
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Retorna el nom de la plantilla.
+     *
+     * @return nom de la plantilla
+     */
     public String getNom() {
         return nom;
     }
 
+    /**
+     * Retorna la descripció de la plantilla.
+     *
+     * @return descripció de la plantilla
+     */
     public String getDescripcio() {
         return descripcio;
     }
 
+    /**
+     * Retorna la llista de preguntes de la plantilla.
+     *
+     * @return llista de preguntes associades
+     */
     public List<PreguntaDTO> getPreguntes() {
         return preguntes;
     }
 }
-

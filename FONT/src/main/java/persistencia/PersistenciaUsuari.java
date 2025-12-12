@@ -6,7 +6,6 @@ import com.google.gson.Gson;
 import domini.Usuari;
 import domini.tipusRol;
 import dto.DTOconverter;
-import dto.RolDTO;
 import dto.UsuariDTO;
 
 
@@ -120,13 +119,12 @@ public class PersistenciaUsuari {
      * Si encara no té el rol assignat a l'enquesta, el crea, el vincula i el retorna.
      * </p>
      *
-     * Pre: L'enquesta amb id encid existeix.
      * @param usnm Nom d'usuari que volem consultar.
      * @param trol Tipus de rol que volem assignar o consultar.
      * @param encid Identificador de l'enquesta.
-     * @throws IllegalArgumentException Si l'usuari ja tenia el rol assignat.
      * @throws UsuariNoExisteix Si l'usuari no existeix.
      * @throws RolJaAssociat si el rol entre enquesta i usuari ja existeix
+     * @throws IOException si es produeix algun error d'entrada/sortida.
      */
     public void assignarRol(String usnm, tipusRol trol, int encid) throws UsuariNoExisteix, RolJaAssociat, IOException {
         if (!existeixUsuari(usnm)) throw new UsuariNoExisteix(usnm);
@@ -145,6 +143,10 @@ public class PersistenciaUsuari {
      * Pre: L'enquesta amb id encid existeix.
      * @param usnm Nom d'usuari a qui desassignem el rol.
      * @param encid Identificador de l'enquesta.
+     * @param trol el tipus de rol que es vol desassignar
+     * @throws UsuariNoExisteix si l'usuari identificat no existeix
+     * @throws UsuariNoTePermis si l'usuari identificat no te el permis de desassignar rol sobre l'enquesta passada
+     * @throws IOException si es produeix algun error d'entrada/sortida.
      */
     public void desassignarRol(String usnm, int encid, tipusRol trol) throws UsuariNoExisteix, UsuariNoTePermis, IOException {
         if (!existeixUsuari(usnm)) throw new UsuariNoExisteix(usnm);

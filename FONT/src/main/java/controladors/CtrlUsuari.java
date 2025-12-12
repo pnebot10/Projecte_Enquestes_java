@@ -27,7 +27,8 @@ public class CtrlUsuari {
     /**
      * Retorna la instància única de CtrlUsuari. Si encara no s'ha creat, la inicialitza.
      * Aquesta funció implementa el patró Singleton per garantir que només hi hagi una instància de CtrlUsuari.
-     * @return La instància única de CtrlUsuari.
+     * @param basePathNou el path base on està assignada la persistència.
+     *  @return La instància única de CtrlUsuari.
      */
     public static CtrlUsuari getInstance(String basePathNou){
         if (singletonObject == null) {
@@ -64,6 +65,7 @@ public class CtrlUsuari {
      * @param password Contrasenya de l'usuari.
      * @throws UsuariJaExisteix Si l'usuari ja existeix al sistema.
      * @throws IllegalArgumentException Si la informació proporcionada és buida o no vàlida.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
 
      */
     public void crearUsuari(String username, String password) throws UsuariJaExisteix, IllegalArgumentException, IOException {
@@ -76,6 +78,8 @@ public class CtrlUsuari {
      * @param username Nom d'usuari que es vol consultar.
      * @return Objecte {@link Usuari} associat al nom d'usuari.
      * @throws UsuariNoExisteix Si l'usuari no existeix en persistència.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix,
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException, EnquestaNoExisteix {
         return CtrlPersistencia.getInstance(basePath).getUsuari(username);
@@ -90,6 +94,8 @@ public class CtrlUsuari {
      * @throws IllegalArgumentException Si els valors són invàlids.
      * @throws ContrasenyaIncorrecte Si la contrasenya no és correcta.
      * @throws UsuariNoExisteix Si l'usuari no existeix.
+     * @throws IOException si es produeix algun error d’entrada/sortida.
+     * @throws EnquestaNoExisteix si l'enquesta no existeix.
      */
     public void iniciarSessio(String username, String password) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte, EnquestaNoExisteix {
         usuariActual = CtrlPersistencia.getInstance(basePath).getUsuari(username, password);

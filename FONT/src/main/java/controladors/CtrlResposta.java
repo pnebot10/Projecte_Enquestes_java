@@ -28,7 +28,7 @@ public class CtrlResposta {
 
     /**
      * Retorna la instància única de  CtrlResposta i si no hi ha la crea.
-     *
+     * @param basePath el path base on està assignada la persistència.
      * @return la instància singleton del controlador de respostes.
      */
     public static CtrlResposta getInstance(String basePath) {
