@@ -220,6 +220,16 @@ public class CtrlPresentacio {
 
     /**
 
+     Obte l'enquesta actual
+
+     @return Enquesta actual
+     */
+    public Enquesta getEnquestaActual() {
+        return CtrlDomini.getInstance(basePath).getEnquestaActual();
+    }
+
+    /**
+
      Obté la llista d'enquestes amb un rol específic assignat a l'usuari actual.
 
      @param trol El tipus de rol (RESPONENT, MODIFICADOR, PROPIETARI)

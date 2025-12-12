@@ -7,6 +7,7 @@ import Excepcions.PreguntaJaExisteix;
 import domini.tipusRol;
 import dto.EnquestaDTO;
 import presentacio.vistes.VistaEnquestes;
+import presentacio.vistes.VistaModificarEnquesta;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,6 +32,7 @@ public class CtrlVistaEnquestes {
     /** Instància singleton del controlador. */
     private static CtrlVistaEnquestes ctrlVistaEnquestes;
 
+    private VistaModificarEnquesta vistaModificarEnquesta;
     /**
      Constructor del controlador.
      */
@@ -61,6 +63,9 @@ public class CtrlVistaEnquestes {
     public void arrancar() {
         if (this.vistaEnquestes == null) {
             this.vistaEnquestes = new VistaEnquestes();
+        }
+        if (this.vistaModificarEnquesta == null) {
+            this.vistaModificarEnquesta = new VistaModificarEnquesta();
         }
         this.vistaEnquestes.ferVisible();
     }
@@ -220,6 +225,9 @@ public class CtrlVistaEnquestes {
      */
     public void crearNovaEnquesta(String nom, String descripcio) {
         CtrlPresentacio.getInstance().crearenquestanova(nom, descripcio);
+        vistaEnquestes.ferInvisible();
+        CtrlVistaModificarEnquesta.getInstance().arrancar(nom,CtrlPresentacio.getInstance().getEnquestaActual().getId(), descripcio);
+        vistaModificarEnquesta.mostrarCard("CARD_CREAR_PREGUNTA");
     }
 
     /**
