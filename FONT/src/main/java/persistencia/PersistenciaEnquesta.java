@@ -105,7 +105,7 @@ public class PersistenciaEnquesta {
      * @param idEnquesta L'identificador de l'enquesta que es vol eliminar.
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
      */
-    public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
+    public void esborrarRolsEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
 
         File baseUsuaris = new File(BASE_PATH+"/usuari");
@@ -208,64 +208,4 @@ public class PersistenciaEnquesta {
         }
     }
 
-    /*
-     * Retorna una enquesta amb l'identificador donat.
-     * @param idEnquesta identificador de l'enquesta que es vol retornar.
-     * @return la instància d'enquesta.
-
-    public Enquesta getEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
-        if (!existeixEnquesta(idEnquesta)) {
-            throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        }
-
-        //Fem get enquesta basica
-        File enquestaCarpeta = new File("src/main/java/persistencia/dades/enquesta/" + idEnquesta);
-        String json = "";
-        try {
-            Path fitxer = Paths.get(enquestaCarpeta.getPath(), "info.json");
-            json = Files.readString(fitxer, StandardCharsets.UTF_8);
-        } catch (Exception e) {
-            throw new IOException("Error al llegir el fitxer de l'enquesta.", e);
-        }
-
-        Gson gsonEnquesta = new GsonBuilder()
-                // Apliquem l'estratègia d'exclusió
-                .setExclusionStrategies(new EnquestaExclusionStrat())
-                .create();
-        EnquestaDTO eDTO = gsonEnquesta.fromJson(json, EnquestaDTO.class);
-        Enquesta result = new Enquesta(eDTO.getId(), eDTO.getNom(), eDTO.getDesc());
-
-
-
-
-        ArrayList<Rol> llistaRols = new ArrayList<>();
-        //Agafar tots els rols
-        File usuaris = new File("src/main/java/persistencia/dades/usuari");
-        File[] carpetesUsuaris = usuaris.listFiles(File::isDirectory);
-        if (carpetesUsuaris != null) {
-            for (File carpetaUsuari : carpetesUsuaris) {
-                File[] fitxersRols = carpetaUsuari.listFiles();
-                if (fitxersRols != null) {
-                    //Agafa els rols
-                    for (File rol : fitxersRols) {
-                        String[] parts = rol.getName().split("\\.");
-                        if (parts.length == 4 && parts[3].equals("json")) {
-                            //part 0: username, part 1: tipusRol, part 2: idEnquesta, part3: json
-                            int idEnq = Integer.parseInt(parts[2]);
-                            if (idEnq == idEnquesta) {
-                                //no se si aquesta part esta be
-                                Gson gson1 = new Gson();
-                                Rol r = gson1.fromJson(rol.getPath(), Rol.class);
-                                llistaRols.add(r);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        result.setRols(llistaRols);
-        result.setPreguntes(getPreguntes(idEnquesta));
-        return result;
-    }*/
 }

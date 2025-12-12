@@ -131,12 +131,9 @@ public class PersistenciaUsuari {
     public void assignarRol(String usnm, tipusRol trol, int encid) throws UsuariNoExisteix, RolJaAssociat, IOException {
         if (!existeixUsuari(usnm)) throw new UsuariNoExisteix(usnm);
         if (existeixRol(usnm, trol, encid)) throw new RolJaAssociat("");
-        RolDTO rDTO = new RolDTO(trol, usnm, encid);
         try {
-            Gson gson = new Gson();
-            String rolJson = gson.toJson(rDTO);
             Path fitxer = Paths.get(BASE_PATH + "/usuari", usnm, usnm+ "." + trol + "." + encid + ".json");
-            Files.writeString(fitxer, rolJson, StandardCharsets.UTF_8, StandardOpenOption.CREATE);
+            Files.writeString(fitxer, "", StandardCharsets.UTF_8, StandardOpenOption.CREATE);
         } catch (Exception ex) {
             throw new IOException("Error creant el fitxer del rol: ", ex);
         }

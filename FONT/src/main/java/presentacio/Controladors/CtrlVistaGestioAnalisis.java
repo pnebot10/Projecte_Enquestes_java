@@ -168,7 +168,7 @@ public class CtrlVistaGestioAnalisis {
      * </ul>
      */
     private void comprovarAnalisiIAnarAResultats() {
-        AnalisiEnquesta act = new AnalisiEnquesta();
+        AnalisiEnquesta act = null;
         try {
             ctrlPresentacio.assignarEnquestaActual(idEnquestaActual);
              act = ctrlPresentacio.getAnalisiEnquestaActual();

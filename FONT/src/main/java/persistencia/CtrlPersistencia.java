@@ -26,12 +26,6 @@ import java.nio.file.*;
 public class CtrlPersistencia {
     /** Instància única de CtrlPersistencia. */
     private static CtrlPersistencia singletonObject;
-    /** Instància del controlador de persistència d'usuaris. */
-    private static PersistenciaUsuari persistenciaUsuari;
-    /** Instància del controlador de persistència d'enquestes. */
-    private static PersistenciaEnquesta persistenciaEnquesta;
-    /** Instància del controlador de persistència de preguntes. */
-    private static PersistenciaPregunta persistenciaPregunta;
     /** Ruta base per a l'emmagatzematge de dades. */
     private static String BASE_PATH;
 
@@ -48,9 +42,6 @@ public class CtrlPersistencia {
     public static CtrlPersistencia getInstance(String base) {
         if (singletonObject == null) {
             singletonObject = new CtrlPersistencia();
-            persistenciaUsuari = PersistenciaUsuari.getInstance(base);
-            persistenciaEnquesta = PersistenciaEnquesta.getInstance(base);
-            persistenciaPregunta = PersistenciaPregunta.getInstance(base);
         }
         BASE_PATH = base;
         return singletonObject;
@@ -63,7 +54,7 @@ public class CtrlPersistencia {
      * @return true si l'usuari existeix, false en cas contrari.
      */
     public boolean existeixUsuari(String username) {
-        return persistenciaUsuari.existeixUsuari(username);
+        return PersistenciaUsuari.getInstance(BASE_PATH).existeixUsuari(username);
     }
 
 
@@ -76,7 +67,7 @@ public class CtrlPersistencia {
      * @throws IOException Si hi ha un error en la creacio dels fitxers o directoris.
      */
     public void crearUsuari(String username, String pwd) throws UsuariJaExisteix, IllegalArgumentException, IOException {
-        persistenciaUsuari.crearUsuari(username, pwd);
+        PersistenciaUsuari.getInstance(BASE_PATH).crearUsuari(username, pwd);
     }
 
     /**
@@ -107,7 +98,7 @@ public class CtrlPersistencia {
      * @throws UsuariNoExisteix Si no existeix cap usuari amb aquest nom.
      */
     public Usuari getUsuari(String username) throws UsuariNoExisteix, IOException, EnquestaNoExisteix {
-        Usuari u = persistenciaUsuari.getUsuari(username);
+        Usuari u = PersistenciaUsuari.getInstance(BASE_PATH).getUsuari(username);
         File usuarisCarpeta = new File(BASE_PATH+"/usuari/" + username);
         File[] rols = usuarisCarpeta.listFiles();
         if (rols != null && rols.length > 1) {
@@ -135,7 +126,7 @@ public class CtrlPersistencia {
      * @throws EnquestaNoExisteix Si l'enquesta no existeix.
      */
     public Enquesta getEnquestaBuida(int idEnquesta) throws IOException, EnquestaNoExisteix {
-        return persistenciaEnquesta.getEnquestaBuida(idEnquesta);
+        return PersistenciaEnquesta.getInstance(BASE_PATH).getEnquestaBuida(idEnquesta);
     }
 
     /**
@@ -153,7 +144,7 @@ public class CtrlPersistencia {
      */
     public void assignarRol(String usnm, tipusRol trol, int encid) throws UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat, IOException {
         if (!existeixEnquesta(encid)) throw new EnquestaNoExisteix(String.valueOf(encid));
-        persistenciaUsuari.assignarRol(usnm, trol, encid);
+        PersistenciaUsuari.getInstance(BASE_PATH).assignarRol(usnm, trol, encid);
     }
 
 
@@ -167,7 +158,7 @@ public class CtrlPersistencia {
      */
     public void desassignarRol(String usnm, int encid, tipusRol trol) throws EnquestaNoExisteix, UsuariNoExisteix, UsuariNoTePermis, IOException {
         if (!existeixEnquesta(encid)) throw new EnquestaNoExisteix(String.valueOf(encid));
-        persistenciaUsuari.desassignarRol(usnm, encid, trol);
+        PersistenciaUsuari.getInstance(BASE_PATH).desassignarRol(usnm, encid, trol);
     }
 
 
@@ -181,7 +172,7 @@ public class CtrlPersistencia {
      * @param nom Nou nom per a l'enquesta.
      */
     public void setNom(int id, String nom) throws EnquestaNoExisteix, IOException {
-        persistenciaEnquesta.setNom(id, nom);
+        PersistenciaEnquesta.getInstance(BASE_PATH).setNom(id, nom);
     }
     /**
      * Actualitza la descripció d'una enquesta especificada pel seu identificador.
@@ -191,7 +182,7 @@ public class CtrlPersistencia {
      * @param desc Nova descripció per a l'enquesta.
      */
     public void setDescripcio(int id, String desc) throws EnquestaNoExisteix, IOException {
-        persistenciaEnquesta.setDescripcio(id, desc);
+        PersistenciaEnquesta.getInstance(BASE_PATH).setDescripcio(id, desc);
     }
 
 
@@ -203,7 +194,7 @@ public class CtrlPersistencia {
     public int guardarEnquesta(Enquesta e) throws IOException {
         int idEnquesta = getNextIdEnquesta();
         e.setId(idEnquesta);
-        persistenciaEnquesta.guardarEnquesta(idEnquesta, e);
+        PersistenciaEnquesta.getInstance(BASE_PATH).guardarEnquesta(idEnquesta, e);
         return idEnquesta;
     }
 
@@ -217,7 +208,7 @@ public class CtrlPersistencia {
     public void esborrarEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         try {
-            persistenciaEnquesta.esborrarEnquesta(idEnquesta);
+            PersistenciaEnquesta.getInstance(BASE_PATH).esborrarRolsEnquesta(idEnquesta);
             Path carpeta = Paths.get(BASE_PATH+"/enquesta", Integer.toString(idEnquesta));
             borrarCarpeta(carpeta);
         }catch (IOException ex) {
@@ -259,7 +250,7 @@ public class CtrlPersistencia {
     public void guardarResposta(String username, int idPregunta, int idEnquesta, Resposta<?> r) throws UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariJaHaRespostPregunta,IOException {
         if (!existeixUsuari(username)) throw new UsuariNoExisteix(username);
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        persistenciaPregunta.guardarResposta(username, idPregunta, idEnquesta, r);
+        PersistenciaPregunta.getInstance(BASE_PATH).guardarResposta(username, idPregunta, idEnquesta, r);
     }
 
 
@@ -272,7 +263,7 @@ public class CtrlPersistencia {
     public void eliminarResposta (String username,int idPregunta, int idEnquesta) throws  UsuariNoExisteix, EnquestaNoExisteix,UsuariNoHaRespost, PreguntaNoExisteix, IOException {
         if (!existeixUsuari(username)) throw new UsuariNoExisteix(username);
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        persistenciaPregunta.eliminarResposta(username, idPregunta, idEnquesta);
+        PersistenciaPregunta.getInstance(BASE_PATH).eliminarResposta(username, idPregunta, idEnquesta);
     }
 
 
@@ -284,7 +275,7 @@ public class CtrlPersistencia {
      * @return true si existeix una resposta per a la pregunta i enquesta especificades per l'usuari donat, false en cas contrari.
      */
     public boolean existeixResposta (String username,int idPregunta, int idEnquesta) {
-        return persistenciaPregunta.existeixResposta(username, idPregunta, idEnquesta);
+        return PersistenciaPregunta.getInstance(BASE_PATH).existeixResposta(username, idPregunta, idEnquesta);
     }
 
     /**
@@ -302,7 +293,7 @@ public class CtrlPersistencia {
     public Resposta<?> getResposta (String username,int idPregunta, int idEnquesta) throws IOException, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, UsuariNoHaRespost {
         if (!existeixUsuari(username)) throw new UsuariNoExisteix(username);
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        return persistenciaPregunta.getResposta(username, idPregunta, idEnquesta);
+        return PersistenciaPregunta.getInstance(BASE_PATH).getResposta(username, idPregunta, idEnquesta);
     }
 
     /**
@@ -316,7 +307,7 @@ public class CtrlPersistencia {
      */
     public ArrayList<Resposta<?>> getRespostesPregunta(int idEnquesta, Pregunta p) throws IOException, EnquestaNoExisteix, PreguntaNoExisteix {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        return persistenciaPregunta.getRespostesPregunta(idEnquesta, p);
+        return PersistenciaPregunta.getInstance(BASE_PATH).getRespostesPregunta(idEnquesta, p);
     }
 
     /**
@@ -347,7 +338,7 @@ public class CtrlPersistencia {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         int idPregunta = getNextIdPregunta(idEnquesta);
         pregunta.setIdPregunta(idPregunta);
-        return persistenciaPregunta.guardarPregunta(idEnquesta, pregunta);
+        return PersistenciaPregunta.getInstance(BASE_PATH).guardarPregunta(idEnquesta, pregunta);
     }
 
 
@@ -358,7 +349,7 @@ public class CtrlPersistencia {
      * @return true si la pregunta existeix en l'enquesta, false en cas contrari.
      */
     public boolean existeixPregunta(int idPregunta, int idEnquesta) {
-        return persistenciaPregunta.existeixPregunta(idPregunta, idEnquesta);
+        return PersistenciaPregunta.getInstance(BASE_PATH).existeixPregunta(idPregunta, idEnquesta);
     }
 
 
@@ -370,7 +361,7 @@ public class CtrlPersistencia {
      */
     public Pregunta getPregunta(int idPregunta, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        return persistenciaPregunta.getPregunta(idPregunta, idEnquesta);
+        return PersistenciaPregunta.getInstance(BASE_PATH).getPregunta(idPregunta, idEnquesta);
     }
 
     /**
@@ -380,7 +371,7 @@ public class CtrlPersistencia {
      */
     public ArrayList<Pregunta> getPreguntes(int idEnquesta) throws  PreguntaNoExisteix, EnquestaNoExisteix, IOException {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
-        return persistenciaPregunta.getPreguntes(idEnquesta);
+        return PersistenciaPregunta.getInstance(BASE_PATH).getPreguntes(idEnquesta);
     }
 
     /**
@@ -405,17 +396,9 @@ public class CtrlPersistencia {
      * @return true si l'enquesta existeix, false en cas contrari.
      */
     public boolean existeixEnquesta(int idEnquesta) {
-        return persistenciaEnquesta.existeixEnquesta(idEnquesta);
+        return PersistenciaEnquesta.getInstance(BASE_PATH).existeixEnquesta(idEnquesta);
     }
 
-    /*
-     * Retorna una enquesta amb l'identificador donat.
-     * @param idEnquesta identificador de l'enquesta que es vol retornar.
-     * @return la instància d'enquesta.
-
-    public Enquesta getEnquesta(int idEnquesta) throws EnquestaNoExisteix, IOException {
-        return persistenciaEnquesta.getEnquesta(idEnquesta);
-    }*/
 
     /**
      * Guarda l'anàlisi d'una enquesta específica a persistència.
@@ -424,7 +407,7 @@ public class CtrlPersistencia {
      * @param analisi L'objecte AnalisiEnquesta que es vol guardar al sistema de persistència.
      */
     public void guardarAnalisiEnquesta(int idEnquesta, AnalisiEnquesta analisi) throws IOException, EnquestaNoExisteix {
-        persistenciaEnquesta.guardarAnalisiEnquesta(idEnquesta, analisi);
+        PersistenciaEnquesta.getInstance(BASE_PATH).guardarAnalisiEnquesta(idEnquesta, analisi);
     }
 
     /**
@@ -436,7 +419,7 @@ public class CtrlPersistencia {
      * @throws AnalisiNoExisteix Si l'anàlisi no existeix.
      */
     public AnalisiEnquesta getAnalisiEnquesta(int idEnquesta) throws  EnquestaNoExisteix, AnalisiNoExisteix,IOException {
-        return persistenciaEnquesta.getAnalisiEnquesta(idEnquesta);
+        return PersistenciaEnquesta.getInstance(BASE_PATH).getAnalisiEnquesta(idEnquesta);
     }
 
     /** Mètode privat per obtenir el següent identificador d'enquesta disponible.
@@ -505,7 +488,7 @@ public class CtrlPersistencia {
      * @return true si l'usuari te el rol en l'enquesta, false en cas contrari.
      */
     public boolean existeixRol(String usnm, tipusRol trol, int encid) {
-        return persistenciaUsuari.existeixRol(usnm, trol, encid);
+        return PersistenciaUsuari.getInstance(BASE_PATH).existeixRol(usnm, trol, encid);
     }
 
 /**
@@ -513,7 +496,7 @@ public class CtrlPersistencia {
  * i les converteix a objectes de domini {@link Plantilla}.
  * */
     public ArrayList<Plantilla> getPlantilles() {
-        Path fitxer = Paths.get(BASE_PATH + "/plantilles.json");
+        Path fitxer = Paths.get(BASE_PATH, "plantilles.json");
         ArrayList<Plantilla> plantilles = new ArrayList<>();
         if (!Files.exists(fitxer)) {
             System.out.println("No se encontro el plantilla.");
@@ -544,7 +527,7 @@ public class CtrlPersistencia {
     public void setPlantilles(ArrayList<Plantilla> plantilles){
         ArrayList<PlantillaDTO> plantillesDTO = DTOconverter.getInstance().plantillesToDTO(plantilles);
         try {
-            Path fitxer = Paths.get(BASE_PATH+"/plantilles.json");
+            Path fitxer = Paths.get(BASE_PATH,"plantilles.json");
             Path carpeta = fitxer.getParent();
             if (carpeta != null && !Files.exists(carpeta)) {
                 Files.createDirectories(carpeta);
