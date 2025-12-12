@@ -20,29 +20,34 @@ import presentacio.vistes.VistaGestioUsuari;
  * de gestió d'usuari.
  */
 public class CtrlVistaGestioUsuari {
-    /** Controlador principal de presentació */
-    private final CtrlPresentacio ctrlPresentacio;
+    /** Instancia que ens permet fer singleton d'aquest controlador */
+    private static CtrlVistaGestioUsuari ctrlVistaGestioUsuari;
     /** Vista asociada a aquest controlador*/
     private VistaGestioUsuari vista;
 
     /**
-     * Creadora d'un nou controlador per a la vista de gestió d'usuari.
-     *
-     * També es crea i inicialitza la {@link VistaGestioUsuari}
-     * passant-hi aquest controlador com a referència.
-     *
-     * @param ctrlPresentacio controlador principal de presentació
-     *                        amb el qual es coordina aquesta vista.
+     * Creadora.
      */
-    public CtrlVistaGestioUsuari(CtrlPresentacio ctrlPresentacio) {
-        this.ctrlPresentacio = ctrlPresentacio;
-        this.vista = new VistaGestioUsuari(this);
+    private CtrlVistaGestioUsuari() {}
+
+    /**
+     Retorna la instancia singleton del controlador, creant-la si no existeix.
+     @return La instància singleton de CtrlVistaGestioUsuari.
+     */
+    public static CtrlVistaGestioUsuari getInstance() {
+        if (ctrlVistaGestioUsuari == null) {
+            ctrlVistaGestioUsuari = new CtrlVistaGestioUsuari();
+        }
+        return ctrlVistaGestioUsuari;
     }
 
     /**
      * Arrenca el flux de gestió d'usuari.
      */
     public void arrancar() {
+        if (this.vista == null) {
+            this.vista = new VistaGestioUsuari();
+        }
         vista.mostrarPantallaInicial();
         vista.ferVisible();
     }
@@ -109,7 +114,7 @@ public class CtrlVistaGestioUsuari {
         }
 
         try {
-            ctrlPresentacio.crearUsuari(username, password);
+            CtrlPresentacio.getInstance().crearUsuari(username, password);
             JOptionPane.showMessageDialog(
                     null,
                     "Usuari creat correctament.",
@@ -157,9 +162,9 @@ public class CtrlVistaGestioUsuari {
         }
 
         try {
-            ctrlPresentacio.iniciarsessio(username, password);
+            CtrlPresentacio.getInstance().iniciarsessio(username, password);
             vista.ferInvisible();
-            ctrlPresentacio.mostrarVistaMenu();
+            CtrlPresentacio.getInstance().mostrarVistaMenu();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
                     null,

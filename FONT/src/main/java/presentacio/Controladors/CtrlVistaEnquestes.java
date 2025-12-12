@@ -12,26 +12,34 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import dto.PreguntaDTO;
 import javax.swing.JOptionPane;
 
 public class CtrlVistaEnquestes {
-    private CtrlPresentacio ctrlPresentacio;
+    /** Instància de la vista d'enquestes gestionada per aquest controlador. */
     private VistaEnquestes vistaEnquestes;
+    /** Instància singleton del controlador. */
+    private static CtrlVistaEnquestes ctrlVistaEnquestes;
 
     /**
+     Constructor del controlador.
+     */
+    private CtrlVistaEnquestes() {}
 
-     Controlador de la VistaEnquestes.
-
-     Gestiona les interaccions de l'usuari amb la llista d'enquestes, incloent-hi la visualització,
-
-     selecció per a modificació, esborrament, importació, exportació i creació de noves enquestes.
+    /**
+     * Controlador de la VistaEnquestes.
+     * Gestiona les interaccions de l'usuari amb la llista d'enquestes, incloent-hi la visualització,
+     * selecció per a modificació, esborrament, importació, exportació i creació de noves enquestes.
      */
 
-    public CtrlVistaEnquestes(CtrlPresentacio ctrlPresentacio) {
-        this.ctrlPresentacio = ctrlPresentacio;
-        // La vista recibe 'this' (el controlador) para gestionar sus acciones
-        this.vistaEnquestes = new VistaEnquestes(this);
+    /**
+     Retorna la instancia singleton del controlador, creant-la si no existeix.
+     @return La instància singleton de CtrlVistaEnquestes.
+     */
+    public static CtrlVistaEnquestes getInstance() {
+        if (ctrlVistaEnquestes == null) {
+            ctrlVistaEnquestes = new CtrlVistaEnquestes();
+        }
+        return ctrlVistaEnquestes;
     }
 
 
@@ -40,9 +48,8 @@ public class CtrlVistaEnquestes {
      Fa visible la vista de gestió d'enquestes.
      */
     public void arrancar() {
-        // Inicializa la vista si no existe y se pasa a sí mismo como controlador
         if (this.vistaEnquestes == null) {
-            this.vistaEnquestes = new VistaEnquestes(this);
+            this.vistaEnquestes = new VistaEnquestes();
         }
         this.vistaEnquestes.ferVisible();
     }
@@ -66,7 +73,7 @@ public class CtrlVistaEnquestes {
 
     public void tornarEnrerePulsat() {
         this.ocultar();
-        ctrlPresentacio.mostrarVistaMenu();
+        CtrlPresentacio.getInstance().mostrarVistaMenu();
     }
 
     /**
@@ -83,7 +90,7 @@ public class CtrlVistaEnquestes {
      */
 
     public void enquestaSeleccionadaPulsat(int idenq, String nomenq, String desc) {
-        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(nomenq, idenq,desc);
+        CtrlPresentacio.getInstance().mostrarVistaModificarEnquestaMenu(nomenq, idenq,desc);
     }
 
     /**
@@ -98,7 +105,7 @@ public class CtrlVistaEnquestes {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
         try {
-            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.MODIFICADOR);
+            return CtrlPresentacio.getInstance().obtenirenquestesxrol(tipusRol.MODIFICADOR);
 
         }
         catch (Exception ex) {
@@ -119,7 +126,7 @@ public class CtrlVistaEnquestes {
      */
 
     public void enquestaEsborrarPulsat(int id, String nom) {
-        ctrlPresentacio.esborrarenquesta(nom, id);
+        CtrlPresentacio.getInstance().esborrarenquesta(nom, id);
 
     }
 
@@ -132,7 +139,7 @@ public class CtrlVistaEnquestes {
      */
     public void crearDesDePlantillaPulsat() {
         try {
-            ArrayList<EnquestaDTO> plantilles = ctrlPresentacio.getPlantillesUsuari();
+            ArrayList<EnquestaDTO> plantilles = CtrlPresentacio.getInstance().getPlantillesUsuari();
             vistaEnquestes.activarModeSeleccionarPlantilla(plantilles);
         } catch (NoTeCapPlantilla e) {
             JOptionPane.showMessageDialog(
@@ -162,7 +169,7 @@ public class CtrlVistaEnquestes {
      */
 
     public void importarEnquestaPulsat(File fitxer)throws NoExisteixTipusPregunta, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, IOException {
-        ctrlPresentacio.importarEnquesta(fitxer);
+        CtrlPresentacio.getInstance().importarEnquesta(fitxer);
     }
 
     /**
@@ -178,7 +185,7 @@ public class CtrlVistaEnquestes {
      @param fitxer El nom del fitxer de sortida.
      */
     public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {
-        ctrlPresentacio.exportarEnquesta(id, nom, directori, fitxer);
+        CtrlPresentacio.getInstance().exportarEnquesta(id, nom, directori, fitxer);
     }
 
     /**
@@ -189,7 +196,7 @@ public class CtrlVistaEnquestes {
      */
 
     public void plantillaSeleccionadaPulsat(int idEnquesta){
-        ctrlPresentacio.crearEnquestaplantilla(idEnquesta);
+        CtrlPresentacio.getInstance().crearEnquestaplantilla(idEnquesta);
     }
 
     /**
@@ -201,7 +208,7 @@ public class CtrlVistaEnquestes {
      @param descripcio La descripció de la nova enquesta.
      */
     public void crearNovaEnquesta(String nom, String descripcio) {
-        ctrlPresentacio.crearenquestanova(nom, descripcio);
+        CtrlPresentacio.getInstance().crearenquestanova(nom, descripcio);
     }
 
     /**
@@ -215,7 +222,7 @@ public class CtrlVistaEnquestes {
      *         {@code false} en cas contrari
      */
     public boolean potEsborrarEnquesta(int idE){
-        return ctrlPresentacio.potEsborrarEnquesta(idE);
+        return CtrlPresentacio.getInstance().potEsborrarEnquesta(idE);
     }
 }
 

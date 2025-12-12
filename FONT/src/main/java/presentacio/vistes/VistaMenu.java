@@ -7,8 +7,6 @@ import java.awt.*;
 
 public class VistaMenu extends JFrame {
 
-    private CtrlVistaMenu ctrlVistaMenu;
-
     // Componentes de la interfaz
     private RoundJButton btnEnquestes;
     private RoundJButton btnRespostes;
@@ -18,11 +16,8 @@ public class VistaMenu extends JFrame {
     /**
 
      Constructor de la vista que rep el controlador de la vista.
-
-     @param ctrl El controlador de la vista de menú per gestionar les accions de l'usuari.
      */
-    public VistaMenu(CtrlVistaMenu ctrl) {
-        this.ctrlVistaMenu = ctrl;
+    public VistaMenu() {
 
         setTitle("Menú Principal");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -142,10 +137,10 @@ public class VistaMenu extends JFrame {
      */
 
     private void asignarListeners() {
-        btnEnquestes.addActionListener(e -> ctrlVistaMenu.menuEnquestesPulsat());
-        btnRespostes.addActionListener(e -> ctrlVistaMenu.menuRespostesPulsat());
-        btnAnalisi.addActionListener(e -> ctrlVistaMenu.menuAnalisiPulsat());
-        btnTancaSessio.addActionListener(e -> ctrlVistaMenu.tancarSessio());
+        btnEnquestes.addActionListener(e -> CtrlVistaMenu.getInstance().menuEnquestesPulsat());
+        btnRespostes.addActionListener(e -> CtrlVistaMenu.getInstance().menuRespostesPulsat());
+        btnAnalisi.addActionListener(e -> CtrlVistaMenu.getInstance().menuAnalisiPulsat());
+        btnTancaSessio.addActionListener(e -> CtrlVistaMenu.getInstance().tancarSessio());
     }
 
     /**

@@ -21,21 +21,25 @@ import java.util.List;
  * (guardar, modificar, esborrar, importar i exportar).
  */
 public class CtrlVistaRespostes {
-    /** Referència al controlador principal de la capa de presentació. */
-    private CtrlPresentacio ctrlPresentacio;
     /** Instància de la vista de respostes gestionada per aquest controlador. */
     private VistaRespostes vistaRespostes;
+    /** Instància singleton del controlador. */
+    private static CtrlVistaRespostes ctrlVistaRespostes;
 
     /**
      * Constructor del controlador.
-     * Inicialitza la vista de respostes i li passa la referència d'aquest controlador.
-     *
-     * @param ctrlPresentacio controlador principal de presentació.
      */
-    public CtrlVistaRespostes(CtrlPresentacio ctrlPresentacio) {
-        this.ctrlPresentacio = ctrlPresentacio;
-        // La vista rep 'this' (el controlador) per gestionar les seves accions
-        this.vistaRespostes = new VistaRespostes(this);
+    private CtrlVistaRespostes() {}
+
+    /**
+     Retorna la instancia singleton del controlador, creant-la si no existeix.
+     @return La instància singleton de CtrlVistaRespostes.
+     */
+    public static CtrlVistaRespostes getInstance() {
+        if (ctrlVistaRespostes == null) {
+            ctrlVistaRespostes = new CtrlVistaRespostes();
+        }
+        return ctrlVistaRespostes;
     }
 
     /**
@@ -65,7 +69,7 @@ public class CtrlVistaRespostes {
      */
     public void tornarEnrerePulsat() {
         this.ocultar();
-        ctrlPresentacio.mostrarVistaMenu();
+        CtrlPresentacio.getInstance().mostrarVistaMenu();
     }
 
     /**
@@ -78,7 +82,7 @@ public class CtrlVistaRespostes {
     public List<EnquestaDTO> obtenirEnquestesPerSeleccio() {
         // Lògica per mostrar la vista de gestió d'enquestes
         try {
-            return ctrlPresentacio.obtenirenquestesxrol(tipusRol.RESPONENT);
+            return CtrlPresentacio.getInstance().obtenirenquestesxrol(tipusRol.RESPONENT);
         } catch (Exception ex) {
             // En cas d'error, retornem llista buida per no trencar la vista
             // Podria ser convenient loguejar l'error o mostrar un avís
@@ -94,8 +98,8 @@ public class CtrlVistaRespostes {
      * @return llista d'objectes {@link PreguntaDTO} que pertanyen a l'enquesta.
      */
     public List<PreguntaDTO> obtenirPreguntesEnquesta(int idEnq) {
-        ctrlPresentacio.assignarEnquestaActual(idEnq);
-        return ctrlPresentacio.getPreguntesDeEnquestaActual();
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
+        return CtrlPresentacio.getInstance().getPreguntesDeEnquestaActual();
     }
 
     /**
@@ -108,11 +112,11 @@ public class CtrlVistaRespostes {
      * @throws FormatRespostaIncorrecte si el format de la resposta no és vàlid per al tipus de pregunta.
      */
     public void guardarModificacioResposta(int idEnq, int idPreg, String novaRes) throws NumberFormatException, FormatRespostaIncorrecte {
-        ctrlPresentacio.assignarEnquestaActual(idEnq);
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
         if(novaRes.isBlank()){
-            ctrlPresentacio.esborrarResposta(idPreg);
+            CtrlPresentacio.getInstance().esborrarResposta(idPreg);
         }
-        else ctrlPresentacio.modificarResposta(idPreg, novaRes);
+        else CtrlPresentacio.getInstance().modificarResposta(idPreg, novaRes);
     }
 
     /**
@@ -123,8 +127,8 @@ public class CtrlVistaRespostes {
      * @throws IllegalArgumentException si els identificadors no són vàlids o hi ha un error lògic.
      */
     public void esborrarResposta(int idEnq, int idPregunta) throws IllegalArgumentException {
-        ctrlPresentacio.assignarEnquestaActual(idEnq);
-        ctrlPresentacio.esborrarResposta(idPregunta);
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
+        CtrlPresentacio.getInstance().esborrarResposta(idPregunta);
     }
 
     /**
@@ -143,13 +147,13 @@ public class CtrlVistaRespostes {
      * @throws UsuariJaHaRespostPregunta si s'intenta respondre una pregunta ja resposta sense estar en mode modificació.
      */
     public void guardarRespostesEnquesta(int idEnq, List<PreguntaDTO> preguntaDTOS) throws IllegalStateException, ErrorEnFitxers, UsuariNoExisteix, EnquestaNoExisteix, PreguntaNoExisteix, NumberFormatException, FormatRespostaIncorrecte, UsuariJaHaRespostPregunta {
-        ctrlPresentacio.assignarEnquestaActual(idEnq);
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
         PreguntaDTO preguntaDTO;
         for (int i = 0; i < preguntaDTOS.size(); i++) {
             preguntaDTO = preguntaDTOS.get(i);
             // Només registrem si hi ha resposta o si és obligatòria (el domini validarà si està buida i és obligatòria)
             if (!preguntaDTO.getRespostaUsuari().isBlank() || preguntaDTO.isObligatoria()) {
-                ctrlPresentacio.registrarResposta(preguntaDTO.getIdPregunta(), preguntaDTO.getTipus(), preguntaDTO.getRespostaUsuari());
+                CtrlPresentacio.getInstance().registrarResposta(preguntaDTO.getIdPregunta(), preguntaDTO.getTipus(), preguntaDTO.getRespostaUsuari());
             }
         }
     }
@@ -165,8 +169,8 @@ public class CtrlVistaRespostes {
      * @throws IOException si hi ha un error de lectura del fitxer.
      */
     public void importarRespostes(int idEnq, File fitxer) throws FormatRespostaIncorrecte, NumberFormatException, PreguntaNoExisteix, IOException {
-        ctrlPresentacio.assignarEnquestaActual(idEnq);
-        ctrlPresentacio.importarResposta(fitxer);
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
+        CtrlPresentacio.getInstance().importarResposta(fitxer);
     }
 
     /**
@@ -178,7 +182,7 @@ public class CtrlVistaRespostes {
      * @throws IOException si hi ha un error d'escriptura del fitxer.
      */
     public void exportarRespostes(int idEnq, String ruta, String nomF) throws IOException {
-        ctrlPresentacio.assignarEnquestaActual(idEnq);
-        ctrlPresentacio.exportarResposta(ruta, nomF);
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
+        CtrlPresentacio.getInstance().exportarResposta(ruta, nomF);
     }
 }

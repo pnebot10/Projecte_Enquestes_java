@@ -11,31 +11,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CtrlVistaModificarEnquesta {
-
-    private  CtrlPresentacio ctrlPresentacio;
-    private  String enquestaNom;
+    /** Instància singleton del controlador. */
+    private static CtrlVistaModificarEnquesta ctrlVistaModificarEnquesta;
+    /** Nom de l'enquesta actual. */
+    private String enquestaNom;
+    /** Identificador de l'enquesta actual. */
     private int idenquesta;
-    private String desc;// Nom de l'enquesta
+    /** Descripció de l'enquesta actual. */
+    private String desc;
+    /** Vista de modificació de l'enquesta gestionada per aquest controlador. */
     private VistaModificarEnquesta vistaModificarEnquestaMenu;
+
     /**
-
      Constructor.
-
-     @param ctrlPresentacio El controlador de presentació principal.
-
-     @param enquestaNom El nom de l'enquesta a modificar (per mostrar al títol).
-
-     @param idenquesta L'identificador únic de l'enquesta.
-
-     @param desc La descripció actual de l'enquesta.
      */
-    public CtrlVistaModificarEnquesta(CtrlPresentacio ctrlPresentacio, String enquestaNom, int idenquesta, String desc) {
-        this.ctrlPresentacio = ctrlPresentacio;
-        this.enquestaNom = enquestaNom;
-        this.idenquesta = idenquesta;
-        this.vistaModificarEnquestaMenu = new VistaModificarEnquesta(this);
-        this.desc = desc;
+    private CtrlVistaModificarEnquesta() {}
+
+    /**
+     Retorna la instancia singleton del controlador, creant-la si no existeix.
+     @return La instància singleton de CtrlVistaModificarEnquesta.
+     */
+    public static CtrlVistaModificarEnquesta getInstance() {
+        if (ctrlVistaModificarEnquesta == null) {
+            ctrlVistaModificarEnquesta = new CtrlVistaModificarEnquesta();
+        }
+        return ctrlVistaModificarEnquesta;
     }
+
     /**
 
      Inicialitza i fa visible la vista de modificació de l'enquesta.
@@ -48,9 +50,8 @@ public class CtrlVistaModificarEnquesta {
      */
 
     public void arrancar(String nomenq, int idenq, String desc) {
-        // Inicializa la vista si no existe y se pasa a sí mismo como controlador
         if (this.vistaModificarEnquestaMenu == null) {
-            this.vistaModificarEnquestaMenu = new VistaModificarEnquesta(this);
+            this.vistaModificarEnquestaMenu = new VistaModificarEnquesta();
         }
         this.enquestaNom = nomenq;
         this.idenquesta = idenq;
@@ -76,7 +77,7 @@ public class CtrlVistaModificarEnquesta {
 
     public void tornarEnrerePulsat() {
         this.ocultar();
-        ctrlPresentacio.mostrarVistaModificarEnquesta();
+        CtrlPresentacio.getInstance().mostrarVistaModificarEnquesta();
     }
 
 
@@ -120,7 +121,7 @@ public class CtrlVistaModificarEnquesta {
         }
 
         try {
-            ctrlPresentacio.assignarRol(txtUsername,cmbRol,idenquesta);
+            CtrlPresentacio.getInstance().assignarRol(txtUsername,cmbRol,idenquesta);
 //            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
 
         }catch(RolJaAssociat e) {
@@ -167,7 +168,7 @@ public class CtrlVistaModificarEnquesta {
         }
 
         try{
-            ctrlPresentacio.desassignarRol(username,rol,idenquesta);
+            CtrlPresentacio.getInstance().desassignarRol(username,rol,idenquesta);
 
 
         }
@@ -202,7 +203,7 @@ public class CtrlVistaModificarEnquesta {
     public void crearPreguntaPulsat(String tipus, String textPregunta, ArrayList<String> opcions,boolean esObligatoria) {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
-        ctrlPresentacio.crearpregunta(tipus,textPregunta,opcions,esObligatoria);
+        CtrlPresentacio.getInstance().crearpregunta(tipus,textPregunta,opcions,esObligatoria);
     }
 
     /**
@@ -221,11 +222,11 @@ public class CtrlVistaModificarEnquesta {
 
         System.out.println("--- CRIDA AL DOMINI ---");
         System.out.println("Esborrant la pregunta ID: " + preguntaId + " de l'enquesta");
-        ctrlPresentacio.esborrarpregunta(question, preguntaId );
+        CtrlPresentacio.getInstance().esborrarpregunta(question, preguntaId );
 
         // Després d'esborrar, tornem a la vista anterior (Modificar Enquesta Detall)
         ocultar();
-        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(this.enquestaNom,this.idenquesta,this.desc);
+        CtrlPresentacio.getInstance().mostrarVistaModificarEnquestaMenu(this.enquestaNom,this.idenquesta,this.desc);
     }
     /**
      * Simula la crida al domini per obtenir les preguntes de l'enquesta actual.
@@ -233,7 +234,7 @@ public class CtrlVistaModificarEnquesta {
      */
     public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
         // Aquesta lògica reemplaça la crida real a:
-        return ctrlPresentacio.getPreguntesDeEnquestaActual();
+        return CtrlPresentacio.getInstance().getPreguntesDeEnquestaActual();
 
     }
 
@@ -256,11 +257,11 @@ public class CtrlVistaModificarEnquesta {
 
 
 
-        ctrlPresentacio.modificarTitol(nouTitol);
+        CtrlPresentacio.getInstance().modificarTitol(nouTitol);
 
         // 3. Tornem a la vista de modificació detallada, passant el nou nom
         ocultar();
-        ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, idenquesta,desc);
+        CtrlPresentacio.getInstance().mostrarVistaModificarEnquestaMenu(enquestaNom, idenquesta,desc);
     }
 
     /**
@@ -291,9 +292,9 @@ public class CtrlVistaModificarEnquesta {
             return;
         }
 
-        ctrlPresentacio.assignarEnquestaActual(idenquesta);
+        CtrlPresentacio.getInstance().assignarEnquestaActual(idenquesta);
         try {
-            ctrlPresentacio.modificarDesc(text);
+            CtrlPresentacio.getInstance().modificarDesc(text);
             desc = text;
         }
         catch (Exception e) {
@@ -312,7 +313,7 @@ public class CtrlVistaModificarEnquesta {
      *         {@code false} en cas contrari
      */
     public boolean potGestionarRols(){
-        return ctrlPresentacio.potEsborrarEnquesta(idenquesta);
+        return CtrlPresentacio.getInstance().potEsborrarEnquesta(idenquesta);
     }
 }
 

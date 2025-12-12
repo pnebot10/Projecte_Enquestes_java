@@ -15,10 +15,6 @@ import dto.PreguntaDTO; // Necessitem el DTO de pregunta
  * canvi de títol i canvi de descripció.
  */
 public class VistaModificarEnquesta extends JFrame {
-
-
-    private final CtrlVistaModificarEnquesta ctrlVista;
-
     // Components PRINCIPALS
     private JPanel panelCards;
     private CardLayout cardLayout;
@@ -102,25 +98,22 @@ public class VistaModificarEnquesta extends JFrame {
 
     /**
      * Constructor.
-     * @param ctrl El controlador d'aquesta vista.
      */
-    public VistaModificarEnquesta(CtrlVistaModificarEnquesta ctrl) {
-        this.ctrlVista = ctrl;
-
-        this.lblTitolEnquestaActual = new JLabel(ctrl.getEnquestaNom(), SwingConstants.CENTER);
+    public VistaModificarEnquesta() {
+        this.lblTitolEnquestaActual = new JLabel(CtrlVistaModificarEnquesta.getInstance().getEnquestaNom(), SwingConstants.CENTER);
 
         String[] rols = {"MODIFICADOR", "RESPONENT"};
         this.cmbRolDesassignar = new JComboBox<>(rols);
         this.cmbRol = new JComboBox<>(rols);
 
-        setTitle("Modificar Enquesta: " + ctrl.getEnquestaNom());
+        setTitle("Modificar Enquesta: " + CtrlVistaModificarEnquesta.getInstance().getEnquestaNom());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(true);
         setPreferredSize(new Dimension(950, 750));
 
         // Inicialitzem les etiquetes dinàmiques de les cards
-        this.lblTitolActualTitolCard = new JLabel("Títol actual: " + ctrlVista.getEnquestaNom(), SwingConstants.LEFT);
-        this.lblDescripcioActualDescripcioCard = new JLabel("Descripció actual: " + ctrlVista.getDescripcioActual(), SwingConstants.LEFT);
+        this.lblTitolActualTitolCard = new JLabel("Títol actual: " + CtrlVistaModificarEnquesta.getInstance().getEnquestaNom(), SwingConstants.LEFT);
+        this.lblDescripcioActualDescripcioCard = new JLabel("Descripció actual: " + CtrlVistaModificarEnquesta.getInstance().getDescripcioActual(), SwingConstants.LEFT);
         inicialitzarComponents();
         pack();
         setLocationRelativeTo(null);
@@ -771,7 +764,7 @@ public class VistaModificarEnquesta extends JFrame {
     public void carregarPreguntesPerEsborrar() {
         panelLlistaPreguntesEsborrar.removeAll();
 
-        List<PreguntaDTO> preguntes = ctrlVista.getPreguntesDeEnquestaActual();
+        List<PreguntaDTO> preguntes = CtrlVistaModificarEnquesta.getInstance().getPreguntesDeEnquestaActual();
 
         if (preguntes.isEmpty()) {
             JLabel lblNoTrobades = new JLabel("Aquesta enquesta no conté preguntes a esborrar.", SwingConstants.CENTER);
@@ -837,7 +830,7 @@ public class VistaModificarEnquesta extends JFrame {
             );
 
             if (confirm == JOptionPane.YES_OPTION) {
-                ctrlVista.esborrarPreguntaPulsat(pregunta.getIdPregunta(),pregunta.getQuestion());
+                CtrlVistaModificarEnquesta.getInstance().esborrarPreguntaPulsat(pregunta.getIdPregunta(),pregunta.getQuestion());
 
             }
             mostrarCard(CARD_ESBORRAR_PREGUNTA);
@@ -943,7 +936,7 @@ public class VistaModificarEnquesta extends JFrame {
      * Assigna els listeners als components.
      */
     private void asignarListeners() {
-        btnTornarEnrerePrincipal.addActionListener(e -> ctrlVista. tornarEnrerePulsat());
+        btnTornarEnrerePrincipal.addActionListener(e -> CtrlVistaModificarEnquesta.getInstance(). tornarEnrerePulsat());
         btnCanviarTitol.addActionListener(e -> mostrarCard(CARD_CANVIAR_TITOL));
         btnCanviarDescripcio.addActionListener(e -> mostrarCard(CARD_CANVIAR_DESCRIPCIO)); // NOU LISTENER
         btnCrearPreguntaAccio.addActionListener(e -> { netejarCamps(); mostrarCard(CARD_CREAR_PREGUNTA); });
@@ -962,14 +955,14 @@ public class VistaModificarEnquesta extends JFrame {
         // CARD_CANVIAR_TITOL
         btnTornarEnrereTitol.addActionListener(e -> mostrarCard(CARD_ACCIONS));
         btnAplicarCanviTitol.addActionListener(e -> {
-            ctrlVista.modificarNomEnquestaPulsat(txtNouTitol.getText());
+            CtrlVistaModificarEnquesta.getInstance().modificarNomEnquestaPulsat(txtNouTitol.getText());
             actualitzarNomEnquesta(txtNouTitol.getText());
         });
 
         // CARD_CANVIAR_DESCRIPCIO (NOUS LISTENERS)
         btnTornarEnrereDescripcio.addActionListener(e -> mostrarCard(CARD_ACCIONS));
         btnAplicarCanviDescripcio.addActionListener(e -> {
-            ctrlVista.aplicarCanviDescripcioPulsat(txtNovaDescripcio.getText());
+            CtrlVistaModificarEnquesta.getInstance().aplicarCanviDescripcioPulsat(txtNovaDescripcio.getText());
             actualitzarDescripcioEnquesta(txtNovaDescripcio.getText());
             txtNovaDescripcio.setText(txtNovaDescripcio.getText());
             lblDescripcioActualDescripcioCard.setText("Descripció actual: " + txtNovaDescripcio.getText());
@@ -977,7 +970,7 @@ public class VistaModificarEnquesta extends JFrame {
 
         });
         btnAplicarCanviRol.addActionListener(e -> { // Listener per al NOU botó
-            ctrlVista.assignarRolPulsat(txtUsername.getText(), cmbRol.getSelectedItem().toString());
+            CtrlVistaModificarEnquesta.getInstance().assignarRolPulsat(txtUsername.getText(), cmbRol.getSelectedItem().toString());
             mostrarCard(CARD_ACCIONS);
         });
         // CARD_ESBORRAR_PREGUNTA
@@ -1002,7 +995,7 @@ public class VistaModificarEnquesta extends JFrame {
                 }
             }
 
-            ctrlVista.crearPreguntaPulsat(tipus, textPregunta, opcions, esObligatoria);
+            CtrlVistaModificarEnquesta.getInstance().crearPreguntaPulsat(tipus, textPregunta, opcions, esObligatoria);
             // Netejar camps en èxit
             netejarCamps();
             mostrarMissatgeConfirmacio("PREGUNTA CREADA AMB EXIT!");
@@ -1011,7 +1004,7 @@ public class VistaModificarEnquesta extends JFrame {
         btnAplicarDesassignar.addActionListener(e -> {
             String username = txtUsernameDesassignar.getText();
             String rol = (String) cmbRolDesassignar.getSelectedItem();
-            ctrlVista.desassignarRolPulsat(username, rol);
+            CtrlVistaModificarEnquesta.getInstance().desassignarRolPulsat(username, rol);
             mostrarCard(CARD_ACCIONS);
         });
         btnTornarDesassignar.addActionListener(e -> mostrarCard(CARD_ACCIONS));
@@ -1049,13 +1042,13 @@ public class VistaModificarEnquesta extends JFrame {
     public void mostrarCard(String cardName) {
         // En cas de tornar a la card de títol, recarregar el valor actual
         if (cardName.equals(CARD_CANVIAR_TITOL)) {
-            txtNouTitol.setText(ctrlVista.getEnquestaNom());
-            lblTitolActualTitolCard.setText("Títol actual: " + ctrlVista.getEnquestaNom());
+            txtNouTitol.setText(CtrlVistaModificarEnquesta.getInstance().getEnquestaNom());
+            lblTitolActualTitolCard.setText("Títol actual: " + CtrlVistaModificarEnquesta.getInstance().getEnquestaNom());
         }
 
         // En cas de canviar a la card de descripció, recarregar el valor actual
         if (cardName.equals(CARD_CANVIAR_DESCRIPCIO)) {
-            String descripcioActual = ctrlVista.getDescripcioActual();
+            String descripcioActual = CtrlVistaModificarEnquesta.getInstance().getDescripcioActual();
             txtNovaDescripcio.setText(descripcioActual);
             lblDescripcioActualDescripcioCard.setText("Descripció actual: " + descripcioActual);
         }
@@ -1119,7 +1112,7 @@ public class VistaModificarEnquesta extends JFrame {
      * Fa visible la vista.
      */
     public void ferVisible() {
-        boolean pot = ctrlVista.potGestionarRols();
+        boolean pot = CtrlVistaModificarEnquesta.getInstance().potGestionarRols();
         btnAssignarRol.setVisible(pot);
         btnDesassignarRol.setVisible(pot);
         setVisible(true);

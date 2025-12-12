@@ -17,7 +17,6 @@ import presentacio.Controladors.CtrlVistaEnquestes;
 
 public class VistaEnquestes extends JFrame {
 
-    private final CtrlVistaEnquestes ctrlVista;
 
     // Panells per alternar entre modes (Gestió amb CardLayout)
     private JPanel panelCards;
@@ -58,11 +57,8 @@ public class VistaEnquestes extends JFrame {
 
     /**
      * Constructor.
-     * @param ctrl El controlador de presentació.
      */
-    public VistaEnquestes(CtrlVistaEnquestes ctrl) {
-        this.ctrlVista = ctrl;
-
+    public VistaEnquestes() {
         setTitle("Gestió d'Enquestes");
         setResizable(true);
 
@@ -164,11 +160,11 @@ public class VistaEnquestes extends JFrame {
      * Assigna els listeners als components globals.
      */
     private void asignarListeners() {
-        btnTornarEnrere.addActionListener(e -> ctrlVista.tornarEnrerePulsat());
+        btnTornarEnrere.addActionListener(e -> CtrlVistaEnquestes.getInstance().tornarEnrerePulsat());
 
         // btnCrearNova listener modificat a inicialitzarComponents
 
-        btnCrearPlantilla.addActionListener(e -> ctrlVista.crearDesDePlantillaPulsat());
+        btnCrearPlantilla.addActionListener(e -> CtrlVistaEnquestes.getInstance().crearDesDePlantillaPulsat());
 
         // MODIFICAT: Ara el botó importar obre el panell intern d'importació
         btnImportar.addActionListener(e -> activarModeImportacio());
@@ -180,7 +176,7 @@ public class VistaEnquestes extends JFrame {
     private void carregarEnquestes() {
         panelLlistaEnquestes.removeAll();
 
-        List<EnquestaDTO> enquestes = ctrlVista.obtenirEnquestesPerSeleccio();
+        List<EnquestaDTO> enquestes = CtrlVistaEnquestes.getInstance().obtenirEnquestesPerSeleccio();
 
         if (enquestes.isEmpty()) {
             JLabel lblNoTrobades = new JLabel("No s'han trobat enquestes. Utilitza les opcions de Creació o Importació.", SwingConstants.CENTER);
@@ -241,16 +237,16 @@ public class VistaEnquestes extends JFrame {
         RoundJButton btnModificar = new RoundJButton("Modificar", midaBotoAccio);
         btnModificar.setFont(new Font("SansSerif", Font.BOLD, 13));
         btnModificar.addActionListener(e -> {
-            ctrlVista.enquestaSeleccionadaPulsat(enquesta.getId(), enquesta.getNom(),enquesta.getDesc());
+            CtrlVistaEnquestes.getInstance().enquestaSeleccionadaPulsat(enquesta.getId(), enquesta.getNom(),enquesta.getDesc());
         });
         panelBotons.add(btnModificar);
 
         // 3. Botó Esborrar
-        if (ctrlVista.potEsborrarEnquesta(enquesta.getId())) {
+        if (CtrlVistaEnquestes.getInstance().potEsborrarEnquesta(enquesta.getId())) {
             RoundJButtonRed btnEsborrar = new RoundJButtonRed("Esborrar", midaBotoAccio);
             btnEsborrar.setFont(new Font("SansSerif", Font.BOLD, 13));
             btnEsborrar.addActionListener(e -> {
-                ctrlVista.enquestaEsborrarPulsat(enquesta.getId(), enquesta.getNom());
+                CtrlVistaEnquestes.getInstance().enquestaEsborrarPulsat(enquesta.getId(), enquesta.getNom());
             });
             panelBotons.add(btnEsborrar);
         }
@@ -327,7 +323,7 @@ public class VistaEnquestes extends JFrame {
         RoundJButton btnEnquestaPlantillaMenu = new RoundJButton("Crear Enquesta amb Plantilla", buttonSize);
         btnEnquestaPlantillaMenu.setFont(buttonFont);
         btnEnquestaPlantillaMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnEnquestaPlantillaMenu.addActionListener(e -> ctrlVista.crearDesDePlantillaPulsat());
+        btnEnquestaPlantillaMenu.addActionListener(e -> CtrlVistaEnquestes.getInstance().crearDesDePlantillaPulsat());
 
         // Redirigeix al mode importació intern
         RoundJButton btnImportarMenu = new RoundJButton("Importar Enquesta", buttonSize);
@@ -436,7 +432,7 @@ public class VistaEnquestes extends JFrame {
             String nom = txtNomEnquesta.getText().trim();
             String descripcio = txtDescripcioEnquesta.getText().trim();
             if (!nom.isEmpty()) {
-                ctrlVista.crearNovaEnquesta(nom, descripcio); // Crida al controlador amb dades
+                CtrlVistaEnquestes.getInstance().crearNovaEnquesta(nom, descripcio); // Crida al controlador amb dades
                 // REQUERIMENT: Després de crear, tornem a la llista d'enquestes (menú inicial)
                 activarModeLlista();
             }
@@ -564,7 +560,7 @@ public class VistaEnquestes extends JFrame {
         btnConfirmarImportar.addActionListener(e -> {
             if (fitxerImportSeleccionat != null) {
                 try {
-                    ctrlVista.importarEnquestaPulsat(fitxerImportSeleccionat); // Mètode del controlador
+                    CtrlVistaEnquestes.getInstance().importarEnquestaPulsat(fitxerImportSeleccionat); // Mètode del controlador
                     activarModeLlista();
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(this, "Error en importar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -722,7 +718,7 @@ public class VistaEnquestes extends JFrame {
 
         RoundJButton btnUsar = new RoundJButton("Utilitzar Plantilla", new Dimension(170, 40));
         btnUsar.setFont(new Font("SansSerif", Font.BOLD, 13));
-        btnUsar.addActionListener(e -> ctrlVista.plantillaSeleccionadaPulsat(plantilla.getId()));
+        btnUsar.addActionListener(e -> CtrlVistaEnquestes.getInstance().plantillaSeleccionadaPulsat(plantilla.getId()));
 
         panelBotons.add(btnUsar);
         panel.add(panelBotons, BorderLayout.EAST);
@@ -830,7 +826,7 @@ public class VistaEnquestes extends JFrame {
             if (directoriExportacioSeleccionat != null) {
                 String directori = directoriExportacioSeleccionat.getAbsolutePath();
                 String fitxer = txtFileName.getText();
-                ctrlVista.exportarEnquestaPulsat(enquestaid, nom, directori, fitxer);
+                CtrlVistaEnquestes.getInstance().exportarEnquestaPulsat(enquestaid, nom, directori, fitxer);
                 activarModeLlista();
             }
         });

@@ -13,18 +13,25 @@ import javax.swing.JOptionPane;
  * y delega las acciones en el CtrlPresentacio.
  */
 public class CtrlVistaMenu  {
-
-    private CtrlPresentacio ctrlPresentacio;
+    /** Instancia singleton del controlador de la vista del menú. */
+    private static CtrlVistaMenu ctrlVistaMenu;
+    /** Referencia a la vista del menú. */
     private VistaMenu vistaMenu;
 
     /**
-     * Constructor. Inicializa la vista y guarda la referencia al controlador de presentación.
-     * @param ctrlPresentacio El controlador central de presentación.
+     * Constructora.
      */
-    public CtrlVistaMenu(CtrlPresentacio ctrlPresentacio) {
-        this.ctrlPresentacio = ctrlPresentacio;
-        // La vista recibe 'this' (el controlador) para gestionar sus acciones
-        this.vistaMenu = new VistaMenu(this);
+    private CtrlVistaMenu() {}
+
+    /**
+     Retorna la instancia singleton del controlador, creant-la si no existeix.
+     @return La instància singleton de CtrlVistaMenu.
+     */
+    public static CtrlVistaMenu getInstance() {
+        if (ctrlVistaMenu == null) {
+            ctrlVistaMenu = new CtrlVistaMenu();
+        }
+        return ctrlVistaMenu;
     }
 
 
@@ -34,7 +41,7 @@ public class CtrlVistaMenu  {
     public void arrancar() {
         // Inicializa la vista si no existe y se pasa a sí mismo como controlador
         if (this.vistaMenu == null) {
-            this.vistaMenu = new VistaMenu(this);
+            this.vistaMenu = new VistaMenu();
         }
         this.vistaMenu.ferVisible();
     }
@@ -58,7 +65,7 @@ public class CtrlVistaMenu  {
     public void menuEnquestesPulsat() {
         // Lógica para mostrar la vista de gestión de encuestas
         ocultar();
-        ctrlPresentacio.mostrarVistaModificarEnquesta();
+        CtrlPresentacio.getInstance().mostrarVistaModificarEnquesta();
     }
 
     /**
@@ -69,7 +76,7 @@ public class CtrlVistaMenu  {
      */
     public void menuRespostesPulsat() {
         // Lógica para mostrar la vista de gestión de respuestas
-        ctrlPresentacio.mostrarVistaRespostes();
+        CtrlPresentacio.getInstance().mostrarVistaRespostes();
     }
 
     /**
@@ -81,7 +88,7 @@ public class CtrlVistaMenu  {
 
     public void menuAnalisiPulsat() {
         // Lógica para mostrar la vista de análisis de encuestas
-        ctrlPresentacio.mostrarVistaGestioAnalisis();
+        CtrlPresentacio.getInstance().mostrarVistaGestioAnalisis();
     }
 
     /**
@@ -94,8 +101,8 @@ public class CtrlVistaMenu  {
      */
     public void tancarSessio() {
         ocultar();
-        ctrlPresentacio.tancasessio();
-        ctrlPresentacio.mostrarVistaPantInicial();
+        CtrlPresentacio.getInstance().tancasessio();
+        CtrlPresentacio.getInstance().mostrarVistaPantInicial();
         JOptionPane.showMessageDialog(vistaMenu, "Sessió tancada correctament.", "Tancament de sessió", JOptionPane.INFORMATION_MESSAGE);
     }
 }

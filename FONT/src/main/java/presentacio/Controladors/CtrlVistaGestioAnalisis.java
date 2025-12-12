@@ -14,8 +14,6 @@ import java.util.List;
  * clustering sobre una enquesta determinada.
  */
 public class CtrlVistaGestioAnalisis {
-    /** Referència al controlador de presentació principal. */
-    private final CtrlPresentacio ctrlPresentacio;
     /** Vista associada a aquest controlador. */
     private VistaGestioAnalisis vista;
     /**
@@ -40,15 +38,20 @@ public class CtrlVistaGestioAnalisis {
     private double qualitatC;
     /** Format numèric per mostrar la qualitat del clustering. */
     private static final DecimalFormat DF = new DecimalFormat("#.###");
+    /** Instància singleton del controlador. */
+    private static CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
+    /** Constructor*/
+    private CtrlVistaGestioAnalisis() {}
 
     /**
-     * Crea una nova instància del controlador d'anàlisi.
-     *
-     * @param ctrlPresentacio controlador de presentació principal
+     * Creadora d'un nou controlador per a la vista de gestió d'anàlisis si aquesta no existeix.
+     * @return instància singleton del controlador
      */
-    public CtrlVistaGestioAnalisis(CtrlPresentacio ctrlPresentacio) {
-        this.ctrlPresentacio = ctrlPresentacio;
-        this.vista = new VistaGestioAnalisis(this);
+    public static CtrlVistaGestioAnalisis getInstance() {
+        if (ctrlVistaGestioAnalisis == null) {
+            ctrlVistaGestioAnalisis = new CtrlVistaGestioAnalisis();
+        }
+        return ctrlVistaGestioAnalisis;
     }
 
     //arrencar i ocultar vista
@@ -59,7 +62,7 @@ public class CtrlVistaGestioAnalisis {
      */
     public void arrancar() {
         if (vista == null) {
-            vista = new VistaGestioAnalisis(this);
+            vista = new VistaGestioAnalisis();
         }
         vista.mostrarMenu();
         vista.ferVisible();
@@ -81,7 +84,7 @@ public class CtrlVistaGestioAnalisis {
      */
     public void menuTornarPremut() {
         ocultar();
-        ctrlPresentacio.mostrarVistaMenu();
+        CtrlPresentacio.getInstance().mostrarVistaMenu();
     }
 
     /**
@@ -111,7 +114,7 @@ public class CtrlVistaGestioAnalisis {
      */
     private void carregarEnquestesIAnarASeleccio() {
         try {
-            List<EnquestaDTO> enquestes = ctrlPresentacio.obtenirenquestesxrol(domini.tipusRol.CREADOR);
+            List<EnquestaDTO> enquestes =  CtrlPresentacio.getInstance().obtenirenquestesxrol(domini.tipusRol.CREADOR);
             vista.mostrarEnquestes(enquestes);
             vista.mostrarSeleccioEnquesta();
         }catch (Exception e) {
@@ -170,8 +173,8 @@ public class CtrlVistaGestioAnalisis {
     private void comprovarAnalisiIAnarAResultats() {
         AnalisiEnquesta act = null;
         try {
-            ctrlPresentacio.assignarEnquestaActual(idEnquestaActual);
-             act = ctrlPresentacio.getAnalisiEnquestaActual();
+            CtrlPresentacio.getInstance().assignarEnquestaActual(idEnquestaActual);
+             act =  CtrlPresentacio.getInstance().getAnalisiEnquestaActual();
         }catch (Exception e) {
                 JOptionPane.showMessageDialog(
                         null,
@@ -236,7 +239,7 @@ public class CtrlVistaGestioAnalisis {
         }
 
         try {
-            ctrlPresentacio.crearclustering(idEnquestaActual, metrica, criteriClusters, numClusters);
+            CtrlPresentacio.getInstance().crearclustering(idEnquestaActual, metrica, criteriClusters, numClusters);
             carregarDadesAnalisi();
             vista.actualitzarTitolResultats(nomEnquestaActual);
             vista.mostrarResultatsAnalisi();
@@ -260,10 +263,10 @@ public class CtrlVistaGestioAnalisis {
     private void carregarDadesAnalisi() {
         System.out.println("[CtrlGestioAnalisis] Carregant dades de l'anàlisi.");
         try {
-            this.membresC = ctrlPresentacio.obtenirMembresXCluster();
-            this.perfilsC = ctrlPresentacio.obtenirPerfilsXCluster();
-            this.representantsC = ctrlPresentacio.representantsXCluster();
-            this.qualitatC = ctrlPresentacio.qualitatClustering();
+            this.membresC =  CtrlPresentacio.getInstance().obtenirMembresXCluster();
+            this.perfilsC =  CtrlPresentacio.getInstance().obtenirPerfilsXCluster();
+            this.representantsC =  CtrlPresentacio.getInstance().representantsXCluster();
+            this.qualitatC =  CtrlPresentacio.getInstance().qualitatClustering();
             actualitzarVistaResultats(VistaGestioAnalisis.OPCIO_ANALISI_COMPLET);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(

@@ -13,9 +13,6 @@ import java.util.List;
  * Vista unificada per a la gestió d'anàlisis d'enquestes.
  */
 public class VistaGestioAnalisis extends JFrame {
-    /** Controlador associat a aquesta vista d'anàlisi. */
-    private final CtrlVistaGestioAnalisis ctrlVista;
-
     /** Nom de la targeta del menú principal. */
     private static final String CARD_MENU = "MENU";
     /** Nom de la targeta de selecció d'enquesta. */
@@ -91,12 +88,8 @@ public class VistaGestioAnalisis extends JFrame {
 
     /**
      * Crea una nova instància de la vista de gestió d'anàlisis.
-     *
-     * @param ctrlVista controlador de presentació associat a aquesta vista.
      */
-    public VistaGestioAnalisis(CtrlVistaGestioAnalisis ctrlVista) {
-        this.ctrlVista = ctrlVista;
-
+    public VistaGestioAnalisis() {
         setTitle("Gestió d'Anàlisis d'Enquestes");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setResizable(true);
@@ -195,9 +188,9 @@ public class VistaGestioAnalisis extends JFrame {
         panelPrincipal.add(panelcentral, BorderLayout.CENTER);
 
         //listener
-        btnMenuTornar.addActionListener(e -> ctrlVista.menuTornarPremut());
-        btnMenuCrearAnalisis.addActionListener(e -> ctrlVista.menuCrearAnalisiPremut());
-        btnMenuMostrarAnalisis.addActionListener(e -> ctrlVista.menuVeureAnalisisPremut());
+        btnMenuTornar.addActionListener(e -> CtrlVistaGestioAnalisis.getInstance().menuTornarPremut());
+        btnMenuCrearAnalisis.addActionListener(e -> CtrlVistaGestioAnalisis.getInstance().menuCrearAnalisiPremut());
+        btnMenuMostrarAnalisis.addActionListener(e -> CtrlVistaGestioAnalisis.getInstance().menuVeureAnalisisPremut());
 
         return panelPrincipal;
     }
@@ -237,7 +230,7 @@ public class VistaGestioAnalisis extends JFrame {
         panelPrincipal.add(panellfinal, BorderLayout.SOUTH);
 
         //listener
-        btnSeleccioTornar.addActionListener(e -> ctrlVista.seleccioTornarEnrerePremut());
+        btnSeleccioTornar.addActionListener(e -> CtrlVistaGestioAnalisis.getInstance().seleccioTornarEnrerePremut());
         return panelPrincipal;
     }
 
@@ -301,7 +294,7 @@ public class VistaGestioAnalisis extends JFrame {
 
         // Listener per a la selecció
         btnSeleccionar.addActionListener(e -> {
-            ctrlVista.enquestaSeleccionadaPremut(enquesta.getId(), enquesta.getNom());
+            CtrlVistaGestioAnalisis.getInstance().enquestaSeleccionadaPremut(enquesta.getId(), enquesta.getNom());
         });
 
         JPanel panelBoto = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
@@ -401,7 +394,7 @@ public class VistaGestioAnalisis extends JFrame {
             }
         });
 
-        btnConfigTornar.addActionListener(e -> ctrlVista.configTornarEnrerePremut());
+        btnConfigTornar.addActionListener(e -> CtrlVistaGestioAnalisis.getInstance().configTornarEnrerePremut());
         btnConfigCrearAnalisi.addActionListener(e -> {
             String metrica = (String) cmbMetrica.getSelectedItem();
             String criteri = (String) cmbCriteriClusters.getSelectedItem();
@@ -409,7 +402,7 @@ public class VistaGestioAnalisis extends JFrame {
             if ("nombre de clusters específic".equals(criteri)) {
                 numClusters = (Integer) spNumClusters.getValue();
             }
-            ctrlVista.crearAnalisiPremut(metrica, criteri, numClusters);
+            CtrlVistaGestioAnalisis.getInstance().crearAnalisiPremut(metrica, criteri, numClusters);
         });
 
         return panelPrincipal;
@@ -493,9 +486,9 @@ public class VistaGestioAnalisis extends JFrame {
 
         // Listeners
         cmbVisualitzacio.addActionListener(e ->
-                ctrlVista.opcioVisualitzacioCanviada((String) cmbVisualitzacio.getSelectedItem()));
+                CtrlVistaGestioAnalisis.getInstance().opcioVisualitzacioCanviada((String) cmbVisualitzacio.getSelectedItem()));
 
-        btnResultatsTornar.addActionListener(e -> ctrlVista.resultatsTornarEnrerePremut());
+        btnResultatsTornar.addActionListener(e -> CtrlVistaGestioAnalisis.getInstance().resultatsTornarEnrerePremut());
 
         return panelPrincipal;
     }

@@ -19,8 +19,6 @@ import presentacio.Controladors.CtrlVistaGestioUsuari;
  * {@link CtrlVistaGestioUsuari}.
  */
 public class VistaGestioUsuari extends JFrame {
-    /** Controlador associat a aquesta vista de gestió d'usuari. */
-    private final CtrlVistaGestioUsuari ctrl;
     /** Layout per gestionar les diferents pantalles */
     private CardLayout cardLayout = new CardLayout();
     /** Panell contenidor de totes les pantalles*/
@@ -70,11 +68,8 @@ public class VistaGestioUsuari extends JFrame {
 
     /**
      * Crea una nova instància de la vista de gestió d'usuari.
-     *
-     * @param ctrl El controlador {@link CtrlVistaGestioUsuari} que gestiona les accions d'aquesta vista.
      */
-    public VistaGestioUsuari(CtrlVistaGestioUsuari ctrl) {
-        this.ctrl = ctrl;
+    public VistaGestioUsuari() {
         inicialitzar();
     }
 
@@ -140,15 +135,15 @@ public class VistaGestioUsuari extends JFrame {
         // Crear botons
         RoundJButton btnCrear = new RoundJButton("CREAR COMPTE", new Dimension(250,40));
         btnCrear.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnCrear.addActionListener(e -> ctrl.botoAnarACrearUsuari());
+        btnCrear.addActionListener(e -> CtrlVistaGestioUsuari.getInstance().botoAnarACrearUsuari());
 
         RoundJButton btnLogin = new RoundJButton("INICIAR SESSIÓ", new Dimension(250,40));
         btnLogin.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnLogin.addActionListener(e -> ctrl.botoAnarALogin());
+        btnLogin.addActionListener(e -> CtrlVistaGestioUsuari.getInstance().botoAnarALogin());
 
         RoundJButton btnSortir = new RoundJButton("SORTIR DE L'APLICACIÓ", new Dimension(250,40));
         btnSortir.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnSortir.addActionListener(e -> ctrl.tancarAplicacio());
+        btnSortir.addActionListener(e -> CtrlVistaGestioUsuari.getInstance().tancarAplicacio());
 
         // Afegim els botons amb espais
         RoundJButton[] botons = {btnCrear, btnLogin, btnSortir};
@@ -184,12 +179,12 @@ public class VistaGestioUsuari extends JFrame {
     private void crearPantallaLogin() {
         inicialitzarPantallaLogIn("INICIAR SESSIO");
         btnLogin.addActionListener(e ->
-                ctrl.iniciarSessioPulsat(
+                CtrlVistaGestioUsuari.getInstance().iniciarSessioPulsat(
                         txtNomUsuariLogin.getText().toLowerCase(),
                         new String(txtContrasenyaLogin.getPassword())
                 )
         );
-        btnTornarLogin.addActionListener(e -> ctrl.botoTornarAPantallaInicial());
+        btnTornarLogin.addActionListener(e -> CtrlVistaGestioUsuari.getInstance().botoTornarAPantallaInicial());
 
 
         txtNomUsuariLogin.addActionListener(e -> btnLogin.doClick());
@@ -203,12 +198,12 @@ public class VistaGestioUsuari extends JFrame {
     private void crearPantallaCrearUsuari() {
         inicialitzarPantallaCrearUs("CREAR NOU USUARI");
         btnCrearCompte.addActionListener(e ->
-                ctrl.crearUsuariPulsat(
+                CtrlVistaGestioUsuari.getInstance().crearUsuariPulsat(
                         txtNomUsuariCrear.getText().toLowerCase(),
                         new String(txtContrasenyaCrear.getPassword())
                 )
         );
-        btnTornarCrear.addActionListener(e -> ctrl.botoTornarAPantallaInicial());
+        btnTornarCrear.addActionListener(e -> CtrlVistaGestioUsuari.getInstance().botoTornarAPantallaInicial());
 
 
         txtNomUsuariCrear.addActionListener(e -> btnCrearCompte.doClick());

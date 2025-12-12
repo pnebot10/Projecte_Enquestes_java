@@ -16,8 +16,7 @@ public class Main {
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            CtrlPresentacio ctrl = new CtrlPresentacio();
-            ctrl.arrancarAplicacion();
+            CtrlPresentacio.getInstance().arrancarAplicacion();
         });
     }
 }
