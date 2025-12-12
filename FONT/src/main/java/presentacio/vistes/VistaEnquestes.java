@@ -369,19 +369,18 @@ public class VistaEnquestes extends JFrame {
         btnCrearNova.setVisible(false);
         btnCrearPlantilla.setVisible(false);
         btnImportar.setVisible(false);
-
-        lblTitol.setText("Pas 1: Nom i Descripció de l'Enquesta");
-
+        lblTitol.setText("Creació nova enquesta");
         carregarVistaAssignarNom();
         cardLayout.show(panelCards, CARD_ASSIGNAR_NOM);
-
         pack();
     }
 
     /** Construeix el panell d'assignació de nom i descripció. */
+    /** Construeix el panell d'assignació de nom i descripció. */
+    /** Construeix el panell d'assignació de nom i descripció. */
     private void carregarVistaAssignarNom() {
         panelAssignarNom.removeAll();
-        panelAssignarNom.setLayout(new GridBagLayout());
+        panelAssignarNom.setLayout(new BorderLayout());
 
         JPanel panelForm = new JPanel(new GridBagLayout());
         panelForm.setBackground(Color.WHITE);
@@ -390,7 +389,7 @@ public class VistaEnquestes extends JFrame {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(15, 10, 15, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0; // Per defecte, que els camps ocupin tot l'espai disponible horitzontalment
+        gbc.weightx = 1.0;
 
         // Títol
         JLabel lblTitolAssignar = new JLabel("Detalls de la Nova Enquesta", SwingConstants.CENTER);
@@ -407,10 +406,10 @@ public class VistaEnquestes extends JFrame {
         gbc.gridx = 0; gbc.gridy = 1;
         panelForm.add(lblNom, gbc);
 
-        JTextField txtNomEnquesta = new JTextField();
+        //camp més ample
+        JTextField txtNomEnquesta = new JTextField(40);
         txtNomEnquesta.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        // MODIFICAT: Augmentar la mida preferida del camp de text
-        txtNomEnquesta.setPreferredSize(new Dimension(450, 35));
+        txtNomEnquesta.setPreferredSize(new Dimension(520, 35));
         gbc.gridx = 1; gbc.gridy = 1;
         panelForm.add(txtNomEnquesta, gbc);
 
@@ -420,32 +419,46 @@ public class VistaEnquestes extends JFrame {
         gbc.gridx = 0; gbc.gridy = 2;
         panelForm.add(lblDescripcio, gbc);
 
-        // MODIFICAT: Tornar a utilitzar JTextField (camp d'una sola línia) i augmentar la mida
-        JTextField txtDescripcioEnquesta = new JTextField();
+        //descripció en multilinea amb scroll
+        JTextArea txtDescripcioEnquesta = new JTextArea(6, 40);
         txtDescripcioEnquesta.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        txtDescripcioEnquesta.setPreferredSize(new Dimension(450, 35)); // Mida similar al Nom
+        txtDescripcioEnquesta.setLineWrap(true);
+        txtDescripcioEnquesta.setWrapStyleWord(true);
+
+        JScrollPane scrollDesc = new JScrollPane(txtDescripcioEnquesta);
+        scrollDesc.setPreferredSize(new Dimension(520, 260));
+        scrollDesc.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+
         gbc.gridx = 1; gbc.gridy = 2;
-        panelForm.add(txtDescripcioEnquesta, gbc);
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.weighty = 1.0;
+        panelForm.add(scrollDesc, gbc);
+        gbc.weighty = 0.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
-
-        // Botons Acció
-
-        // NOU: Botó Crear Enquesta (RoundJButton blau)
+        // Botó Crear Enquesta
         RoundJButton btnConfirmarCreacio = new RoundJButton("Crear Enquesta", new Dimension(250, 50));
         btnConfirmarCreacio.setFont(new Font("SansSerif", Font.BOLD, 16));
-        btnConfirmarCreacio.setEnabled(true); // Inicialment deshabilitat
+        btnConfirmarCreacio.setEnabled(true);
 
         btnConfirmarCreacio.addActionListener(e -> {
             String nom = txtNomEnquesta.getText().trim();
             String descripcio = txtDescripcioEnquesta.getText().trim();
             if (!nom.isEmpty()) {
-                CtrlVistaEnquestes.getInstance().crearNovaEnquesta(nom, descripcio); // Crida al controlador amb dades
-                // REQUERIMENT: Després de crear, tornem a la llista d'enquestes (menú inicial)
+                CtrlVistaEnquestes.getInstance().crearNovaEnquesta(nom, descripcio);
                 activarModeLlista();
+            }else{
+                JOptionPane.showMessageDialog(
+                        this,
+                        "El nom de l'enquesta és obligatori.",
+                        "Error en la creació de l'enquesta",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
             }
         });
 
-        // Listener per validar el formulari: Nom no pot ser buit
+        // Validació
         DocumentListener docListener = new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) { validarFormulariAssignarNom(txtNomEnquesta, btnConfirmarCreacio); }
@@ -455,21 +468,20 @@ public class VistaEnquestes extends JFrame {
             public void changedUpdate(DocumentEvent e) { validarFormulariAssignarNom(txtNomEnquesta, btnConfirmarCreacio); }
         };
         txtNomEnquesta.getDocument().addDocumentListener(docListener);
-        // La descripció no és obligatòria, així que no cal listener
-
 
         JPanel panelBotonsAccio = new JPanel(new FlowLayout(FlowLayout.CENTER, 40, 30));
         panelBotonsAccio.setOpaque(false);
-        // Només el botó de Crear Enquesta, confiant en el botó global 'Tornar Enrere'
         panelBotonsAccio.add(btnConfirmarCreacio);
 
         gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
         panelForm.add(panelBotonsAccio, gbc);
+        panelAssignarNom.add(panelForm, BorderLayout.CENTER);
 
-        panelAssignarNom.add(panelForm, new GridBagConstraints());
         panelAssignarNom.revalidate();
         panelAssignarNom.repaint();
     }
+
+
 
     /**
      Comprova si el text és vàlid

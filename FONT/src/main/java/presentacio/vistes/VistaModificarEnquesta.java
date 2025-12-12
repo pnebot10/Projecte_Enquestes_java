@@ -106,7 +106,7 @@ public class VistaModificarEnquesta extends JFrame {
     // --------- Components de la CARD_CANVIAR_DESCRIPCIO ---------
 
     /** Àrea per introduir la nova descripció de l’enquesta. */
-    private final JTextArea txtNovaDescripcio = new JTextArea(10, 40);
+    private final JTextArea txtNovaDescripcio = new JTextArea(10, 60);
 
     /** Botó per aplicar el canvi de descripció. */
     private final RoundJButton btnAplicarCanviDescripcio = new RoundJButton("Aplicar Canvi", new Dimension(200, 45));
@@ -197,7 +197,6 @@ public class VistaModificarEnquesta extends JFrame {
 
         this.lblTitolActualTitolCard = new JLabel("Títol actual: " + CtrlVistaModificarEnquesta.getInstance().getEnquestaNom(), SwingConstants.LEFT);
         this.lblDescripcioActualDescripcioCard = new JLabel("Descripció actual: " + CtrlVistaModificarEnquesta.getInstance().getDescripcioActual(), SwingConstants.LEFT);
-
         inicialitzarComponents();
         pack();
         setLocationRelativeTo(null);
@@ -518,8 +517,8 @@ public class VistaModificarEnquesta extends JFrame {
 
         JScrollPane scrollPane = new JScrollPane(txtNovaDescripcio);
         scrollPane.setBorder(BorderFactory.createLineBorder(new Color(180, 180, 180)));
-        scrollPane.setPreferredSize(new Dimension(scrollPane.getPreferredSize().width, 250));
-        scrollPane.setMaximumSize(new Dimension(Integer.MAX_VALUE, 300));
+        scrollPane.setPreferredSize(new Dimension(600, 350));
+        scrollPane.setMaximumSize(new Dimension(Integer.MAX_VALUE, 450));
 
         panelContingut.add(scrollPane);
         panelContingut.add(Box.createVerticalStrut(30));
@@ -626,7 +625,7 @@ public class VistaModificarEnquesta extends JFrame {
         Font buttonFont = new Font("SansSerif", Font.BOLD, 16);
         btnCrearPreguntaSubmit.setFont(buttonFont);
 
-        RoundJButtonRed btnTornarEnrereCreacio = new RoundJButtonRed("Cancel·lar", new Dimension(220, 45));
+        RoundJButtonRed btnTornarEnrereCreacio = new RoundJButtonRed("Tornar Enrere", new Dimension(220, 45));
         btnTornarEnrereCreacio.setFont(buttonFont);
         btnTornarEnrereCreacio.addActionListener(e -> mostrarCard(CARD_ACCIONS));
 
