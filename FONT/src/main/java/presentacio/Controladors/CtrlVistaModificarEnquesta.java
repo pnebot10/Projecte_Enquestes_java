@@ -131,9 +131,9 @@ public class CtrlVistaModificarEnquesta {
         }
 
         try {
-            CtrlPresentacio.getInstance().assignarRol(txtUsername,cmbRol,idenquesta);
-//            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
 
+            CtrlPresentacio.getInstance().assignarRol(txtUsername.toLowerCase(),cmbRol,idenquesta);
+//            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
         }catch(RolJaAssociat e) {
             JOptionPane.showMessageDialog(null,
                     "L'usuari ja té aquest rol",
@@ -178,7 +178,7 @@ public class CtrlVistaModificarEnquesta {
         }
 
         try{
-            CtrlPresentacio.getInstance().desassignarRol(username,rol,idenquesta);
+            CtrlPresentacio.getInstance().desassignarRol(username.toLowerCase(),rol,idenquesta);
 
 
         }

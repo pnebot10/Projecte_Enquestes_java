@@ -1155,6 +1155,14 @@ public class VistaModificarEnquesta extends JFrame {
      * els botons d’assignació i desassignació.
      */
     public void ferVisible() {
+        String nom = CtrlVistaModificarEnquesta.getInstance().getEnquestaNom();
+        String desc = CtrlVistaModificarEnquesta.getInstance().getDescripcioActual();
+
+        setTitle("Modificar Enquesta: " + nom);
+        lblTitolEnquestaActual.setText(nom);
+        lblTitolActualTitolCard.setText("Títol actual: " + nom);
+        lblDescripcioActualDescripcioCard.setText("Descripció actual: " + desc);
+
         boolean pot = CtrlVistaModificarEnquesta.getInstance().potGestionarRols();
         btnAssignarRol.setVisible(pot);
         btnDesassignarRol.setVisible(pot);
