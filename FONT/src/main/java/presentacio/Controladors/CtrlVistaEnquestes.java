@@ -204,6 +204,16 @@ public class CtrlVistaEnquestes {
         ctrlPresentacio.crearenquestanova(nom, descripcio);
     }
 
+    /**
+     * Comprova si l’usuari actual té permisos per esborrar una enquesta concreta.
+     * <p>
+     * Aquest mètode delega la comprovació al controlador de presentació,
+     * que s’encarrega de consultar el domini per validar els permisos.
+     *
+     * @param idE identificador de l’enquesta que es vol comprovar
+     * @return {@code true} si l’usuari actual pot esborrar l’enquesta,
+     *         {@code false} en cas contrari
+     */
     public boolean potEsborrarEnquesta(int idE){
         return ctrlPresentacio.potEsborrarEnquesta(idE);
     }

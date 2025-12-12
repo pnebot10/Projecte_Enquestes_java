@@ -914,6 +914,17 @@ public class CtrlDomini {
         }
     }
 
+    /**
+     * Comprova si l’usuari actual té permisos per esborrar una enquesta concreta.
+     * <p>
+     * Un usuari pot esborrar una enquesta únicament si és el creador d’aquesta.
+     * El mètode obté l’usuari actual i revisa els seus rols associats a l’enquesta
+     * indicada.
+     *
+     * @param idE identificador de l’enquesta que es vol comprovar
+     * @return {@code true} si l’usuari actual és el creador de l’enquesta,
+     *         {@code false} en cas contrari o si no hi ha cap usuari autenticat
+     */
     public boolean potEsborrarEnquesta(int idE){
         Usuari usAux = CtrlUsuari.getInstance(BASE_PATH).getUsuariActual();
         if (usAux == null) return false;

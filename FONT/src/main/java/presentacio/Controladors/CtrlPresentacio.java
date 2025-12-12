@@ -27,8 +27,6 @@ public class CtrlPresentacio {
     private CtrlVistaModificarEnquesta ctrlVistaModificarEnquestaMenu;
     private CtrlVistaGestioAnalisis ctrlVistaGestioAnalisis;
 
-
-
     /**
 
      Constructor. Inicialitza tots els controladors de vista (CtrlVistaGestioUsuari,
@@ -645,6 +643,16 @@ public class CtrlPresentacio {
         ctrlVistaEnquestes.arrancar();
     }
 
+    /**
+     * Comprova si l’usuari actual té permisos per esborrar una enquesta concreta.
+     * <p>
+     * Aquest mètode delega la comprovació al controlador de domini, que és
+     * l’encarregat de validar els permisos segons els rols associats a l’usuari.
+     *
+     * @param idE identificador de l’enquesta que es vol comprovar
+     * @return {@code true} si l’usuari actual pot esborrar l’enquesta,
+     *         {@code false} en cas contrari
+     */
     public boolean potEsborrarEnquesta(int idE){
         return CtrlDomini.getInstance("src/main/java/persistencia/dades").potEsborrarEnquesta(idE);
     }

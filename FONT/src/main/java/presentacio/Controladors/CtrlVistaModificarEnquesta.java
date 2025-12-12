@@ -302,6 +302,15 @@ public class CtrlVistaModificarEnquesta {
 
     }
 
+    /**
+     * Comprova si l’usuari actual té permisos per gestionar rols de l'enquesta actual.
+     * <p>
+     * Aquest mètode delega la comprovació al controlador de presentació,
+     * que s’encarrega de consultar el domini per validar els permisos.
+     *
+     * @return {@code true} si l’usuari actual pot gestionar rols de l’enquesta,
+     *         {@code false} en cas contrari
+     */
     public boolean potGestionarRols(){
         return ctrlPresentacio.potEsborrarEnquesta(idenquesta);
     }
