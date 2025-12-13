@@ -596,7 +596,7 @@ public class VistaRespostes extends JFrame {
             btnMod.addActionListener(e -> pantallaModificar(p));
             btnWrapper.add(btnMod);
         } else if (modeActual == ModeOperacio.ESBORRAR) {
-            RoundJButtonRed btnDel = new RoundJButtonRed("Esborrar", new Dimension(100, 35));
+            RoundJButtonRed btnDel = new RoundJButtonRed("Esborrar", new Dimension(110, 35));
             btnDel.addActionListener(e -> esborrarResposta(p));
             btnWrapper.add(btnDel);
         }
@@ -868,7 +868,7 @@ public class VistaRespostes extends JFrame {
         lblDirectoriExport.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
         lblDirectoriExport.setPreferredSize(new Dimension(300, 35));
 
-        RoundJButton btnTriar = new RoundJButton("Triar Carpeta...", new Dimension(150, 35));
+        RoundJButton btnTriar = new RoundJButton("Triar Carpeta...", new Dimension(155, 35));
         btnTriar.addActionListener(e -> seleccionadorDirectoris());
 
         panelPath.add(lblDirectoriExport, BorderLayout.CENTER);
