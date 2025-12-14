@@ -13,8 +13,6 @@ import Excepcions.*;
  * les respostes.</p>
  */
 public class Enquesta {
-    /** Identificador màxim utilitzat per assignar nous IDs d'enquesta. */
-    //private static int idMax;
     /** Identificador únic de l'enquesta. */
     private int id;
     /** Descripció de l'enquesta. */
@@ -38,7 +36,6 @@ public class Enquesta {
      * @param nom  el nom de l'enquesta.
      */
     public Enquesta(String desc, String nom) {
-        //this.id = idMax++;
         this.desc = desc;
         this.nom = nom;
         this.preguntes = new ArrayList<>();
@@ -58,7 +55,6 @@ public class Enquesta {
         this.nom = nom;
         this.preguntes = new ArrayList<>();
         this.rols = new ArrayList<>();
-
     }
 
     /**
@@ -67,12 +63,10 @@ public class Enquesta {
      * Inicialitza les llistes de preguntes i rols associats a l'enquesta.
      */
     public Enquesta(){
-       // this.id = idMax++;
         this.desc = "";
         this.nom = "";
         this.preguntes = new ArrayList<>();
         this.rols = new ArrayList<>();
-
     }
 
     /**
@@ -83,7 +77,6 @@ public class Enquesta {
      * @param nom  el nom de l'enquesta.
      */
     public Enquesta(String nom){
-        //this.id = idMax++;
         this.desc = "";
         this.nom = nom;
         this.preguntes = new ArrayList<>();
@@ -268,13 +261,6 @@ public class Enquesta {
         this.id = id;
     }
 
-    /*
-     * Estableix l'identificador maxim utilitzat per assignar nous IDs d'enquesta.
-     *
-    public static void setIdMax(int idMax) {
-        Enquesta.idMax = idMax;
-    }*/
-
     /**
      * Estableix la llista de preguntes associades a l'enquesta amb la llista passada per paràmetre.
      *
@@ -343,7 +329,6 @@ public class Enquesta {
         return analisiEnquesta;
     }
 
-
     /**
      * Assigna un nou objecte AnalisiEnquesta a l'enquesta actual.
      *
@@ -352,23 +337,4 @@ public class Enquesta {
     public void setAnalisiEnquesta(AnalisiEnquesta analisiEnquesta) {
         this.analisiEnquesta = analisiEnquesta;
     }
-
-
-    /**
-     * Converteix la informació de l'enquesta a string
-     *
-     * @param mostrarResposta boolea que ens indica si es vol convertir a string la resposta.
-     * @param username string que ens indica l'username de l'usuari que ha fet la resposta que volem
-     * @return la informació de l'enquesta en format string.
-     */
-    public String enquestaToString(boolean mostrarResposta, String username){
-        String res = "INFROMACIO ENQUESTA\nId enquesta:" + id + "\nnom: " + nom + "\ndesc: " + desc + "\n";
-        //preguntes de l'enquesta
-        for(Pregunta p: preguntes){
-            res += p.preguntaToString(mostrarResposta,username) + "\n";
-        }
-        return res;
-    }
-
-
 }

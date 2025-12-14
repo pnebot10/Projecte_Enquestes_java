@@ -85,7 +85,6 @@ public class CtrlPersistencia {
     public Usuari getUsuari(String username, String pwd) throws UsuariNoExisteix, IOException, ContrasenyaIncorrecte {
         Usuari u = getUsuari(username);
         String pwd_aux = u.getPassword();
-
         //Comprovem la contrassenya
         if (pwd_aux == null || !pwd_aux.equals(pwd)) throw new ContrasenyaIncorrecte();
         return u;
@@ -273,7 +272,6 @@ public class CtrlPersistencia {
         PersistenciaPregunta.getInstance(BASE_PATH).guardarResposta(username, idPregunta, idEnquesta, r);
     }
 
-
     /**
      * Elimina una resposta del sistema.
      * @param username Nom d'usuari de la persona que ha respost.
@@ -290,7 +288,6 @@ public class CtrlPersistencia {
         if (!existeixEnquesta(idEnquesta)) throw new EnquestaNoExisteix(String.valueOf(idEnquesta));
         PersistenciaPregunta.getInstance(BASE_PATH).eliminarResposta(username, idPregunta, idEnquesta);
     }
-
 
     /**
      * Comprova si existeix una resposta per a una pregunta específica d'una enquesta per un usuari donat.
@@ -369,7 +366,6 @@ public class CtrlPersistencia {
         return PersistenciaPregunta.getInstance(BASE_PATH).guardarPregunta(idEnquesta, pregunta);
     }
 
-
     /**
      * Comprova si una pregunta amb l'identificador donat existeix en una enquesta específica.
      * @param idPregunta L'identificador de la pregunta que es vol comprovar.
@@ -379,7 +375,6 @@ public class CtrlPersistencia {
     public boolean existeixPregunta(int idPregunta, int idEnquesta) {
         return PersistenciaPregunta.getInstance(BASE_PATH).existeixPregunta(idPregunta, idEnquesta);
     }
-
 
     /**
      * Retorna una pregunta d'una enquesta específica.

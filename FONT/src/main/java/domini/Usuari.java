@@ -97,38 +97,6 @@ public class Usuari {
         this.respostes.add(resposta);
     }
 
-    /*
-     * Retorna totes les plantilles utilitzades per l'usuari.
-     * @return Una llista amb les plantilles associades a l'usuari.
-
-    public ArrayList<Plantilla> getplantillesusades () {
-        return plantilles;
-    }*/
-
-    /*
-     * Retorna la plantilla identificada per l'identificador donat.
-     *
-     * @param id L'identificador únic de la plantilla.
-     * @return La plantilla que correspon a l'identificador indicat.
-     * @throws PlantillaNoExistent Si no existeix cap plantilla amb aquest identificador.
-
-    public Plantilla getPlantilla (int id) throws PlantillaNoExistent{
-        for (Plantilla p : plantilles) {
-            if (p.getIdPlantilla() == id) {
-                return p;
-            }
-        }
-        throw new PlantillaNoExistent(id);
-    }*/
-
-    /*
-     * Afegeix una plantilla a la llista de plantilles utilitzades per l'usuari.
-     * @param plantilla La plantilla que es vol associar a l'usuari.
-
-    public void  associarplantillesusades(Plantilla plantilla) {
-        this.plantilles.add(plantilla);
-    }*/
-
     /**
      * Retorna tots els rols associats a l'usuari.
      * @return Una llista amb els rols de l'usuari.
@@ -197,19 +165,5 @@ public class Usuari {
     @Override
     public int hashCode() {
         return Objects.hashCode(username);
-    }
-
-    /**
-     * Retorna una representació en format cadena dels rols associats a l'usuari.
-     *
-     * @return Una cadena amb la informació dels rols de l'usuari.
-     */
-    public String rolsUsuariToString(){
-        String res = "Rols de l'usuari " + this.username + ":\n";
-        for( Rol r : rols){
-            res += r.rolsAmbEnquestaToString();
-        }
-        if(rols.isEmpty()) res += "L'usuari no té cap rol assignat.\n";
-        return res;
     }
 }

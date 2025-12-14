@@ -52,14 +52,6 @@ public class Rol {
     }
 
     /**
-     * Assigna el tipus de rol.
-     * @param tRol El nou tipus de rol que es vol assignar.
-     */
-    public void settRol(tipusRol tRol) {
-        this.tRol = tRol;
-    }
-
-    /**
      * Retorna l'usuari associat a aquest rol.
      * @return L'objecte Usuari vinculat al rol.
      */

@@ -22,32 +22,6 @@ public class Pair<K, V> {
     }
 
     /**
-     * Retorna el primer element del parell de valors.
-     * @return el primer element.
-     */
-    public K getFirst() {
-        return first;
-    }
-
-    /**
-     * Retorna el segon element del parell de valors.
-     * @return el segundo elemento
-     */
-    public V getSecond() {
-        return second;
-    }
-
-    /**
-     * Cambia el primer elemento del par.
-     * @param first nuevo valor para el primer elemento.
-     */
-    public void setFirst(K first) {
-        this.first = first;
-    }
-
-
-
-    /**
      * Retorna el contingut del parell en format string.
      * @return el parell en format string, de la forma (first,second).
      */

@@ -2,7 +2,6 @@ package persistencia;
 
 import Excepcions.AnalisiNoExisteix;
 import Excepcions.EnquestaNoExisteix;
-import Excepcions.UsuariNoExisteix;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import domini.AnalisiEnquesta;

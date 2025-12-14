@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"controladors"},{"l":"domini"},{"l":"drivers"},{"l":"dto"},{"l":"Excepcions"},{"l":"persistencia"}];updateSearchResults();

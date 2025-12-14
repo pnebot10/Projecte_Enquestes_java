@@ -158,7 +158,6 @@ public class VistaEnquestes extends JFrame {
         Font fontBoto = new Font("SansSerif", Font.BOLD, 14);
 
         btnCrearNova.setFont(fontBoto);
-        // MODIFICAT: Ara el botó "Crear Nova" va directament al panell d'Assignar Nom
         btnCrearNova.addActionListener(e -> activarModeAssignarNom());
         panelSud.add(btnCrearNova);
 
@@ -170,10 +169,7 @@ public class VistaEnquestes extends JFrame {
 
         btnTornarEnrere.setFont(fontBoto);
         panelSud.add(btnTornarEnrere);
-
         panelPrincipal.add(panelSud, BorderLayout.SOUTH);
-
-
         asignarListeners();
 
         this.setContentPane(panelPrincipal);
@@ -182,12 +178,7 @@ public class VistaEnquestes extends JFrame {
     /** Assigna els listeners als components globals. */
     private void asignarListeners() {
         btnTornarEnrere.addActionListener(e -> CtrlVistaEnquestes.getInstance().tornarEnrerePulsat());
-
-        // btnCrearNova listener modificat a inicialitzarComponents
-
         btnCrearPlantilla.addActionListener(e -> CtrlVistaEnquestes.getInstance().crearDesDePlantillaPulsat());
-
-        // MODIFICAT: Ara el botó importar obre el panell intern d'importació
         btnImportar.addActionListener(e -> activarModeImportacio());
     }
 
@@ -231,7 +222,6 @@ public class VistaEnquestes extends JFrame {
         ));
 
         // Descripció (a l'esquerra)
-        // MODIFICAT: Utilitzem un estil en línia per fer la font de la descripció "súper petita" (10px)
         JLabel lblDescripcio = new JLabel("<html><b>" + enquesta.getNom() + "</b><br><span style='font-size: 10px;'>" + enquesta.getDesc() + "</span></html>");
         lblDescripcio.setFont(new Font("SansSerif", Font.PLAIN, 14));
         lblDescripcio.setPreferredSize(new Dimension(450, 60));
@@ -294,22 +284,6 @@ public class VistaEnquestes extends JFrame {
         pack();
     }
 
-    /**
-     Métode per mostar el menú de creació
-     */
-    public void activarModeMenuCreacio() {
-        btnCrearNova.setVisible(false);
-        btnCrearPlantilla.setVisible(false);
-        btnImportar.setVisible(false);
-
-        lblTitol.setText("Crear Enquesta");
-
-        carregarVistaMenuCreacio();
-        cardLayout.show(panelCards, CARD_MENU_CREACIO);
-
-        pack();
-    }
-
     /** Genera la vista menú creació */
     private void carregarVistaMenuCreacio() {
         panelMenuCreacio.removeAll();
@@ -326,7 +300,6 @@ public class VistaEnquestes extends JFrame {
         RoundJButton btnEnquestaNovaMenu = new RoundJButton("Crear Enquesta Nova", buttonSize);
         btnEnquestaNovaMenu.setFont(buttonFont);
         btnEnquestaNovaMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
-        // MODIFICAT: Ara va al nou mode d'assignació de nom
         btnEnquestaNovaMenu.addActionListener(e -> activarModeAssignarNom());
 
         RoundJButton btnEnquestaPlantillaMenu = new RoundJButton("Crear Enquesta amb Plantilla", buttonSize);

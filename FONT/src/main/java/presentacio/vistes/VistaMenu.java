@@ -51,12 +51,9 @@ public class VistaMenu extends JFrame {
         panelPrincipal.setPreferredSize(new Dimension(800, 600));
         panelPrincipal.setBorder(new EmptyBorder(20, 20, 20, 20));
 
-        // ---------------------------------------------
-        // NORTE: Título y Botón Tanca Sessio
-        // Usamos GridBagLayout para centrar el título con el botón a la derecha
-        // ---------------------------------------------
+
         JPanel panellsuperior = new JPanel(new GridBagLayout());
-        panellsuperior.setOpaque(false); // Transparente para que se vea el fondo blanco
+        panellsuperior.setOpaque(false);
 
         GridBagConstraints gbc = new GridBagConstraints();
 
@@ -78,13 +75,12 @@ public class VistaMenu extends JFrame {
 
         gbc.gridx = 1;
         gbc.gridy = 0;
-        gbc.weightx = 1.0; // Le da todo el peso horizontal para que se expanda y centre su contenido
+        gbc.weightx = 1.0;
         gbc.anchor = GridBagConstraints.CENTER;
         panellsuperior.add(lblTitol, gbc);
 
         // tanca sessio
         btnTancaSessio = new RoundJButtonRed("Tanca Sessió", new Dimension(120, 30));
-        // No necesitamos setPreferredSize ya que lo pasamos en el constructor
         btnTancaSessio.setFont(new Font("SansSerif", Font.PLAIN, 12));
 
         gbc.gridx = 2;
@@ -120,23 +116,19 @@ public class VistaMenu extends JFrame {
         btnAnalisi.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // afegir botons
-        panelMenu.add(Box.createVerticalGlue()); // Espacio elástico superior
+        panelMenu.add(Box.createVerticalGlue());
         panelMenu.add(btnEnquestes);
         panelMenu.add(Box.createRigidArea(new Dimension(0, 30)));
         panelMenu.add(btnRespostes);
         panelMenu.add(Box.createRigidArea(new Dimension(0, 30)));
         panelMenu.add(btnAnalisi);
-        panelMenu.add(Box.createVerticalGlue()); // Espacio elástico inferior
+        panelMenu.add(Box.createVerticalGlue());
 
         JPanel wrapperCentro = new JPanel(new GridBagLayout());
         wrapperCentro.setBackground(Color.WHITE);
         wrapperCentro.add(panelMenu);
 
         panelPrincipal.add(wrapperCentro, BorderLayout.CENTER);
-
-        // ---------------------------------------------
-        // Contenido final y Listeners
-        // ---------------------------------------------
 
         this.setContentPane(panelPrincipal);
         asignarListeners();

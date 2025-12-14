@@ -2,6 +2,7 @@ Directori amb el codi del programa dividit en les seguents carpetes:
 
  > controladors: Directori on hi ha tots els controladors
  > domini: Directori amb totes les classes del domini
- > drivers: Directori amb els codis dels drivers que generen els executables
  > Excepcions: Directori amb les excepcions
- > presistencia: Directori amb el codi de la capa de persistencia
+ > persistencia: Directori amb el codi de la capa de persistencia
+ > presentacio: Directori amb el codi de la capa de presentacio
+ > dto: Directori amb els Data Transfer Object

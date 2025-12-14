@@ -54,17 +54,13 @@ public class PersistenciaPregunta {
         int idPregunta = pregunta.getIdPregunta();
         Path carpetaPregunta = Paths.get(BASE_PATH ,"enquesta", Integer.toString(idEnquesta), String.valueOf(idPregunta));
         try {
-            // Crear directorio de la pregunta si no existe
             Files.createDirectories(carpetaPregunta);
-
             PreguntaDTO dto = DTOconverter.getInstance().preguntaToDTO(pregunta);
 
             Gson gson = new Gson();
             String json = gson.toJson(dto);
             Path fitxer = carpetaPregunta.resolve("info.json");
             Files.writeString(fitxer, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-
-
         } catch (Exception e) {
             throw new IOException("Error guardant la pregunta al sistema.", e);
         }
@@ -103,6 +99,7 @@ public class PersistenciaPregunta {
             throw new IOException("Error llegint info.json", e);
         }
     }
+
     /**
      * Retorna totes les preguntes d'una enquesta especifica.
      * @param idEnquesta L'identificador de l'enquesta a la qual pertanyen les preguntes.

@@ -28,25 +28,25 @@ public class VistaModificarEnquesta extends JFrame {
     private CardLayout cardLayout;
 
     /** Nom de la card d’accions principals. */
-    private final String CARD_ACCIONS = "Accions";
+    private static final String CARD_ACCIONS = "Accions";
 
     /** Nom de la card de creació de pregunta. */
-    private final String CARD_CREAR_PREGUNTA = "CrearPregunta";
+    private static final String CARD_CREAR_PREGUNTA = "CrearPregunta";
 
     /** Nom de la card d’esborrament de pregunta. */
-    private final String CARD_ESBORRAR_PREGUNTA = "EsborrarPregunta";
+    private static final String CARD_ESBORRAR_PREGUNTA = "EsborrarPregunta";
 
     /** Nom de la card de canvi de títol. */
-    private final String CARD_CANVIAR_TITOL = "CanviarTitol";
+    private static final String CARD_CANVIAR_TITOL = "CanviarTitol";
 
     /** Nom de la card de canvi de descripció. */
-    private final String CARD_CANVIAR_DESCRIPCIO = "CanviarDescripcio";
+    private static final String CARD_CANVIAR_DESCRIPCIO = "CanviarDescripcio";
 
     /** Nom de la card d’assignació de rol. */
-    private final String CARD_ASSIGNAR_ROL = "AssignarRol";
+    private static final String CARD_ASSIGNAR_ROL = "AssignarRol";
 
     /** Nom de la card de desassignació de rol. */
-    private final String CARD_DESASSIGNAR_ROL = "DesassignarRol";
+    private static final String CARD_DESASSIGNAR_ROL = "DesassignarRol";
 
     /** Etiqueta inferior per mostrar missatges d’estat (errors o confirmacions). */
     private final JLabel lblMissatgeEstat = new JLabel(" ");
