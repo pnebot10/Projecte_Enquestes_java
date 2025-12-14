@@ -75,7 +75,7 @@ public class VistaModificarEnquesta extends JFrame {
     /** Botó per tornar enrere (acció crítica/vermella). */
     private final RoundJButtonRed btnTornarEnrerePrincipal = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 45));
 
-    // --------- Components de la CARD_ASSIGNAR_ROL ---------
+    //Components de la CARD_ASSIGNAR_ROL
 
     /** Camp per introduir el nom d’usuari en l’assignació de rol. */
     private final JTextField txtUsername = new JTextField(30);
@@ -89,7 +89,7 @@ public class VistaModificarEnquesta extends JFrame {
     /** Botó per tornar enrere des de l’assignació de rol. */
     private final RoundJButtonRed btnTornarRol = new RoundJButtonRed("Tornar Enrere", new Dimension(200, 40));
 
-    // --------- Components de la CARD_CANVIAR_TITOL ---------
+    //Components de la CARD_CANVIAR_TITOL
 
     /** Camp per introduir el nou títol de l’enquesta. */
     private final JTextField txtNouTitol = new JTextField(40);
@@ -103,7 +103,7 @@ public class VistaModificarEnquesta extends JFrame {
     /** Etiqueta informativa amb el títol actual a la card de canvi de títol. */
     private JLabel lblTitolActualTitolCard;
 
-    // --------- Components de la CARD_CANVIAR_DESCRIPCIO ---------
+    //Components de la CARD_CANVIAR_DESCRIPCIO
 
     /** Àrea per introduir la nova descripció de l’enquesta. */
     private final JTextArea txtNovaDescripcio = new JTextArea(10, 60);
@@ -117,7 +117,10 @@ public class VistaModificarEnquesta extends JFrame {
     /** Etiqueta informativa amb la descripció actual a la card de canvi de descripció. */
     private JLabel lblDescripcioActualDescripcioCard;
 
-    // --------- Components de la CARD_CREAR_PREGUNTA ---------
+    /** Àrea de text no editable que mostra la descripció actual de l’enquesta. */
+    private final JTextArea txtDescripcioActual = new JTextArea(8, 60);
+
+    //Components de la CARD_CREAR_PREGUNTA
 
     /** Tipus de preguntes disponibles per crear. */
     private final String[] TIPUS_PREGUNTES = {
@@ -155,7 +158,7 @@ public class VistaModificarEnquesta extends JFrame {
     /** Panell que conté la llista dinàmica d’opcions. */
     private JPanel panelLlistaOpcions;
 
-    // --------- Components de la CARD_ESBORRAR_PREGUNTA ---------
+    //Components de la CARD_ESBORRAR_PREGUNTA
 
     /** Panell que conté la llista de preguntes que es poden esborrar. */
     private JPanel panelLlistaPreguntesEsborrar;
@@ -163,7 +166,7 @@ public class VistaModificarEnquesta extends JFrame {
     /** Botó per cancel·lar i tornar enrere a la card d’accions. */
     private final RoundJButtonRed btnTornarEnrereEsborrar = new RoundJButtonRed("Cancel·lar", new Dimension(220, 45));
 
-    // --------- Components de la CARD_DESASSIGNAR_ROL ---------
+    //Components de la CARD_DESASSIGNAR_ROL
 
     /** Camp per introduir el nom d’usuari en la desassignació de rol. */
     private final JTextField txtUsernameDesassignar = new JTextField(30);
@@ -428,28 +431,48 @@ public class VistaModificarEnquesta extends JFrame {
         panelPrincipal.setOpaque(false);
         panelPrincipal.setBorder(new EmptyBorder(50, 150, 50, 150));
 
-        JPanel panelContingut = new JPanel();
-        panelContingut.setLayout(new BoxLayout(panelContingut, BoxLayout.Y_AXIS));
+        JPanel panelContingut = new JPanel(new GridBagLayout());
         panelContingut.setOpaque(false);
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.insets = new Insets(0, 0, 0, 0);
 
         JLabel lblTitol = new JLabel("Modificar Títol de l'Enquesta", SwingConstants.CENTER);
         lblTitol.setFont(new Font("SansSerif", Font.BOLD, 24));
         lblTitol.setForeground(new Color(52, 152, 219));
-        lblTitol.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panelContingut.add(lblTitol);
-        panelContingut.add(Box.createVerticalStrut(25));
+        gbc.gridy = 0;
+        panelContingut.add(lblTitol, gbc);
+
+        gbc.gridy = 1;
+        panelContingut.add(Box.createVerticalStrut(25), gbc);
 
         lblTitolActualTitolCard.setFont(new Font("SansSerif", Font.ITALIC, 14));
         lblTitolActualTitolCard.setForeground(new Color(100, 100, 100));
-        lblTitolActualTitolCard.setAlignmentX(Component.LEFT_ALIGNMENT);
-        panelContingut.add(lblTitolActualTitolCard);
-        panelContingut.add(Box.createVerticalStrut(15));
 
-        JLabel lblNouTitol = new JLabel("Nou Títol:", SwingConstants.LEFT);
+        String titolActual = CtrlVistaModificarEnquesta.getInstance().getEnquestaNom();
+        lblTitolActualTitolCard.setText(
+                "<html><body style='width:600px'>"
+                        + "<b>Títol actual:</b><br>"
+                        + titolActual
+                        + "</body></html>"
+        );
+
+        gbc.gridy = 2;
+        panelContingut.add(lblTitolActualTitolCard, gbc);
+        gbc.gridy = 3;
+        panelContingut.add(Box.createVerticalStrut(15), gbc);
+
+        JLabel lblNouTitol = new JLabel("Nou Títol:");
         lblNouTitol.setFont(new Font("SansSerif", Font.BOLD, 16));
-        lblNouTitol.setAlignmentX(Component.LEFT_ALIGNMENT);
-        panelContingut.add(lblNouTitol);
-        panelContingut.add(Box.createVerticalStrut(5));
+        gbc.gridy = 4;
+        panelContingut.add(lblNouTitol, gbc);
+
+        gbc.gridy = 5;
+        panelContingut.add(Box.createVerticalStrut(5), gbc);
 
         txtNouTitol.setFont(new Font("SansSerif", Font.PLAIN, 16));
         txtNouTitol.setBorder(BorderFactory.createCompoundBorder(
@@ -457,25 +480,25 @@ public class VistaModificarEnquesta extends JFrame {
                 BorderFactory.createEmptyBorder(8, 10, 8, 10)
         ));
         txtNouTitol.setMaximumSize(new Dimension(Integer.MAX_VALUE, txtNouTitol.getPreferredSize().height));
-        panelContingut.add(txtNouTitol);
-        panelContingut.add(Box.createVerticalStrut(30));
+        gbc.gridy = 6;
+        panelContingut.add(txtNouTitol, gbc);
 
+        gbc.gridy = 7;
+        panelContingut.add(Box.createVerticalStrut(30), gbc);
         panelPrincipal.add(panelContingut, BorderLayout.CENTER);
-
         JPanel panelBotons = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
         panelBotons.setOpaque(false);
 
         Font btnFont = new Font("SansSerif", Font.BOLD, 16);
         btnAplicarCanviTitol.setFont(btnFont);
         btnTornarEnrereTitol.setFont(btnFont);
-
         panelBotons.add(btnTornarEnrereTitol);
         panelBotons.add(btnAplicarCanviTitol);
-
         panelPrincipal.add(panelBotons, BorderLayout.SOUTH);
 
         return panelPrincipal;
     }
+
 
     /**
      * Crea i retorna el panell per modificar la descripció de l’enquesta.
@@ -487,58 +510,121 @@ public class VistaModificarEnquesta extends JFrame {
         panelPrincipal.setOpaque(false);
         panelPrincipal.setBorder(new EmptyBorder(50, 150, 50, 150));
 
-        JPanel panelContingut = new JPanel();
-        panelContingut.setLayout(new BoxLayout(panelContingut, BoxLayout.Y_AXIS));
+        JPanel panelContingut = new JPanel(new GridBagLayout());
         panelContingut.setOpaque(false);
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.insets = new Insets(0, 0, 0, 0);
 
         JLabel lblTitol = new JLabel("Modificar Descripció de l'Enquesta", SwingConstants.CENTER);
         lblTitol.setFont(new Font("SansSerif", Font.BOLD, 24));
         lblTitol.setForeground(new Color(52, 152, 219));
-        lblTitol.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panelContingut.add(lblTitol);
-        panelContingut.add(Box.createVerticalStrut(25));
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panelContingut.add(lblTitol, gbc);
 
-        lblDescripcioActualDescripcioCard.setFont(new Font("SansSerif", Font.ITALIC, 14));
-        lblDescripcioActualDescripcioCard.setForeground(new Color(100, 100, 100));
-        lblDescripcioActualDescripcioCard.setAlignmentX(Component.LEFT_ALIGNMENT);
-        panelContingut.add(lblDescripcioActualDescripcioCard);
-        panelContingut.add(Box.createVerticalStrut(15));
+        gbc.gridy = 1;
+        panelContingut.add(Box.createVerticalStrut(25), gbc);
 
-        JLabel lblNouDescripcio = new JLabel("Nova Descripció:", SwingConstants.LEFT);
+        JLabel lblDescActual = new JLabel("Descripció actual:");
+        lblDescActual.setFont(new Font("SansSerif", Font.BOLD | Font.ITALIC, 14));
+        lblDescActual.setForeground(new Color(100, 100, 100));
+        gbc.gridy = 2;
+        gbc.anchor = GridBagConstraints.WEST;
+        panelContingut.add(lblDescActual, gbc);
+
+        gbc.gridy = 3;
+        panelContingut.add(Box.createVerticalStrut(6), gbc);
+
+        String descActual = CtrlVistaModificarEnquesta.getInstance().getDescripcioActual();
+        if (descActual == null) descActual = "";
+
+        txtDescripcioActual.setFont(new Font("SansSerif", Font.ITALIC, 14));
+        txtDescripcioActual.setForeground(new Color(100, 100, 100));
+        txtDescripcioActual.setBackground(new Color(245, 245, 245));
+        txtDescripcioActual.setEditable(false);
+        txtDescripcioActual.setFocusable(false);
+        txtDescripcioActual.setLineWrap(true);
+        txtDescripcioActual.setWrapStyleWord(true);
+        txtDescripcioActual.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        txtDescripcioActual.setText(descActual);
+        txtDescripcioActual.setCaretPosition(0);
+
+        JScrollPane scrollActual = new JScrollPane(txtDescripcioActual);
+        scrollActual.setBorder(BorderFactory.createLineBorder(new Color(180, 180, 180)));
+        scrollActual.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollActual.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollActual.setPreferredSize(new Dimension(600, 180));
+        scrollActual.getVerticalScrollBar().setUnitIncrement(16);
+        scrollActual.getVerticalScrollBar().setPreferredSize(new Dimension(14, Integer.MAX_VALUE));
+
+        gbc.gridy = 4;
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.weighty = 0.0;
+        scrollActual.setPreferredSize(new Dimension(600, 10));
+        scrollActual.setMinimumSize(new Dimension(600, 10));
+
+        gbc.weighty = 0.35;          // li donem pes perquè no quedi aixafat
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.ipady = 120;
+
+        panelContingut.add(scrollActual, gbc);
+        gbc.ipady = 0;
+        gbc.weighty = 0.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        gbc.gridy = 5;
+        panelContingut.add(Box.createVerticalStrut(15), gbc);
+
+        JLabel lblNouDescripcio = new JLabel("Nova Descripció:");
         lblNouDescripcio.setFont(new Font("SansSerif", Font.BOLD, 16));
-        lblNouDescripcio.setAlignmentX(Component.LEFT_ALIGNMENT);
-        panelContingut.add(lblNouDescripcio);
-        panelContingut.add(Box.createVerticalStrut(5));
+        gbc.gridy = 6;
+        panelContingut.add(lblNouDescripcio, gbc);
+
+        gbc.gridy = 7;
+        panelContingut.add(Box.createVerticalStrut(5), gbc);
 
         txtNovaDescripcio.setFont(new Font("SansSerif", Font.PLAIN, 14));
         txtNovaDescripcio.setLineWrap(true);
         txtNovaDescripcio.setWrapStyleWord(true);
         txtNovaDescripcio.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        txtNovaDescripcio.setText(descActual);
 
-        JScrollPane scrollPane = new JScrollPane(txtNovaDescripcio);
-        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(180, 180, 180)));
-        scrollPane.setPreferredSize(new Dimension(600, 350));
-        scrollPane.setMaximumSize(new Dimension(Integer.MAX_VALUE, 450));
+        JScrollPane scrollNova = new JScrollPane(txtNovaDescripcio);
+        scrollNova.setBorder(BorderFactory.createLineBorder(new Color(180, 180, 180)));
+        scrollNova.setPreferredSize(new Dimension(600, 120));
+        scrollNova.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollNova.getVerticalScrollBar().setPreferredSize(new Dimension(14, Integer.MAX_VALUE));
 
-        panelContingut.add(scrollPane);
-        panelContingut.add(Box.createVerticalStrut(30));
+        gbc.gridy = 8;
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.weighty = 1.0;
+        panelContingut.add(scrollNova, gbc);
+
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weighty = 0.0;
+
+        gbc.gridy = 9;
+        panelContingut.add(Box.createVerticalStrut(30), gbc);
 
         panelPrincipal.add(panelContingut, BorderLayout.CENTER);
 
         JPanel panelBotons = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
         panelBotons.setOpaque(false);
-
         Font btnFont = new Font("SansSerif", Font.BOLD, 16);
         btnAplicarCanviDescripcio.setFont(btnFont);
         btnTornarEnrereDescripcio.setFont(btnFont);
-
         panelBotons.add(btnTornarEnrereDescripcio);
         panelBotons.add(btnAplicarCanviDescripcio);
-
         panelPrincipal.add(panelBotons, BorderLayout.SOUTH);
 
         return panelPrincipal;
     }
+
 
     /**
      * Crea i retorna el panell per a la creació de preguntes.
@@ -802,11 +888,15 @@ public class VistaModificarEnquesta extends JFrame {
      * @param novaDescripcio nova descripció de l'enquesta
      */
     public void actualitzarDescripcioEnquesta(String novaDescripcio) {
-        lblDescripcioActualDescripcioCard.setText("Descripció actual: " + novaDescripcio);
+        if (novaDescripcio == null) novaDescripcio = "";
+        txtDescripcioActual.setText(novaDescripcio);
+        txtDescripcioActual.setCaretPosition(0);
         txtNovaDescripcio.setText(novaDescripcio);
         mostrarMissatgeConfirmacio("Descripció de l'enquesta actualitzada correctament.");
         mostrarCard(CARD_ACCIONS);
     }
+
+
 
     /**
      * Carrega la llista de preguntes al panell d'esborrament.
@@ -1004,7 +1094,11 @@ public class VistaModificarEnquesta extends JFrame {
             CtrlVistaModificarEnquesta.getInstance().aplicarCanviDescripcioPulsat(txtNovaDescripcio.getText());
             actualitzarDescripcioEnquesta(txtNovaDescripcio.getText());
             txtNovaDescripcio.setText(txtNovaDescripcio.getText());
-            lblDescripcioActualDescripcioCard.setText("Descripció actual: " + txtNovaDescripcio.getText());
+            Object o = lblDescripcioActualDescripcioCard.getClientProperty("descAreaActual");
+            if (o instanceof JTextArea) {
+                ((JTextArea) o).setText(txtNovaDescripcio.getText());
+                ((JTextArea) o).setCaretPosition(0);
+            }
         });
 
         btnAplicarCanviRol.addActionListener(e -> {
@@ -1083,13 +1177,18 @@ public class VistaModificarEnquesta extends JFrame {
     public void mostrarCard(String cardName) {
         if (cardName.equals(CARD_CANVIAR_TITOL)) {
             txtNouTitol.setText(CtrlVistaModificarEnquesta.getInstance().getEnquestaNom());
-            lblTitolActualTitolCard.setText("Títol actual: " + CtrlVistaModificarEnquesta.getInstance().getEnquestaNom());
+            String titol = CtrlVistaModificarEnquesta.getInstance().getEnquestaNom();
+            lblTitolActualTitolCard.setText(
+                    "<html><body style='width:600px'><b>Títol actual:</b><br>" + (titol == null ? "" : titol) + "</body></html>"
+            );
         }
 
         if (cardName.equals(CARD_CANVIAR_DESCRIPCIO)) {
             String descripcioActual = CtrlVistaModificarEnquesta.getInstance().getDescripcioActual();
+            if (descripcioActual == null) descripcioActual = "";
             txtNovaDescripcio.setText(descripcioActual);
-            lblDescripcioActualDescripcioCard.setText("Descripció actual: " + descripcioActual);
+            txtDescripcioActual.setText(descripcioActual);
+            txtDescripcioActual.setCaretPosition(0);
         }
 
         cardLayout.show(panelCards, cardName);
@@ -1102,6 +1201,7 @@ public class VistaModificarEnquesta extends JFrame {
             carregarPreguntesPerEsborrar();
         }
     }
+
 
     /**
      * Mostra un missatge d'error temporal a la part inferior de la vista.
@@ -1160,7 +1260,9 @@ public class VistaModificarEnquesta extends JFrame {
         setTitle("Modificar Enquesta: " + nom);
         lblTitolEnquestaActual.setText(nom);
         lblTitolActualTitolCard.setText("Títol actual: " + nom);
-        lblDescripcioActualDescripcioCard.setText("Descripció actual: " + desc);
+        if (desc == null) desc = "";
+        txtDescripcioActual.setText(desc);
+        txtDescripcioActual.setCaretPosition(0);
 
         boolean pot = CtrlVistaModificarEnquesta.getInstance().potGestionarRols();
         btnAssignarRol.setVisible(pot);
