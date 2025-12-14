@@ -343,13 +343,11 @@ public class CtrlPresentacio {
 
      Esborra una pregunta de l'enquesta actualment seleccionada.
 
-     @param question El text de la pregunta.
-
      @param idpreg L'identificador de la pregunta a esborrar.
      */
 
-    public void esborrarpregunta(String question, int idpreg) {
-        CtrlDomini.getInstance(basePath).esborrarPregunta(question, idpreg);
+    public void esborrarpregunta(int idpreg) {
+        CtrlDomini.getInstance(basePath).esborrarPregunta(idpreg);
     }
 
     /**

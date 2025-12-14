@@ -223,16 +223,14 @@ public class CtrlVistaModificarEnquesta {
      Crida al controlador de presentació per eliminar la pregunta i recarrega la vista de detall.
 
      @param preguntaId L'identificador de la pregunta a esborrar.
-
-     @param question El text de la pregunta a esborrar (per identificació).
      */
-    public void esborrarPreguntaPulsat(int preguntaId, String question) {
+    public void esborrarPreguntaPulsat(int preguntaId) {
         // En una aplicació real, aquí es faria la crida al Domini:
         // ctrlPresentacio.getCtrlDomini().esborrarPregunta(enquestaId, preguntaId);
 
         System.out.println("--- CRIDA AL DOMINI ---");
         System.out.println("Esborrant la pregunta ID: " + preguntaId + " de l'enquesta");
-        CtrlPresentacio.getInstance().esborrarpregunta(question, preguntaId );
+        CtrlPresentacio.getInstance().esborrarpregunta(preguntaId );
 
         // Després d'esborrar, tornem a la vista anterior (Modificar Enquesta Detall)
         ocultar();

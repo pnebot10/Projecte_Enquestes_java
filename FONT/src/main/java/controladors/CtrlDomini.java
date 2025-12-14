@@ -159,21 +159,6 @@ public class CtrlDomini {
     //PLANTILLA
 
     /**
-     * Es creen les plantilles les quals l'usuariActual podrà accedir per crear enquestes
-     */
-    public void iniciarPlantilles() {
-        /*ArrayList<Pregunta> preguntes = new ArrayList<>();
-        preguntes.add(new PreguntaText("Com et dius",true));
-        preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
-        Plantilla plantilla = new Plantilla(0,preguntes,"Predeterminat");
-        preguntes.clear();
-        preguntes.add(new PreguntaText("On vius?",true));
-        preguntes.add(new PreguntaNumeric("Dona'm el num de la teva targeta de credit", true));
-        Plantilla plantilla2 = new Plantilla(1,preguntes,"EnquestaEstafa");*/
-        //CtrlEnquesta.getInstance(BASE_PATH).iniciarPlantilles();
-    }
-
-    /**
      * Es retorna les plantilles que te acces l'usuari
      * @return Llista de plantilles en format EnquestaDataTransferObject (pel driver)
      * @throws NoTeCapPlantilla L'usuari no te cap plantilla
@@ -528,12 +513,11 @@ public class CtrlDomini {
     /**
      * S'esborra una pregunta d'una enquesta
      *
-     * @param question Enunciat de la pregunta que volem esborrar
      * @param id_question Id de la pregunta que volem esborrar
      * @throws IllegalArgumentException Si algun paràmetre és invàlid
      * @throws PreguntaNoExisteix Si la pregunta ja existeix
      */
-    public void esborrarPregunta(String question, int id_question) throws ErrorEnFitxers, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
+    public void esborrarPregunta(int id_question) throws ErrorEnFitxers, EnquestaNoExisteix, PreguntaNoExisteix, IllegalArgumentException {
         //hem d'esborrar directament des de peristencia
         Enquesta e = CtrlEnquesta.getInstance(BASE_PATH).getEnquestaActual();
         try {
@@ -557,19 +541,6 @@ public class CtrlDomini {
         }
         CtrlPregunta.getInstance(BASE_PATH).seleccionarPregunta(e, idPregunta);
     }
-
-    /*
-     * Converteix una llista d'objectes Pregunta en una llista d'objectes PreguntaDTO.
-     * Analitza cada pregunta per obtenir el tipus i les opcions (si escau),
-     * i construeix l'objecte PreguntaDTO associat amb la informació corresponent.
-     *
-     * @param preguntas Llista de preguntes (objectes de domini) que es vol convertir.
-     * @return Una ArrayList amb cada pregunta convertida a format PreguntaDTO.
-
-    public ArrayList<PreguntaDTO> PreguntaDTOConverter (ArrayList<Pregunta> preguntas) {
-        return CtrlPregunta.getInstance(BASE_PATH).PreguntaDTOConverter(preguntas);
-    }*/
-
 
     //RESPOSTA
     /**
@@ -861,14 +832,13 @@ public class CtrlDomini {
      * S'assigna com a enquestaActual una enquesta seleccionada per l'usuari
      *
      * @param idEnquesta id de l'enquesta que volem com a enquestaActual
-     * @return retorna l'enquesta actual que s'ha seleccionat.
      */
-    public Enquesta seleccionarEnquesta(int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers {
+    public void seleccionarEnquesta(int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers {
         Usuari us = CtrlUsuari.getInstance(BASE_PATH).getUsuariActual();
         if (us == null) {
             throw new IllegalStateException("Cap sessio iniciada.");
         }
-        return CtrlEnquesta.getInstance(BASE_PATH).seleccionarEnquesta(us, idEnquesta);
+        CtrlEnquesta.getInstance(BASE_PATH).seleccionarEnquesta(us, idEnquesta);
     }
 
     /**
@@ -888,7 +858,6 @@ public class CtrlDomini {
 
         List<PreguntaDTO> preguntesDTO = new ArrayList<>();
         System.out.println("L'enquesta actual es " + en.getNom());
-        //if (en.getPreguntes().isEmpty()) throw new NoTePreguntes();
 
         for (Pregunta p : en.getPreguntes()) {
             PreguntaDTO dto = DTOconverter.getInstance().preguntaToDTO(p);

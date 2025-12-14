@@ -20,7 +20,9 @@ public class CtrlUsuari {
      * Instància de l'usuari que ha iniciat sessió actualment al sistema.
      */
     private Usuari usuariActual;
-
+    /**
+     * Path base on guardar a pèrsistència.
+     */
     private static String basePath;
 
 

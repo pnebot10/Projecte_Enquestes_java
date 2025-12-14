@@ -33,7 +33,9 @@ public class CtrlEnquesta {
      * Llistat de plantilles d'enquestes disponibles.
      */
     private ArrayList<Plantilla> plantilles;
-
+    /**
+     * Path base per a la persistència de dades.
+     */
     private static String basePath;
     /**
      * Constructora per defecte de CtrlEnquesta. S'encarrega d'inicialitzar els atributs.
@@ -180,7 +182,6 @@ public class CtrlEnquesta {
         p.isRespostaValida(respostaDTO.getResposta());
         Resposta<?> respostaCreada = p.crearResposta(respostaDTO.getResposta(), us);
 
-        //p.associarResposta(respostaCreada);
         us.associarRespostes(respostaCreada);
 
         try {
@@ -320,37 +321,6 @@ public class CtrlEnquesta {
     }
 
 
-    /**
-     * Es creen les plantilles les quals l'usuariActual podrà accedir per crear enquestes
-     */
-    public void iniciarPlantilles() {
-        ArrayList<Pregunta> preguntes = new ArrayList<>();
-
-        //PLANTILLA 1
-        preguntes.add(new PreguntaText("Com et dius?",false));
-        preguntes.add(new PreguntaNumeric("Quants anys tens?", true));
-        ArrayList<String> op = new ArrayList<>();
-        op.add("Vic");
-        op.add("Tona");
-        op.add("Berga");
-        preguntes.add(new PreguntaNoOrdenadaUnica("Quin centre has assistit?",true, op));
-        preguntes.add(new PreguntaText("Qui t'ha ates?", true));
-        op = new ArrayList<>();
-        op.add("Dolent");
-        op.add("Be");
-        op.add("Molt be");
-        preguntes.add(new PreguntaOrdenada("Com valoraries el tracte?", true, op));
-        plantilles.add(new Plantilla(0,preguntes,"Valoracio de satisfaccio", "L'enquesta consta d'un seguit de preguntes que valoren el tracte ofert."));
-
-        //PLANTILLA 2
-        preguntes = new ArrayList<>();
-        preguntes.add(new PreguntaText("Quin es el teu DNI?",true));
-        preguntes.add(new PreguntaText("On vius?",true));
-        preguntes.add(new PreguntaNumeric("Quin es el teu numero de telefon?", true));
-        preguntes.add(new PreguntaNumeric("Quin es el num de la teva targeta de credit?", true));
-       plantilles.add(new Plantilla(1,preguntes,"Introduccio de dades personals", "Enquesta on es demanen dades per sonals per poder fer tramits"));
-
-    }
 
     /**
      * Retorna el llistat de plantilles disponibles.
@@ -486,9 +456,8 @@ public class CtrlEnquesta {
      * @param us usuari actual que te la sessio iniciada
      * @param idEnquesta id de l'enquesta que volem com a enquestaActual
      * @throws ErrorEnFitxers si s'ha produit algun error amb els fitxers de persistència.
-     * @return retorna l'enquesta actual que s'ha seleccionat.
      */
-    public Enquesta seleccionarEnquesta(Usuari us, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers{
+    public void seleccionarEnquesta(Usuari us, int idEnquesta) throws PreguntaNoExisteix, EnquestaNoExisteix, ErrorEnFitxers{
         // Busquem entre els rols de l’usuari alguna enquesta amb aquest ID
         for (Rol r : us.getRols()) {
             if (r.getEnquesta().getId() == idEnquesta) {
@@ -518,7 +487,7 @@ public class CtrlEnquesta {
                 } catch (AnalisiNoExisteix e) {
                     //L'enquesta no te analisi, no passa res
                 }
-                return enquestaActual;
+                return;
             }
         }
         //no hauria de saltar mai l'excepcio

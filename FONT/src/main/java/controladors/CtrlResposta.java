@@ -17,7 +17,9 @@ public class CtrlResposta {
      * Instància única del controlador resposta (patró Singleton).
      */
     private static CtrlResposta singletonObject;
-
+    /**
+     * Path base per a la persistència de dades.
+     */
     private static String basePath;
 
 

@@ -972,8 +972,7 @@ public class VistaModificarEnquesta extends JFrame {
 
             if (confirm == JOptionPane.YES_OPTION) {
                 CtrlVistaModificarEnquesta.getInstance().esborrarPreguntaPulsat(
-                        pregunta.getIdPregunta(),
-                        pregunta.getQuestion()
+                        pregunta.getIdPregunta()
                 );
             }
             mostrarCard(CARD_ESBORRAR_PREGUNTA);

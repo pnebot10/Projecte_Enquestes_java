@@ -75,12 +75,6 @@ public class PreguntaDTO {
      */
     public String getRespostaUsuari() { return respostaUsuari; }
 
-    /**
-     * Indica si l'usuari ha contestat la pregunta.
-     * @return True si la resposta no és nul·la ni buida.
-     */
-    public boolean estaResposta() { return respostaUsuari != null && !respostaUsuari.isEmpty(); }
-
 
     // Setter per la resposta (quan l'usuari contesta)
 
