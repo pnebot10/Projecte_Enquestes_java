@@ -262,12 +262,8 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
-
-
-
         CtrlPresentacio.getInstance().modificarTitol(nouTitol);
-
-        // 3. Tornem a la vista de modificació detallada, passant el nou nom
+        this.enquestaNom = nouTitol;
         ocultar();
         CtrlPresentacio.getInstance().mostrarVistaModificarEnquestaMenu(enquestaNom, idenquesta,desc);
     }
