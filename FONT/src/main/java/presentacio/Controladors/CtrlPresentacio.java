@@ -374,8 +374,10 @@ public class CtrlPresentacio {
      Modifica la descripció de l'enquesta actualment seleccionada.
 
      @param desc La nova descripció de l'enquesta.
+     @throws EnquestaNoExisteix Si l'enquesta no existeix.
+     @throws ErrorEnFitxers Si hi ha un error al fitxer.
      */
-    public void modificarDesc(String desc) {
+    public void modificarDesc(String desc) throws EnquestaNoExisteix, ErrorEnFitxers{
         CtrlDomini.getInstance(basePath).setDescripcio(desc);
     }
 

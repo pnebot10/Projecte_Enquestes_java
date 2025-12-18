@@ -49,16 +49,11 @@ public class CtrlVistaModificarEnquesta {
     }
 
     /**
-
      Inicialitza i fa visible la vista de modificació de l'enquesta.
-
      @param nomenq El nom de l'enquesta.
-
      @param idenq L'identificador de l'enquesta.
-
      @param desc La descripció de l'enquesta.
      */
-
     public void arrancar(String nomenq, int idenq, String desc) {
         if (this.vistaModificarEnquestaMenu == null) {
             this.vistaModificarEnquestaMenu = new VistaModificarEnquesta();
@@ -78,13 +73,11 @@ public class CtrlVistaModificarEnquesta {
             this.vistaModificarEnquestaMenu.ferInvisible();
         }
     }
+
     /**
-
      Gestiona l'acció de prémer el botó 'Tornar Enrere'.
-
      Oculta la vista actual i torna a la vista de llista d'enquestes.
      */
-
     public void tornarEnrerePulsat() {
         this.ocultar();
         CtrlPresentacio.getInstance().mostrarVistaModificarEnquesta();
@@ -92,9 +85,7 @@ public class CtrlVistaModificarEnquesta {
 
 
     /**
-
      Retorna el nom actual de l'enquesta que s'està modificant.
-
      @return El nom de l'enquesta.
      */
     public String getEnquestaNom() {
@@ -102,23 +93,27 @@ public class CtrlVistaModificarEnquesta {
     }
 
     /**
-
      Gestiona l'acció de prémer el botó per assignar un rol a un usuari per a l'enquesta actual.
-
      Realitza validacions i crida al controlador de presentació.
-
      @param txtUsername El nom d'usuari a qui assignar el rol.
-
      @param cmbRol El rol a assignar (Lector, Editor, Propietari).
      */
     public void assignarRolPulsat(String txtUsername, String cmbRol) {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
         if (txtUsername.isEmpty()) {
             JOptionPane.showMessageDialog(null,
                     "El nom d'usuari no pot estar buit.",
                     "Error d'Assignació de Rol",
                     JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (txtUsername.contains("/")) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "El nom d'usuari a qui li vols assignar el rol no pot contenir el caràcter '/'.",
+                    "Caràcter no vàlid",
+                    JOptionPane.ERROR_MESSAGE
+            );
             return;
         }
 
@@ -131,9 +126,7 @@ public class CtrlVistaModificarEnquesta {
         }
 
         try {
-
             CtrlPresentacio.getInstance().assignarRol(txtUsername.toLowerCase(),cmbRol,idenquesta);
-//            ctrlPresentacio.mostrarVistaModificarEnquestaMenu(enquestaNom, enquestaId);
         }catch(RolJaAssociat e) {
             JOptionPane.showMessageDialog(null,
                     "L'usuari ja té aquest rol",
@@ -146,21 +139,14 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+
     /**
-
      Gestiona l'acció de prémer el botó per desassignar un rol a un usuari per a l'enquesta actual.
-
      Realitza validacions i crida al controlador de presentació.
-
      @param username El nom d'usuari a qui desassignar el rol.
-
      @param rol El rol a desassignar.
      */
-
-
     public void desassignarRolPulsat(String username, String rol) {
-        // Lógica para mostrar la vista de gestión de encuestas
-        // ctrlPresentacio.mostrarVistaEnquestes();
         if (username.isEmpty()) {
             JOptionPane.showMessageDialog(null,
                     "El nom d'usuari no pot estar buit.",
@@ -168,7 +154,15 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
-
+        if (username.contains("/")) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "El nom d'usuari a qui li vols desassignar el rol no pot contenir el caràcter '/'.",
+                    "Caràcter no vàlid",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
         if (rol == null || rol.isEmpty()) {
             JOptionPane.showMessageDialog(null,
                     "Has de seleccionar un rol.",
@@ -176,11 +170,8 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
-
         try{
             CtrlPresentacio.getInstance().desassignarRol(username.toLowerCase(),rol,idenquesta);
-
-
         }
         catch(UsuariNoTePermis e){
             JOptionPane.showMessageDialog(null,
@@ -195,21 +186,15 @@ public class CtrlVistaModificarEnquesta {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+
     /**
-
      Gestiona l'acció de prémer el botó per crear una nova pregunta.
-
      Crida al controlador de presentació per afegir la pregunta a l'enquesta actual.
-
      @param tipus El tipus de pregunta (Ex: TEXT, OPCIO_MULTIPLE, etc.).
-
      @param textPregunta El text de la pregunta.
-
      @param opcions La llista d'opcions (buit si el tipus no ho requereix).
-
      @param esObligatoria Indica si la pregunta és obligatòria.
      */
-
     public void crearPreguntaPulsat(String tipus, String textPregunta, ArrayList<String> opcions,boolean esObligatoria) {
         // Lógica para mostrar la vista de gestión de encuestas
         // ctrlPresentacio.mostrarVistaEnquestes();
@@ -217,17 +202,11 @@ public class CtrlVistaModificarEnquesta {
     }
 
     /**
-
      Gestiona l'acció de prémer el botó per esborrar una pregunta de l'enquesta actual.
-
      Crida al controlador de presentació per eliminar la pregunta i recarrega la vista de detall.
-
      @param preguntaId L'identificador de la pregunta a esborrar.
      */
     public void esborrarPreguntaPulsat(int preguntaId) {
-        // En una aplicació real, aquí es faria la crida al Domini:
-        // ctrlPresentacio.getCtrlDomini().esborrarPregunta(enquestaId, preguntaId);
-
         System.out.println("--- CRIDA AL DOMINI ---");
         System.out.println("Esborrant la pregunta ID: " + preguntaId + " de l'enquesta");
         CtrlPresentacio.getInstance().esborrarpregunta(preguntaId );
@@ -236,6 +215,7 @@ public class CtrlVistaModificarEnquesta {
         ocultar();
         CtrlPresentacio.getInstance().mostrarVistaModificarEnquestaMenu(this.enquestaNom,this.idenquesta,this.desc);
     }
+
     /**
      * Simula la crida al domini per obtenir les preguntes de l'enquesta actual.
      * @return Una llista de PreguntaDTO.
@@ -247,11 +227,8 @@ public class CtrlVistaModificarEnquesta {
     }
 
     /**
-
      Gestiona l'acció de prémer el botó per modificar el títol de l'enquesta.
-
      Crida al controlador de presentació per persistir el canvi i recarrega la vista de detall.
-
      @param nouTitol El nou títol de l'enquesta.
      */
     public void modificarNomEnquestaPulsat(String nouTitol) {
@@ -269,42 +246,31 @@ public class CtrlVistaModificarEnquesta {
     }
 
     /**
-
      Retorna la descripció actual de l'enquesta.
-
      @return La descripció de l'enquesta.
      */
-
     public String getDescripcioActual() {
         return desc;
     }
 
     /**
-
      Gestiona l'acció de prémer el botó per aplicar el canvi de descripció de l'enquesta.
-
      Crida al controlador de presentació per persistir el canvi i actualitza la variable local 'desc'.
-
      @param text La nova descripció de l'enquesta.
      */
     public void aplicarCanviDescripcioPulsat(String text) {
-        if (text == null || text.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null,
-                    "La descripció no pot estar buida.",
-                    "Error de Canvi de Descripció",
-                    JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
         CtrlPresentacio.getInstance().assignarEnquestaActual(idenquesta);
         try {
             CtrlPresentacio.getInstance().modificarDesc(text);
             desc = text;
         }
         catch (Exception e) {
-
+            JOptionPane.showMessageDialog(null,
+                    e.getMessage(),
+                    "Error de Canvi de Descripció",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
         }
-
     }
 
     /**

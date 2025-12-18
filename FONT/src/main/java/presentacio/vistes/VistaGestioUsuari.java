@@ -204,8 +204,6 @@ public class VistaGestioUsuari extends JFrame {
                 )
         );
         btnTornarCrear.addActionListener(e -> CtrlVistaGestioUsuari.getInstance().botoTornarAPantallaInicial());
-
-
         txtNomUsuariCrear.addActionListener(e -> btnCrearCompte.doClick());
         txtContrasenyaCrear.addActionListener(e -> btnCrearCompte.doClick());
     }
@@ -401,12 +399,19 @@ public class VistaGestioUsuari extends JFrame {
     /**
      * Mostra la pantalla de login dins del {@link CardLayout}.
      */
-    public void mostrarPantallaLogin() { cardLayout.show(panellCards, CARD_LOGIN); }
+    public void mostrarPantallaLogin() {
+        txtNomUsuariLogin.setText("");
+        txtContrasenyaLogin.setText("");
+        cardLayout.show(panellCards, CARD_LOGIN);
+    }
 
     /**
      * Mostra la pantalla de creació d'usuari dins del {@link CardLayout}.
      */
-    public void mostrarPantallaCrearUsuari() { cardLayout.show(panellCards, CARD_CREAR); }
+    public void mostrarPantallaCrearUsuari() {
+        txtNomUsuariCrear.setText("");
+        txtContrasenyaCrear.setText("");
+        cardLayout.show(panellCards, CARD_CREAR); }
 
     /**
      * Mostra la pantalla d'informació dins del {@link CardLayout}.

@@ -94,7 +94,6 @@ public class CtrlVistaGestioUsuari {
     public void crearUsuariPulsat(String username, String password) {
         if (username == null || username.isBlank() ||
                 password == null || password.isBlank()) {
-
             JOptionPane.showMessageDialog(
                     null,
                     "Cal omplir el nom d'usuari i la contrasenya.",
