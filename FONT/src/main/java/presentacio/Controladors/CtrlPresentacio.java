@@ -51,7 +51,6 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Inicia l'aplicació mostrant la vista inicial de gestió d'usuaris (login/registre).
      */
     public void arrancarAplicacion() {
@@ -59,7 +58,6 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Mostra la vista del menú principal. Oculta la vista de gestió d'usuaris.
      */
 
@@ -83,15 +81,10 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Mostra la vista detallada per modificar una enquesta específica.
-
      Selecciona l'enquesta al controlador de domini.
-
      @param nomenq El nom de l'enquesta a modificar.
-
      @param idenquesta L'identificador de l'enquesta a modificar.
-
      @param desc La descripció de l'enquesta.
      */
     public void mostrarVistaModificarEnquestaMenu(String nomenq, int idenquesta, String desc) {
@@ -109,9 +102,7 @@ public class CtrlPresentacio {
         CtrlVistaRespostes.getInstance().arrancar();
     }
 
-
     /**
-
      Mostra la vista de gestió d'anàlisis d'enquestes. Oculta la vista del menú.
      */
     public void mostrarVistaGestioAnalisis() {
@@ -120,11 +111,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Crea un nou usuari al domini.
-
      @param nomUsuari El nom d'usuari del nou compte.
-
      @param contrasenya La contrasenya del nou compte.
      */
     public void crearUsuari(String nomUsuari, String contrasenya) {
@@ -132,11 +120,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Inicia la sessió d'un usuari al domini.
-
      @param nomUsuari El nom d'usuari.
-
      @param contrasenya La contrasenya.
      */
     public void iniciarsessio(String nomUsuari, String contrasenya) {
@@ -144,7 +129,6 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Tanca la sessió de l'usuari actual al domini.
      */
 
@@ -153,11 +137,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Crea una enquesta nova i buida al domini.
-
      @param nom El nom de la nova enquesta.
-
      @param descripcio La descripció de la nova enquesta.
      */
     public void crearenquestanova(String nom, String descripcio) {
@@ -165,17 +146,11 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Crea una nova pregunta per a l'enquesta actualment seleccionada.
-
      La lògica interna gestiona els diferents tipus de pregunta.
-
      @param tipus El tipus de pregunta (Ex: PreguntaText, PreguntaNumerica, etc.).
-
      @param textPregunta El text de la pregunta.
-
      @param opcions Les opcions de resposta (per a preguntes amb opcions).
-
      @param esObligatoria Indica si la pregunta és obligatòria.
      */
     public void crearpregunta(String tipus, String textPregunta, ArrayList<String> opcions, boolean esObligatoria) {
@@ -219,9 +194,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obte l'enquesta actual
-
      @return Enquesta actual
      */
     public Enquesta getEnquestaActual() {
@@ -229,11 +202,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté la llista d'enquestes amb un rol específic assignat a l'usuari actual.
-
      @param trol El tipus de rol (RESPONENT, MODIFICADOR, PROPIETARI)
-
      @return Una llista d'objectes EnquestaDTO.
      */
 
@@ -242,15 +212,10 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Exporta l'enquesta seleccionada actualment a un fitxer.
-
      @param id L'identificador de l'enquesta.
-
      @param nomenq El nom de l'enquesta.
-
      @param path La ruta del directori on exportar.
-
      @param nomfitxer El nom del fitxer de sortida.
      */
 
@@ -270,19 +235,12 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Importa una enquesta des d'un fitxer.
-
      @param fitxer El fitxer d'on llegir les dades de l'enquesta.
-
      @throws NoExisteixTipusPregunta Si el fitxer conté un tipus de pregunta no vàlid.
-
      @throws IllegalArgumentException Si el format del fitxer és incorrecte.
-
      @throws PreguntaIncompleta Si la pregunta al fitxer és incompleta.
-
      @throws PreguntaJaExisteix Si la pregunta ja existeix a l'enquesta.
-
      @throws IOException Si hi ha un error de lectura/escriptura.
      */
 
@@ -315,11 +273,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Esborra una enquesta del domini.
-
      @param nomenq El nom de l'enquesta a esborrar.
-
      @param id L'identificador de l'enquesta a esborrar.
      */
 
@@ -338,9 +293,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté la llista de preguntes (DTO) de l'enquesta actualment seleccionada.
-
      @return Una llista d'objectes PreguntaDTO.
      */
     public List<PreguntaDTO> getPreguntesDeEnquestaActual() {
@@ -348,9 +301,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Esborra una pregunta de l'enquesta actualment seleccionada.
-
      @param idpreg L'identificador de la pregunta a esborrar.
      */
 
@@ -359,9 +310,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Modifica el títol de l'enquesta actualment seleccionada.
-
      @param titol El nou títol de l'enquesta.
      */
 
@@ -370,9 +319,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Modifica la descripció de l'enquesta actualment seleccionada.
-
      @param desc La nova descripció de l'enquesta.
      @throws EnquestaNoExisteix Si l'enquesta no existeix.
      @throws ErrorEnFitxers Si hi ha un error al fitxer.
@@ -382,35 +329,31 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Assigna un rol a un usuari per a l'enquesta actualment seleccionada.
-
      @param username El nom d'usuari a qui assignar el rol.
-
      @param rolSeleccionat El rol a assignar (RESPONENT o MODIFICADOR).
-
      @param enquestaId L'identificador de l'enquesta (actualment es fa servir l'actual).
      */
 
     public void assignarRol(String username, String rolSeleccionat, int enquestaId) {
-        tipusRol trol = null;
-        if (rolSeleccionat.equals("RESPONENT")) {
-            trol = tipusRol.RESPONENT;
-        } else if (rolSeleccionat.equals("MODIFICADOR")) {
-            trol = tipusRol.MODIFICADOR;
+        try {
+            tipusRol trol = null;
+            if (rolSeleccionat.equals("RESPONENT")) {
+                trol = tipusRol.RESPONENT;
+            } else if (rolSeleccionat.equals("MODIFICADOR")) {
+                trol = tipusRol.MODIFICADOR;
+            }
+            Enquesta e = CtrlDomini.getInstance(basePath).getEnquestaActual();
+            CtrlDomini.getInstance(basePath).assignarRol(username, trol, DTOconverter.getInstance().atributsEnquestaToDTO(e));
+        }catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Error en assignació de rol", JOptionPane.ERROR_MESSAGE);
         }
-        Enquesta e = CtrlDomini.getInstance(basePath).getEnquestaActual();
-        CtrlDomini.getInstance(basePath).assignarRol(username,trol, DTOconverter.getInstance().atributsEnquestaToDTO(e));
     }
 
     /**
-
      Desassigna un rol a un usuari per a l'enquesta actualment seleccionada.
-
      @param username El nom d'usuari a qui desassignar el rol.
-
      @param rolSeleccionat El rol a desassignar (RESPONENT o MODIFICADOR).
-
      @param enquestaId L'identificador de l'enquesta (actualment es fa servir l'actual).
      */
 
@@ -426,29 +369,17 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Registra una resposta per a una pregunta específica de l'enquesta actual.
-
      @param idPregunta L'identificador de la pregunta.
-
      @param tipus El tipus de la resposta (per validar).
-
      @param resp El contingut de la resposta (String, Numeric, Opcions...).
-
      @throws IllegalStateException Si no hi ha enquesta o pregunta seleccionada.
-
      @throws ErrorEnFitxers Si hi ha un error al fitxer.
-
      @throws UsuariNoExisteix Si l'usuari no existeix.
-
      @throws EnquestaNoExisteix Si l'enquesta no existeix.
-
      @throws PreguntaNoExisteix Si la pregunta no existeix.
-
      @throws NumberFormatException Si la resposta numèrica no és un número vàlid.
-
      @throws FormatRespostaIncorrecte Si la resposta té un format invàlid per al tipus de pregunta.
-
      @throws UsuariJaHaRespostPregunta Si l'usuari ja ha respost la pregunta.
      */
 
@@ -459,11 +390,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Esborra la resposta de l'usuari actual a una pregunta específica de l'enquesta actual.
-
      @param idPregunta L'identificador de la pregunta.
-
      @throws IllegalArgumentException Si no hi ha resposta per esborrar.
      */
     public void esborrarResposta(int idPregunta) throws IllegalArgumentException {
@@ -472,15 +400,10 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Modifica la resposta de l'usuari actual a una pregunta específica de l'enquesta actual.
-
      @param idPregunta L'identificador de la pregunta.
-
      @param answer El nou contingut de la resposta.
-
      @throws NumberFormatException Si la resposta numèrica no és un número vàlid.
-
      @throws FormatRespostaIncorrecte Si la resposta té un format invàlid.
      */
 
@@ -490,17 +413,11 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Importa respostes des d'un fitxer.
-
      @param fitxer El fitxer d'on llegir les respostes.
-
      @throws FormatRespostaIncorrecte Si el format de les respostes al fitxer és incorrecte.
-
      @throws NumberFormatException Si una resposta numèrica no és vàlida.
-
      @throws PreguntaNoExisteix Si una pregunta referenciada no existeix.
-
      @throws IOException Si hi ha un error de lectura/escriptura.
      */
 
@@ -519,13 +436,9 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Exporta les respostes de l'usuari actual de l'enquesta actual a un fitxer.
-
      @param ruta La ruta del directori on exportar.
-
      @param nomF El nom del fitxer de sortida.
-
      @throws IOException Si hi ha un error d'escriptura.
      */
 
@@ -534,9 +447,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Estableix l'enquesta actual al controlador de domini.
-
      @param idenquesta L'identificador de l'enquesta a seleccionar.
      */
     public void assignarEnquestaActual(int idenquesta) {
@@ -544,15 +455,10 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Crea i executa un procés de clustering (K-Means) sobre les respostes de l'enquesta actual.
-
      @param idEnquestaActual L'identificador de l'enquesta a analitzar.
-
      @param tipusDistancia El tipus de distància a utilitzar ("distancia euclediana" o "distancia manhattan").
-
      @param tipusAnalisi El mètode per determinar el nombre de clusters ("nombre de clusters específic", "nombre optim de clusters", o "nombre de clusters amb millor qualitat").
-
      @param numClusters El nombre de clusters desitjat (només si tipusAnalisi és "nombre de clusters específic").
      */
     public void crearclustering(int idEnquestaActual, String tipusDistancia, String tipusAnalisi, Integer numClusters) {
@@ -582,9 +488,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté la llista de membres (usuaris) per a cada cluster del clustering actual.
-
      @return Una llista de llistes de noms d'usuari, agrupats per cluster.
      */
 
@@ -593,9 +497,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté la descripció del perfil per a cada cluster del clustering actual.
-
      @return Una llista de llistes de strings, que descriuen el perfil mitjà del cluster.
      */
 
@@ -604,9 +506,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté els representants (usuaris) seleccionats per a cada cluster del clustering actual.
-
      @return Una llista de noms d'usuari, un per cada cluster.
      */
     public List<String> representantsXCluster() {
@@ -614,9 +514,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté la qualitat (índex de Silueta) del clustering actual.
-
      @return El valor de la qualitat del clustering.
      */
     public double qualitatClustering() {
@@ -624,9 +522,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté l'objecte d'Anàlisi de l'Enquesta actualment seleccionada.
-
      @return L'objecte AnalisiEnquesta.
      */
 
@@ -635,11 +531,8 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Obté les plantilles d'enquestes de l'usuari actual.
-
      @return Una llista d'objectes EnquestaDTO que representen les plantilles.
-
      @throws NoTeCapPlantilla Si l'usuari no té cap plantilla.
      */
 
@@ -648,9 +541,7 @@ public class CtrlPresentacio {
     }
 
     /**
-
      Crea una nova enquesta basada en una plantilla existent.
-
      @param idPlantilla L'identificador de la plantilla a utilitzar.
      */
 
