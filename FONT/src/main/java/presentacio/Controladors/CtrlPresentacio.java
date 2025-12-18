@@ -296,14 +296,22 @@ public class CtrlPresentacio {
         if (contingut == null) {
             contingut = "";
         }
-
-        Enquesta e = CtrlDomini.getInstance(basePath).importarEnquesta(contingut);
-        JOptionPane.showMessageDialog(
-                null,
-                "S'ha importat correctament l'enquesta \"" +  e.getNom() + "\"",
-                "Enquesta importada correctemant",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        try {
+            Enquesta e = CtrlDomini.getInstance(basePath).importarEnquesta(contingut);
+            JOptionPane.showMessageDialog(
+                    null,
+                    "S'ha importat correctament l'enquesta \"" + e.getNom() + "\"",
+                    "Enquesta importada correctemant",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    e.getMessage() + "\"",
+                    "Error importació enquesta",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
     }
 
     /**

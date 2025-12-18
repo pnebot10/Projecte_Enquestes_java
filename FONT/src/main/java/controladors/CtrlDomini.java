@@ -303,104 +303,102 @@ public class CtrlDomini {
      */
     public Enquesta importarEnquesta(String infoEnquesta) throws NoExisteixTipusPregunta, ErrorEnFitxers, IllegalArgumentException, PreguntaIncompleta, PreguntaJaExisteix, UsuariNoExisteix, EnquestaNoExisteix, RolJaAssociat {
         String[] parts = infoEnquesta.split("/_/");
+        Enquesta en = new Enquesta();
         if(parts.length >= 1) {
             String desc = "";
             if (parts.length >=2) desc = parts[1];
-            crearEnquestaBuida(parts[0], desc);//part0 = titol part1 = descripcio
+            en = crearEnquestaBuida(parts[0], desc);//part0 = titol part1 = descripcio
             int i = 2;
-            while(i < parts.length) {
-                String tipuspregunta = parts[i];
-                if(!tipuspregunta.isEmpty()) { //comprovar que la resposta no sigui buida
-
-                    switch (tipuspregunta) {
-                        case "PreguntaText":
-                            //Espera: pregunta/_/obligatori/_/
-                            if (i + 2 >= parts.length) {
-                                throw new PreguntaIncompleta(tipuspregunta);
+            try {
+                while (i < parts.length) {
+                    String tipuspregunta = parts[i];
+                    if (!tipuspregunta.isEmpty()) { //comprovar que la resposta no sigui buida
+                        boolean oblig = false;
+                        String preg = "";
+                        if(i + 2 < parts.length) {
+                            preg = parts[i + 1];
+                            if((parts[i + 2]).equals("true")) oblig = true;
+                            else if((parts[i + 2]).equals("false")) oblig = false;
+                            else{
+                                throw new IllegalArgumentException("El camp d'obligatori ha de ser true o false");
                             }
-                            String preg = parts[i + 1];
-                            boolean oblig = parts[i + 2].equals("true");
-                            crearPreguntaText(preg, oblig);
-                            i += 3;
-                            break;
-                        case "PreguntaNumeric":
-                            //Espera: pregunta/_/obligatori/_/
-                            if (i + 2 >= parts.length) {
-                                throw new PreguntaIncompleta(tipuspregunta);
-                            }
-                            String pregN = parts[i + 1];
-                            boolean obligN = parts[i + 2].equals("true");
-                            crearPreguntaNumeric(pregN, obligN);
-                            i += 3;
-                            break;
-                        case "PreguntaOrdenada":
-                            //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if (i + 3 >= parts.length) {
-                                throw new PreguntaIncompleta(tipuspregunta);
-                            }
-                            String pO = parts[i + 1];
-                            boolean obligO = (parts[i + 2]).equals("true");
-                            Integer numOp = Integer.parseInt(parts[i + 3]);
-                            ArrayList<String> opcions = new ArrayList<>();
-                            if (numOp <= 0) {
-                                throw new IllegalArgumentException("Numop no pot ser menor que 1");
-                            }
-                            for (int j = 0; j < numOp; j++) {
-                                if (i + 4 + j >= parts.length) {
+                        }else {
+                            throw new PreguntaIncompleta(tipuspregunta);
+                        }
+                        switch (tipuspregunta) {
+                            case "PreguntaText":
+                                //Espera: pregunta/_/obligatori/_/
+                                crearPreguntaText(preg, oblig);
+                                i += 3;
+                                break;
+                            case "PreguntaNumeric":
+                                //Espera: pregunta/_/obligatori/_/
+                                crearPreguntaNumeric(preg, oblig);
+                                i += 3;
+                                break;
+                            case "PreguntaOrdenada":
+                                //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
+                                if (i + 3 >= parts.length) {
                                     throw new PreguntaIncompleta(tipuspregunta);
                                 }
-                                opcions.add(parts[i + 4 + j]);
-                            }
-                            crearPreguntaOrdenada(pO, obligO, opcions);
-                            i = i + 4 + numOp;
-                            break;
+                                Integer numOp = Integer.parseInt(parts[i + 3]);
+                                ArrayList<String> opcions = new ArrayList<>();
+                                if (numOp <= 0) {
+                                    throw new IllegalArgumentException("Numop no pot ser menor que 1");
+                                }
+                                for (int j = 0; j < numOp; j++) {
+                                    if (i + 4 + j >= parts.length) {
+                                        throw new PreguntaIncompleta(tipuspregunta);
+                                    }
+                                    opcions.add(parts[i + 4 + j]);
+                                }
+                                crearPreguntaOrdenada(preg, oblig, opcions);
+                                i = i + 4 + numOp;
+                                break;
 
-                        case "PreguntaNoOrdenadaMultiple":
-                            //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if (i + 3 >= parts.length) {
-                                throw new PreguntaIncompleta(tipuspregunta);
-                            }
-                            String pNoM = parts[i + 1];
-                            boolean obligNoM = (parts[i + 2]).equals("true");
-                            Integer numOpNoM = Integer.parseInt(parts[i + 3]);
-                            ArrayList<String> opcionsNoM = new ArrayList<>();
-                            for (int j = 0; j < numOpNoM; j++) {
-                                if (i + 4 + j >= parts.length) {
+                            case "PreguntaNoOrdenadaMultiple":
+                                //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
+                                if (i + 3 >= parts.length) {
                                     throw new PreguntaIncompleta(tipuspregunta);
                                 }
-                                opcionsNoM.add(parts[i + 4 + j]);
-                            }
-                            crearPreguntaNoOrdenadaMultiple(pNoM, obligNoM, opcionsNoM);
-                            i = i + 4 + numOpNoM;
-                            break;
-                        case "PreguntaNoOrdenadaUnica":
-                            //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
-                            if (i + 3 >= parts.length) {
-                                throw new PreguntaIncompleta(tipuspregunta);
-                            }
-                            String pNoU = parts[i + 1];
-                            boolean obligNoU = (parts[i + 2]).equals("true");
-                            Integer numOpNoU = Integer.parseInt(parts[i + 3]);
-                            ArrayList<String> opcionsNoU = new ArrayList<>();
-                            for (int j = 0; j < numOpNoU; j++) {
-                                if (i + 4 + j >= parts.length) {
+                                Integer numOpNoM = Integer.parseInt(parts[i + 3]);
+                                ArrayList<String> opcionsNoM = new ArrayList<>();
+                                for (int j = 0; j < numOpNoM; j++) {
+                                    if (i + 4 + j >= parts.length) {
+                                        throw new PreguntaIncompleta(tipuspregunta);
+                                    }
+                                    opcionsNoM.add(parts[i + 4 + j]);
+                                }
+                                crearPreguntaNoOrdenadaMultiple(preg, oblig, opcionsNoM);
+                                i = i + 4 + numOpNoM;
+                                break;
+                            case "PreguntaNoOrdenadaUnica":
+                                //Espera: pregunta/_/obligatori/_/numOp/_/op1/_/op2
+                                if (i + 3 >= parts.length) {
                                     throw new PreguntaIncompleta(tipuspregunta);
                                 }
-                                opcionsNoU.add(parts[i + 4 + j]);
-                            }
-                            crearPreguntaNoOrdenadaUnica(pNoU, obligNoU, opcionsNoU);
-                            i = i + 4 + numOpNoU;
-                            break;
-                        default:
-
-                            throw new NoExisteixTipusPregunta(tipuspregunta);
+                                Integer numOpNoU = Integer.parseInt(parts[i + 3]);
+                                ArrayList<String> opcionsNoU = new ArrayList<>();
+                                for (int j = 0; j < numOpNoU; j++) {
+                                    if (i + 4 + j >= parts.length) {
+                                        throw new PreguntaIncompleta(tipuspregunta);
+                                    }
+                                    opcionsNoU.add(parts[i + 4 + j]);
+                                }
+                                crearPreguntaNoOrdenadaUnica(preg, oblig, opcionsNoU);
+                                i = i + 4 + numOpNoU;
+                                break;
+                            default:
+                                throw new NoExisteixTipusPregunta(tipuspregunta);
+                        }
+                    } else {
+                        throw new IllegalArgumentException("Per importar correctament ha de assignar un tipus de pregunta valid");
                     }
-
-                }else{
-                    throw new IllegalArgumentException("Per importar correctament ha de assignar un tipus de pregunta valid");
                 }
+            } catch (Exception e) {
+                esborrarEnquesta(en.getId()+ "." + en.getNom());
+                throw new IllegalArgumentException(e.getMessage());
             }
-
         }
         return CtrlEnquesta.getInstance(BASE_PATH).getEnquestaActual();
     }
