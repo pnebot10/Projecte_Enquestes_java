@@ -66,7 +66,7 @@ public class PreguntaNoOrdenadaUnica extends PreguntaNoOrdenada {
         StringBuilder info = new StringBuilder();
         String aux = "/_/";
         info.append(aux).append("PreguntaNoOrdenadaUnica").append(aux).append(getQuestion()).append(aux);
-        String ob = String.valueOf(getQuestion());
+        String ob = String.valueOf(getObligatori());
         info.append(ob).append(aux);
 
         ArrayList<String> opcions = getOpcions();
