@@ -1,6 +1,7 @@
 package persistencia;
 
 import java.io.File;
+import java.io.InputStream;
 import java.util.*;
 
 import Excepcions.*;
@@ -529,28 +530,37 @@ public class CtrlPersistencia {
  * @return el conjunt de plantilles diponibles del sistema.
  * */
     public ArrayList<Plantilla> getPlantilles() {
-        Path fitxer = Paths.get(BASE_PATH, "plantilles.json");
-        ArrayList<Plantilla> plantilles = new ArrayList<>();
-        if (!Files.exists(fitxer)) {
-            System.out.println("No se encontro el plantilla.");
+        String json = "";
+        Gson gson = new Gson();
+
+        //Llegim el fitxer de plantilles des de recursos
+        try (InputStream fitxerPlantilles = getClass().getResourceAsStream("/plantillesResource.json")) {
+            if (fitxerPlantilles != null) {
+                json = new String(fitxerPlantilles.readAllBytes(), StandardCharsets.UTF_8).trim();
+            }
+        } catch (Exception e) {
             return new ArrayList<>();
+            //System.out.println("Error llegint plantilles de recursos: " + e.getMessage());
         }
-        try{
-        String json = Files.readString(fitxer, StandardCharsets.UTF_8).trim();
+
         if (json.isEmpty()) {
             return new ArrayList<>();
         }
-        Gson gson = new Gson();
-        Type listType = new TypeToken<ArrayList<PlantillaDTO>>() {}.getType();
-        ArrayList<PlantillaDTO> plantillesDTO = gson.fromJson(json, listType);
-        System.out.println("plantillesDTO: " + plantillesDTO.size());
-        if (plantillesDTO == null) plantillesDTO = new ArrayList<>();
-        plantilles = DTOconverter.getInstance().plantillesFromDTO(plantillesDTO);
-        System.out.println("plantilles: " + plantilles.size());
-        }catch (Exception e){
-            System.out.println(e.getMessage());
+
+        //Retornem les plantilles convertides de DTO a domini
+        try {
+            Type listType = new TypeToken<ArrayList<PlantillaDTO>>() {
+            }.getType();
+            ArrayList<PlantillaDTO> plantillesDTO = gson.fromJson(json, listType);
+            //System.out.println("plantillesDTO: " + plantillesDTO.size());
+            if (plantillesDTO == null) plantillesDTO = new ArrayList<>();
+            //System.out.println("plantilles: " + plantilles.size());
+
+            return DTOconverter.getInstance().plantillesFromDTO(plantillesDTO);
+        } catch (Exception e) {
+            //System.out.println("Error convertint plantilles de DTO: " + e.getMessage());
+            return new ArrayList<>();
         }
-        return plantilles;
     }
 
 /**
