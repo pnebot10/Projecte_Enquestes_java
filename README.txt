@@ -8,45 +8,38 @@ El nostre projecte esta a la branca de master en el repositori de gitlab.
     A windows (powershell):
     ./gradlew.bat build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio.
 
-    ./gradlew.bat buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
-    del directori EXE.
-
     ./gradlew.bat test: executa tots els tests.
 
-    ./gradlew.bat clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
-    a la carpeta EXE).
+    ./gradlew.bat clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar a la carpeta EXE).
 
 
     A linux:
     ./gradlew build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio
 
-    ./gradlew buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
-    del directori EXE.
-
     ./gradlew test: executa tots els tests
 
-    ./gradlew clean:  Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
-    a la carpeta EXE).
+    ./gradlew clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar a la carpeta EXE).
 
     Per executar:
-
-    java -jar driverEnquesta.jar
+    java -jar Main.jar
+    També:
+    ./gradlew run a linux
+    ./gradlew.bat run a windows
 
     I si el volem executar amb una entrada a un fitxer de test
 
-    java -jar driverEnquesta.jar < provaEnquestaNova2.txt
+    java -jar Main.jar < provaEnquestaNova2.txt
 
 Us del makefile:
-    make exe_DriverAnalitzaEnquesta: per executar el driver AnalitzaEnquesta
-    make exe_DriverEnquesta: per executar el driver Enquesta
-    make exe_DriverRespostes: per executar el driver Respostes
-    make exe_DriverRol: per executar el driver Rol
-    make exe_DriverUsuari: per executar el driver Usuari
     make build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio
-    make buildDrivers: per compilar el codi i generar per cada driver el seu .jar a la seva carpeta
-    del directori EXE.
     make clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
     a la carpeta EXE).
+    make test: executa tots els tests
+    make run: executa el jar principal
+    make exe_Main: executa el jar principal
+    make jar: genera el jar principal
+
+
 ----- FORMAT D'IMPORTAR I EXPORTAR ENQUESTES -----
     En el moment de importar i exportar una enquesta te el mateix format que es descriu a continuacio:
     Es un text pla (.txt) amb un text sense cap salt de linia. Aquest text separa els diferents camps amb la combinacio de caracters

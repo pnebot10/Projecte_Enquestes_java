@@ -1,11 +1,8 @@
 
-all: build buildDrivers
+all: build
 
 build:
 	./gradlew build
-
-buildDrivers:
-	./gradlew buildDrivers
 
 test:
 	./gradlew test
@@ -21,25 +18,13 @@ assembleDist:
 
 clean:
 	./gradlew clean
-
-exe_DriverAnalitzaEnquesta: buildDrivers
-	java -jar ../EXE/DriverAnalitzaEnquesta/DriverAnalitzaEnquesta.jar
-
-exe_DriverEnquesta: buildDrivers
-	java -jar ../EXE/DriverEnquesta/DriverEnquesta.jar
-
-exe_DriverRespostes: buildDrivers
-	java -jar ../EXE/DriverRespostes/DriverRespostes.jar
-
-exe_DriverRol: buildDrivers
-	java -jar ../EXE/DriverRol/DriverRol.jar
-
-exe_DriverUsuari: buildDrivers
-	java -jar ../EXE/DriverUsuari/DriverUsuari.jar
+	
+exe_Main: build
+	java -jar ../EXE/Main/Main.jar
 
 
 
 
 
 
-.PHONY: all build buildDrivers clean test run jar assembleDist
+.PHONY: all build clean test run jar assembleDist
