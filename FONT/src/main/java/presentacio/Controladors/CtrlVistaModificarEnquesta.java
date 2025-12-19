@@ -108,8 +108,7 @@ public class CtrlVistaModificarEnquesta {
         }
 
         if (txtUsername.contains("/")) {
-            JOptionPane.showMessageDialog(
-                    null,
+            JOptionPane.showMessageDialog(null,
                     "El nom d'usuari a qui li vols assignar el rol no pot contenir el caràcter '/'.",
                     "Caràcter no vàlid",
                     JOptionPane.ERROR_MESSAGE
@@ -127,16 +126,18 @@ public class CtrlVistaModificarEnquesta {
 
         try {
             CtrlPresentacio.getInstance().assignarRol(txtUsername.toLowerCase(),cmbRol,idenquesta);
+            JOptionPane.showMessageDialog(
+                    null,
+                    "El rol " + cmbRol + " s'ha assingat correctament a l'usuari "+ txtUsername+ ".",
+                    "Rol assignat correctament",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
         }catch(RolJaAssociat e) {
-            JOptionPane.showMessageDialog(null,
-                    "L'usuari ja té aquest rol",
-                    "Error d'Assignació de Rol",
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "L'usuari ja té aquest rol", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
         } catch(UsuariNoExisteix e) {
-            JOptionPane.showMessageDialog(null,
-                    "L'usuari triat no existeix",
-                    "Error d'Assignació de Rol",
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "L'usuari triat no existeix", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -148,42 +149,29 @@ public class CtrlVistaModificarEnquesta {
      */
     public void desassignarRolPulsat(String username, String rol) {
         if (username.isEmpty()) {
-            JOptionPane.showMessageDialog(null,
-                    "El nom d'usuari no pot estar buit.",
-                    "Error d'Assignació de Rol",
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "El nom d'usuari no pot estar buit.", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (username.contains("/")) {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "El nom d'usuari a qui li vols desassignar el rol no pot contenir el caràcter '/'.",
-                    "Caràcter no vàlid",
-                    JOptionPane.ERROR_MESSAGE
-            );
+            JOptionPane.showMessageDialog(null, "El nom d'usuari a qui li vols desassignar el rol no pot contenir el caràcter '/'.", "Caràcter no vàlid", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (rol == null || rol.isEmpty()) {
-            JOptionPane.showMessageDialog(null,
-                    "Has de seleccionar un rol.",
-                    "Error d'Assignació de Rol",
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Has de seleccionar un rol.", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
             return;
         }
         try{
             CtrlPresentacio.getInstance().desassignarRol(username.toLowerCase(),rol,idenquesta);
-        }
-        catch(UsuariNoTePermis e){
-            JOptionPane.showMessageDialog(null,
-                    "No te aquest rol",
-                    "Error de desassignació de Rol",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-        catch (UsuariNoExisteix e){
-            JOptionPane.showMessageDialog(null,
-                    "No existeix",
-                    "Error de desassignació de Rol",
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(
+                    null,
+                    "El rol " + rol + " s'ha desassingat correctament a l'usuari "+ username+ ".",
+                    "Rol assignat correctament",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } catch(UsuariNoTePermis e){
+            JOptionPane.showMessageDialog(null, "No te aquest rol", "Error de desassignació de Rol", JOptionPane.ERROR_MESSAGE);
+        } catch (UsuariNoExisteix e){
+            JOptionPane.showMessageDialog(null, "No existeix", "Error de desassignació de Rol", JOptionPane.ERROR_MESSAGE);
         }
     }
 

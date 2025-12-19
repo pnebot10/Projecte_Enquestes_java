@@ -333,9 +333,10 @@ public class CtrlPresentacio {
      @param username El nom d'usuari a qui assignar el rol.
      @param rolSeleccionat El rol a assignar (RESPONENT o MODIFICADOR).
      @param enquestaId L'identificador de l'enquesta (actualment es fa servir l'actual).
+        @throws IllegalArgumentException Si hi ha un error en l'assignació del rol.
      */
 
-    public void assignarRol(String username, String rolSeleccionat, int enquestaId) {
+    public void assignarRol(String username, String rolSeleccionat, int enquestaId) throws IllegalArgumentException{
         try {
             tipusRol trol = null;
             if (rolSeleccionat.equals("RESPONENT")) {
@@ -346,7 +347,7 @@ public class CtrlPresentacio {
             Enquesta e = CtrlDomini.getInstance(basePath).getEnquestaActual();
             CtrlDomini.getInstance(basePath).assignarRol(username, trol, DTOconverter.getInstance().atributsEnquestaToDTO(e));
         }catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Error en assignació de rol", JOptionPane.ERROR_MESSAGE);
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
