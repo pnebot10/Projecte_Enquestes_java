@@ -135,7 +135,7 @@ public class CtrlVistaModificarEnquesta {
         }catch(RolJaAssociat e) {
             JOptionPane.showMessageDialog(null, "L'usuari ja té aquest rol", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
         } catch(UsuariNoExisteix e) {
-            JOptionPane.showMessageDialog(null, "L'usuari triat no existeix", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No existeix l'usuari "+ txtUsername, "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
         }
@@ -171,7 +171,7 @@ public class CtrlVistaModificarEnquesta {
         } catch(UsuariNoTePermis e){
             JOptionPane.showMessageDialog(null, "No te aquest rol", "Error de desassignació de Rol", JOptionPane.ERROR_MESSAGE);
         } catch (UsuariNoExisteix e){
-            JOptionPane.showMessageDialog(null, "No existeix", "Error de desassignació de Rol", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No existeix l'usuari "+ username, "Error de desassignació de Rol", JOptionPane.ERROR_MESSAGE);
         }
     }
 

@@ -31,17 +31,17 @@ El nostre projecte esta a la branca de master en el repositori de gitlab.
     java -jar Main.jar < provaEnquestaNova2.txt
 
 Us del makefile:
-    make build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio
+    make build: per compilar tot el codi, executar els testos generar el .jar principal de l'aplicacio.
     make clean: Elimina tots els arxius generats (tota la carpeta build i els arxius .jar de cada driver
     a la carpeta EXE).
-    make test: executa tots els tests
-    make run: executa el jar principal
-    make exe_Main: executa el jar principal
-    make jar: genera el jar principal
+    make test: executa tots els tests.
+    make run: executa el jar principal.
+    make exe_Main: executa el jar principal.
+    make jar: genera el jar principal.
 
 
 ----- FORMAT D'IMPORTAR I EXPORTAR ENQUESTES -----
-    En el moment de importar i exportar una enquesta te el mateix format que es descriu a continuacio:
+    En el moment d'importar i exportar una enquesta te el mateix format que es descriu a continuacio:
     Es un text pla (.txt) amb un text sense cap salt de linia. Aquest text separa els diferents camps amb la combinacio de caracters
     "/_/" ja que creiem que no s'utilitzara entre els atributs per crear una enquesta.
     Aixi dons, el format es el seguent:
@@ -96,7 +96,8 @@ Us del makefile:
 ---- ANOTACIONS I DESCISONS PRESES RELLEVANTS ----
 
  - Un usuari que te el rol de CREADOR d'una enquesta pot modificar-la i eliminar-la, es com si tingués assignats per defecte el rol RESPONENT i MODIFICADOR.
- - Un usuari que te el rol de MODIFICADOR d'una enquesta pot modificar-la pero no eliminar-la ni respondre-la.
- - Un usuari que te el rol de RESPONENT d'una enquesta pot respondre-la pero no modificar-la ni eliminar-la.
+ - Un usuari que te el rol de MODIFICADOR d'una enquesta pot modificar-la i eliminar-la, pero no pot ni respondre-la ni fer assignacions de rols.
+ - Un usuari que te el rol de RESPONENT d'una enquesta pot respondre-la pero no modificar-la ni eliminar-la ni fer assignacions de rols.
 
+ - El nom d'usuari es tracta com si fos tot minusculas, per evitar problemes d'usuari "Joan" i "joan" siguin diferents.
  - Tots els documents .txt i el que es mostra en pantalla esta escrit sense accents ni dieresis, per evitar problemes.
