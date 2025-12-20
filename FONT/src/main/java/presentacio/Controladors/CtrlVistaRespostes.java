@@ -7,6 +7,7 @@ import dto.PreguntaDTO;
 import dto.RespostaDTO;
 import presentacio.vistes.VistaRespostes;
 
+import javax.swing.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -182,6 +183,16 @@ public class CtrlVistaRespostes {
      * @throws IOException si hi ha un error d'escriptura del fitxer.
      */
     public void exportarRespostes(int idEnq, String ruta, String nomF) throws IOException {
+        if (!CtrlPresentacio.getInstance().esEntradaValida(nomF)) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "El nom del fitxer conté un caràcter o paraula invàlida",
+                    "Caràcter no vàlid",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+
+        }
         CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
         CtrlPresentacio.getInstance().exportarResposta(ruta, nomF);
     }

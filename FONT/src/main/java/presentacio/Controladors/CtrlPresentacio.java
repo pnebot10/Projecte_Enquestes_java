@@ -573,4 +573,28 @@ public class CtrlPresentacio {
         return CtrlDomini.getInstance(basePath).potEsborrarEnquesta(idE);
     }
 
+    public boolean esEntradaValida(String text) {
+        // Llista de caràcters prohibits a Windows i sistemes de fitxers
+        String caractersProhibits = "[\\\\/:*?\"<>|]";
+
+        // Noms reservats de Windows (case-insensitive)
+        String[] nomsReservats = {"CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3",
+                "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+                "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6",
+                "LPT7", "LPT8", "LPT9"};
+
+        // Comprovar si conté algun caràcter prohibit (Regex)
+        if (text.matches(".*" + caractersProhibits + ".*")) {
+            return false;
+        }
+
+        // Comprovar si el text és un nom reservat
+        for (String reservat : nomsReservats) {
+            if (text.equalsIgnoreCase(reservat)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

@@ -278,6 +278,7 @@ public class VistaModificarEnquesta extends JFrame {
         lblTitolEnquestaActual.setForeground(new Color(100, 100, 100));
         lblTitolEnquestaActual.setBorder(new EmptyBorder(0, 0, 20, 0));
 
+        
         JPanel titolsWrapper = new JPanel();
         titolsWrapper.setLayout(new BoxLayout(titolsWrapper, BoxLayout.Y_AXIS));
         titolsWrapper.setOpaque(false);
@@ -1266,6 +1267,8 @@ public class VistaModificarEnquesta extends JFrame {
         boolean pot = CtrlVistaModificarEnquesta.getInstance().potGestionarRols();
         btnAssignarRol.setVisible(pot);
         btnDesassignarRol.setVisible(pot);
+        String nenq = CtrlVistaModificarEnquesta.getInstance().getEnquestaNom();
+        lblTitolEnquestaActual.setText(nenq);
         setVisible(true);
     }
 

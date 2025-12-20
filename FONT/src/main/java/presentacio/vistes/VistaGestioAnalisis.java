@@ -91,11 +91,11 @@ public class VistaGestioAnalisis extends JFrame {
      */
     public VistaGestioAnalisis() {
         setTitle("Gestió d'Anàlisis d'Enquestes");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        //setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setResizable(true);
 
         inicialitzarComponents();
-
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         pack();
         setLocationRelativeTo(null);
     }

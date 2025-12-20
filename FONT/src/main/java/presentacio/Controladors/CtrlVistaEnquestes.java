@@ -201,6 +201,16 @@ public class CtrlVistaEnquestes {
      @param fitxer El nom del fitxer de sortida.
      */
     public void exportarEnquestaPulsat(int id, String nom, String directori, String fitxer) {
+        if (!CtrlPresentacio.getInstance().esEntradaValida(fitxer)) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "L'usuari o la contrasenya conté un caràcter o paraula invàlida",
+                    "Caràcter no vàlid",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+
+        }
         CtrlPresentacio.getInstance().exportarEnquesta(id, nom, directori, fitxer);
     }
 

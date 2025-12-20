@@ -102,10 +102,10 @@ public class CtrlVistaGestioUsuari {
             );
             return;
         }
-        if (username.contains("/") || password.contains("/")) {
+        if (!CtrlPresentacio.getInstance().esEntradaValida(username) || !CtrlPresentacio.getInstance().esEntradaValida(password)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "L'usuari o la contrasenya no poden contenir el caràcter '/'.",
+                    "L'usuari o la contrasenya conté un caràcter o paraula invàlida",
                     "Caràcter no vàlid",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -150,10 +150,10 @@ public class CtrlVistaGestioUsuari {
             );
             return;
         }
-        if (username.contains("/") || password.contains("/")) {
+        if (!CtrlPresentacio.getInstance().esEntradaValida(username) || !CtrlPresentacio.getInstance().esEntradaValida(password)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "L'usuari o la contrasenya no poden contenir el caràcter '/'.",
+                    "L'usuari o la contrasenya conté un caràcter o paraula invàlida",
                     "Caràcter no vàlid",
                     JOptionPane.ERROR_MESSAGE
             );

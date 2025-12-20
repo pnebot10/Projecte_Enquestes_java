@@ -177,7 +177,7 @@ public class VistaGestioUsuari extends JFrame {
      * Aquesta pantalla permet a un usuari existent iniciar sessio.
      */
     private void crearPantallaLogin() {
-        inicialitzarPantallaLogIn("INICIAR SESSIO");
+        inicialitzarPantallaLogIn("INICIAR SESSIÓ");
         btnLogin.addActionListener(e ->
                 CtrlVistaGestioUsuari.getInstance().iniciarSessioPulsat(
                         txtNomUsuariLogin.getText().toLowerCase(),

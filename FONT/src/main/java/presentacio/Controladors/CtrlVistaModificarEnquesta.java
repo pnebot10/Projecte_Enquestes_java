@@ -107,7 +107,7 @@ public class CtrlVistaModificarEnquesta {
             return;
         }
 
-        if (txtUsername.contains("/")) {
+        if (!CtrlPresentacio.getInstance().esEntradaValida(txtUsername)) {
             JOptionPane.showMessageDialog(null,
                     "El nom d'usuari a qui li vols assignar el rol no pot contenir el caràcter '/'.",
                     "Caràcter no vàlid",
@@ -152,8 +152,8 @@ public class CtrlVistaModificarEnquesta {
             JOptionPane.showMessageDialog(null, "El nom d'usuari no pot estar buit.", "Error d'Assignació de Rol", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (username.contains("/")) {
-            JOptionPane.showMessageDialog(null, "El nom d'usuari a qui li vols desassignar el rol no pot contenir el caràcter '/'.", "Caràcter no vàlid", JOptionPane.ERROR_MESSAGE);
+        if (!CtrlPresentacio.getInstance().esEntradaValida(username)) {
+            JOptionPane.showMessageDialog(null, "El nom d'usuari a qui li vols desassignar el rol no pot contenir caràcters invàlids", "Caràcter no vàlid", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (rol == null || rol.isEmpty()) {
