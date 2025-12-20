@@ -402,24 +402,31 @@ public class VistaRespostes extends JFrame {
         this.nomEnquestaSeleccionada = enquesta.getNom();
         this.modeActual = ModeOperacio.RESPONDRE;
 
+        // 1. Obtenim TOTES les preguntes de l'enquesta
+        List<PreguntaDTO> totesPreguntes = ctrlVista.obtenirPreguntesEnquesta(idEnquestaSeleccionada);
 
-        List<PreguntaDTO> preguntesTmp = ctrlVista.obtenirPreguntesEnquesta(idEnquestaSeleccionada);
-
-        if (preguntesTmp.isEmpty()) {
+        if (totesPreguntes.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Aquesta enquesta no té preguntes.", "Informació", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
-        // Comprovem si alguna pregunta ja té resposta
-        for (PreguntaDTO p : preguntesTmp) {
-            if (p.getRespostaUsuari() != null && !p.getRespostaUsuari().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Ja s'ha respost l'enquesta prèviament", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
+        // 2. FILTREM: Només volem les preguntes que NO tenen resposta
+        List<PreguntaDTO> preguntesPendents = new ArrayList<>();
+        for (PreguntaDTO p : totesPreguntes) {
+            // Si la resposta és null o buida, l'afegim a pendents
+            if (p.getRespostaUsuari() == null || p.getRespostaUsuari().isEmpty()) {
+                preguntesPendents.add(p);
             }
         }
 
+        // 3. Si la llista filtrada és buida, vol dir que TOTES estan respostes
+        if (preguntesPendents.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ja s'ha respost l'enquesta prèviament (totes les preguntes tenen resposta).", "Avís", JOptionPane.INFORMATION_MESSAGE);
+            return; // No deixem entrar al mode de respondre
+        }
 
-        this.preguntesSessio = preguntesTmp;
+        // 4. Si hi ha preguntes pendents, iniciem la sessió només amb aquestes
+        this.preguntesSessio = preguntesPendents;
         this.indexPreguntaActual = 0;
 
         lblTitol.setText("Respondre: " + nomEnquestaSeleccionada);
