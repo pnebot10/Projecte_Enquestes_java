@@ -105,7 +105,7 @@ public class CtrlVistaGestioUsuari {
         if (!CtrlPresentacio.getInstance().esEntradaValida(username) || !CtrlPresentacio.getInstance().esEntradaValida(password)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "L'usuari o la contrasenya conté un caràcter o paraula invàlida",
+                    "L'usuari o la contrasenya conté algún caràcter invàlid \n Caràcters invàlids : \\\\/:*?\"<>|",
                     "Caràcter no vàlid",
                     JOptionPane.ERROR_MESSAGE
             );

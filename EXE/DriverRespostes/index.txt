@@ -1,7 +1,0 @@
-En aquest directori hi ha el joc de proves del driver de respostes amb tots els fitxers i executables necessaris:
-
- > jocProvesDriverRespostes.txt: Descripcio del joc de proves del driver de respostes.
- > resposta_1.txt: Fitxer de dades del resultat d'una enquesta reposta exportada.
- > infoEnquestesRespostes.txt: Fitxer amb la informació de les enquestes creades prèviament i respostes per satisfer les precondicions dels casos d'us.
- > input_importar_resposta_correcte.txt: Fitxer amb les dades d'una enquesta resposta correctament per provar la funcionalitat d'importar enquesta.
- > input_importar_resposta_incorrecte.txt: Fitxer amb les dades d'una enquesta resposta incorrectament per provar la funcionalitat d'importar enquesta.

@@ -1,6 +1,0 @@
-Directori amb l'executable del driver que prova la funcionalitat dels rols i amb la descripcio de les proves
-fetes.
-
- > DriverRol.jar: Executable del driver
- > jocProvesDriverRol.txt: Descripcio dels jocs de prova on es detalla cada possible cas o comportament
- del driver.

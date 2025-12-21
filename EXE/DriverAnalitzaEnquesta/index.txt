@@ -1,6 +1,0 @@
-Directori amb l'executable del driver que prova la funcionalitat d'analitza enquesta i amb la descripcio de les proves
-fetes.
-
- > DriverAnalitzaEnquesta.jar: Executable del driver
- > JocProvesDriverAnalitzaEnquesta.txt: Descripcio dels jocs de prova on es detalla cada possible cas o comportament
-    del driver.

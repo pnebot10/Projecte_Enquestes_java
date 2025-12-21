@@ -204,12 +204,11 @@ public class CtrlVistaEnquestes {
         if (!CtrlPresentacio.getInstance().esEntradaValida(fitxer)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "L'usuari o la contrasenya conté un caràcter o paraula invàlida",
+                    "El nom del fitxer conté algún caràcter invàlid \n Caràcters invàlids : \\\\/:*?\"<>|",
                     "Caràcter no vàlid",
                     JOptionPane.ERROR_MESSAGE
             );
             return;
-
         }
         CtrlPresentacio.getInstance().exportarEnquesta(id, nom, directori, fitxer);
     }
