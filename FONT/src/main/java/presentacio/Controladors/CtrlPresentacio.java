@@ -588,6 +588,10 @@ public class CtrlPresentacio {
             return false;
         }
 
+        if (text.equals(".") || text.equals("..")) {
+            return false;
+        }
+
         // Comprovar si el text és un nom reservat
         for (String reservat : nomsReservats) {
             if (text.equalsIgnoreCase(reservat)) {
