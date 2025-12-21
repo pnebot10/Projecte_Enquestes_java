@@ -10,3 +10,4 @@ Directori que conte els directoris amb el codi font del projecte i el sistema de
  > readme.txt: Instruccions per usar comandes del gradle.
  > GradlePOC-1.0-SNAPSHOT: Arxiu generat pel proces de compilacio de l'aplicacio principal.
  > Makefile: Arxiu per compilar i executar els drivers.
+ > RelacioClassesMembres_grup11.2.pdf: s'expliquen quines classes ha fet cada membre de l'equip.
