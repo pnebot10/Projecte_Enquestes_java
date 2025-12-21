@@ -654,7 +654,7 @@ public class StrategyKmeans implements IntClustering {
 
             if (canvi > canviMaxim) {
                 canviMaxim = canvi;
-                kOptima = k; // Aquest 'k' és el nostre colze ja que calculem el canvi de k.
+                kOptima = k; // Aquest k és el nostre colze ja que calculem el canvi de k.
             }
         }
 

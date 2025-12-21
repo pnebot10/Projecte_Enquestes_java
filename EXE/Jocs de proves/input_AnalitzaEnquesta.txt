@@ -1,0 +1,1 @@
+EnquestaProva/_/descripciodeprova/_/PreguntaText/_/Com et dius?/_/true/_/PreguntaNumeric/_/Edat?/_/true/_/PreguntaNoOrdenadaMultiple/_/Quins colors t'agraden?/_/false/_/3/_/Vermell/_/Verd/_/Blau/_/PreguntaNoOrdenadaUnica/_/Tria un color/_/false/_/3/_/Vermell/_/Verd/_/Blau/_/PreguntaOrdenada/_/Valora l'enquesta:/_/false/_/5/_/1/_/2/_/3/_/4/_/5
