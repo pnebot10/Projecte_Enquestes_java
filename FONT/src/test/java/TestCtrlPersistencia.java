@@ -165,12 +165,8 @@ public class TestCtrlPersistencia {
 
     @Test
     public void getPlantilles () throws Exception {
-        Path baseP = Paths.get(baseTestPath,"plantilles.json");
-        Files.createDirectories(baseP.getParent());
-        String plantilles = "[{\"id\":0,\"nom\":\"Valoracio de satisfaccio\",\"descripcio\":\"L\\u0027enquesta consta d\\u0027un seguit de preguntes que valoren el tracte ofert.\",\"preguntes\":[{\"idPregunta\":-1,\"question\":\"Com et dius?\",\"obligatoria\":false,\"tipus\":\"TEXT\"},{\"idPregunta\":-1,\"question\":\"Quants anys tens?\",\"obligatoria\":true,\"tipus\":\"NUMERIC\"},{\"idPregunta\":-1,\"question\":\"Quin centre has assistit?\",\"obligatoria\":true,\"tipus\":\"NOORDENADAUNICA\",\"opcions\":[\"Vic\",\"Tona\",\"Berga\"]},{\"idPregunta\":-1,\"question\":\"Qui t\\u0027ha ates?\",\"obligatoria\":true,\"tipus\":\"TEXT\"},{\"idPregunta\":-1,\"question\":\"Com valoraries el tracte?\",\"obligatoria\":true,\"tipus\":\"ORDENADA\",\"opcions\":[\"Dolent\",\"Be\",\"Molt be\"]}]},{\"id\":1,\"nom\":\"Introduccio de dades personals\",\"descripcio\":\"Enquesta on es demanen dades per sonals per poder fer tramits\",\"preguntes\":[{\"idPregunta\":-1,\"question\":\"Quin es el teu DNI?\",\"obligatoria\":true,\"tipus\":\"TEXT\"},{\"idPregunta\":-1,\"question\":\"On vius?\",\"obligatoria\":true,\"tipus\":\"TEXT\"},{\"idPregunta\":-1,\"question\":\"Quin es el teu numero de telefon?\",\"obligatoria\":true,\"tipus\":\"NUMERIC\"},{\"idPregunta\":-1,\"question\":\"Quin es el num de la teva targeta de credit?\",\"obligatoria\":true,\"tipus\":\"NUMERIC\"}]}]";
-        Files.writeString(baseP, plantilles, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         ArrayList<Plantilla> p = ctrlPersistencia.getPlantilles();
-        Plantilla p1 = p.get(0);
+        Plantilla p1 = p.getFirst();
         assertEquals(0, p1.getIdPlantilla());
         assertEquals("Valoracio de satisfaccio", p1.getNomPlantilla());
         assertEquals("L'enquesta consta d'un seguit de preguntes que valoren el tracte ofert.", p1.getDescripcioPlantilla());
