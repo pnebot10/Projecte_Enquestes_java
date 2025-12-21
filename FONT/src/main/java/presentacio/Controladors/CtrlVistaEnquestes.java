@@ -31,7 +31,7 @@ public class CtrlVistaEnquestes {
     private VistaEnquestes vistaEnquestes;
     /** Instància singleton del controlador. */
     private static CtrlVistaEnquestes ctrlVistaEnquestes;
-
+    /** Instància de la vista de modificar enquesta gestionada per aquest controlador. */
     private VistaModificarEnquesta vistaModificarEnquesta;
     /**
      Constructor del controlador.
