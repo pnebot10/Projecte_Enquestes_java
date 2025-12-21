@@ -1,0 +1,1 @@
+enquesta1/_/descripció enquesta1/_/PreguntaNumeric/_/Quants anys tens/_/false
