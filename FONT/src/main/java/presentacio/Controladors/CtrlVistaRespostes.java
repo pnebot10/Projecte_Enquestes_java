@@ -193,5 +193,6 @@ public class CtrlVistaRespostes {
         }
         CtrlPresentacio.getInstance().assignarEnquestaActual(idEnq);
         CtrlPresentacio.getInstance().exportarResposta(ruta, nomF);
+        JOptionPane.showMessageDialog(null, "Exportació correcta.");
     }
 }

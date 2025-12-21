@@ -950,7 +950,7 @@ public class VistaRespostes extends JFrame {
         }
         try {
             ctrlVista.exportarRespostes(idEnquestaSeleccionada, directoriSeleccionatExport.getAbsolutePath(), txtNomFitxerExport.getText());
-            JOptionPane.showMessageDialog(this, "Exportació correcta.");
+
             panellLlistaEnquestes();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
