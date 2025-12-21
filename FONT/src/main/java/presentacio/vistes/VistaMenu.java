@@ -16,7 +16,6 @@ import java.awt.*;
  */
 public class VistaMenu extends JFrame {
 
-    // Componentes de la interfaz
     /** Botó per accedir a la vista de gestió d'enquestes. */
     private RoundJButton btnEnquestes;
     /** Botó per accedir a la vista de gestió de respostes. */
@@ -34,9 +33,7 @@ public class VistaMenu extends JFrame {
         setTitle("Menú Principal");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(true);
-
         inicialitzarComponents();
-
         pack();
         setLocationRelativeTo(null); // Centra la ventana
     }
@@ -64,7 +61,7 @@ public class VistaMenu extends JFrame {
 
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.weightx = 0.0; // No toma peso
+        gbc.weightx = 0.0;
         gbc.anchor = GridBagConstraints.WEST;
         panellsuperior.add(spacer, gbc);
 
@@ -85,7 +82,7 @@ public class VistaMenu extends JFrame {
 
         gbc.gridx = 2;
         gbc.gridy = 0;
-        gbc.weightx = 0.0; // No toma peso
+        gbc.weightx = 0.0;
         gbc.anchor = GridBagConstraints.EAST;
         panellsuperior.add(btnTancaSessio, gbc);
 

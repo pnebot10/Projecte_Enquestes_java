@@ -9,3 +9,4 @@ Directori amb els diagrames, la documentacio del codi i descripcio d'algoritmes,
  > UMLpersistencia_grup11.2.png: Diagrama UML de la persistencia.
  > UMLpresentacio_grup11.2.png: Diagrama UML de la presentacio.
  > UMLTotesLesCapes_grup11.2.png: Diagrama UML de totes les capes.
+ > ManualDUsuari_grup11.2.pdf: Descripcio de les funcionalitats de l'aplicacio
