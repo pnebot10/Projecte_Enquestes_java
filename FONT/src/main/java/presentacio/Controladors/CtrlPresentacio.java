@@ -573,6 +573,12 @@ public class CtrlPresentacio {
         return CtrlDomini.getInstance(basePath).potEsborrarEnquesta(idE);
     }
 
+    /**
+     * Comprova si l'entrada de text té algun caràcter o paraula invàlida que provoca errors.
+     *
+     * @param text String que es comprova si té caràcters o paraules prohibides
+     * @return Boolea indicant si l'entrada és vàlida o no
+     */
     public boolean esEntradaValida(String text) {
         // Llista de caràcters prohibits a Windows i sistemes de fitxers
         String caractersProhibits = "[\\\\/:*?\"<>|]";
@@ -585,10 +591,6 @@ public class CtrlPresentacio {
 
         // Comprovar si conté algun caràcter prohibit (Regex)
         if (text.matches(".*" + caractersProhibits + ".*")) {
-            return false;
-        }
-
-        if (text.equals(".") || text.equals("..")) {
             return false;
         }
 
